@@ -109,6 +109,7 @@ public class 法器仙石分解弹窗 : MonoBehaviour
             switch (分解类型)
             {
                 case 分解类型.法器:
+                    bool 分解了法器 = false;
                     PlayerData.S.法器列表.RemoveAll(法器 => 
                     {
                         var 品质 = 法器.品质;
@@ -128,11 +129,12 @@ public class 法器仙石分解弹窗 : MonoBehaviour
                         {
                             PlayerData.S.PropListDic[PropType.法器粉尘] += 法器Config.Get法器分解粉尘(法器) * (1f + 道场Config.供奉总属性.增加法器分解粉尘/100f) * (1f + 属性config.仙子总属性.加分解粉尘/100f);
                             PlayerData.S.任务完成字典[任务Type.分解一次法器] = true;
-                            ObserverModuleManager.S.SendEvent("刷新任务栏");
-
+                            分解了法器 = true;
                         }
                         return v;
                     });
+                    // 批量分解时只统一刷新一次任务栏，避免逐个法器重建 UI 造成卡顿
+                    if (分解了法器) ObserverModuleManager.S.SendEvent("刷新任务栏");
                     break;
                 case 分解类型.仙石:
                     PlayerData.S.仙石列表.RemoveAll(仙石 =>

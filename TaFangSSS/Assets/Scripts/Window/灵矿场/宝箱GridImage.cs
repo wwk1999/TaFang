@@ -70,13 +70,15 @@ public class 宝箱GridImage : GridImageBase
         var 顺序 = new List<(string 名称, QualityType 品质)>();
         for (int i = 0; i < 数量; i++)
         {
-            var r = 灵矿场Config.开宝箱(品质);
+            // 刷新任务交由循环结束后统一执行，避免逐箱重建任务栏造成卡顿
+            var r = 灵矿场Config.开宝箱(品质, false);
             if (string.IsNullOrEmpty(r.名称)) continue;
             var key = (r.名称, r.品质);
             if (!统计.ContainsKey(key)) 顺序.Add(key);
             统计.TryGetValue(key, out int c);
             统计[key] = c + 1;
         }
+        ObserverModuleManager.S.SendEvent("刷新任务栏");
         ObserverModuleManager.S.SendEvent("刷新矿工背包");
 
         // 按获得顺序逐组弹Toast，组间小间隔避免同帧堆叠
