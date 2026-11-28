@@ -116,10 +116,11 @@ public class 丹药分解弹窗 : MonoBehaviour
                 }
                 if (分解)
                 {
-                    PlayerData.S.PropListDic[PropType.灵魂] += 丹药Config.Get丹药分解价格(丹药Type, qualityType, 阶段) * item.Value;
+                    PlayerData.S.PropListDic[PropType.灵石] += 丹药Config.Get丹药分解价格(丹药Type, qualityType, 阶段) * item.Value;
                     PlayerData.S.Set丹药数量(丹药Type, qualityType, 0, 阶段);
                 }
             }
+            ObserverModuleManager.S.SendEvent("SendUIToast","分解成功");
             ObserverModuleManager.S.SendEvent("刷新背包");
             gameObject.SetActive(false);
         });

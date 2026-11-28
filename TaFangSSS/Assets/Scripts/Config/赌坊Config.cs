@@ -816,9 +816,9 @@ public class 赌坊Config
     public static Dictionary<int, float> 轮数价格倍数 = new Dictionary<int, float>()
     {
         {1,1},
-        {2,1.1f},
-        {3,1.2f},
-        {4,1.3f},
+        {2,1.15f},
+        {3,1.3f},
+        {4,1.45f},
     };
     public static Dictionary<赌坊道具Type, int> 品质道具数量 = new Dictionary<赌坊道具Type, int>()
     {
@@ -850,52 +850,52 @@ public class 赌坊Config
         // ===== 随机看品质 =====
         {
             赌坊道具Type.随机看品质1,
-            new 道具配置 { QualityType = QualityType.黄品, 价格 = 100, 名称 = "窥微镜",效果 = "随机看一件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.黄品, 价格 = 80, 名称 = "窥微镜",效果 = "随机看一件藏品的品质"}
         },
         {
             赌坊道具Type.随机看品质2,
-            new 道具配置 { QualityType = QualityType.玄品, 价格 = 500, 名称 = "照影镜" ,效果 = "随机看二件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.玄品, 价格 = 200, 名称 = "照影镜" ,效果 = "随机看二件藏品的品质"}
         },
         {
             赌坊道具Type.随机看品质3,
-            new 道具配置 { QualityType = QualityType.地品, 价格 = 2000, 名称 = "鉴真镜" ,效果 = "随机看三件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.地品, 价格 = 400, 名称 = "鉴真镜" ,效果 = "随机看三件藏品的品质"}
         },
         {
             赌坊道具Type.随机看品质4,
-            new 道具配置 { QualityType = QualityType.天品, 价格 = 10000, 名称 = "通玄镜" ,效果 = "随机看四件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.天品, 价格 = 600, 名称 = "通玄镜" ,效果 = "随机看四件藏品的品质"}
         },
         {
             赌坊道具Type.随机看品质5,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 100000, 名称 = "观天镜" ,效果 = "随机看五件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 1000, 名称 = "观天镜" ,效果 = "随机看五件藏品的品质"}
         },
 
         // ===== 随机看尺寸 =====
       
         {
             赌坊道具Type.藏品平均价值,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 80000, 名称 = "丈虚尺" ,效果 = "查看所有藏品的平均价值"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 150, 名称 = "丈虚尺" ,效果 = "查看所有藏品的平均价值"}
         },
 
         // ===== 仓库信息 =====
         {
             赌坊道具Type.看仓库总格子数,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 100000, 名称 = "乾坤盘" ,效果 = "查看仓库总藏品数"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 150, 名称 = "乾坤盘" ,效果 = "查看仓库总藏品数"}
         },
         {
             赌坊道具Type.白格子数量,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 100000, 名称 = "白露签" ,效果 = "查看仓库白色藏品总格子数"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 150, 名称 = "白露签" ,效果 = "查看仓库白色藏品总格子数"}
         },
         {
             赌坊道具Type.绿格子数量,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 100000, 名称 = "青岚签" ,效果 = "查看仓库绿色藏品总格子数"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 150, 名称 = "青岚签" ,效果 = "查看仓库绿色藏品总格子数"}
         },
         {
             赌坊道具Type.蓝格子数量,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 100000, 名称 = "沧澜签" ,效果 = "查看仓库蓝色藏品总格子数"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 150, 名称 = "沧澜签" ,效果 = "查看仓库蓝色藏品总格子数"}
         },
         {
             赌坊道具Type.看最大藏品轮廓,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 100000, 名称 = "照世镜" ,效果 ="查看最大藏品轮廓"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 100, 名称 = "照世镜" ,效果 ="查看最大藏品轮廓"}
         },
     };
 
@@ -910,10 +910,10 @@ public class 赌坊Config
         { 赌坊Type.风云阁, 30 },
         { 赌坊Type.万象庄, 50 },
         { 赌坊Type.天机局, 100 },
-        { 赌坊Type.玲珑幻境, 150 },
-        { 赌坊Type.九幽赌窟, 200 },
-        { 赌坊Type.星河赌坊, 300 },
-        { 赌坊Type.轮回台, 500 },
+        { 赌坊Type.玲珑幻境, 200 },
+        { 赌坊Type.九幽赌窟, 500 },
+        { 赌坊Type.星河赌坊, 1500 },
+        { 赌坊Type.轮回台, 4000 },
     };
 
     /// <summary>取某赌坊中指定道具的实际价格</summary>

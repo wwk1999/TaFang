@@ -160,7 +160,7 @@ public class 灵植赠送窗口 : MonoBehaviour
 
     private int Get单次好感(灵植Type 灵植Type, bool 是否变异)
     {
-        int 基础 = 灵植园Config.灵植赠送好感度Dic[灵植Type];
+        float 基础 = 灵植园Config.灵植赠送好感度Dic[灵植Type];
         bool 是喜好 = 阴阳殿Config.仙子喜好灵植dic[当前仙子].Contains(灵植Type);
 
         var 仙子加成 = 属性config.仙子总属性;
@@ -183,10 +183,10 @@ public class 灵植赠送窗口 : MonoBehaviour
             return;
         }
 
-        long 经验 = 仙女.好感度经验 + 获得;
+        float 经验 = 仙女.好感度经验 + 获得;
         while (仙女.好感度等级 < 最大好感等级)
         {
-            int 需求 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
+            float 需求 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
             if (需求 <= 0 || 经验 < 需求) break;
             经验 -= 需求;
             仙女.好感度等级++;

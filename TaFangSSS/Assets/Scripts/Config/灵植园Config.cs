@@ -304,7 +304,7 @@ public class 灵植园Config
     };
 
     /// <summary>每株灵植赠送时提供的基础好感度，实际好感再按喜好（×2）与变异（×变异倍数）乘算</summary>
-    public static Dictionary<灵植Type, int> 灵植赠送好感度Dic = new Dictionary<灵植Type, int>()
+    public static Dictionary<灵植Type, float> 灵植赠送好感度Dic = new Dictionary<灵植Type, float>()
     {
         { 灵植Type.紫云英, 10 },
         { 灵植Type.曜日葵, 10 },

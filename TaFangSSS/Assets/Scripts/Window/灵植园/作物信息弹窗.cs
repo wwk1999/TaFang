@@ -56,7 +56,7 @@ public class 作物信息弹窗 : MonoBehaviour
         类型.text = "灵植作物";
 
         // 好感度（赠送仙女用）
-        好感度.text = 灵植园Config.灵植好感度Dic.TryGetValue(灵植Tyep, out float 好感)
+        好感度.text = 灵植园Config.灵植赠送好感度Dic.TryGetValue(灵植Tyep, out float 好感)
             ? 好感.ToString("0.##")
             : "0";
 

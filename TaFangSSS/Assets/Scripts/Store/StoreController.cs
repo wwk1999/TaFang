@@ -388,7 +388,7 @@ public class StoreController : XSingleton<StoreController>
 
     public void 减少辅助丹药时间()
     {
-        // 逐品质逐阶段衰减：每种辅助丹药只能服用一颗，实际最多一个 key 非零
+        // 逐品质逐阶段衰减：value 为剩余道年数，一次服用多颗会叠加时长，每道年扣 1，扣到 0 即失效
         for (int i = 1; i <= 8; i++)
         {
             for (int j = 1; j <= PlayerData.Get丹药最高阶段((QualityType)i); j++)

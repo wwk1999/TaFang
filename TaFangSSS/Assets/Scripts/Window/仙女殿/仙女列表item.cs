@@ -19,9 +19,15 @@ public class 仙女列表item : MonoBehaviour
 
     private Button 按钮;
 
+    public void 刷新仙女列表(object[] obj)
+    {
+        SetItem();
+    }
+    
     private void Awake()
     {
         if (bg == null) return;
+        ObserverModuleManager.S.RegisterEvent("刷新仙女列表",刷新仙女列表);
         // 预制体只有背景 Image，运行时在根节点补按钮；点击子节点图形会向上冒泡到根节点按钮
         bg.raycastTarget = true;
         按钮 = GetComponent<Button>();
@@ -33,6 +39,7 @@ public class 仙女列表item : MonoBehaviour
     private void OnDestroy()
     {
         if (按钮 != null) 按钮.onClick.RemoveListener(点击);
+        ObserverModuleManager.S.UnRegisterEvent("刷新仙女列表",刷新仙女列表);
     }
 
     private void 点击()
@@ -54,7 +61,7 @@ public class 仙女列表item : MonoBehaviour
         头像.sprite = ResourcesConfig.Get仙子头像(仙子Type);
         name.text = 阴阳殿Config.仙子名Dic[仙子Type];
 
-        int 上限 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
+        float 上限 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
         等级.text = "LV." + 仙女.好感度等级;
         进度条.fillAmount = 上限 > 0 ? Mathf.Clamp01((float)仙女.好感度经验 / 上限) : 0f;
     }
