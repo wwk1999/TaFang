@@ -10,6 +10,16 @@ using Random = UnityEngine.Random;
 
 public class 灵兽坊界面 : MonoBehaviour
 {
+    public Button 自动分解黄;
+    public Button 自动分解玄;
+    public Button 自动分解地;
+    public Button 自动分解天;
+    public Button 自动分解宇;
+    public Button 自动分解宙;
+    public Button 自动分解洪;
+    public Button 自动分解荒;
+
+   
     public Button 详情Button;
     public GameObject 详情界面;
     
@@ -105,7 +115,17 @@ public class 灵兽坊界面 : MonoBehaviour
     private 阶段Type 阶段筛选 = 阶段Type.None;
     private YuanSuType 元素筛选 = YuanSuType.None;
 
-
+    public void Show自动分解()
+    {
+        自动分解黄.image.sprite = PlayerData.S.灵兽自动分解黄品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
+        自动分解玄.image.sprite = PlayerData.S.灵兽自动分解玄品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
+        自动分解地.image.sprite = PlayerData.S.灵兽自动分解地品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
+        自动分解天.image.sprite = PlayerData.S.灵兽自动分解天品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
+        自动分解宇.image.sprite = PlayerData.S.灵兽自动分解宇品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
+        自动分解宙.image.sprite = PlayerData.S.灵兽自动分解宙品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
+        自动分解洪.image.sprite = PlayerData.S.灵兽自动分解洪品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
+        自动分解荒.image.sprite = PlayerData.S.灵兽自动分解荒品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
+    }
     public void Set切换Button()
     {
         if (当前显示灵兽)
@@ -257,6 +277,7 @@ public class 灵兽坊界面 : MonoBehaviour
 
     public void Show灵兽信息()
     {
+        Show自动分解();
         if (HeroWindowController.S.当前选择灵兽 == null || HeroWindowController.S.当前选择灵兽.灵兽Type == 灵兽Type.None)
         {
             灵兽信息Content.gameObject.SetActive(false);
@@ -514,6 +535,46 @@ public class 灵兽坊界面 : MonoBehaviour
 
         Init筛选();
         Init孵化筛选();
+        自动分解黄.onClick.AddListener(() =>
+        {
+            PlayerData.S.灵兽自动分解黄品 = !PlayerData.S.灵兽自动分解黄品;
+            Show自动分解();
+        });
+        自动分解玄.onClick.AddListener(() =>
+        {
+            PlayerData.S.灵兽自动分解玄品 = !PlayerData.S.灵兽自动分解玄品;
+            Show自动分解();
+        });
+        自动分解地.onClick.AddListener(() =>
+        {
+            PlayerData.S.灵兽自动分解地品 = !PlayerData.S.灵兽自动分解地品;
+            Show自动分解();
+        });
+        自动分解天.onClick.AddListener(() =>
+        {
+            PlayerData.S.灵兽自动分解天品 = !PlayerData.S.灵兽自动分解天品;
+            Show自动分解();
+        });
+        自动分解宇.onClick.AddListener(() =>
+        {
+            PlayerData.S.灵兽自动分解宇品 = !PlayerData.S.灵兽自动分解宇品;
+            Show自动分解();
+        });
+        自动分解宙.onClick.AddListener(() =>
+        {
+            PlayerData.S.灵兽自动分解宙品 = !PlayerData.S.灵兽自动分解宙品;
+            Show自动分解();
+        });
+        自动分解洪.onClick.AddListener(() =>
+        {
+            PlayerData.S.灵兽自动分解洪品 = !PlayerData.S.灵兽自动分解洪品;
+            Show自动分解();
+        });
+        自动分解荒.onClick.AddListener(() =>
+        {
+            PlayerData.S.灵兽自动分解荒品 = !PlayerData.S.灵兽自动分解荒品;
+            Show自动分解();
+        });
         详情Button.onClick.AddListener(() =>
         {
             详情界面.gameObject.SetActive(true);
@@ -1012,58 +1073,111 @@ public class 灵兽坊界面 : MonoBehaviour
             当前砸蛋数量 = 0;
             Show灵蛋信息();
 
+            // 判定各品质是否自动分解为血晶（不生成灵兽对象）：
+            // 1. 手动勾选 灵兽自动分解X品 → 分解
+            // 2. 本次开蛋总数超过 默认分解X品数量 → 默认分解该品质（开蛋越多，越低品越全部分解）
+            // 品质概率不变、生成数量无上限；未触发分解的品质正常生成灵兽
+            // 荒品无默认阈值，只有勾选才会分解
+            Dictionary<QualityType, bool> 自动分解 = new Dictionary<QualityType, bool>
+            {
+                { QualityType.黄品, PlayerData.S.灵兽自动分解黄品 || 开蛋数量 > 灵兽坊Config.默认分解黄品数量 },
+                { QualityType.玄品, PlayerData.S.灵兽自动分解玄品 || 开蛋数量 > 灵兽坊Config.默认分解玄品数量 },
+                { QualityType.地品, PlayerData.S.灵兽自动分解地品 || 开蛋数量 > 灵兽坊Config.默认分解地品数量 },
+                { QualityType.天品, PlayerData.S.灵兽自动分解天品 || 开蛋数量 > 灵兽坊Config.默认分解天品数量 },
+                { QualityType.宇品, PlayerData.S.灵兽自动分解宇品 || 开蛋数量 > 灵兽坊Config.默认分解宇品数量 },
+                { QualityType.宙品, PlayerData.S.灵兽自动分解宙品 || 开蛋数量 > 灵兽坊Config.默认分解宙品数量 },
+                { QualityType.洪品, PlayerData.S.灵兽自动分解洪品 || 开蛋数量 > 灵兽坊Config.默认分解洪品数量 },
+                { QualityType.荒品, PlayerData.S.灵兽自动分解荒品 },
+            };
+            // 直接分解为血晶的各品质数量（不生成灵兽对象）
+            Dictionary<QualityType, int> 各品质分解数 = new Dictionary<QualityType, int>();
+
             Dictionary<灵兽Type, int> 砸蛋字典 = new Dictionary<灵兽Type, int>();
             for (int i = 0; i < 开蛋数量; i++)
             {
-                QualityType qualityType = QualityType.None;
-                var random = Random.Range(0, 10000f);
-                float count = 0;
-                int index = 0;
-                foreach (var item in 灵兽坊Config.灵兽蛋概率)
-                {
-                    count += item;
-                    if (random <= count)
-                    {
-                        qualityType = (QualityType)(index + 1);
-                        break;
-                    }
-                    index++;
-                }
+                QualityType qualityType = 抽灵兽品质();
 
-                // 灵兽蛋概率表总和为 9910（不足 10000），随机值落在尾段时品质保持 None，
-                // 回退为最低品质黄品，避免按 None 取字典抛 KeyNotFoundException
-                if (qualityType == QualityType.None)
+                if (自动分解[qualityType])
                 {
-                    qualityType = QualityType.黄品;
-                }
-
-                灵兽 灵兽 = 灵兽坊Config.砸蛋获得灵兽(qualityType);
-                if (砸蛋字典.ContainsKey(灵兽.灵兽Type))
-                {
-                    砸蛋字典[灵兽.灵兽Type]++;
+                    // 该品质本轮自动分解：不分配对象、不进列表，直接记一笔
+                    各品质分解数.TryGetValue(qualityType, out int c);
+                    各品质分解数[qualityType] = c + 1;
                 }
                 else
                 {
-                    砸蛋字典[灵兽.灵兽Type] = 1;
+                    // 正常生成一只灵兽（品质概率不变、数量无上限）
+                    灵兽 灵兽 = 灵兽坊Config.砸蛋获得灵兽(qualityType);
+                    if (砸蛋字典.ContainsKey(灵兽.灵兽Type))
+                    {
+                        砸蛋字典[灵兽.灵兽Type]++;
+                    }
+                    else
+                    {
+                        砸蛋字典[灵兽.灵兽Type] = 1;
+                    }
+                    PlayerData.S.灵兽列表.Add(灵兽);
                 }
-                PlayerData.S.灵兽列表.Add(灵兽);
+            }
+
+            // 结算血晶：用 long 累加避免 int 溢出，再一次性写入
+            long 血晶增量 = 0;
+            foreach (var kv in 各品质分解数)
+            {
+                血晶增量 += (long)灵兽坊Config.灵兽分解[kv.Key] * kv.Value;
+            }
+            if (血晶增量 > 0)
+            {
+                PlayerData.S.PropListDic[PropType.血晶] += (float)血晶增量;
+                Show当前血晶();
             }
 
             PlayerData.S.任务完成字典[任务Type.开灵兽蛋] = true;
             ObserverModuleManager.S.SendEvent("刷新任务栏");
             Show灵兽背包();
 
+            // 保留下来的灵兽：按种类聚合 toast
             foreach (var item in 砸蛋字典)
             {
                 ObserverModuleManager.S.SendEvent("SendUIToast", 灵兽坊Config.灵兽名[item.Key], 灵兽坊Config.灵兽品质[item.Key],
                     item.Value);
                 yield return new WaitForSeconds(0.1f);
             }
+            // 自动分解汇总：一条 toast，用字符串展示避免大数 int 溢出
+            if (血晶增量 > 0)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast",
+                    "自动分解灵兽，获得血晶 " + PlayerData.S.格式化数字(血晶增量));
+            }
         }
         finally
         {
             正在砸蛋 = false;
         }
+    }
+
+    /// <summary>按灵兽蛋概率表抽一次品质，落在尾段时回退黄品</summary>
+    private static QualityType 抽灵兽品质()
+    {
+        QualityType qualityType = QualityType.None;
+        float random = Random.Range(0, 10000f);
+        float count = 0;
+        int index = 0;
+        foreach (var item in 灵兽坊Config.灵兽蛋概率)
+        {
+            count += item;
+            if (random <= count)
+            {
+                qualityType = (QualityType)(index + 1);
+                break;
+            }
+            index++;
+        }
+        // 概率表总和不足 10000 时，尾段随机值回退为最低品质黄品
+        if (qualityType == QualityType.None)
+        {
+            qualityType = QualityType.黄品;
+        }
+        return qualityType;
     }
     
     
