@@ -116,6 +116,13 @@ public class 灵兽
 }
 public class 灵兽坊Config
 {
+    public static float 默认分解黄品数量=10000;
+    public static float 默认分解玄品数量=20000;
+    public static float 默认分解地品数量=50000;
+    public static float 默认分解天品数量=100000;
+    public static float 默认分解宇品数量=300000;
+    public static float 默认分解宙品数量=1000000;
+    public static float 默认分解洪品数量=10000000;
     public static float Get灵兽最终伤害总增幅(灵兽 灵兽)
     {
         return 灵兽.最终伤害 * 灵兽.道龄 * 血脉倍数[(int)(灵兽.血脉Type - 1)]

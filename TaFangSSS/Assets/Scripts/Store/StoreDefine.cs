@@ -477,6 +477,16 @@ public List<任务Type> 当前任务列表 = new List<任务Type>();
     };
         public float Exp;
         
+        public bool 灵兽自动分解黄品=false;
+        public bool 灵兽自动分解玄品=false;
+        public bool 灵兽自动分解地品=false;
+        public bool 灵兽自动分解天品=false;
+        public bool 灵兽自动分解宇品=false;
+        public bool 灵兽自动分解宙品=false;
+        public bool 灵兽自动分解洪品=false;
+        public bool 灵兽自动分解荒品=false;
+        
+        
         public bool 灵兽分解性别所有 = false;
         public bool 灵兽分解性别公 = false;
         public bool 灵兽分解性别母 = false;
@@ -2815,6 +2825,16 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void CopyFromRuntime(PlayerData runtime)
         {
+            灵兽自动分解黄品 = runtime.灵兽自动分解黄品;
+            灵兽自动分解玄品 = runtime.灵兽自动分解玄品;
+            灵兽自动分解地品 = runtime.灵兽自动分解地品;
+            灵兽自动分解天品 = runtime.灵兽自动分解天品;
+            灵兽自动分解宇品 = runtime.灵兽自动分解宇品;
+            灵兽自动分解宙品 = runtime.灵兽自动分解宙品;
+            灵兽自动分解洪品 = runtime.灵兽自动分解洪品;
+            灵兽自动分解荒品 = runtime.灵兽自动分解荒品;
+
+            
             自动释放神通 = runtime.自动释放神通;
             是否解锁破限 = runtime.是否解锁破限;
             破限次数 = runtime.破限次数;
@@ -3024,6 +3044,15 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void ApplyToRuntime(PlayerData runtime)
         {
+            runtime.灵兽自动分解黄品 = 灵兽自动分解黄品;
+            runtime.灵兽自动分解玄品 = 灵兽自动分解玄品;
+            runtime.灵兽自动分解地品 = 灵兽自动分解地品;
+            runtime.灵兽自动分解天品 = 灵兽自动分解天品;
+            runtime.灵兽自动分解宇品 = 灵兽自动分解宇品;
+            runtime.灵兽自动分解宙品 = 灵兽自动分解宙品;
+            runtime.灵兽自动分解洪品 = 灵兽自动分解洪品;
+            runtime.灵兽自动分解荒品 = 灵兽自动分解荒品;
+            
             runtime.自动释放神通 =自动释放神通;
             runtime.是否解锁破限 = 是否解锁破限;
             runtime.破限次数 = 破限次数;

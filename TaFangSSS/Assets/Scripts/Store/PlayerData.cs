@@ -211,6 +211,16 @@ public class PlayerData : XSingleton<PlayerData>
 
     public float 灵兽蛋数量 = 5;
     public List<灵兽> 灵兽列表 = new List<灵兽>();
+    public bool 灵兽自动分解黄品=false;
+    public bool 灵兽自动分解玄品=false;
+    public bool 灵兽自动分解地品=false;
+    public bool 灵兽自动分解天品=false;
+    public bool 灵兽自动分解宇品=false;
+    public bool 灵兽自动分解宙品=false;
+    public bool 灵兽自动分解洪品=false;
+    public bool 灵兽自动分解荒品=false;
+
+    
     public float Exp;
     public int 当前出战编队 = 1;
     public int 长生道体年数 = 0;
