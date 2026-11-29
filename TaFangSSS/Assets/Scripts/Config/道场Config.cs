@@ -153,7 +153,6 @@ public class 供奉总属性
     public float 炼丹速度;
     public float 炼器速度;
     public float 灵兽蛋速度;
-    public float 坊市刷新次数时间缩减;
     public float 高级招募卷掉率;
 
 
@@ -162,14 +161,13 @@ public class 供奉总属性
     public float 概率增加炼丹数量;
     public float 增加炼丹经验;
     public float 增加法器分解粉尘;
-    public float 坊市价格减少;
+    public float 灵兽坊孵化速度;
     public float 获得矿石概率获得玄铁;
     public float 获得矿石概率获得玉髓;
     public float 获得玄铁概率获得矿石;
     public float 获得玄铁概率获得玉髓;
     public float 获得玉髓概率获得玄铁;
     public float 获得玉髓概率获得矿石;
-    public float 坊市刷新概率不消耗次数;
 
 }
 public enum 供奉特性Type
@@ -185,14 +183,15 @@ public enum 供奉特性Type
     增加炼丹经验,
     增加炼器速度,
     增加法器分解粉尘,
-    坊市价格减少,
     获得矿石概率获得玄铁,
     获得矿石概率获得玉髓,
     获得玄铁概率获得矿石,
     获得玄铁概率获得玉髓,
     获得玉髓概率获得玄铁,
     获得玉髓概率获得矿石,
-    坊市刷新概率不消耗次数,
+    
+    增加灵兽蛋速度,
+    增加孵化速度,
 }
 
 public class 供奉特性
@@ -213,9 +212,7 @@ public class 供奉
     public float 贤;
     public float 器;
     public float 丹;
-    public float 坊;
     public float 兽;
-    public float 仙;
     public List<供奉特性> 特性list=new List<供奉特性>();
 }
 public class 道场Config
@@ -246,14 +243,14 @@ public class 道场Config
         { 供奉特性Type.增加炼丹经验, "炼丹经验" },
         { 供奉特性Type.增加炼器速度, "炼器速度" },
         { 供奉特性Type.增加法器分解粉尘, "法器分解粉尘" },
-        { 供奉特性Type.坊市价格减少, "坊市价格减少" },
+        { 供奉特性Type.增加灵兽蛋速度, "灵兽蛋产出速度" },
         { 供奉特性Type.获得矿石概率获得玄铁, "获得矿石时额外获得玄铁概率" },
         { 供奉特性Type.获得矿石概率获得玉髓, "获得矿石时额外获得玉髓概率" },
         { 供奉特性Type.获得玄铁概率获得矿石, "获得玄铁时额外获得矿石概率" },
         { 供奉特性Type.获得玄铁概率获得玉髓, "获得玄铁时额外获得玉髓概率" },
         { 供奉特性Type.获得玉髓概率获得玄铁, "获得玉髓时额外获得玄铁概率" },
         { 供奉特性Type.获得玉髓概率获得矿石, "获得玉髓时额外获得矿石概率" },
-        { 供奉特性Type.坊市刷新概率不消耗次数, "刷新坊市不消耗次数概率" },
+        { 供奉特性Type.增加孵化速度, "灵兽坊孵化速度" },
     };
 
     public static Dictionary<建筑Type, string> 供奉数值Info = new Dictionary<建筑Type, string>
@@ -265,7 +262,6 @@ public class 道场Config
         { 建筑Type.聚贤阁 ,"每点高级招募卷掉率+1%"},
         { 建筑Type.炼丹室 ,"每点炼丹速度+1%"},
         { 建筑Type.炼器室 ,"每点炼器速度+1%"},
-        { 建筑Type.坊市 ,"每点坊市刷新速度+1%"},
         { 建筑Type.灵兽坊 ,"每点灵兽蛋生成速度+1%"},
     };
 
@@ -314,7 +310,6 @@ public class 道场Config
         float 贤 = 0;
         float 丹 = 0;
         float 器 = 0;
-        float 坊 = 0;
         float 兽 = 0;
         float 特性采矿速度=0;
         float 特性采铁速度=0;
@@ -326,18 +321,17 @@ public class 道场Config
         float 特性增加炼丹经验=0;
         float 特性增加炼器速度=0;
         float 特性增加法器分解粉尘=0;
-        float 特性坊市价格减少=0;
         float 特性获得矿石概率获得玄铁=0;
         float 特性获得矿石概率获得玉髓=0;
         float 特性获得玄铁概率获得矿石=0;
         float 特性获得玄铁概率获得玉髓=0;
         float 特性获得玉髓概率获得玄铁=0;
         float 特性获得玉髓概率获得矿石=0;
-        float 特性坊市刷新概率不消耗次数=0;
+        float 特性增加灵兽蛋速度 = 0;
+        float 特性增加孵化速度 = 0;
         foreach (var item in PlayerData.S.当前供奉列表)
         {
             矿 += item.矿;
-            坊 += item.坊;
             丹 += item.丹;
             器 += item.器;
             铁 += item.铁;
@@ -381,8 +375,8 @@ public class 道场Config
                         case 供奉特性Type.增加法器分解粉尘:
                             特性增加法器分解粉尘 += 供奉特性Dic[特效item.供奉特性Type][(int)特效item.供奉品质Type-1];
                             break;
-                        case 供奉特性Type.坊市价格减少:
-                            特性坊市价格减少 += 供奉特性Dic[特效item.供奉特性Type][(int)特效item.供奉品质Type-1];
+                        case 供奉特性Type.增加灵兽蛋速度:
+                            特性增加灵兽蛋速度 += 供奉特性Dic[特效item.供奉特性Type][(int)特效item.供奉品质Type-1];
                             break;
                         case 供奉特性Type.获得矿石概率获得玄铁:
                             特性获得矿石概率获得玄铁 += 供奉特性Dic[特效item.供奉特性Type][(int)特效item.供奉品质Type-1];
@@ -402,35 +396,34 @@ public class 道场Config
                         case 供奉特性Type.获得玉髓概率获得矿石:
                             特性获得玉髓概率获得矿石 += 供奉特性Dic[特效item.供奉特性Type][(int)特效item.供奉品质Type-1];
                             break;
-                        case 供奉特性Type.坊市刷新概率不消耗次数:
-                            特性坊市刷新概率不消耗次数 += 供奉特性Dic[特效item.供奉特性Type][(int)特效item.供奉品质Type-1];
+                        case 供奉特性Type.增加孵化速度:
+                            特性增加孵化速度 += 供奉特性Dic[特效item.供奉特性Type][(int)特效item.供奉品质Type-1];
                             break;
                     }
                 }
             }
         }
-        供奉总属性.灵兽蛋速度 = 兽;
+        供奉总属性.灵兽蛋速度 = 兽* (1f + 特性增加灵兽蛋速度 / 100f);;
         供奉总属性.矿场速度 = 矿 * (1f + 特性采矿速度 / 100f);
         供奉总属性.玄铁速度 = 铁 * (1f + 特性采铁速度 / 100f);
         供奉总属性.地脉速度 = 玉 * (1f + 特性地脉产玉髓速度 / 100f);
         供奉总属性.功德速度 = 德 * (1f + 特性功德产出速度 / 100f);
         供奉总属性.炼丹速度 = 丹 * (1f + 特性增加炼丹速度 / 100f);
         供奉总属性.炼器速度 = 器 * (1f + 特性增加炼器速度 / 100f);
-        供奉总属性.坊市刷新次数时间缩减 = 坊;
         供奉总属性.高级招募卷掉率 = 贤;
+        
         
         供奉总属性.概率获得两个高级招募卷=特性概率获得两个高级招募卷;
         供奉总属性.概率增加炼丹数量=特性概率增加炼丹数量;
         供奉总属性.增加炼丹经验=特性增加炼丹经验;
         供奉总属性.增加法器分解粉尘=特性增加法器分解粉尘;
-        供奉总属性.坊市价格减少=特性坊市价格减少;
+        供奉总属性.灵兽坊孵化速度=特性增加孵化速度;
         供奉总属性.获得矿石概率获得玄铁=特性获得矿石概率获得玄铁;
         供奉总属性.获得矿石概率获得玉髓=特性获得矿石概率获得玉髓;
         供奉总属性.获得玄铁概率获得矿石=特性获得玄铁概率获得矿石;
         供奉总属性.获得玄铁概率获得玉髓=特性获得玄铁概率获得玉髓;
         供奉总属性.获得玉髓概率获得玄铁=特性获得玉髓概率获得玄铁;
         供奉总属性.获得玉髓概率获得矿石=特性获得玉髓概率获得矿石;
-        供奉总属性.坊市刷新概率不消耗次数=特性坊市刷新概率不消耗次数;
 
     }
 
@@ -462,14 +455,14 @@ public class 道场Config
         { 供奉特性Type.增加炼丹经验 ,new List<float>(){3,6,10,18,35} },
         { 供奉特性Type.增加炼器速度 ,new List<float>(){5,10,15,25,50} },
         { 供奉特性Type.增加法器分解粉尘 ,new List<float>(){5,10,15,25,50} },
-        { 供奉特性Type.坊市价格减少 ,new List<float>(){3,6,10,18,35} },
+        { 供奉特性Type.增加灵兽蛋速度 ,new List<float>(){5,10,15,25,50} },
         { 供奉特性Type.获得矿石概率获得玄铁 ,new List<float>(){3,6,10,18,35} },
         { 供奉特性Type.获得矿石概率获得玉髓 ,new List<float>(){3,6,10,18,35} },
         { 供奉特性Type.获得玄铁概率获得矿石 ,new List<float>(){3,6,10,18,35} },
         { 供奉特性Type.获得玄铁概率获得玉髓 ,new List<float>(){3,6,10,18,35} },
         { 供奉特性Type.获得玉髓概率获得玄铁 ,new List<float>(){3,6,10,18,35} },
         { 供奉特性Type.获得玉髓概率获得矿石 ,new List<float>(){3,6,10,18,35} },
-        { 供奉特性Type.坊市刷新概率不消耗次数 ,new List<float>(){3,6,10,18,35} },
+        { 供奉特性Type.增加孵化速度 ,new List<float>(){5,10,15,25,50} },
 
     };
 
@@ -485,15 +478,14 @@ public class 道场Config
         { 供奉特性Type.增加炼丹经验, "丹成悟玄" },
         { 供奉特性Type.增加炼器速度, "欧冶铸锋" },
         { 供奉特性Type.增加法器分解粉尘, "返璞凝尘" },
-        { 供奉特性Type.坊市价格减少, "广结善缘" },
         { 供奉特性Type.获得矿石概率获得玄铁, "璞里藏锋" },
         { 供奉特性Type.获得矿石概率获得玉髓, "石中孕玉" },
         { 供奉特性Type.获得玄铁概率获得矿石, "黑金怀璞" },
         { 供奉特性Type.获得玄铁概率获得玉髓, "寒铁生髓" },
         { 供奉特性Type.获得玉髓概率获得玄铁, "琼浆淬锋" },
         { 供奉特性Type.获得玉髓概率获得矿石, "玉液凝璞" },
-        { 供奉特性Type.坊市刷新概率不消耗次数, "坊市门票" },
-
+        { 供奉特性Type.增加孵化速度, "破壳先机" },
+        { 供奉特性Type.增加灵兽蛋速度, "灵胎速蕴" },
     };
     public static string Get领主数值string(建筑Type 建筑type)
     {
@@ -781,7 +773,7 @@ public class 道场Config
         供奉.贤 = Random.Range(供奉数值范围[type].min, 供奉数值范围[type].max + 1);
         供奉.德 = Random.Range(供奉数值范围[type].min, 供奉数值范围[type].max + 1);
         供奉.丹 = Random.Range(供奉数值范围[type].min, 供奉数值范围[type].max + 1);
-        供奉.坊 = Random.Range(供奉数值范围[type].min, 供奉数值范围[type].max + 1);
+        供奉.兽 = Random.Range(供奉数值范围[type].min, 供奉数值范围[type].max + 1);
         for (int i = 0; i < 4; i++)
         {
             float random = Random.Range(0, 100);

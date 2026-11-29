@@ -73,11 +73,11 @@ public class 当前供奉item : MonoBehaviour
         器.count = 供奉.器;
         器.SetItem();
         
-        var 坊 = Instantiate(Resources.Load("Prefabs/Window/领主府/供奉数值item"), 数值Content.transform)
+        var 兽 = Instantiate(Resources.Load("Prefabs/Window/领主府/供奉数值item"), 数值Content.transform)
             .GetComponent<供奉数值item>();
-        坊.建筑Type = 建筑Type.坊市;
-        坊.count = 供奉.坊;
-        坊.SetItem();
+        兽.建筑Type = 建筑Type.灵兽坊;
+        兽.count = 供奉.兽;
+        兽.SetItem();
 
         if (供奉.特性list != null)
         {

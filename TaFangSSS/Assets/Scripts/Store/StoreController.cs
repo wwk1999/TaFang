@@ -864,7 +864,6 @@ public class StoreController : XSingleton<StoreController>
     public float Get坊市刷新次数时间()
     {
         float value = 属性config.每年秒数;
-        value /= (1f + 道场Config.供奉总属性.坊市刷新次数时间缩减 / 100f);
         return value;
     }
     public void 打造法器()

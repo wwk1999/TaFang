@@ -93,11 +93,7 @@ public class 坊市窗口 : MonoBehaviour
                 return;
             }
             坊市Config.刷新坊市列表();
-            float 坊市刷新不消耗次数random=Random.Range(0, 100f);
-            if (坊市刷新不消耗次数random >= 道场Config.供奉总属性.坊市刷新概率不消耗次数)
-            {
-              PlayerData.S.坊市刷新次数--;  
-            }
+            PlayerData.S.坊市刷新次数--;  
             Show();
         });
     }

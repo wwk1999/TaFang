@@ -576,8 +576,9 @@ public class 矿工背包弹窗 : MonoBehaviour
 
     private void 一键分解所有灵矿()
     {
-        int 总灵石 = 0;
-        int 总灵矿数 = 0;
+        // 用 double 累加，避免大量分解时 int 溢出导致灵石变负
+        double 总灵石 = 0;
+        long 总灵矿数 = 0;
         // ToList 拍平字典快照，避免遍历期间回写触发 Collection modified
         foreach (var kv in PlayerData.S.灵矿Dic.ToList())
         {
@@ -590,7 +591,7 @@ public class 矿工背包弹窗 : MonoBehaviour
             QualityType 品质 = 品质名 == "红品" ? QualityType.洪品
                 : (QualityType)Enum.Parse(typeof(QualityType), 品质名);
 
-            总灵石 += (int)(灵矿场Config.Get灵矿价格(阶数, 品质) * kv.Value);
+            总灵石 += (double)灵矿场Config.Get灵矿价格(阶数, 品质) * kv.Value;
             总灵矿数 += kv.Value;
             PlayerData.S.灵矿Dic[kv.Key] = 0;
         }
@@ -601,7 +602,7 @@ public class 矿工背包弹窗 : MonoBehaviour
             return;
         }
 
-        PlayerData.S.PropListDic[PropType.灵石] += 总灵石;
+        PlayerData.S.PropListDic[PropType.灵石] += (float)总灵石;
         ObserverModuleManager.S.SendEvent("刷新矿工背包");
         ObserverModuleManager.S.SendEvent("SendUIToast",
             $"分解灵矿 x{PlayerData.S.格式化数字(总灵矿数)}，获得灵石 {PlayerData.S.格式化数字(总灵石)}");

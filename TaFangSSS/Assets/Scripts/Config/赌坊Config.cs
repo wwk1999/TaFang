@@ -780,6 +780,9 @@ public class 赌坊Config
 
     };
 
+    public static float 宙品藏品最大生效数量=10000;
+    public static float 洪品藏品最大生效数量=300;
+    public static float 荒品藏品最大生效数量=10;
     public static float Get藏品总最终伤害加成()
     {
         float 总值 = 0;

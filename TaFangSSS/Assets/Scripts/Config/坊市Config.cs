@@ -402,8 +402,7 @@ public class 坊市Config
                 if (PlayerData.S.Get坊市法器自动购买(PlayerData.S.坊市物品列表[i].法器Type))
                 {
                     var item = PlayerData.S.坊市物品列表[i];
-                    float value = Get法器价格(item.阶数) /
-                                  (1f + 道场Config.供奉总属性.坊市价格减少 / 100f);
+                    float value = Get法器价格(item.阶数);
                     if (PlayerData.S.PropListDic[PropType.灵石] < value)
                     {
                         ObserverModuleManager.S.SendEvent("SendUIToat","灵石不足,自动购买失败");
@@ -422,7 +421,7 @@ public class 坊市Config
             {
                 if (PlayerData.S.Get坊市仙石自动购买(PlayerData.S.坊市物品列表[i].仙石Type))
                 {
-                    float value =Get仙石价格(PlayerData.S.坊市物品列表[i].阶数, PlayerData.S.坊市物品列表[i].QualityType)/(1f+道场Config.供奉总属性.坊市价格减少/100f);
+                    float value =Get仙石价格(PlayerData.S.坊市物品列表[i].阶数, PlayerData.S.坊市物品列表[i].QualityType);
                     if (PlayerData.S.PropListDic[PropType.灵石] < value)
                     {
                         ObserverModuleManager.S.SendEvent("SendUIToat","灵气不足,自动购买失败");
@@ -442,7 +441,7 @@ public class 坊市Config
             {
                 if (PlayerData.S.Get坊市丹药自动购买(PlayerData.S.坊市物品列表[i].丹药Type,PlayerData.S.坊市物品列表[i].QualityType))
                 {
-                    float 价格 = Get丹药阶数价格(PlayerData.S.坊市物品列表[i].丹药Type, PlayerData.S.坊市物品列表[i].阶数, PlayerData.S.坊市物品列表[i].QualityType) / (1f + 道场Config.供奉总属性.坊市价格减少 / 100f);
+                    float 价格 = Get丹药阶数价格(PlayerData.S.坊市物品列表[i].丹药Type, PlayerData.S.坊市物品列表[i].阶数, PlayerData.S.坊市物品列表[i].QualityType) ;
                     if (PlayerData.S.PropListDic[PropType.灵石] < 价格)
                     {
                         ObserverModuleManager.S.SendEvent("SendUIToat","灵气不足,自动购买失败");
@@ -463,7 +462,7 @@ public class 坊市Config
             {
                 if (PlayerData.S.Get坊市丹方自动购买(PlayerData.S.坊市物品列表[i].丹方Type))
                 {
-                    float 价格 = Get丹方阶数价格(PlayerData.S.坊市物品列表[i].丹方Type, PlayerData.S.坊市物品列表[i].阶数) / (1f + 道场Config.供奉总属性.坊市价格减少 / 100f);
+                    float 价格 = Get丹方阶数价格(PlayerData.S.坊市物品列表[i].丹方Type, PlayerData.S.坊市物品列表[i].阶数) ;
                     if (PlayerData.S.PropListDic[PropType.灵石] < 价格)
                     {
                         ObserverModuleManager.S.SendEvent("SendUIToat","灵气不足,自动购买失败");
