@@ -239,25 +239,25 @@ public class 灵兽坊Config
     };
     public static Dictionary<血脉Type, float> 血脉孵化时间基础倍数 = new Dictionary<血脉Type, float>()
     {
-        { 血脉Type.凡品 ,0.5f},
-        { 血脉Type.良品 ,0.7f},
-        { 血脉Type.上品 ,0.9f},
-        { 血脉Type.变异 ,1.2f},
-        { 血脉Type.卓越 ,1.5f},
-        { 血脉Type.完美 ,2f},
-        { 血脉Type.绝品 ,3f},
-        { 血脉Type.至尊 ,5f},
+        { 血脉Type.凡品 ,1f},
+        { 血脉Type.良品 ,1.2f},
+        { 血脉Type.上品 ,1.5f},
+        { 血脉Type.变异 ,2f},
+        { 血脉Type.卓越 ,5f},
+        { 血脉Type.完美 ,30f},
+        { 血脉Type.绝品 ,300f},
+        { 血脉Type.至尊 ,10000f},
     };
     public static Dictionary<QualityType, float> 品级孵化时间 = new Dictionary<QualityType, float>()
     {
         { QualityType.黄品 ,0.1f},
         { QualityType.玄品 ,0.2f},
-        { QualityType.地品 ,0.3f},
-        { QualityType.天品 ,0.5f},
-        { QualityType.宇品 ,0.7f},
-        { QualityType.宙品 ,1f},
-        { QualityType.洪品 ,1.3f},
-        { QualityType.荒品 ,2f},
+        { QualityType.地品 ,0.4f},
+        { QualityType.天品 ,1f},
+        { QualityType.宇品 ,3f},
+        { QualityType.宙品 ,15f},
+        { QualityType.洪品 ,100f},
+        { QualityType.荒品 ,1000f},
     };
     public static Dictionary<血脉Type, string> 血脉Name = new Dictionary<血脉Type, string>()
     {
@@ -695,7 +695,7 @@ public static Dictionary<灵兽Type, string> 灵兽介绍 = new Dictionary<灵�
 
     public static List<float> 灵兽蛋概率 = new List<float>()
     {
-        7687.45f,2000,250,50,10,2f,0.5f,0.05f
+        7688.89f,2000,250,50,10,1f,0.1f,0.01f
     };
 
 }

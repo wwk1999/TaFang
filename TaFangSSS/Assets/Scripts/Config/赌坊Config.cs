@@ -567,10 +567,10 @@ public class 赌坊Config
     public static Dictionary<赌坊Type, 赌坊配置> 赌坊配置 = new Dictionary<赌坊Type, 赌坊配置>()
     {
         {
-            赌坊Type.铜钱巷 ,new 赌坊配置(){name = "青云赌坊",行数=5,首仓价格 = 30000,概率 = new List<float>(){7000,3000,0,0,0,0,0,0}}
+            赌坊Type.铜钱巷 ,new 赌坊配置(){name = "青云赌坊",行数=5,首仓价格 = 35000,概率 = new List<float>(){7000,3000,0,0,0,0,0,0}}
         },
         {
-            赌坊Type.骰子坊 ,new 赌坊配置(){name = "星落赌坊",行数=6,首仓价格 = 60000,概率 = new List<float>(){4000,5000,1000,0,0,0,0,0}}
+            赌坊Type.骰子坊 ,new 赌坊配置(){name = "星落赌坊",行数=6,首仓价格 = 65000,概率 = new List<float>(){4000,5000,1000,0,0,0,0,0}}
         },
         {
             赌坊Type.聚宝斋 ,new 赌坊配置(){name = "聚宝赌坊",行数=7,首仓价格 = 120000,概率 = new List<float>(){2000,5000,3000,0,0,0,0,0}}
@@ -586,15 +586,15 @@ public class 赌坊Config
         },
         
         {
-            赌坊Type.万象庄 ,new 赌坊配置(){name = "万象赌坊",行数=11,首仓价格 = 1500000,概率 = new List<float>(){1500,2000,4000,2000,500,0,0,0}}
+            赌坊Type.万象庄 ,new 赌坊配置(){name = "万象赌坊",行数=11,首仓价格 = 1550000,概率 = new List<float>(){1500,2000,4000,2000,500,0,0,0}}
         },
         
         {
-            赌坊Type.天机局 ,new 赌坊配置(){name = "天机赌坊",行数=12,首仓价格 = 4000000,概率 = new List<float>(){1000,2000,3000,3000,950,50,0,0}}
+            赌坊Type.天机局 ,new 赌坊配置(){name = "天机赌坊",行数=12,首仓价格 = 4100000,概率 = new List<float>(){1000,2000,3000,3000,950,50,0,0}}
         },
         
         {
-            赌坊Type.玲珑幻境 ,new 赌坊配置(){name = "玲珑赌坊",行数=13,首仓价格 = 10000000,概率 = new List<float>(){500,1500,3000,3400,1370,230,0,0}}
+            赌坊Type.玲珑幻境 ,new 赌坊配置(){name = "玲珑赌坊",行数=13,首仓价格 = 10500000,概率 = new List<float>(){500,1500,3000,3400,1370,230,0,0}}
         },
         
         {
@@ -602,11 +602,11 @@ public class 赌坊Config
         },
         
         {
-            赌坊Type.星河赌坊 ,new 赌坊配置(){name = "星河赌坊",行数=15,首仓价格 = 120000000,概率 = new List<float>(){500,1000,2000,3300,2200,800,200,0}}
+            赌坊Type.星河赌坊 ,new 赌坊配置(){name = "星河赌坊",行数=15,首仓价格 = 125000000,概率 = new List<float>(){500,1000,2000,3300,2200,800,200,0}}
         },
         
         {
-            赌坊Type.轮回台 ,new 赌坊配置(){name = "轮回赌坊",行数=16,首仓价格 = 600000000,概率 = new List<float>(){500,500,2000,2500,2450,1540,500,10}}
+            赌坊Type.轮回台 ,new 赌坊配置(){name = "轮回赌坊",行数=16,首仓价格 = 625000000,概率 = new List<float>(){500,500,2000,2500,2450,1540,500,10}}
         },
     };
 
@@ -781,8 +781,23 @@ public class 赌坊Config
     };
 
     public static float 宙品藏品最大生效数量=10000;
-    public static float 洪品藏品最大生效数量=300;
-    public static float 荒品藏品最大生效数量=10;
+    public static float 洪品藏品最大生效数量=100;
+    public static float 荒品藏品最大生效数量=3;
+
+    /// <summary>单件藏品的实际生效数量：超出该品质上限的持有数量不再提供加成</summary>
+    public static int Get藏品生效数量(藏品配置 config, int 持有数量)
+    {
+        float 上限;
+        switch (config.QualityType)
+        {
+            case QualityType.宙品: 上限 = 宙品藏品最大生效数量; break;
+            case QualityType.洪品: 上限 = 洪品藏品最大生效数量; break;
+            case QualityType.荒品: 上限 = 荒品藏品最大生效数量; break;
+            default: return 持有数量; // 其余品质无效果，无需截断
+        }
+        return Mathf.Min(持有数量, Mathf.Max(0, (int)上限));
+    }
+
     public static float Get藏品总最终伤害加成()
     {
         float 总值 = 0;
@@ -790,7 +805,7 @@ public class 赌坊Config
         {
             if (kv.Value <= 0) continue;
             if (!藏品配置.TryGetValue(kv.Key, out 藏品配置 config)) continue;
-            总值 += config.效果.最终伤害 * kv.Value;
+            总值 += config.效果.最终伤害 * Get藏品生效数量(config, kv.Value);
         }
         return 总值;
     }
@@ -801,7 +816,7 @@ public class 赌坊Config
         {
             if (kv.Value <= 0) continue;
             if (!藏品配置.TryGetValue(kv.Key, out 藏品配置 config)) continue;
-            总值 += config.效果.跟脚倍数 * kv.Value;
+            总值 += config.效果.跟脚倍数 * Get藏品生效数量(config, kv.Value);
         }
         return 总值;
     }
@@ -812,7 +827,7 @@ public class 赌坊Config
         {
             if (kv.Value <= 0) continue;
             if (!藏品配置.TryGetValue(kv.Key, out 藏品配置 config)) continue;
-            总值 += config.效果.时间流速 * kv.Value;
+            总值 += config.效果.时间流速 * Get藏品生效数量(config, kv.Value);
         }
         return 总值;
     }
@@ -853,11 +868,11 @@ public class 赌坊Config
         // ===== 随机看品质 =====
         {
             赌坊道具Type.随机看品质1,
-            new 道具配置 { QualityType = QualityType.黄品, 价格 = 80, 名称 = "窥微镜",效果 = "随机看一件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.黄品, 价格 = 100, 名称 = "窥微镜",效果 = "随机看一件藏品的品质"}
         },
         {
             赌坊道具Type.随机看品质2,
-            new 道具配置 { QualityType = QualityType.玄品, 价格 = 200, 名称 = "照影镜" ,效果 = "随机看二件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.玄品, 价格 = 250, 名称 = "照影镜" ,效果 = "随机看二件藏品的品质"}
         },
         {
             赌坊道具Type.随机看品质3,
@@ -2557,94 +2572,94 @@ public class 赌坊Config
             new 藏品配置
             {
                 name = "鸿蒙珠", 介绍 = "珠生七彩，内蕴一缕鸿蒙之气，可窥天地初开。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1,
-                效果 = new 藏品效果 { 时间流速 = 200 },
+                效果 = new 藏品效果 { 时间流速 = 100 },
                 价格 = (float)1e11,同品质同尺寸出货概率 = 1
             }
         },
         {
             藏品Type.星墟砂,
-            new 藏品配置 { name = "星墟砂", 介绍 = "星墟崩塌之砂，一粒可纳一界残光。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 时间流速 = 2 }, 价格 = (float)1e9 ,同品质同尺寸出货概率 = 49}
+            new 藏品配置 { name = "星墟砂", 介绍 = "星墟崩塌之砂，一粒可纳一界残光。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 时间流速 = 1 }, 价格 = (float)1e9 ,同品质同尺寸出货概率 = 49}
         },
         {
             藏品Type.混沌灵石,
-            new 藏品配置 { name = "混沌灵石", 介绍 = "混沌初开遗石，内含鸿蒙祖气。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 时间流速 = 1 }, 价格 = (float)3e8 ,同品质同尺寸出货概率 = 40}
+            new 藏品配置 { name = "混沌灵石", 介绍 = "混沌初开遗石，内含鸿蒙祖气。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 时间流速 = 0.5f }, 价格 = (float)3e8 ,同品质同尺寸出货概率 = 40}
         },
         {
             藏品Type.归墟渡虚尘,
-            new 藏品配置 { name = "归墟渡虚尘", 介绍 = "归墟渡虚之尘，可渡虚实边界，妙用无穷。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 时间流速 = 10 }, 价格 = (float)5e9 ,同品质同尺寸出货概率 = 10}
+            new 藏品配置 { name = "归墟渡虚尘", 介绍 = "归墟渡虚之尘，可渡虚实边界，妙用无穷。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 时间流速 = 5 }, 价格 = (float)5e9 ,同品质同尺寸出货概率 = 10}
         },
         {
             藏品Type.万道之源,
             new 藏品配置
             {
                 name = "万道之源", 介绍 = "万道之源，诸法之始，得之可溯源归真。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3,
-                效果 = new 藏品效果 { 时间流速 = 20 },
+                效果 = new 藏品效果 { 时间流速 = 10 },
                 价格 = 10000000000,同品质同尺寸出货概率 = 20
             }
         },
         {
             藏品Type.渡虚混沌梭,
-            new 藏品配置 { name = "渡虚混沌梭", 介绍 = "混沌之梭，可渡虚空乱流，穿梭各界。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 时间流速 = 2 }, 价格 = 2000000000 ,同品质同尺寸出货概率 = 80}
+            new 藏品配置 { name = "渡虚混沌梭", 介绍 = "混沌之梭，可渡虚空乱流，穿梭各界。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 时间流速 = 1 }, 价格 = 2000000000 ,同品质同尺寸出货概率 = 80}
         },
         {
             藏品Type.轮回核心,
             new 藏品配置
             {
                 name = "轮回核心", 介绍 = "轮回核心，蕴轮回本源，可定生死之序。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1,
-                效果 = new 藏品效果 { 时间流速 = 3 },
+                效果 = new 藏品效果 { 时间流速 = 1.5f },
                 价格 = 1500000000,同品质同尺寸出货概率 = 50
             }
         },
         {
             藏品Type.无始灵枢,
-            new 藏品配置 { name = "无始灵枢", 介绍 = "无始灵枢，枢机无始无终，可拨因果。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 时间流速 = 12 }, 价格 = 6000000000 ,同品质同尺寸出货概率 = 40}
+            new 藏品配置 { name = "无始灵枢", 介绍 = "无始灵枢，枢机无始无终，可拨因果。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 时间流速 = 6 }, 价格 = 6000000000 ,同品质同尺寸出货概率 = 40}
         },
         {
             藏品Type.太虚本源,
             new 藏品配置
             {
                 name = "太虚本源", 介绍 = "太虚本源，虚空之根，可纳万象于虚无。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1,
-                效果 = new 藏品效果 { 时间流速 = 60 },
+                效果 = new 藏品效果 { 时间流速 = 30 },
                 价格 = 30000000000,同品质同尺寸出货概率 = 10
             }
         },
         {
             藏品Type.混沌青莲,
-            new 藏品配置 { name = "混沌青莲", 介绍 = "混沌青莲，蕴混沌生机，莲开而界生。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 时间流速 = 80 }, 价格 = 40000000000 ,同品质同尺寸出货概率 = 20}
+            new 藏品配置 { name = "混沌青莲", 介绍 = "混沌青莲，蕴混沌生机，莲开而界生。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 时间流速 = 40 }, 价格 = 40000000000 ,同品质同尺寸出货概率 = 20}
         },
         {
             藏品Type.开天斧,
-            new 藏品配置 { name = "开天斧", 介绍 = "开天斧，一斧开天，斧落而混沌判。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 时间流速 = 8 }, 价格 = 4000000000 ,同品质同尺寸出货概率 = 80}
+            new 藏品配置 { name = "开天斧", 介绍 = "开天斧，一斧开天，斧落而混沌判。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 时间流速 = 4 }, 价格 = 4000000000 ,同品质同尺寸出货概率 = 80}
         },
         {
             藏品Type.混沌钟,
-            new 藏品配置 { name = "混沌钟", 介绍 = "混沌钟，钟鸣定时空，一响镇诸天。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 时间流速 = 100 }, 价格 = 50000000000 ,同品质同尺寸出货概率 = 15}
+            new 藏品配置 { name = "混沌钟", 介绍 = "混沌钟，钟鸣定时空，一响镇诸天。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 时间流速 = 50 }, 价格 = 50000000000 ,同品质同尺寸出货概率 = 15}
         },
         {
             藏品Type.天外混沌鼎,
             new 藏品配置
             {
                 name = "天外混沌鼎", 介绍 = "天外混沌鼎，蕴混沌本源，鼎开天外。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3,
-                效果 = new 藏品效果 { 时间流速 = 10 },
+                效果 = new 藏品效果 { 时间流速 = 5 },
                 价格 = 5000000000,同品质同尺寸出货概率 = 35
             }
         },
         {
             藏品Type.照界焚天镜,
-            new 藏品配置 { name = "照界焚天镜", 介绍 = "焚天镜照界，可映世人因果，焚邪烛正。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 时间流速 = 20 }, 价格 = 10000000000 ,同品质同尺寸出货概率 = 50}
+            new 藏品配置 { name = "照界焚天镜", 介绍 = "焚天镜照界，可映世人因果，焚邪烛正。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 时间流速 = 10 }, 价格 = 10000000000 ,同品质同尺寸出货概率 = 50}
         },
         {
             藏品Type.造化玉牒,
             new 藏品配置
             {
                 name = "造化玉牒", 介绍 = "造化玉牒，载造化之秘，牒开而天机现。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2,
-                效果 = new 藏品效果 { 时间流速 = 160 },
+                效果 = new 藏品效果 { 时间流速 = 80 },
                 价格 = 80000000000,同品质同尺寸出货概率 = 10
             }
         },
         {
             藏品Type.弑神枪,
-            new 藏品配置 { name = "弑神枪", 介绍 = "魔祖罗喉的武器，枪名弑神，可破万法。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 时间流速 = 16 }, 价格 = 8000000000 ,同品质同尺寸出货概率 = 90}
+            new 藏品配置 { name = "弑神枪", 介绍 = "魔祖罗喉的武器，枪名弑神，可破万法。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 时间流速 = 8 }, 价格 = 8000000000 ,同品质同尺寸出货概率 = 90}
         },
     };
 

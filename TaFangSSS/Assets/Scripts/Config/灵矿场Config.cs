@@ -707,13 +707,13 @@ public class 灵矿场Config
         { 1, 1 },
         { 2, 2 },
         { 3, 5f },
-        { 4, 15f },
-        { 5, 50f },
-        { 6, 200f },
-        { 7, 800f },
-        { 8, 3000f },
-        { 9, 10000f },
-        { 10, 50000f },
+        { 4, 13f },
+        { 5, 35f },
+        { 6, 100f },
+        { 7, 400f },
+        { 8, 2000f },
+        { 9, 15000f },
+        { 10, 300000f },
     };
 
 public static List<string> 矿工名称List = new List<string>()
@@ -1840,15 +1840,15 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
     public static Dictionary<int, float> 矿工基础刷新价格 = new Dictionary<int, float>()
     {
         { 1, 100 },
-        { 2, 300 },
-        { 3, 1000 },
-        { 4, 3000 },
-        { 5, 10000 },
-        { 6, 30000 },
-        { 7, 100000 },
-        { 8, 300000 },
-        { 9, 1000000 },
-        { 10, 3000000 },
+        { 2, 200 },
+        { 3, 500 },
+        { 4, 1000 },
+        { 5, 2000 },
+        { 6, 5000 },
+        { 7, 10000 },
+        { 8, 20000 },
+        { 9, 50000 },
+        { 10,100000 },
     };
     public static Dictionary<int, float> 矿工基础招募价格 = new Dictionary<int, float>()
     {
