@@ -11,7 +11,6 @@ public class 藏品仓库 : MonoBehaviour
 {
     public Button exitButton;
     public GameObject content;
-    public TextMeshProUGUI 总时间流速;
     public TextMeshProUGUI 总最终伤害;
     public TextMeshProUGUI 总跟脚倍数;
 
@@ -35,7 +34,6 @@ public class 藏品仓库 : MonoBehaviour
             Destroy(item.gameObject);
         }
 
-        总时间流速.text = PlayerData.S.格式化数字(赌坊Config.Get藏品总时间流速加成());
         总最终伤害.text = PlayerData.S.格式化数字(赌坊Config.Get藏品总最终伤害加成());
         总跟脚倍数.text = PlayerData.S.格式化数字(赌坊Config.Get藏品总跟脚倍数加成());
 

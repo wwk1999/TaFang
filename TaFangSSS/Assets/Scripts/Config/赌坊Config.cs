@@ -1118,42 +1118,120 @@ public class 赌坊Config
             }
         },
 
-        // 宙品 (27)
+        // 宙品 (130)
         {
             QualityType.宙品,
             new List<藏品Type>
             {
-                藏品Type.定风珠, 藏品Type.二十四颗定海神珠, 藏品Type.赤霞珠, 藏品Type.幽冥轮回简,
-                藏品Type.素色云界旗, 藏品Type.离地焰光旗, 藏品Type.落宝金钱, 藏品Type.青莲斧,
-                藏品Type.伏羲琴, 藏品Type.混元金斗, 藏品Type.天衍盘, 藏品Type.七宝琉璃塔,
-                藏品Type.金蛟剪, 藏品Type.崆峒印, 藏品Type.灵犀玉, 藏品Type.霞光长绫,
-                藏品Type.霞绮贝, 藏品Type.幻月流尘, 藏品Type.烟霞映月贝, 藏品Type.拂月霞扇,
-                藏品Type.拭心霞光帕, 藏品Type.织梦帕, 藏品Type.绕月霞带, 藏品Type.掩月帕,
-                藏品Type.破灭枪, 藏品Type.招鹤霞光弓, 藏品Type.缚霞流光绫
+                藏品Type.定风珠, 藏品Type.二十四颗定海神珠, 藏品Type.赤霞珠, 藏品Type.霞绮贝,
+                藏品Type.幻月流尘, 藏品Type.烟霞映月贝, 藏品Type.南离火枣, 藏品Type.戊土玄精,
+                藏品Type.太阳金翎, 藏品Type.共工玄珠, 藏品Type.厚坤晶, 藏品Type.玄冥晶,
+                藏品Type.共工珀, 藏品Type.九凤衔珠簪, 藏品Type.雷祖震岳令, 藏品Type.幽冥轮回简,
+                藏品Type.拂月霞扇, 藏品Type.拭心霞光帕, 藏品Type.玄穹星晷, 藏品Type.金阙云箓,
+                藏品Type.青华月佩, 藏品Type.杳冥晷, 藏品Type.青琳佩, 藏品Type.璇玑霞帔,
+                藏品Type.天孙云锦, 藏品Type.东华紫敕, 藏品Type.素色云界旗, 藏品Type.离地焰光旗,
+                藏品Type.织梦帕, 藏品Type.绕月霞带, 藏品Type.紫霄雷泽印, 藏品Type.玉清紫霞灯,
+                藏品Type.斗枢盏, 藏品Type.青华月露瓶, 藏品Type.西昆玉髓, 藏品Type.北冥玄鳍,
+                藏品Type.东华紫府符, 藏品Type.西昆玄玉壶, 藏品Type.落宝金钱, 藏品Type.青莲斧,
+                藏品Type.掩月帕, 藏品Type.北冥鲲鳍甲, 藏品Type.雷祖金锤, 藏品Type.斗母星灯,
+                藏品Type.太阴霜绡, 藏品Type.紫虚牒, 藏品Type.玉晨诰, 藏品Type.戊土厚德塔,
+                藏品Type.螭吻砚, 藏品Type.斗母璇光盏, 藏品Type.太阴广寒帕, 藏品Type.太阳扶桑扇,
+                藏品Type.勾陈玄甲胄, 藏品Type.伏羲琴, 藏品Type.破灭枪, 藏品Type.招鹤霞光弓,
+                藏品Type.囚牛瑟, 藏品Type.睚眦锋, 藏品Type.白泽册, 藏品Type.重明鉴,
+                藏品Type.毕方翮, 藏品Type.九凤簪, 藏品Type.囚牛听琴, 藏品Type.重明照镜,
+                藏品Type.狻猊烟炉, 藏品Type.椒图衔环, 藏品Type.勾陈镇甲, 藏品Type.毕方焚羽,
+                藏品Type.混元金斗, 藏品Type.天衍盘, 藏品Type.太乙璋, 藏品Type.九凤鸣钗,
+                藏品Type.陆吾守印, 藏品Type.英招巡符, 藏品Type.帝江空鼓, 藏品Type.烛龙衔烛,
+                藏品Type.蓐收金戈, 藏品Type.句芒青令, 藏品Type.玄冥寒髓, 藏品Type.后土息盏,
+                藏品Type.天吴水纹袍, 藏品Type.九婴焚天瓶, 藏品Type.帝江囊, 藏品Type.陆吾镇山玺,
+                藏品Type.英招巡天节, 藏品Type.帝江混元鼓, 藏品Type.祝融火旗, 藏品Type.璇光帔,
+                藏品Type.七宝琉璃塔, 藏品Type.紫垣星珪, 藏品Type.玉衡月璜, 藏品Type.丹枢霞璧,
+                藏品Type.碧落云玦, 藏品Type.角木剑, 藏品Type.亢金塔, 藏品Type.氐土印,
+                藏品Type.房日镜, 藏品Type.金蛟剪, 藏品Type.昆仑玉虚钟, 藏品Type.蓬莱碧游鼎,
+                藏品Type.方丈瀛洲印, 藏品Type.心月琴, 藏品Type.尾火旗, 藏品Type.七杀金戈,
+                藏品Type.紫微天钟, 藏品Type.天梁玉鼎, 藏品Type.崆峒印, 藏品Type.破军雷鼓,
+                藏品Type.贪狼火铃, 藏品Type.文昌玉简, 藏品Type.武曲金印, 藏品Type.巨门玄镜,
+                藏品Type.虚日珠, 藏品Type.危月佩, 藏品Type.牛金锁, 藏品Type.十洲三岛图,
+                藏品Type.弱水三千舟, 藏品Type.灵犀玉, 藏品Type.霞光长绫, 藏品Type.缚霞流光绫,
+                藏品Type.若木扶桑灯, 藏品Type.蟠桃瑶池盏, 藏品Type.广寒桂魄琴, 藏品Type.扶桑金乌杖,
+                藏品Type.太阴玄兔杵, 藏品Type.星河鹊桥绫, 藏品Type.雷泽华胥鼓, 藏品Type.解神玉钥,
+                藏品Type.天马星鞍, 藏品Type.天寿玄杖
             }
         },
 
-        // 洪品 (16)
+        // 洪品 (119)
         {
             QualityType.洪品,
             new List<藏品Type>
             {
-                藏品Type.业火红莲, 藏品Type.河图洛书, 藏品Type.灭世黑莲, 藏品Type.诸天庆云,
-                藏品Type.六道轮回盘, 藏品Type.太极图, 藏品Type.盘古幡, 藏品Type.乾坤鼎,
-                藏品Type.山河社稷图, 藏品Type.诛仙四剑, 藏品Type.万灵归墟盏, 藏品Type.量天尺,
-                藏品Type.焚天血魂枪, 藏品Type.敕令印, 藏品Type.镇魄血牌, 藏品Type.缚仙霞光绫
+                藏品Type.血煞魂珠, 藏品Type.蚀运魔晶, 藏品Type.劫灰灵珠, 藏品Type.煞魂血晶,
+                藏品Type.冥血魂珠, 藏品Type.戮魂煞晶, 藏品Type.孽煞劫珠, 藏品Type.葬魂冥晶,
+                藏品Type.焚劫血晶, 藏品Type.血魂骨幡, 藏品Type.煞骨阴旗, 藏品Type.劫运血锁,
+                藏品Type.镇魂鬼铃, 藏品Type.裂命血钉, 藏品Type.吞灵袋, 藏品Type.断运刀,
+                藏品Type.蚀魂照骨镜, 藏品Type.业火红莲, 藏品Type.焚天血魂枪, 藏品Type.敕令印,
+                藏品Type.镇魄血牌, 藏品Type.焚城火罐, 藏品Type.裂海骨叉, 藏品Type.镇魂血印,
+                藏品Type.削运金刀, 藏品Type.斩劫魔剑, 藏品Type.殛劫锤, 藏品Type.囚道锁,
+                藏品Type.吞灵血纹袋, 藏品Type.河图洛书, 藏品Type.缚仙霞光绫, 藏品Type.尸山骨塔,
+                藏品Type.照魂血镜, 藏品Type.血莲宝座, 藏品Type.枯骨阴幡, 藏品Type.噬魂血瓮,
+                藏品Type.镇魄阴玺, 藏品Type.断头血斧, 藏品Type.裂魂钩, 藏品Type.饮血钵,
+                藏品Type.焚尸鉴, 藏品Type.锁魂寒铁匣, 藏品Type.葬骨灰纹坛, 藏品Type.灭世黑莲,
+                藏品Type.诸天庆云, 藏品Type.六道轮回盘, 藏品Type.灭运血尺, 藏品Type.吞劫雷囊,
+                藏品Type.斩运骨刀, 藏品Type.蚀魂黑镜, 藏品Type.镇煞血碑, 藏品Type.囚魂铁笼,
+                藏品Type.屠仙骨戟, 藏品Type.戮神枪, 藏品Type.焚道炉, 藏品Type.裂天锥,
+                藏品Type.吞月魔纹壶, 藏品Type.镇劫血纹鼎, 藏品Type.血煞魂棺, 藏品Type.蚀运魔冕,
+                藏品Type.雷罚血台, 藏品Type.吞星血瓮, 藏品Type.镇狱血令, 藏品Type.裂命匣,
+                藏品Type.焚魂杯, 藏品Type.锁星玄铁匣, 藏品Type.血煞镇魂棺, 藏品Type.太极图,
+                藏品Type.盘古幡, 藏品Type.乾坤鼎, 藏品Type.饮血魔镰, 藏品Type.破煞黑伞,
+                藏品Type.断运血幡, 藏品Type.囚天铁笼, 藏品Type.葬星塔, 藏品Type.摄魄笛,
+                藏品Type.断岳魔纹戟, 藏品Type.焚城赤火罐, 藏品Type.裂海白骨叉, 藏品Type.山河社稷图,
+                藏品Type.诛仙四剑, 藏品Type.镇魄幽印, 藏品Type.吞灵血瓶, 藏品Type.斩劫雷刃,
+                藏品Type.殛劫裂锥, 藏品Type.囚道天枷, 藏品Type.血魂舟, 藏品Type.照心鉴,
+                藏品Type.血河噬魂舟, 藏品Type.孽镜照魂, 藏品Type.血莲法台, 藏品Type.万骨枯幡,
+                藏品Type.噬魂血罐, 藏品Type.镇魄冥玺, 藏品Type.断头斧, 藏品Type.裂魂钉,
+                藏品Type.饮血魔纹盏, 藏品Type.万灵归墟盏, 藏品Type.量天尺, 藏品Type.饮煞血镰,
+                藏品Type.破煞黑盖, 藏品Type.囚天血笼, 藏品Type.葬星骨塔, 藏品Type.断岳魔戟,
+                藏品Type.蚀魂铃, 藏品Type.镇魄幽河印, 藏品Type.削运金纹刀, 藏品Type.斩劫雷文剑,
+                藏品Type.殛劫裂岳锤, 藏品Type.吞星骨瓮, 藏品Type.镇狱血牌, 藏品Type.裂命血匣,
+                藏品Type.焚魂血杯, 藏品Type.锁星寒匣, 藏品Type.屠厄旗, 藏品Type.血煞葬魂棺,
+                藏品Type.蚀运夺星冕, 藏品Type.斩劫焚天台, 藏品Type.吞星蚀月瓮
             }
         },
 
-        // 荒品 (16)
+        // 荒品 (119)
         {
             QualityType.荒品,
             new List<藏品Type>
             {
-                藏品Type.鸿蒙珠, 藏品Type.万道之源, 藏品Type.轮回核心, 藏品Type.无始灵枢,
-                藏品Type.太虚本源, 藏品Type.混沌钟, 藏品Type.天外混沌鼎, 藏品Type.混沌青莲,
-                藏品Type.开天斧, 藏品Type.造化玉牒, 藏品Type.星墟砂, 藏品Type.混沌灵石,
-                藏品Type.归墟渡虚尘, 藏品Type.渡虚混沌梭, 藏品Type.照界焚天镜, 藏品Type.弑神枪
+                藏品Type.鸿蒙珠, 藏品Type.星墟砂, 藏品Type.混沌灵石, 藏品Type.归墟渡虚尘,
+                藏品Type.鸿蒙晶, 藏品Type.混沌珠, 藏品Type.开天髓, 藏品Type.造化玉核,
+                藏品Type.轮回命晶, 藏品Type.因果线珠, 藏品Type.鸿蒙未判珠, 藏品Type.混沌未开匣,
+                藏品Type.万界源核晶, 藏品Type.终焉锁, 藏品Type.起源钥, 藏品Type.虚空之眼,
+                藏品Type.寂灭之瞳, 藏品Type.永恒之灯, 藏品Type.万道归源盘, 藏品Type.诸天寂灭轮,
+                藏品Type.纪元葬地碑, 藏品Type.大道眼, 藏品Type.虚无门, 藏品Type.不朽座,
+                藏品Type.时空尽头, 藏品Type.因果裂痕, 藏品Type.命运星轨, 藏品Type.永寂沉眠棺,
+                藏品Type.万劫不复塔, 藏品Type.万道之源, 藏品Type.渡虚混沌梭, 藏品Type.魔祖心,
+                藏品Type.神皇血, 藏品Type.仙帝骨, 藏品Type.圣人泪, 藏品Type.天道之轮,
+                藏品Type.大道之碑, 藏品Type.鸿蒙之树, 藏品Type.混沌之卵, 藏品Type.开天第一痕,
+                藏品Type.辟地第一痕, 藏品Type.补天五彩石, 藏品Type.镇天不朽柱, 藏品Type.轮回核心,
+                藏品Type.无始灵枢, 藏品Type.太虚本源, 藏品Type.道祖影, 藏品Type.圣人心,
+                藏品Type.天道锁, 藏品Type.寂灭海, 藏品Type.诸天葬歌, 藏品Type.万界坟场,
+                藏品Type.永恒神座, 藏品Type.不朽王座, 藏品Type.万界起源井, 藏品Type.诸天终焉渊,
+                藏品Type.因果轮回剪, 藏品Type.命运葬星笔, 藏品Type.九幽心, 藏品Type.黄泉眼,
+                藏品Type.忘川源, 藏品Type.彼岸之舟, 藏品Type.尸山骨王, 藏品Type.魔渊之主,
+                藏品Type.血海噬魂源, 藏品Type.幽冥不闭门, 藏品Type.万劫不朽母, 藏品Type.混沌钟,
+                藏品Type.天外混沌鼎, 藏品Type.照界焚天镜, 藏品Type.葬星井, 藏品Type.渡厄舟,
+                藏品Type.噬道剑, 藏品Type.万灵归墟, 藏品Type.星墟葬道, 藏品Type.混沌魔莲,
+                藏品Type.诸天葬星塔, 藏品Type.万界归墟图, 藏品Type.永恒寂灭灯, 藏品Type.时之沙,
+                藏品Type.空之尺, 藏品Type.星穹罗盘, 藏品Type.月魄银镜, 藏品Type.日精金轮,
+                藏品Type.雷池灭世壶, 藏品Type.风眼吞天囊, 藏品Type.雨师泣血瓶, 藏品Type.混沌青莲,
+                藏品Type.开天斧, 藏品Type.三生石, 藏品Type.彼岸花, 藏品Type.孟婆汤,
+                藏品Type.忘川水盂, 藏品Type.黄泉引灯, 藏品Type.奈何桥石, 藏品Type.轮回生死簿,
+                藏品Type.因果命运线, 藏品Type.阴阳轮, 藏品Type.五行轮, 藏品Type.六道盘,
+                藏品Type.八卦玄图, 藏品Type.九宫星盘, 藏品Type.周天星盘, 藏品Type.河洛玉书,
+                藏品Type.七星命灯盏, 藏品Type.混元一气珠, 藏品Type.鸿蒙紫气瓶, 藏品Type.造化玉牒,
+                藏品Type.弑神枪, 藏品Type.望乡台, 藏品Type.黄泉路, 藏品Type.三途灯,
+                藏品Type.血海沉舟, 藏品Type.尸山白骨, 藏品Type.幽冥渡口, 藏品Type.忘川渡口,
+                藏品Type.冥河渡魂舟, 藏品Type.白骨葬星塔, 藏品Type.九幽引魂灯
             }
         },
 
@@ -1196,17 +1274,6 @@ public class 赌坊Config
             if (kv.Value <= 0) continue;
             if (!藏品配置.TryGetValue(kv.Key, out 藏品配置 config)) continue;
             总值 += config.效果.跟脚倍数 * Get藏品生效数量(config, kv.Value);
-        }
-        return 总值;
-    }
-    public static float Get藏品总时间流速加成()
-    {
-        float 总值 = 0;
-        foreach (KeyValuePair<藏品Type, int> kv in PlayerData.S.藏品仓库Dic)
-        {
-            if (kv.Value <= 0) continue;
-            if (!藏品配置.TryGetValue(kv.Key, out 藏品配置 config)) continue;
-            总值 += config.效果.时间流速 * Get藏品生效数量(config, kv.Value);
         }
         return 总值;
     }
@@ -2716,336 +2783,1550 @@ public class 赌坊Config
     /// <summary>宙品藏品配置</summary>
     public static Dictionary<藏品Type, 藏品配置> 宙品藏品配置 = new Dictionary<藏品Type, 藏品配置>()
     {
+        // ---- 1×1 ----
         {
             藏品Type.定风珠,
-            new 藏品配置
-            {
-                name = "定风珠", 介绍 = "珠光粉润，持之可定周身风息，风不能侵。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1,
-                效果 = new 藏品效果 { 最终伤害 = 10 },
-                价格 = 2000000,
-                同品质同尺寸出货概率 = 25,
-            }
+            new 藏品配置 { name = "定风珠", 介绍 = "珠光粉润，持之可定周身风息，风不能侵。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 8.33f }, 价格 = 8333333,同品质同尺寸出货概率 = 0.06f }
         },
         {
             藏品Type.二十四颗定海神珠,
-            new 藏品配置
-            {
-                name = "定海神珠", 介绍 = "二十四珠成一套，镇海定浪，水族避退。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1,
-                效果 = new 藏品效果 { 最终伤害 = 50 },
-                价格 = 10000000,同品质同尺寸出货概率 = 5
-            }
+            new 藏品配置 { name = "定海神珠", 介绍 = "二十四珠成一套，镇海定浪，水族避退。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
         },
         {
             藏品Type.赤霞珠,
-            new 藏品配置
-            {
-                name = "赤霞珠", 介绍 = "珠蕴赤霞，霞光流转，触之温润如朝日。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1,
-                效果 = new 藏品效果 { 最终伤害 = 15 },
-                价格 = 2500000,
-                同品质同尺寸出货概率 = 15
-            }
+            new 藏品配置 { name = "赤霞珠", 介绍 = "珠蕴赤霞，霞光流转，触之温润如朝日。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 8.33f }, 价格 = 8333333,同品质同尺寸出货概率 = 0.06f }
         },
         {
             藏品Type.霞绮贝,
-            new 藏品配置 { name = "霞绮贝", 介绍 = "贝面霞纹绮丽，内含一缕霓霞灵气。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 5 }, 价格 = 1000000 ,同品质同尺寸出货概率 = 15}
+            new 藏品配置 { name = "霞绮贝", 介绍 = "贝面霞纹绮丽，内含一缕霓霞灵气。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
         },
         {
             藏品Type.幻月流尘,
-            new 藏品配置 { name = "幻月流尘", 介绍 = "幻月洒落流尘，可迷幻心神，如梦似真。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 8 }, 价格 = 1500000 ,同品质同尺寸出货概率 = 15}
+            new 藏品配置 { name = "幻月流尘", 介绍 = "幻月洒落流尘，可迷幻心神，如梦似真。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 8.33f }, 价格 = 8333333,同品质同尺寸出货概率 = 0.06f }
         },
         {
             藏品Type.烟霞映月贝,
-            new 藏品配置 { name = "烟霞映月贝", 介绍 = "贝上烟霞映月，流光溢彩，蕴幻道之机。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 10 }, 价格 = 2000000,同品质同尺寸出货概率 = 25}
+            new 藏品配置 { name = "烟霞映月贝", 介绍 = "贝上烟霞映月，流光溢彩，蕴幻道之机。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 8.33f }, 价格 = 8333333,同品质同尺寸出货概率 = 0.06f }
         },
-        
-        
-        
-        
-        
-        
-        
+        {
+            藏品Type.南离火枣,
+            new 藏品配置 { name = "南离火枣", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 8.33f }, 价格 = 8333333,同品质同尺寸出货概率 = 0.06f }
+        },
+        {
+            藏品Type.戊土玄精,
+            new 藏品配置 { name = "戊土玄精", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 10 }, 价格 = 10000000,同品质同尺寸出货概率 = 0.05f }
+        },
+        {
+            藏品Type.太阳金翎,
+            new 藏品配置 { name = "太阳金翎", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 8.33f }, 价格 = 8333333,同品质同尺寸出货概率 = 0.06f }
+        },
+        {
+            藏品Type.共工玄珠,
+            new 藏品配置 { name = "共工玄珠", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 5 }, 价格 = 5000000,同品质同尺寸出货概率 = 0.1f }
+        },
+        {
+            藏品Type.厚坤晶,
+            new 藏品配置 { name = "厚坤晶", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 8.33f }, 价格 = 8333333,同品质同尺寸出货概率 = 0.06f }
+        },
+        {
+            藏品Type.玄冥晶,
+            new 藏品配置 { name = "玄冥晶", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 6.25f }, 价格 = 6250000,同品质同尺寸出货概率 = 0.08f }
+        },
+        {
+            藏品Type.共工珀,
+            new 藏品配置 { name = "共工珀", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 25 }, 价格 = 25000000,同品质同尺寸出货概率 = 0.02f }
+        },
+        {
+            藏品Type.九凤衔珠簪,
+            new 藏品配置 { name = "九凤衔珠簪", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 8.33f }, 价格 = 8333333,同品质同尺寸出货概率 = 0.06f }
+        },
+        {
+            藏品Type.雷祖震岳令,
+            new 藏品配置 { name = "雷祖震岳令", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 最终伤害 = 8.33f }, 价格 = 8333333,同品质同尺寸出货概率 = 0.06f }
+        },
+
+        // ---- 1×2 ----
         {
             藏品Type.幽冥轮回简,
-            new 藏品配置
-            {
-                name = "幽冥轮回简", 介绍 = "简上轮回纹隐现，涉幽冥之力，可扰生死。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2,
-                效果 = new 藏品效果 { 最终伤害 = 20 },
-                价格 = 3000000,同品质同尺寸出货概率 = 30
-            }
+            new 藏品配置 { name = "幽冥轮回简", 介绍 = "简上轮回纹隐现，涉幽冥之力，可扰生死。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
         },
         {
             藏品Type.拂月霞扇,
-            new 藏品配置 { name = "拂月霞扇", 介绍 = "霞扇轻拂，可揽月华霞气，攻守由心。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 10 }, 价格 = 2000000 ,同品质同尺寸出货概率 = 30}
+            new 藏品配置 { name = "拂月霞扇", 介绍 = "霞扇轻拂，可揽月华霞气，攻守由心。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 2.87f }, 价格 = 2873563,同品质同尺寸出货概率 = 0.174f }
         },
         {
             藏品Type.拭心霞光帕,
-            new 藏品配置 { name = "拭心霞光帕", 介绍 = "霞光帕过处，可拭心尘，明心见性。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 15 }, 价格 = 3000000 ,同品质同尺寸出货概率 = 40}
+            new 藏品配置 { name = "拭心霞光帕", 介绍 = "霞光帕过处，可拭心尘，明心见性。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 3.35f }, 价格 = 3351206,同品质同尺寸出货概率 = 0.1492f }
         },
         {
+            藏品Type.玄穹星晷,
+            new 藏品配置 { name = "玄穹星晷", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 3.98f }, 价格 = 3984064,同品质同尺寸出货概率 = 0.1255f }
+        },
+        {
+            藏品Type.金阙云箓,
+            new 藏品配置 { name = "金阙云箓", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 4.85f }, 价格 = 4849661,同品质同尺寸出货概率 = 0.1031f }
+        },
+        {
+            藏品Type.青华月佩,
+            new 藏品配置 { name = "青华月佩", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 6.08f }, 价格 = 6082725,同品质同尺寸出货概率 = 0.0822f }
+        },
+        {
+            藏品Type.杳冥晷,
+            new 藏品配置 { name = "杳冥晷", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 7.95f }, 价格 = 7949126,同品质同尺寸出货概率 = 0.0629f }
+        },
+        {
+            藏品Type.青琳佩,
+            new 藏品配置 { name = "青琳佩", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 11.01f }, 价格 = 11013216,同品质同尺寸出货概率 = 0.0454f }
+        },
+        {
+            藏品Type.璇玑霞帔,
+            new 藏品配置 { name = "璇玑霞帔", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 16.61f }, 价格 = 16611296,同品质同尺寸出货概率 = 0.0301f }
+        },
+        {
+            藏品Type.天孙云锦,
+            new 藏品配置 { name = "天孙云锦", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 28.41f }, 价格 = 28409091,同品质同尺寸出货概率 = 0.0176f }
+        },
+        {
+            藏品Type.东华紫敕,
+            new 藏品配置 { name = "东华紫敕", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
+        },
+
+        // ---- 2×1 ----
+        {
             藏品Type.素色云界旗,
-            new 藏品配置 { name = "素色云界旗", 介绍 = "旗展云界，护身避尘，万法难沾。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 25 }, 价格 = 4000000 ,同品质同尺寸出货概率 = 25}
+            new 藏品配置 { name = "素色云界旗", 介绍 = "旗展云界，护身避尘，万法难沾。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
         },
         {
             藏品Type.离地焰光旗,
-            new 藏品配置
-            {
-                name = "离地焰光旗", 介绍 = "焰光旗离地腾焰，护体焚敌，焰不近身。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1,
-                效果 = new 藏品效果 { 最终伤害 = 20 },
-                价格 = 3500000,同品质同尺寸出货概率 = 50
-            }
+            new 藏品配置 { name = "离地焰光旗", 介绍 = "焰光旗离地腾焰，护体焚敌，焰不近身。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 2.91f }, 价格 = 2906977,同品质同尺寸出货概率 = 0.172f }
         },
         {
             藏品Type.织梦帕,
-            new 藏品配置 { name = "织梦帕", 介绍 = "帕织梦境，覆面可入他人之梦，迷惑心神。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 8 }, 价格 = 1500000 ,同品质同尺寸出货概率 = 20}
+            new 藏品配置 { name = "织梦帕", 介绍 = "帕织梦境，覆面可入他人之梦，迷惑心神。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 3.43f }, 价格 = 3427005,同品质同尺寸出货概率 = 0.1459f }
         },
         {
             藏品Type.绕月霞带,
-            new 藏品配置 { name = "绕月霞带", 介绍 = "霞带绕月，可借月华之力，庇护己身。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 250 }, 价格 = 50000000 ,同品质同尺寸出货概率 = 5}
+            new 藏品配置 { name = "绕月霞带", 介绍 = "霞带绕月，可借月华之力，庇护己身。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 4.11f }, 价格 = 4111842,同品质同尺寸出货概率 = 0.1216f }
         },
         {
+            藏品Type.紫霄雷泽印,
+            new 藏品配置 { name = "紫霄雷泽印", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 5.04f }, 价格 = 5035247,同品质同尺寸出货概率 = 0.0993f }
+        },
+        {
+            藏品Type.玉清紫霞灯,
+            new 藏品配置 { name = "玉清紫霞灯", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 6.33f }, 价格 = 6329114,同品质同尺寸出货概率 = 0.079f }
+        },
+        {
+            藏品Type.斗枢盏,
+            new 藏品配置 { name = "斗枢盏", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 8.21f }, 价格 = 8210181,同品质同尺寸出货概率 = 0.0609f }
+        },
+        {
+            藏品Type.青华月露瓶,
+            new 藏品配置 { name = "青华月露瓶", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 11.09f }, 价格 = 11086475,同品质同尺寸出货概率 = 0.0451f }
+        },
+        {
+            藏品Type.西昆玉髓,
+            new 藏品配置 { name = "西昆玉髓", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 15.77f }, 价格 = 15772871,同品质同尺寸出货概率 = 0.0317f }
+        },
+        {
+            藏品Type.北冥玄鳍,
+            new 藏品配置 { name = "北冥玄鳍", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 23.81f }, 价格 = 23809524,同品质同尺寸出货概率 = 0.021f }
+        },
+        {
+            藏品Type.东华紫府符,
+            new 藏品配置 { name = "东华紫府符", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 37.04f }, 价格 = 37037037,同品质同尺寸出货概率 = 0.0135f }
+        },
+        {
+            藏品Type.西昆玄玉壶,
+            new 藏品配置 { name = "西昆玄玉壶", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
+        },
+
+        // ---- 1×3 ----
+        {
             藏品Type.落宝金钱,
-            new 藏品配置 { name = "落宝金钱", 介绍 = "金钱一落，法宝失持，万宝皆坠。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 30 }, 价格 = 5000000 ,同品质同尺寸出货概率 = 50}
+            new 藏品配置 { name = "落宝金钱", 介绍 = "金钱一落，法宝失持，万宝皆坠。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
         },
         {
             藏品Type.青莲斧,
-            new 藏品配置 { name = "青莲斧", 介绍 = "斧名青莲，可斩混沌，直破万法。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 40 }, 价格 = 8000000 ,同品质同尺寸出货概率 = 30}
+            new 藏品配置 { name = "青莲斧", 介绍 = "斧名青莲，可斩混沌，直破万法。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 2.99f }, 价格 = 2986858,同品质同尺寸出货概率 = 0.1674f }
         },
         {
             藏品Type.掩月帕,
-            new 藏品配置 { name = "掩月帕", 介绍 = "帕掩明月，可遮天机，隐遁行踪。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 10 }, 价格 = 2000000 ,同品质同尺寸出货概率 = 20}
+            new 藏品配置 { name = "掩月帕", 介绍 = "帕掩明月，可遮天机，隐遁行踪。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 3.61f }, 价格 = 3610108,同品质同尺寸出货概率 = 0.1385f }
         },
         {
+            藏品Type.北冥鲲鳍甲,
+            new 藏品配置 { name = "北冥鲲鳍甲", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 4.42f }, 价格 = 4420866,同品质同尺寸出货概率 = 0.1131f }
+        },
+        {
+            藏品Type.雷祖金锤,
+            new 藏品配置 { name = "雷祖金锤", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 5.5f }, 价格 = 5500550,同品质同尺寸出货概率 = 0.0909f }
+        },
+        {
+            藏品Type.斗母星灯,
+            new 藏品配置 { name = "斗母星灯", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 6.95f }, 价格 = 6954103,同品质同尺寸出货概率 = 0.0719f }
+        },
+        {
+            藏品Type.太阴霜绡,
+            new 藏品配置 { name = "太阴霜绡", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 8.94f }, 价格 = 8944544,同品质同尺寸出货概率 = 0.0559f }
+        },
+        {
+            藏品Type.紫虚牒,
+            new 藏品配置 { name = "紫虚牒", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 11.71f }, 价格 = 11709602,同品质同尺寸出货概率 = 0.0427f }
+        },
+        {
+            藏品Type.玉晨诰,
+            new 藏品配置 { name = "玉晨诰", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 15.58f }, 价格 = 15576324,同品质同尺寸出货概率 = 0.0321f }
+        },
+        {
+            藏品Type.戊土厚德塔,
+            new 藏品配置 { name = "戊土厚德塔", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 20.92f }, 价格 = 20920502,同品质同尺寸出货概率 = 0.0239f }
+        },
+        {
+            藏品Type.螭吻砚,
+            new 藏品配置 { name = "螭吻砚", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 27.93f }, 价格 = 27932961,同品质同尺寸出货概率 = 0.0179f }
+        },
+        {
+            藏品Type.斗母璇光盏,
+            new 藏品配置 { name = "斗母璇光盏", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 36.23f }, 价格 = 36231884,同品质同尺寸出货概率 = 0.0138f }
+        },
+        {
+            藏品Type.太阴广寒帕,
+            new 藏品配置 { name = "太阴广寒帕", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 43.86f }, 价格 = 43859649,同品质同尺寸出货概率 = 0.0114f }
+        },
+        {
+            藏品Type.太阳扶桑扇,
+            new 藏品配置 { name = "太阳扶桑扇", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 47.62f }, 价格 = 47619048,同品质同尺寸出货概率 = 0.0105f }
+        },
+        {
+            藏品Type.勾陈玄甲胄,
+            new 藏品配置 { name = "勾陈玄甲胄", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
+        },
+
+        // ---- 3×1 ----
+        {
             藏品Type.伏羲琴,
-            new 藏品配置 { name = "伏羲琴", 介绍 = "伏羲琴，音可通神，一曲动天地。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 35 }, 价格 = 6000000 ,同品质同尺寸出货概率 = 35}
+            new 藏品配置 { name = "伏羲琴", 介绍 = "伏羲琴，音可通神，一曲动天地。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
         },
         {
             藏品Type.破灭枪,
-            new 藏品配置 { name = "破灭枪", 介绍 = "一枪定魂，一枪破灭，可灭众神。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 25 }, 价格 = 5000000 ,同品质同尺寸出货概率 = 50}
+            new 藏品配置 { name = "破灭枪", 介绍 = "一枪定魂，一枪破灭，可灭众神。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 2.99f }, 价格 = 2986858,同品质同尺寸出货概率 = 0.1674f }
         },
         {
             藏品Type.招鹤霞光弓,
-            new 藏品配置 { name = "招鹤霞光旗", 介绍 = "霞弓招展，可唤霞光仙鹤，闻讯来援。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 100 }, 价格 = 20000000 ,同品质同尺寸出货概率 = 15}
+            new 藏品配置 { name = "招鹤霞光旗", 介绍 = "霞弓招展，可唤霞光仙鹤，闻讯来援。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 3.61f }, 价格 = 3610108,同品质同尺寸出货概率 = 0.1385f }
         },
         {
+            藏品Type.囚牛瑟,
+            new 藏品配置 { name = "囚牛瑟", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 4.42f }, 价格 = 4420866,同品质同尺寸出货概率 = 0.1131f }
+        },
+        {
+            藏品Type.睚眦锋,
+            new 藏品配置 { name = "睚眦锋", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 5.5f }, 价格 = 5500550,同品质同尺寸出货概率 = 0.0909f }
+        },
+        {
+            藏品Type.白泽册,
+            new 藏品配置 { name = "白泽册", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 6.95f }, 价格 = 6954103,同品质同尺寸出货概率 = 0.0719f }
+        },
+        {
+            藏品Type.重明鉴,
+            new 藏品配置 { name = "重明鉴", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 8.94f }, 价格 = 8944544,同品质同尺寸出货概率 = 0.0559f }
+        },
+        {
+            藏品Type.毕方翮,
+            new 藏品配置 { name = "毕方翮", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 11.71f }, 价格 = 11709602,同品质同尺寸出货概率 = 0.0427f }
+        },
+        {
+            藏品Type.九凤簪,
+            new 藏品配置 { name = "九凤簪", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 15.58f }, 价格 = 15576324,同品质同尺寸出货概率 = 0.0321f }
+        },
+        {
+            藏品Type.囚牛听琴,
+            new 藏品配置 { name = "囚牛听琴", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 20.92f }, 价格 = 20920502,同品质同尺寸出货概率 = 0.0239f }
+        },
+        {
+            藏品Type.重明照镜,
+            new 藏品配置 { name = "重明照镜", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 27.93f }, 价格 = 27932961,同品质同尺寸出货概率 = 0.0179f }
+        },
+        {
+            藏品Type.狻猊烟炉,
+            new 藏品配置 { name = "狻猊烟炉", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 36.23f }, 价格 = 36231884,同品质同尺寸出货概率 = 0.0138f }
+        },
+        {
+            藏品Type.椒图衔环,
+            new 藏品配置 { name = "椒图衔环", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 43.86f }, 价格 = 43859649,同品质同尺寸出货概率 = 0.0114f }
+        },
+        {
+            藏品Type.勾陈镇甲,
+            new 藏品配置 { name = "勾陈镇甲", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 47.62f }, 价格 = 47619048,同品质同尺寸出货概率 = 0.0105f }
+        },
+        {
+            藏品Type.毕方焚羽,
+            new 藏品配置 { name = "毕方焚羽", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
+        },
+
+        // ---- 2×2 ----
+        {
             藏品Type.混元金斗,
-            new 藏品配置 { name = "混元金斗", 介绍 = "混元金斗，可收摄万物，斗转乾坤。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 40 }, 价格 = 8000000 ,同品质同尺寸出货概率 = 30}
+            new 藏品配置 { name = "混元金斗", 介绍 = "混元金斗，可收摄万物，斗转乾坤。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
         },
         {
             藏品Type.天衍盘,
-            new 藏品配置 { name = "天衍盘", 介绍 = "天衍盘，推演天衍之数，可算大势。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 10 }, 价格 = 2000000 ,同品质同尺寸出货概率 = 70}
+            new 藏品配置 { name = "天衍盘", 介绍 = "天衍盘，推演天衍之数，可算大势。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 2.87f }, 价格 = 2873563,同品质同尺寸出货概率 = 0.174f }
         },
+        {
+            藏品Type.太乙璋,
+            new 藏品配置 { name = "太乙璋", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 3.35f }, 价格 = 3351206,同品质同尺寸出货概率 = 0.1492f }
+        },
+        {
+            藏品Type.九凤鸣钗,
+            new 藏品配置 { name = "九凤鸣钗", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 3.98f }, 价格 = 3984064,同品质同尺寸出货概率 = 0.1255f }
+        },
+        {
+            藏品Type.陆吾守印,
+            new 藏品配置 { name = "陆吾守印", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 4.85f }, 价格 = 4849661,同品质同尺寸出货概率 = 0.1031f }
+        },
+        {
+            藏品Type.英招巡符,
+            new 藏品配置 { name = "英招巡符", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 6.08f }, 价格 = 6082725,同品质同尺寸出货概率 = 0.0822f }
+        },
+        {
+            藏品Type.帝江空鼓,
+            new 藏品配置 { name = "帝江空鼓", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 7.95f }, 价格 = 7949126,同品质同尺寸出货概率 = 0.0629f }
+        },
+        {
+            藏品Type.烛龙衔烛,
+            new 藏品配置 { name = "烛龙衔烛", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 11.01f }, 价格 = 11013216,同品质同尺寸出货概率 = 0.0454f }
+        },
+        {
+            藏品Type.蓐收金戈,
+            new 藏品配置 { name = "蓐收金戈", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 16.61f }, 价格 = 16611296,同品质同尺寸出货概率 = 0.0301f }
+        },
+        {
+            藏品Type.句芒青令,
+            new 藏品配置 { name = "句芒青令", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 28.41f }, 价格 = 28409091,同品质同尺寸出货概率 = 0.0176f }
+        },
+        {
+            藏品Type.玄冥寒髓,
+            new 藏品配置 { name = "玄冥寒髓", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
+        },
+
+        // ---- 3×3 ----
+        {
+            藏品Type.后土息盏,
+            new 藏品配置 { name = "后土息盏", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
+        },
+        {
+            藏品Type.天吴水纹袍,
+            new 藏品配置 { name = "天吴水纹袍", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 最终伤害 = 2.79f }, 价格 = 2787068,同品质同尺寸出货概率 = 0.1794f }
+        },
+        {
+            藏品Type.九婴焚天瓶,
+            new 藏品配置 { name = "九婴焚天瓶", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 最终伤害 = 3.16f }, 价格 = 3158560,同品质同尺寸出货概率 = 0.1583f }
+        },
+        {
+            藏品Type.帝江囊,
+            new 藏品配置 { name = "帝江囊", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 最终伤害 = 3.65f }, 价格 = 3654971,同品质同尺寸出货概率 = 0.1368f }
+        },
+        {
+            藏品Type.陆吾镇山玺,
+            new 藏品配置 { name = "陆吾镇山玺", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 最终伤害 = 4.36f }, 价格 = 4363002,同品质同尺寸出货概率 = 0.1146f }
+        },
+        {
+            藏品Type.英招巡天节,
+            new 藏品配置 { name = "英招巡天节", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 最终伤害 = 5.45f }, 价格 = 5452563,同品质同尺寸出货概率 = 0.0917f }
+        },
+        {
+            藏品Type.帝江混元鼓,
+            new 藏品配置 { name = "帝江混元鼓", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 最终伤害 = 7.4f }, 价格 = 7396450,同品质同尺寸出货概率 = 0.0676f }
+        },
+        {
+            藏品Type.祝融火旗,
+            new 藏品配置 { name = "祝融火旗", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 最终伤害 = 12.02f }, 价格 = 12019231,同品质同尺寸出货概率 = 0.0416f }
+        },
+        {
+            藏品Type.璇光帔,
+            new 藏品配置 { name = "璇光帔", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
+        },
+
+        // ---- 2×4 ----
         {
             藏品Type.七宝琉璃塔,
-            new 藏品配置
-            {
-                name = "七宝琉璃塔", 介绍 = "七宝琉璃塔，可镇可护，塔光不染尘埃。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x4,
-                效果 = new 藏品效果 { 最终伤害 = 150 },
-                价格 = 30000000
-            }
+            new 藏品配置 { name = "七宝琉璃塔", 介绍 = "七宝琉璃塔，可镇可护，塔光不染尘埃。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
         },
+        {
+            藏品Type.紫垣星珪,
+            new 藏品配置 { name = "紫垣星珪", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 最终伤害 = 2.79f }, 价格 = 2787068,同品质同尺寸出货概率 = 0.1794f }
+        },
+        {
+            藏品Type.玉衡月璜,
+            new 藏品配置 { name = "玉衡月璜", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 最终伤害 = 3.16f }, 价格 = 3158560,同品质同尺寸出货概率 = 0.1583f }
+        },
+        {
+            藏品Type.丹枢霞璧,
+            new 藏品配置 { name = "丹枢霞璧", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 最终伤害 = 3.65f }, 价格 = 3654971,同品质同尺寸出货概率 = 0.1368f }
+        },
+        {
+            藏品Type.碧落云玦,
+            new 藏品配置 { name = "碧落云玦", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 最终伤害 = 4.36f }, 价格 = 4363002,同品质同尺寸出货概率 = 0.1146f }
+        },
+        {
+            藏品Type.角木剑,
+            new 藏品配置 { name = "角木剑", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 最终伤害 = 5.45f }, 价格 = 5452563,同品质同尺寸出货概率 = 0.0917f }
+        },
+        {
+            藏品Type.亢金塔,
+            new 藏品配置 { name = "亢金塔", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 最终伤害 = 7.4f }, 价格 = 7396450,同品质同尺寸出货概率 = 0.0676f }
+        },
+        {
+            藏品Type.氐土印,
+            new 藏品配置 { name = "氐土印", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 最终伤害 = 12.02f }, 价格 = 12019231,同品质同尺寸出货概率 = 0.0416f }
+        },
+        {
+            藏品Type.房日镜,
+            new 藏品配置 { name = "房日镜", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
+        },
+
+        // ---- 4×2 ----
         {
             藏品Type.金蛟剪,
-            new 藏品配置 { name = "金蛟剪", 介绍 = "金蛟剪，剪断灵机，一剪而法宝俱折。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 最终伤害 = 150 }, 价格 = 15000000 }
+            new 藏品配置 { name = "金蛟剪", 介绍 = "金蛟剪，剪断灵机，一剪而法宝俱折。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
         },
+        {
+            藏品Type.昆仑玉虚钟,
+            new 藏品配置 { name = "昆仑玉虚钟", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 最终伤害 = 2.79f }, 价格 = 2787068,同品质同尺寸出货概率 = 0.1794f }
+        },
+        {
+            藏品Type.蓬莱碧游鼎,
+            new 藏品配置 { name = "蓬莱碧游鼎", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 最终伤害 = 3.16f }, 价格 = 3158560,同品质同尺寸出货概率 = 0.1583f }
+        },
+        {
+            藏品Type.方丈瀛洲印,
+            new 藏品配置 { name = "方丈瀛洲印", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 最终伤害 = 3.65f }, 价格 = 3654971,同品质同尺寸出货概率 = 0.1368f }
+        },
+        {
+            藏品Type.心月琴,
+            new 藏品配置 { name = "心月琴", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 最终伤害 = 4.36f }, 价格 = 4363002,同品质同尺寸出货概率 = 0.1146f }
+        },
+        {
+            藏品Type.尾火旗,
+            new 藏品配置 { name = "尾火旗", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 最终伤害 = 5.45f }, 价格 = 5452563,同品质同尺寸出货概率 = 0.0917f }
+        },
+        {
+            藏品Type.七杀金戈,
+            new 藏品配置 { name = "七杀金戈", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 最终伤害 = 7.4f }, 价格 = 7396450,同品质同尺寸出货概率 = 0.0676f }
+        },
+        {
+            藏品Type.紫微天钟,
+            new 藏品配置 { name = "紫微天钟", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 最终伤害 = 12.02f }, 价格 = 12019231,同品质同尺寸出货概率 = 0.0416f }
+        },
+        {
+            藏品Type.天梁玉鼎,
+            new 藏品配置 { name = "天梁玉鼎", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
+        },
+
+        // ---- 2×5 ----
         {
             藏品Type.崆峒印,
-            new 藏品配置 { name = "崆峒印", 介绍 = "崆峒印，镇印一方，印落而山河定。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 10000000 }
+            new 藏品配置 { name = "崆峒印", 介绍 = "崆峒印，镇印一方，印落而山河定。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
         },
         {
+            藏品Type.破军雷鼓,
+            new 藏品配置 { name = "破军雷鼓", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 2.87f }, 价格 = 2873563,同品质同尺寸出货概率 = 0.174f }
+        },
+        {
+            藏品Type.贪狼火铃,
+            new 藏品配置 { name = "贪狼火铃", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 3.35f }, 价格 = 3351206,同品质同尺寸出货概率 = 0.1492f }
+        },
+        {
+            藏品Type.文昌玉简,
+            new 藏品配置 { name = "文昌玉简", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 3.98f }, 价格 = 3984064,同品质同尺寸出货概率 = 0.1255f }
+        },
+        {
+            藏品Type.武曲金印,
+            new 藏品配置 { name = "武曲金印", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 4.85f }, 价格 = 4849661,同品质同尺寸出货概率 = 0.1031f }
+        },
+        {
+            藏品Type.巨门玄镜,
+            new 藏品配置 { name = "巨门玄镜", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 6.08f }, 价格 = 6082725,同品质同尺寸出货概率 = 0.0822f }
+        },
+        {
+            藏品Type.虚日珠,
+            new 藏品配置 { name = "虚日珠", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 7.95f }, 价格 = 7949126,同品质同尺寸出货概率 = 0.0629f }
+        },
+        {
+            藏品Type.危月佩,
+            new 藏品配置 { name = "危月佩", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 11.01f }, 价格 = 11013216,同品质同尺寸出货概率 = 0.0454f }
+        },
+        {
+            藏品Type.牛金锁,
+            new 藏品配置 { name = "牛金锁", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 16.61f }, 价格 = 16611296,同品质同尺寸出货概率 = 0.0301f }
+        },
+        {
+            藏品Type.十洲三岛图,
+            new 藏品配置 { name = "十洲三岛图", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 28.41f }, 价格 = 28409091,同品质同尺寸出货概率 = 0.0176f }
+        },
+        {
+            藏品Type.弱水三千舟,
+            new 藏品配置 { name = "弱水三千舟", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
+        },
+
+        // ---- 5×2 ----
+        {
             藏品Type.灵犀玉,
-            new 藏品配置 { name = "灵犀玉", 介绍 = "灵犀玉，通感灵犀，玉动而知彼心。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 25 }, 价格 = 5000000 ,同品质同尺寸出货概率 = 47}
+            new 藏品配置 { name = "灵犀玉", 介绍 = "灵犀玉，通感灵犀，玉动而知彼心。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 2.5f }, 价格 = 2500000,同品质同尺寸出货概率 = 0.2f }
         },
         {
             藏品Type.霞光长绫,
-            new 藏品配置 { name = "霞光长绫", 介绍 = "霞光长绫，绫映霞彩，舞动如霞绕身。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 250 }, 价格 = 50000000 ,同品质同尺寸出货概率 = 3}
+            new 藏品配置 { name = "霞光长绫", 介绍 = "霞光长绫，绫映霞彩，舞动如霞绕身。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 2.94f }, 价格 = 2935995,同品质同尺寸出货概率 = 0.1703f }
         },
         {
             藏品Type.缚霞流光绫,
-            new 藏品配置 { name = "缚霞流光绫", 介绍 = "流光化绫，可缚霞困仙，柔美而威力无穷。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 15 }, 价格 = 3000000 ,同品质同尺寸出货概率 = 50}
+            new 藏品配置 { name = "缚霞流光绫", 介绍 = "流光化绫，可缚霞困仙，柔美而威力无穷。", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 3.49f }, 价格 = 3494060,同品质同尺寸出货概率 = 0.1431f }
+        },
+        {
+            藏品Type.若木扶桑灯,
+            new 藏品配置 { name = "若木扶桑灯", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 4.22f }, 价格 = 4222973,同品质同尺寸出货概率 = 0.1184f }
+        },
+        {
+            藏品Type.蟠桃瑶池盏,
+            new 藏品配置 { name = "蟠桃瑶池盏", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 5.2f }, 价格 = 5202914,同品质同尺寸出货概率 = 0.0961f }
+        },
+        {
+            藏品Type.广寒桂魄琴,
+            new 藏品配置 { name = "广寒桂魄琴", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 6.54f }, 价格 = 6544503,同品质同尺寸出货概率 = 0.0764f }
+        },
+        {
+            藏品Type.扶桑金乌杖,
+            new 藏品配置 { name = "扶桑金乌杖", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 8.46f }, 价格 = 8460237,同品质同尺寸出货概率 = 0.0591f }
+        },
+        {
+            藏品Type.太阴玄兔杵,
+            new 藏品配置 { name = "太阴玄兔杵", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 11.26f }, 价格 = 11261261,同品质同尺寸出货概率 = 0.0444f }
+        },
+        {
+            藏品Type.星河鹊桥绫,
+            new 藏品配置 { name = "星河鹊桥绫", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 15.48f }, 价格 = 15479876,同品质同尺寸出货概率 = 0.0323f }
+        },
+        {
+            藏品Type.雷泽华胥鼓,
+            new 藏品配置 { name = "雷泽华胥鼓", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 22.03f }, 价格 = 22026432,同品质同尺寸出货概率 = 0.0227f }
+        },
+        {
+            藏品Type.解神玉钥,
+            new 藏品配置 { name = "解神玉钥", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 31.65f }, 价格 = 31645570,同品质同尺寸出货概率 = 0.0158f }
+        },
+        {
+            藏品Type.天马星鞍,
+            new 藏品配置 { name = "天马星鞍", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 43.86f }, 价格 = 43859649,同品质同尺寸出货概率 = 0.0114f }
+        },
+        {
+            藏品Type.天寿玄杖,
+            new 藏品配置 { name = "天寿玄杖", 介绍 = "", QualityType = QualityType.宙品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 最终伤害 = 50 }, 价格 = 50000000,同品质同尺寸出货概率 = 0.01f }
         },
     };
 
     /// <summary>洪品藏品配置</summary>
     public static Dictionary<藏品Type, 藏品配置> 洪品藏品配置 = new Dictionary<藏品Type, 藏品配置>()
     {
+        // ---- 1×1 ----
+        {
+            藏品Type.血煞魂珠,
+            new 藏品配置 { name = "血煞魂珠", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
+        },
+        {
+            藏品Type.蚀运魔晶,
+            new 藏品配置 { name = "蚀运魔晶", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 元素伤害 = 23.92f }, 价格 = 119617225,同品质同尺寸出货概率 = 0.209f }
+        },
+        {
+            藏品Type.劫灰灵珠,
+            new 藏品配置 { name = "劫灰灵珠", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 元素伤害 = 29.38f }, 价格 = 146886016,同品质同尺寸出货概率 = 0.1702f }
+        },
+        {
+            藏品Type.煞魂血晶,
+            new 藏品配置 { name = "煞魂血晶", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 元素伤害 = 37.4f }, 价格 = 186985789,同品质同尺寸出货概率 = 0.1337f }
+        },
+        {
+            藏品Type.冥血魂珠,
+            new 藏品配置 { name = "冥血魂珠", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 元素伤害 = 50.05f }, 价格 = 250250250,同品质同尺寸出货概率 = 0.0999f }
+        },
+        {
+            藏品Type.戮魂煞晶,
+            new 藏品配置 { name = "戮魂煞晶", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 元素伤害 = 72.25f }, 价格 = 361271676,同品质同尺寸出货概率 = 0.0692f }
+        },
+        {
+            藏品Type.孽煞劫珠,
+            new 藏品配置 { name = "孽煞劫珠", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 元素伤害 = 118.76f }, 价格 = 593824228,同品质同尺寸出货概率 = 0.0421f }
+        },
+        {
+            藏品Type.葬魂冥晶,
+            new 藏品配置 { name = "葬魂冥晶", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 元素伤害 = 251.26f }, 价格 = 1256281407,同品质同尺寸出货概率 = 0.0199f }
+        },
+        {
+            藏品Type.焚劫血晶,
+            new 藏品配置 { name = "焚劫血晶", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+
+        // ---- 1×2 ----
+        {
+            藏品Type.血魂骨幡,
+            new 藏品配置 { name = "血魂骨幡", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
+        },
+        {
+            藏品Type.煞骨阴旗,
+            new 藏品配置 { name = "煞骨阴旗", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 元素伤害 = 23.45f }, 价格 = 117260788,同品质同尺寸出货概率 = 0.2132f }
+        },
+        {
+            藏品Type.劫运血锁,
+            new 藏品配置 { name = "劫运血锁", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 元素伤害 = 28.28f }, 价格 = 141402715,同品质同尺寸出货概率 = 0.1768f }
+        },
+        {
+            藏品Type.镇魂鬼铃,
+            new 藏品配置 { name = "镇魂鬼铃", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 元素伤害 = 35.51f }, 价格 = 177556818,同品质同尺寸出货概率 = 0.1408f }
+        },
+        {
+            藏品Type.裂命血钉,
+            new 藏品配置 { name = "裂命血钉", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 元素伤害 = 47.44f }, 价格 = 237191651,同品质同尺寸出货概率 = 0.1054f }
+        },
+        {
+            藏品Type.吞灵袋,
+            new 藏品配置 { name = "吞灵袋", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 元素伤害 = 70.72f }, 价格 = 353606789,同品质同尺寸出货概率 = 0.0707f }
+        },
+        {
+            藏品Type.断运刀,
+            new 藏品配置 { name = "断运刀", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 元素伤害 = 134.77f }, 价格 = 673854447,同品质同尺寸出货概率 = 0.0371f }
+        },
+        {
+            藏品Type.蚀魂照骨镜,
+            new 藏品配置 { name = "蚀魂照骨镜", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+
+        // ---- 2×1 ----
         {
             藏品Type.业火红莲,
-            new 藏品配置 { name = "业火红莲", 介绍 = "红莲燃业火，焚业不焚身，业尽莲开。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 100 }, 价格 = 400000000 ,同品质同尺寸出货概率 = 5}
+            new 藏品配置 { name = "业火红莲", 介绍 = "红莲燃业火，焚业不焚身，业尽莲开。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
         },
         {
             藏品Type.焚天血魂枪,
-            new 藏品配置 { name = "焚天血魂枪", 介绍 = "血魂铸枪，枪出焚天，可刺穿乾坤。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 10 }, 价格 = 40000000 ,同品质同尺寸出货概率 = 50}
+            new 藏品配置 { name = "焚天血魂枪", 介绍 = "血魂铸枪，枪出焚天，可刺穿乾坤。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 24.86f }, 价格 = 124316261,同品质同尺寸出货概率 = 0.2011f }
         },
         {
             藏品Type.敕令印,
-            new 藏品配置 { name = "敕令印", 介绍 = "印承天敕，盖印如奉天命，万邪辟易。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 20 }, 价格 = 80000000 ,同品质同尺寸出货概率 = 20}
+            new 藏品配置 { name = "敕令印", 介绍 = "印承天敕，盖印如奉天命，万邪辟易。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 31.59f }, 价格 = 157927985,同品质同尺寸出货概率 = 0.1583f }
         },
         {
             藏品Type.镇魄血牌,
-            new 藏品配置 { name = "镇魄血牌", 介绍 = "血牌镇魄，可压冤魂厉魄，稳安亡灵。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 5 }, 价格 = 20000000 ,同品质同尺寸出货概率 = 25}
+            new 藏品配置 { name = "镇魄血牌", 介绍 = "血牌镇魄，可压冤魂厉魄，稳安亡灵。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 41.15f }, 价格 = 205761317,同品质同尺寸出货概率 = 0.1215f }
         },
         {
+            藏品Type.焚城火罐,
+            new 藏品配置 { name = "焚城火罐", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 55.31f }, 价格 = 276548673,同品质同尺寸出货概率 = 0.0904f }
+        },
+        {
+            藏品Type.裂海骨叉,
+            new 藏品配置 { name = "裂海骨叉", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 77.16f }, 价格 = 385802469,同品质同尺寸出货概率 = 0.0648f }
+        },
+        {
+            藏品Type.镇魂血印,
+            new 藏品配置 { name = "镇魂血印", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 112.87f }, 价格 = 564334086,同品质同尺寸出货概率 = 0.0443f }
+        },
+        {
+            藏品Type.削运金刀,
+            new 藏品配置 { name = "削运金刀", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 174.22f }, 价格 = 871080139,同品质同尺寸出货概率 = 0.0287f }
+        },
+        {
+            藏品Type.斩劫魔剑,
+            new 藏品配置 { name = "斩劫魔剑", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 285.71f }, 价格 = 1428571429,同品质同尺寸出货概率 = 0.0175f }
+        },
+        {
+            藏品Type.殛劫锤,
+            new 藏品配置 { name = "殛劫锤", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 476.19f }, 价格 = (float)2380952381,同品质同尺寸出货概率 = 0.0105f }
+        },
+        {
+            藏品Type.囚道锁,
+            new 藏品配置 { name = "囚道锁", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 724.64f }, 价格 = (float)3623188406,同品质同尺寸出货概率 = 0.0069f }
+        },
+        {
+            藏品Type.吞灵血纹袋,
+            new 藏品配置 { name = "吞灵血纹袋", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+
+        // ---- 1×3 ----
+        {
             藏品Type.河图洛书,
-            new 藏品配置 { name = "河图洛书", 介绍 = "河图洛书，推演天机，可窥过去未来。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 3 }, 价格 = 15000000 ,同品质同尺寸出货概率 = 70}
+            new 藏品配置 { name = "河图洛书", 介绍 = "河图洛书，推演天机，可窥过去未来。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
         },
         {
             藏品Type.缚仙霞光绫,
-            new 藏品配置 { name = "缚仙霞光绫", 介绍 = "霞光化绫，可缚仙困神，柔中带刚。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 15 }, 价格 = 60000000 ,同品质同尺寸出货概率 = 30}
+            new 藏品配置 { name = "缚仙霞光绫", 介绍 = "霞光化绫，可缚仙困神，柔中带刚。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 25.3f }, 价格 = 126518219,同品质同尺寸出货概率 = 0.1976f }
         },
         {
+            藏品Type.尸山骨塔,
+            new 藏品配置 { name = "尸山骨塔", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 32.59f }, 价格 = 162972621,同品质同尺寸出货概率 = 0.1534f }
+        },
+        {
+            藏品Type.照魂血镜,
+            new 藏品配置 { name = "照魂血镜", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 42.92f }, 价格 = 214592275,同品质同尺寸出货概率 = 0.1165f }
+        },
+        {
+            藏品Type.血莲宝座,
+            new 藏品配置 { name = "血莲宝座", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 57.87f }, 价格 = 289351852,同品质同尺寸出货概率 = 0.0864f }
+        },
+        {
+            藏品Type.枯骨阴幡,
+            new 藏品配置 { name = "枯骨阴幡", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 80.26f }, 价格 = 401284109,同品质同尺寸出货概率 = 0.0623f }
+        },
+        {
+            藏品Type.噬魂血瓮,
+            new 藏品配置 { name = "噬魂血瓮", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 114.42f }, 价格 = 572082380,同品质同尺寸出货概率 = 0.0437f }
+        },
+        {
+            藏品Type.镇魄阴玺,
+            new 藏品配置 { name = "镇魄阴玺", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 168.92f }, 价格 = 844594595,同品质同尺寸出货概率 = 0.0296f }
+        },
+        {
+            藏品Type.断头血斧,
+            new 藏品配置 { name = "断头血斧", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 255.1f }, 价格 = 1275510204,同品质同尺寸出货概率 = 0.0196f }
+        },
+        {
+            藏品Type.裂魂钩,
+            new 藏品配置 { name = "裂魂钩", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 384.62f }, 价格 = 1923076923,同品质同尺寸出货概率 = 0.013f }
+        },
+        {
+            藏品Type.饮血钵,
+            new 藏品配置 { name = "饮血钵", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 561.8f }, 价格 = (float)2808988764,同品质同尺寸出货概率 = 0.0089f }
+        },
+        {
+            藏品Type.焚尸鉴,
+            new 藏品配置 { name = "焚尸鉴", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 724.64f }, 价格 = (float)3623188406,同品质同尺寸出货概率 = 0.0069f }
+        },
+        {
+            藏品Type.锁魂寒铁匣,
+            new 藏品配置 { name = "锁魂寒铁匣", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 819.67f }, 价格 = (float)4098360656,同品质同尺寸出货概率 = 0.0061f }
+        },
+        {
+            藏品Type.葬骨灰纹坛,
+            new 藏品配置 { name = "葬骨灰纹坛", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+
+        // ---- 3×1 ----
+        {
             藏品Type.灭世黑莲,
-            new 藏品配置 { name = "灭世黑莲", 介绍 = "黑莲绽处，寂灭之意弥漫，万物归寂。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 10 }, 价格 = 60000000 ,同品质同尺寸出货概率 = 30}
+            new 藏品配置 { name = "灭世黑莲", 介绍 = "黑莲绽处，寂灭之意弥漫，万物归寂。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
         },
         {
             藏品Type.诸天庆云,
-            new 藏品配置 { name = "诸天庆云", 介绍 = "庆云覆顶，诸邪不侵，万法不沾其身。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 8 }, 价格 = 30000000 ,同品质同尺寸出货概率 = 60}
+            new 藏品配置 { name = "诸天庆云", 介绍 = "庆云覆顶，诸邪不侵，万法不沾其身。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 25.48f }, 价格 = 127420999,同品质同尺寸出货概率 = 0.1962f }
         },
         {
             藏品Type.六道轮回盘,
-            new 藏品配置
-            {
-                name = "六道轮回盘", 介绍 = "轮回盘转，六道生灭，生死皆在一念。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1,
-                效果 = new 藏品效果 { 跟脚倍数 = 25 },
-                价格 = 100000000
-                ,同品质同尺寸出货概率 = 10
-            }
+            new 藏品配置 { name = "六道轮回盘", 介绍 = "轮回盘转，六道生灭，生死皆在一念。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 33.05f }, 价格 = 165234633,同品质同尺寸出货概率 = 0.1513f }
         },
         {
-            藏品Type.山河社稷图,
-            new 藏品配置
-            {
-                name = "山河社稷图", 介绍 = "山河社稷图，内藏山河，图展而界成。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4,
-                效果 = new 藏品效果 { 跟脚倍数 = 25 },
-                价格 = 100000000,同品质同尺寸出货概率 = 95
-            }
+            藏品Type.灭运血尺,
+            new 藏品配置 { name = "灭运血尺", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 43.67f }, 价格 = 218340611,同品质同尺寸出货概率 = 0.1145f }
         },
         {
-            藏品Type.诛仙四剑,
-            new 藏品配置 { name = "诛仙四剑", 介绍 = "诛仙四剑，杀伐至宝，剑立而仙神避。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 跟脚倍数 = 500 }, 价格 = 2000000000 ,同品质同尺寸出货概率 = 5}
+            藏品Type.吞劫雷囊,
+            new 藏品配置 { name = "吞劫雷囊", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 59.03f }, 价格 = 295159386,同品质同尺寸出货概率 = 0.0847f }
         },
+        {
+            藏品Type.斩运骨刀,
+            new 藏品配置 { name = "斩运骨刀", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 81.7f }, 价格 = 408496732,同品质同尺寸出货概率 = 0.0612f }
+        },
+        {
+            藏品Type.蚀魂黑镜,
+            new 藏品配置 { name = "蚀魂黑镜", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 115.74f }, 价格 = 578703704,同品质同尺寸出货概率 = 0.0432f }
+        },
+        {
+            藏品Type.镇煞血碑,
+            new 藏品配置 { name = "镇煞血碑", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 168.35f }, 价格 = 841750842,同品质同尺寸出货概率 = 0.0297f }
+        },
+        {
+            藏品Type.囚魂铁笼,
+            new 藏品配置 { name = "囚魂铁笼", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 248.76f }, 价格 = 1243781095,同品质同尺寸出货概率 = 0.0201f }
+        },
+        {
+            藏品Type.屠仙骨戟,
+            new 藏品配置 { name = "屠仙骨戟", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 364.96f }, 价格 = 1824817518,同品质同尺寸出货概率 = 0.0137f }
+        },
+        {
+            藏品Type.戮神枪,
+            new 藏品配置 { name = "戮神枪", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 520.83f }, 价格 = (float)2604166667,同品质同尺寸出货概率 = 0.0096f }
+        },
+        {
+            藏品Type.焚道炉,
+            new 藏品配置 { name = "焚道炉", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 675.68f }, 价格 = (float)3378378378,同品质同尺寸出货概率 = 0.0074f }
+        },
+        {
+            藏品Type.裂天锥,
+            new 藏品配置 { name = "裂天锥", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 781.25f }, 价格 = (float)3906250000,同品质同尺寸出货概率 = 0.0064f }
+        },
+        {
+            藏品Type.吞月魔纹壶,
+            new 藏品配置 { name = "吞月魔纹壶", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+        {
+            藏品Type.镇劫血纹鼎,
+            new 藏品配置 { name = "镇劫血纹鼎", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+
+        // ---- 2×2 ----
+        {
+            藏品Type.血煞魂棺,
+            new 藏品配置 { name = "血煞魂棺", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
+        },
+        {
+            藏品Type.蚀运魔冕,
+            new 藏品配置 { name = "蚀运魔冕", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 元素伤害 = 23.92f }, 价格 = 119617225,同品质同尺寸出货概率 = 0.209f }
+        },
+        {
+            藏品Type.雷罚血台,
+            new 藏品配置 { name = "雷罚血台", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 元素伤害 = 29.38f }, 价格 = 146886016,同品质同尺寸出货概率 = 0.1702f }
+        },
+        {
+            藏品Type.吞星血瓮,
+            new 藏品配置 { name = "吞星血瓮", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 元素伤害 = 37.4f }, 价格 = 186985789,同品质同尺寸出货概率 = 0.1337f }
+        },
+        {
+            藏品Type.镇狱血令,
+            new 藏品配置 { name = "镇狱血令", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 元素伤害 = 50.05f }, 价格 = 250250250,同品质同尺寸出货概率 = 0.0999f }
+        },
+        {
+            藏品Type.裂命匣,
+            new 藏品配置 { name = "裂命匣", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 元素伤害 = 72.25f }, 价格 = 361271676,同品质同尺寸出货概率 = 0.0692f }
+        },
+        {
+            藏品Type.焚魂杯,
+            new 藏品配置 { name = "焚魂杯", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 元素伤害 = 118.76f }, 价格 = 593824228,同品质同尺寸出货概率 = 0.0421f }
+        },
+        {
+            藏品Type.锁星玄铁匣,
+            new 藏品配置 { name = "锁星玄铁匣", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 元素伤害 = 251.26f }, 价格 = 1256281407,同品质同尺寸出货概率 = 0.0199f }
+        },
+        {
+            藏品Type.血煞镇魂棺,
+            new 藏品配置 { name = "血煞镇魂棺", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+
+        // ---- 3×3 ----
         {
             藏品Type.太极图,
-            new 藏品配置 { name = "太极图", 介绍 = "太极图，阴阳流转，可定地水火风。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 75 }, 价格 = 300000000 ,同品质同尺寸出货概率 = 50}
+            new 藏品配置 { name = "太极图", 介绍 = "太极图，阴阳流转，可定地水火风。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
         },
         {
             藏品Type.盘古幡,
-            new 藏品配置 { name = "盘古幡", 介绍 = "盘古幡，开天辟地之器，幡动混沌分。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 750 }, 价格 = 3000000000 ,同品质同尺寸出货概率 = 5}
+            new 藏品配置 { name = "盘古幡", 介绍 = "盘古幡，开天辟地之器，幡动混沌分。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 24.86f }, 价格 = 124316261,同品质同尺寸出货概率 = 0.2011f }
         },
         {
             藏品Type.乾坤鼎,
-            new 藏品配置 { name = "乾坤鼎", 介绍 = "乾坤鼎，炼化乾坤，可纳天地于一炉。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 50 }, 价格 = 200000000 ,同品质同尺寸出货概率 = 45}
+            new 藏品配置 { name = "乾坤鼎", 介绍 = "乾坤鼎，炼化乾坤，可纳天地于一炉。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 31.59f }, 价格 = 157927985,同品质同尺寸出货概率 = 0.1583f }
         },
         {
+            藏品Type.饮血魔镰,
+            new 藏品配置 { name = "饮血魔镰", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 41.15f }, 价格 = 205761317,同品质同尺寸出货概率 = 0.1215f }
+        },
+        {
+            藏品Type.破煞黑伞,
+            new 藏品配置 { name = "破煞黑伞", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 55.31f }, 价格 = 276548673,同品质同尺寸出货概率 = 0.0904f }
+        },
+        {
+            藏品Type.断运血幡,
+            new 藏品配置 { name = "断运血幡", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 77.16f }, 价格 = 385802469,同品质同尺寸出货概率 = 0.0648f }
+        },
+        {
+            藏品Type.囚天铁笼,
+            new 藏品配置 { name = "囚天铁笼", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 112.87f }, 价格 = 564334086,同品质同尺寸出货概率 = 0.0443f }
+        },
+        {
+            藏品Type.葬星塔,
+            new 藏品配置 { name = "葬星塔", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 174.22f }, 价格 = 871080139,同品质同尺寸出货概率 = 0.0287f }
+        },
+        {
+            藏品Type.摄魄笛,
+            new 藏品配置 { name = "摄魄笛", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 285.71f }, 价格 = 1428571429,同品质同尺寸出货概率 = 0.0175f }
+        },
+        {
+            藏品Type.断岳魔纹戟,
+            new 藏品配置 { name = "断岳魔纹戟", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 476.19f }, 价格 = (float)2380952381,同品质同尺寸出货概率 = 0.0105f }
+        },
+        {
+            藏品Type.焚城赤火罐,
+            new 藏品配置 { name = "焚城赤火罐", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 724.64f }, 价格 = (float)3623188406,同品质同尺寸出货概率 = 0.0069f }
+        },
+        {
+            藏品Type.裂海白骨叉,
+            new 藏品配置 { name = "裂海白骨叉", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+
+        // ---- 2×4 ----
+        {
+            藏品Type.山河社稷图,
+            new 藏品配置 { name = "山河社稷图", 介绍 = "山河社稷图，内藏山河，图展而界成。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
+        },
+        {
+            藏品Type.诛仙四剑,
+            new 藏品配置 { name = "诛仙四剑", 介绍 = "诛仙四剑，杀伐至宝，剑立而仙神避。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 元素伤害 = 24.3f }, 价格 = 121477162,同品质同尺寸出货概率 = 0.2058f }
+        },
+        {
+            藏品Type.镇魄幽印,
+            new 藏品配置 { name = "镇魄幽印", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 元素伤害 = 30.25f }, 价格 = 151240169,同品质同尺寸出货概率 = 0.1653f }
+        },
+        {
+            藏品Type.吞灵血瓶,
+            new 藏品配置 { name = "吞灵血瓶", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 元素伤害 = 38.88f }, 价格 = 194401244,同品质同尺寸出货概率 = 0.1286f }
+        },
+        {
+            藏品Type.斩劫雷刃,
+            new 藏品配置 { name = "斩劫雷刃", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 元素伤害 = 52.08f }, 价格 = 260416667,同品质同尺寸出货概率 = 0.096f }
+        },
+        {
+            藏品Type.殛劫裂锥,
+            new 藏品配置 { name = "殛劫裂锥", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 元素伤害 = 73.96f }, 价格 = 369822485,同品质同尺寸出货概率 = 0.0676f }
+        },
+        {
+            藏品Type.囚道天枷,
+            new 藏品配置 { name = "囚道天枷", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 元素伤害 = 114.16f }, 价格 = 570776256,同品质同尺寸出货概率 = 0.0438f }
+        },
+        {
+            藏品Type.血魂舟,
+            new 藏品配置 { name = "血魂舟", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 元素伤害 = 200 }, 价格 = 1000000000,同品质同尺寸出货概率 = 0.025f }
+        },
+        {
+            藏品Type.照心鉴,
+            new 藏品配置 { name = "照心鉴", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 元素伤害 = 420.17f }, 价格 = 2100840336,同品质同尺寸出货概率 = 0.0119f }
+        },
+        {
+            藏品Type.血河噬魂舟,
+            new 藏品配置 { name = "血河噬魂舟", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+
+        // ---- 4×2 ----
+        {
+            藏品Type.孽镜照魂,
+            new 藏品配置 { name = "孽镜照魂", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
+        },
+        {
+            藏品Type.血莲法台,
+            new 藏品配置 { name = "血莲法台", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 元素伤害 = 23.45f }, 价格 = 117260788,同品质同尺寸出货概率 = 0.2132f }
+        },
+        {
+            藏品Type.万骨枯幡,
+            new 藏品配置 { name = "万骨枯幡", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 元素伤害 = 28.28f }, 价格 = 141402715,同品质同尺寸出货概率 = 0.1768f }
+        },
+        {
+            藏品Type.噬魂血罐,
+            new 藏品配置 { name = "噬魂血罐", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 元素伤害 = 35.51f }, 价格 = 177556818,同品质同尺寸出货概率 = 0.1408f }
+        },
+        {
+            藏品Type.镇魄冥玺,
+            new 藏品配置 { name = "镇魄冥玺", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 元素伤害 = 47.44f }, 价格 = 237191651,同品质同尺寸出货概率 = 0.1054f }
+        },
+        {
+            藏品Type.断头斧,
+            new 藏品配置 { name = "断头斧", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 元素伤害 = 70.72f }, 价格 = 353606789,同品质同尺寸出货概率 = 0.0707f }
+        },
+        {
+            藏品Type.裂魂钉,
+            new 藏品配置 { name = "裂魂钉", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 元素伤害 = 134.77f }, 价格 = 673854447,同品质同尺寸出货概率 = 0.0371f }
+        },
+        {
+            藏品Type.饮血魔纹盏,
+            new 藏品配置 { name = "饮血魔纹盏", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+
+        // ---- 2×5 ----
+        {
             藏品Type.万灵归墟盏,
-            new 藏品配置
-            {
-                name = "万灵归墟盏", 介绍 = "万灵归墟盏，可纳万灵，盏倾而归墟。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5,
-                效果 = new 藏品效果 { 跟脚倍数 = 25 },
-                价格 = 100000000,同品质同尺寸出货概率 = 80
-            }
+            new 藏品配置 { name = "万灵归墟盏", 介绍 = "万灵归墟盏，可纳万灵，盏倾而归墟。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
         },
         {
             藏品Type.量天尺,
-            new 藏品配置 { name = "量天尺", 介绍 = "量天尺，可量天地之距，尺出而界分明。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 250 }, 价格 = 1000000000 ,同品质同尺寸出货概率 = 20}
+            new 藏品配置 { name = "量天尺", 介绍 = "量天尺，可量天地之距，尺出而界分明。", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 24.86f }, 价格 = 124316261,同品质同尺寸出货概率 = 0.2011f }
+        },
+        {
+            藏品Type.饮煞血镰,
+            new 藏品配置 { name = "饮煞血镰", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 31.59f }, 价格 = 157927985,同品质同尺寸出货概率 = 0.1583f }
+        },
+        {
+            藏品Type.破煞黑盖,
+            new 藏品配置 { name = "破煞黑盖", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 41.15f }, 价格 = 205761317,同品质同尺寸出货概率 = 0.1215f }
+        },
+        {
+            藏品Type.囚天血笼,
+            new 藏品配置 { name = "囚天血笼", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 55.31f }, 价格 = 276548673,同品质同尺寸出货概率 = 0.0904f }
+        },
+        {
+            藏品Type.葬星骨塔,
+            new 藏品配置 { name = "葬星骨塔", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 77.16f }, 价格 = 385802469,同品质同尺寸出货概率 = 0.0648f }
+        },
+        {
+            藏品Type.断岳魔戟,
+            new 藏品配置 { name = "断岳魔戟", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 112.87f }, 价格 = 564334086,同品质同尺寸出货概率 = 0.0443f }
+        },
+        {
+            藏品Type.蚀魂铃,
+            new 藏品配置 { name = "蚀魂铃", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 174.22f }, 价格 = 871080139,同品质同尺寸出货概率 = 0.0287f }
+        },
+        {
+            藏品Type.镇魄幽河印,
+            new 藏品配置 { name = "镇魄幽河印", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 285.71f }, 价格 = 1428571429,同品质同尺寸出货概率 = 0.0175f }
+        },
+        {
+            藏品Type.削运金纹刀,
+            new 藏品配置 { name = "削运金纹刀", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 476.19f }, 价格 = (float)2380952381,同品质同尺寸出货概率 = 0.0105f }
+        },
+        {
+            藏品Type.斩劫雷文剑,
+            new 藏品配置 { name = "斩劫雷文剑", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 724.64f }, 价格 = (float)3623188406,同品质同尺寸出货概率 = 0.0069f }
+        },
+        {
+            藏品Type.殛劫裂岳锤,
+            new 藏品配置 { name = "殛劫裂岳锤", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
+        },
+
+        // ---- 5×2 ----
+        {
+            藏品Type.吞星骨瓮,
+            new 藏品配置 { name = "吞星骨瓮", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 元素伤害 = 20 }, 价格 = 100000000,同品质同尺寸出货概率 = 0.25f }
+        },
+        {
+            藏品Type.镇狱血牌,
+            new 藏品配置 { name = "镇狱血牌", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 元素伤害 = 24.3f }, 价格 = 121477162,同品质同尺寸出货概率 = 0.2058f }
+        },
+        {
+            藏品Type.裂命血匣,
+            new 藏品配置 { name = "裂命血匣", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 元素伤害 = 30.25f }, 价格 = 151240169,同品质同尺寸出货概率 = 0.1653f }
+        },
+        {
+            藏品Type.焚魂血杯,
+            new 藏品配置 { name = "焚魂血杯", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 元素伤害 = 38.88f }, 价格 = 194401244,同品质同尺寸出货概率 = 0.1286f }
+        },
+        {
+            藏品Type.锁星寒匣,
+            new 藏品配置 { name = "锁星寒匣", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 元素伤害 = 52.08f }, 价格 = 260416667,同品质同尺寸出货概率 = 0.096f }
+        },
+        {
+            藏品Type.屠厄旗,
+            new 藏品配置 { name = "屠厄旗", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 元素伤害 = 73.96f }, 价格 = 369822485,同品质同尺寸出货概率 = 0.0676f }
+        },
+        {
+            藏品Type.血煞葬魂棺,
+            new 藏品配置 { name = "血煞葬魂棺", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 元素伤害 = 114.16f }, 价格 = 570776256,同品质同尺寸出货概率 = 0.0438f }
+        },
+        {
+            藏品Type.蚀运夺星冕,
+            new 藏品配置 { name = "蚀运夺星冕", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 元素伤害 = 200 }, 价格 = 1000000000,同品质同尺寸出货概率 = 0.025f }
+        },
+        {
+            藏品Type.斩劫焚天台,
+            new 藏品配置 { name = "斩劫焚天台", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 元素伤害 = 420.17f }, 价格 = 2100840336,同品质同尺寸出货概率 = 0.0119f }
+        },
+        {
+            藏品Type.吞星蚀月瓮,
+            new 藏品配置 { name = "吞星蚀月瓮", 介绍 = "", QualityType = QualityType.洪品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 元素伤害 = 833.33f }, 价格 = (float)4166666667,同品质同尺寸出货概率 = 0.006f }
         },
     };
 
     /// <summary>荒品藏品配置</summary>
     public static Dictionary<藏品Type, 藏品配置> 荒品藏品配置 = new Dictionary<藏品Type, 藏品配置>()
     {
+        // ---- 1×1 ----
         {
             藏品Type.鸿蒙珠,
-            new 藏品配置
-            {
-                name = "鸿蒙珠", 介绍 = "珠生七彩，内蕴一缕鸿蒙之气，可窥天地初开。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1,
-                效果 = new 藏品效果 { 时间流速 = 100 },
-                价格 = (float)1e11,同品质同尺寸出货概率 = 1
-            }
+            new 藏品配置 { name = "鸿蒙珠", 介绍 = "珠生七彩，内蕴一缕鸿蒙之气，可窥天地初开。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
         },
         {
             藏品Type.星墟砂,
-            new 藏品配置 { name = "星墟砂", 介绍 = "星墟崩塌之砂，一粒可纳一界残光。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 时间流速 = 1 }, 价格 = (float)1e9 ,同品质同尺寸出货概率 = 49}
+            new 藏品配置 { name = "星墟砂", 介绍 = "星墟崩塌之砂，一粒可纳一界残光。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 44.6f }, 价格 = (float)44603033006,同品质同尺寸出货概率 = 0.2242f }
         },
         {
             藏品Type.混沌灵石,
-            new 藏品配置 { name = "混沌灵石", 介绍 = "混沌初开遗石，内含鸿蒙祖气。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 时间流速 = 0.5f }, 价格 = (float)3e8 ,同品质同尺寸出货概率 = 40}
+            new 藏品配置 { name = "混沌灵石", 介绍 = "混沌初开遗石，内含鸿蒙祖气。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 61.27f }, 价格 = (float)61274509804,同品质同尺寸出货概率 = 0.1632f }
         },
         {
             藏品Type.归墟渡虚尘,
-            new 藏品配置 { name = "归墟渡虚尘", 介绍 = "归墟渡虚之尘，可渡虚实边界，妙用无穷。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 时间流速 = 5 }, 价格 = (float)5e9 ,同品质同尺寸出货概率 = 10}
+            new 藏品配置 { name = "归墟渡虚尘", 介绍 = "归墟渡虚之尘，可渡虚实边界，妙用无穷。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 86.96f }, 价格 = (float)86956521739,同品质同尺寸出货概率 = 0.115f }
         },
         {
+            藏品Type.鸿蒙晶,
+            new 藏品配置 { name = "鸿蒙晶", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 128.37f }, 价格 = (float)128369704750,同品质同尺寸出货概率 = 0.0779f }
+        },
+        {
+            藏品Type.混沌珠,
+            new 藏品配置 { name = "混沌珠", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 198.41f }, 价格 = (float)198412698413,同品质同尺寸出货概率 = 0.0504f }
+        },
+        {
+            藏品Type.开天髓,
+            new 藏品配置 { name = "开天髓", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 324.68f }, 价格 = (float)324675324675,同品质同尺寸出货概率 = 0.0308f }
+        },
+        {
+            藏品Type.造化玉核,
+            new 藏品配置 { name = "造化玉核", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 568.18f }, 价格 = (float)568181818182,同品质同尺寸出货概率 = 0.0176f }
+        },
+        {
+            藏品Type.轮回命晶,
+            new 藏品配置 { name = "轮回命晶", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 1075.27f }, 价格 = (float)1075268817204,同品质同尺寸出货概率 = 0.0093f }
+        },
+        {
+            藏品Type.因果线珠,
+            new 藏品配置 { name = "因果线珠", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 2083.33f }, 价格 = (float)2083333333333,同品质同尺寸出货概率 = 0.0048f }
+        },
+        {
+            藏品Type.鸿蒙未判珠,
+            new 藏品配置 { name = "鸿蒙未判珠", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 3703.7f }, 价格 = (float)3703703703704,同品质同尺寸出货概率 = 0.0027f }
+        },
+        {
+            藏品Type.混沌未开匣,
+            new 藏品配置 { name = "混沌未开匣", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 4761.9f }, 价格 = (float)4761904761905,同品质同尺寸出货概率 = 0.0021f }
+        },
+        {
+            藏品Type.万界源核晶,
+            new 藏品配置 { name = "万界源核晶", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x1, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+
+        // ---- 1×2 ----
+        {
+            藏品Type.终焉锁,
+            new 藏品配置 { name = "终焉锁", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
+        },
+        {
+            藏品Type.起源钥,
+            new 藏品配置 { name = "起源钥", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 跟脚倍数 = 42.02f }, 价格 = (float)42016806723,同品质同尺寸出货概率 = 0.238f }
+        },
+        {
+            藏品Type.虚空之眼,
+            new 藏品配置 { name = "虚空之眼", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 跟脚倍数 = 55.22f }, 价格 = (float)55218111541,同品质同尺寸出货概率 = 0.1811f }
+        },
+        {
+            藏品Type.寂灭之瞳,
+            new 藏品配置 { name = "寂灭之瞳", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 跟脚倍数 = 77.04f }, 价格 = (float)77041602465,同品质同尺寸出货概率 = 0.1298f }
+        },
+        {
+            藏品Type.永恒之灯,
+            new 藏品配置 { name = "永恒之灯", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 跟脚倍数 = 118.06f }, 价格 = (float)118063754427,同品质同尺寸出货概率 = 0.0847f }
+        },
+        {
+            藏品Type.万道归源盘,
+            new 藏品配置 { name = "万道归源盘", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 跟脚倍数 = 213.68f }, 价格 = (float)213675213675,同品质同尺寸出货概率 = 0.0468f }
+        },
+        {
+            藏品Type.诸天寂灭轮,
+            new 藏品配置 { name = "诸天寂灭轮", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 跟脚倍数 = 568.18f }, 价格 = (float)568181818182,同品质同尺寸出货概率 = 0.0176f }
+        },
+        {
+            藏品Type.纪元葬地碑,
+            new 藏品配置 { name = "纪元葬地碑", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x2, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+
+        // ---- 2×1 ----
+        {
+            藏品Type.大道眼,
+            new 藏品配置 { name = "大道眼", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
+        },
+        {
+            藏品Type.虚无门,
+            new 藏品配置 { name = "虚无门", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 42.02f }, 价格 = (float)42016806723,同品质同尺寸出货概率 = 0.238f }
+        },
+        {
+            藏品Type.不朽座,
+            new 藏品配置 { name = "不朽座", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 55.22f }, 价格 = (float)55218111541,同品质同尺寸出货概率 = 0.1811f }
+        },
+        {
+            藏品Type.时空尽头,
+            new 藏品配置 { name = "时空尽头", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 77.04f }, 价格 = (float)77041602465,同品质同尺寸出货概率 = 0.1298f }
+        },
+        {
+            藏品Type.因果裂痕,
+            new 藏品配置 { name = "因果裂痕", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 118.06f }, 价格 = (float)118063754427,同品质同尺寸出货概率 = 0.0847f }
+        },
+        {
+            藏品Type.命运星轨,
+            new 藏品配置 { name = "命运星轨", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 213.68f }, 价格 = (float)213675213675,同品质同尺寸出货概率 = 0.0468f }
+        },
+        {
+            藏品Type.永寂沉眠棺,
+            new 藏品配置 { name = "永寂沉眠棺", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 568.18f }, 价格 = (float)568181818182,同品质同尺寸出货概率 = 0.0176f }
+        },
+        {
+            藏品Type.万劫不复塔,
+            new 藏品配置 { name = "万劫不复塔", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x1, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+
+        // ---- 1×3 ----
+        {
             藏品Type.万道之源,
-            new 藏品配置
-            {
-                name = "万道之源", 介绍 = "万道之源，诸法之始，得之可溯源归真。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3,
-                效果 = new 藏品效果 { 时间流速 = 10 },
-                价格 = 10000000000,同品质同尺寸出货概率 = 20
-            }
+            new 藏品配置 { name = "万道之源", 介绍 = "万道之源，诸法之始，得之可溯源归真。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
         },
         {
             藏品Type.渡虚混沌梭,
-            new 藏品配置 { name = "渡虚混沌梭", 介绍 = "混沌之梭，可渡虚空乱流，穿梭各界。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 时间流速 = 1 }, 价格 = 2000000000 ,同品质同尺寸出货概率 = 80}
+            new 藏品配置 { name = "渡虚混沌梭", 介绍 = "混沌之梭，可渡虚空乱流，穿梭各界。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 44.88f }, 价格 = (float)44883303411,同品质同尺寸出货概率 = 0.2228f }
         },
         {
+            藏品Type.魔祖心,
+            new 藏品配置 { name = "魔祖心", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 62 }, 价格 = (float)61996280223,同品质同尺寸出货概率 = 0.1613f }
+        },
+        {
+            藏品Type.神皇血,
+            new 藏品配置 { name = "神皇血", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 88.11f }, 价格 = (float)88105726872,同品质同尺寸出货概率 = 0.1135f }
+        },
+        {
+            藏品Type.仙帝骨,
+            new 藏品配置 { name = "仙帝骨", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 129.7f }, 价格 = (float)129701686122,同品质同尺寸出货概率 = 0.0771f }
+        },
+        {
+            藏品Type.圣人泪,
+            new 藏品配置 { name = "圣人泪", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 198.81f }, 价格 = (float)198807157058,同品质同尺寸出货概率 = 0.0503f }
+        },
+        {
+            藏品Type.天道之轮,
+            new 藏品配置 { name = "天道之轮", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 319.49f }, 价格 = (float)319488817891,同品质同尺寸出货概率 = 0.0313f }
+        },
+        {
+            藏品Type.大道之碑,
+            new 藏品配置 { name = "大道之碑", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 543.48f }, 价格 = (float)543478260870,同品质同尺寸出货概率 = 0.0184f }
+        },
+        {
+            藏品Type.鸿蒙之树,
+            new 藏品配置 { name = "鸿蒙之树", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 970.87f }, 价格 = (float)970873786408,同品质同尺寸出货概率 = 0.0103f }
+        },
+        {
+            藏品Type.混沌之卵,
+            new 藏品配置 { name = "混沌之卵", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 1785.71f }, 价格 = (float)1785714285714,同品质同尺寸出货概率 = 0.0056f }
+        },
+        {
+            藏品Type.开天第一痕,
+            new 藏品配置 { name = "开天第一痕", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 3125 }, 价格 = (float)3125000000000,同品质同尺寸出货概率 = 0.0032f }
+        },
+        {
+            藏品Type.辟地第一痕,
+            new 藏品配置 { name = "辟地第一痕", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 4545.45f }, 价格 = (float)4545454545455,同品质同尺寸出货概率 = 0.0022f }
+        },
+        {
+            藏品Type.补天五彩石,
+            new 藏品配置 { name = "补天五彩石", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+        {
+            藏品Type.镇天不朽柱,
+            new 藏品配置 { name = "镇天不朽柱", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C1x3, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+
+        // ---- 3×1 ----
+        {
             藏品Type.轮回核心,
-            new 藏品配置
-            {
-                name = "轮回核心", 介绍 = "轮回核心，蕴轮回本源，可定生死之序。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1,
-                效果 = new 藏品效果 { 时间流速 = 1.5f },
-                价格 = 1500000000,同品质同尺寸出货概率 = 50
-            }
+            new 藏品配置 { name = "轮回核心", 介绍 = "轮回核心，蕴轮回本源，可定生死之序。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
         },
         {
             藏品Type.无始灵枢,
-            new 藏品配置 { name = "无始灵枢", 介绍 = "无始灵枢，枢机无始无终，可拨因果。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 时间流速 = 6 }, 价格 = 6000000000 ,同品质同尺寸出货概率 = 40}
+            new 藏品配置 { name = "无始灵枢", 介绍 = "无始灵枢，枢机无始无终，可拨因果。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 45.15f }, 价格 = (float)45146726862,同品质同尺寸出货概率 = 0.2215f }
         },
         {
             藏品Type.太虚本源,
-            new 藏品配置
-            {
-                name = "太虚本源", 介绍 = "太虚本源，虚空之根，可纳万象于虚无。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1,
-                效果 = new 藏品效果 { 时间流速 = 30 },
-                价格 = 30000000000,同品质同尺寸出货概率 = 10
-            }
+            new 藏品配置 { name = "太虚本源", 介绍 = "太虚本源，虚空之根，可纳万象于虚无。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 62.62f }, 价格 = (float)62617407639,同品质同尺寸出货概率 = 0.1597f }
         },
         {
-            藏品Type.混沌青莲,
-            new 藏品配置 { name = "混沌青莲", 介绍 = "混沌青莲，蕴混沌生机，莲开而界生。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 时间流速 = 40 }, 价格 = 40000000000 ,同品质同尺寸出货概率 = 20}
+            藏品Type.道祖影,
+            new 藏品配置 { name = "道祖影", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 89.21f }, 价格 = (float)89206066012,同品质同尺寸出货概率 = 0.1121f }
         },
         {
-            藏品Type.开天斧,
-            new 藏品配置 { name = "开天斧", 介绍 = "开天斧，一斧开天，斧落而混沌判。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 时间流速 = 4 }, 价格 = 4000000000 ,同品质同尺寸出货概率 = 80}
+            藏品Type.圣人心,
+            new 藏品配置 { name = "圣人心", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 131.06f }, 价格 = (float)131061598952,同品质同尺寸出货概率 = 0.0763f }
         },
+        {
+            藏品Type.天道锁,
+            new 藏品配置 { name = "天道锁", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 199.6f }, 价格 = (float)199600798403,同品质同尺寸出货概率 = 0.0501f }
+        },
+        {
+            藏品Type.寂灭海,
+            new 藏品配置 { name = "寂灭海", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 316.46f }, 价格 = (float)316455696203,同品质同尺寸出货概率 = 0.0316f }
+        },
+        {
+            藏品Type.诸天葬歌,
+            new 藏品配置 { name = "诸天葬歌", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 523.56f }, 价格 = (float)523560209424,同品质同尺寸出货概率 = 0.0191f }
+        },
+        {
+            藏品Type.万界坟场,
+            new 藏品配置 { name = "万界坟场", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 909.09f }, 价格 = (float)909090909091,同品质同尺寸出货概率 = 0.011f }
+        },
+        {
+            藏品Type.永恒神座,
+            new 藏品配置 { name = "永恒神座", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 1587.3f }, 价格 = (float)1587301587302,同品质同尺寸出货概率 = 0.0063f }
+        },
+        {
+            藏品Type.不朽王座,
+            new 藏品配置 { name = "不朽王座", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 2702.7f }, 价格 = (float)2702702702703,同品质同尺寸出货概率 = 0.0037f }
+        },
+        {
+            藏品Type.万界起源井,
+            new 藏品配置 { name = "万界起源井", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 4000 }, 价格 = (float)4000000000000,同品质同尺寸出货概率 = 0.0025f }
+        },
+        {
+            藏品Type.诸天终焉渊,
+            new 藏品配置 { name = "诸天终焉渊", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 4761.9f }, 价格 = (float)4761904761905,同品质同尺寸出货概率 = 0.0021f }
+        },
+        {
+            藏品Type.因果轮回剪,
+            new 藏品配置 { name = "因果轮回剪", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+        {
+            藏品Type.命运葬星笔,
+            new 藏品配置 { name = "命运葬星笔", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x1, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+
+        // ---- 2×2 ----
+        {
+            藏品Type.九幽心,
+            new 藏品配置 { name = "九幽心", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
+        },
+        {
+            藏品Type.黄泉眼,
+            new 藏品配置 { name = "黄泉眼", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 跟脚倍数 = 42.77f }, 价格 = (float)42771599658,同品质同尺寸出货概率 = 0.2338f }
+        },
+        {
+            藏品Type.忘川源,
+            new 藏品配置 { name = "忘川源", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 跟脚倍数 = 57.01f }, 价格 = (float)57012542759,同品质同尺寸出货概率 = 0.1754f }
+        },
+        {
+            藏品Type.彼岸之舟,
+            new 藏品配置 { name = "彼岸之舟", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 跟脚倍数 = 80 }, 价格 = (float)80000000000,同品质同尺寸出货概率 = 0.125f }
+        },
+        {
+            藏品Type.尸山骨王,
+            new 藏品配置 { name = "尸山骨王", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 跟脚倍数 = 120.77f }, 价格 = (float)120772946860,同品质同尺寸出货概率 = 0.0828f }
+        },
+        {
+            藏品Type.魔渊之主,
+            new 藏品配置 { name = "魔渊之主", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 跟脚倍数 = 204.08f }, 价格 = (float)204081632653,同品质同尺寸出货概率 = 0.049f }
+        },
+        {
+            藏品Type.血海噬魂源,
+            new 藏品配置 { name = "血海噬魂源", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 跟脚倍数 = 418.41f }, 价格 = (float)418410041841,同品质同尺寸出货概率 = 0.0239f }
+        },
+        {
+            藏品Type.幽冥不闭门,
+            new 藏品配置 { name = "幽冥不闭门", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 跟脚倍数 = 1234.57f }, 价格 = (float)1234567901235,同品质同尺寸出货概率 = 0.0081f }
+        },
+        {
+            藏品Type.万劫不朽母,
+            new 藏品配置 { name = "万劫不朽母", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x2, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+
+        // ---- 3×3 ----
         {
             藏品Type.混沌钟,
-            new 藏品配置 { name = "混沌钟", 介绍 = "混沌钟，钟鸣定时空，一响镇诸天。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 时间流速 = 50 }, 价格 = 50000000000 ,同品质同尺寸出货概率 = 15}
+            new 藏品配置 { name = "混沌钟", 介绍 = "混沌钟，钟鸣定时空，一响镇诸天。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
         },
         {
             藏品Type.天外混沌鼎,
-            new 藏品配置
-            {
-                name = "天外混沌鼎", 介绍 = "天外混沌鼎，蕴混沌本源，鼎开天外。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3,
-                效果 = new 藏品效果 { 时间流速 = 5 },
-                价格 = 5000000000,同品质同尺寸出货概率 = 35
-            }
+            new 藏品配置 { name = "天外混沌鼎", 介绍 = "天外混沌鼎，蕴混沌本源，鼎开天外。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 44.25f }, 价格 = (float)44247787611,同品质同尺寸出货概率 = 0.226f }
         },
         {
             藏品Type.照界焚天镜,
-            new 藏品配置 { name = "照界焚天镜", 介绍 = "焚天镜照界，可映世人因果，焚邪烛正。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 时间流速 = 10 }, 价格 = 10000000000 ,同品质同尺寸出货概率 = 50}
+            new 藏品配置 { name = "照界焚天镜", 介绍 = "焚天镜照界，可映世人因果，焚邪烛正。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 60.5f }, 价格 = (float)60496067756,同品质同尺寸出货概率 = 0.1653f }
         },
         {
+            藏品Type.葬星井,
+            new 藏品配置 { name = "葬星井", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 85.62f }, 价格 = (float)85616438356,同品质同尺寸出货概率 = 0.1168f }
+        },
+        {
+            藏品Type.渡厄舟,
+            new 藏品配置 { name = "渡厄舟", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 126.74f }, 价格 = (float)126742712294,同品质同尺寸出货概率 = 0.0789f }
+        },
+        {
+            藏品Type.噬道剑,
+            new 藏品配置 { name = "噬道剑", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 198.02f }, 价格 = (float)198019801980,同品质同尺寸出货概率 = 0.0505f }
+        },
+        {
+            藏品Type.万灵归墟,
+            new 藏品配置 { name = "万灵归墟", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 332.23f }, 价格 = (float)332225913621,同品质同尺寸出货概率 = 0.0301f }
+        },
+        {
+            藏品Type.星墟葬道,
+            new 藏品配置 { name = "星墟葬道", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 609.76f }, 价格 = (float)609756097561,同品质同尺寸出货概率 = 0.0164f }
+        },
+        {
+            藏品Type.混沌魔莲,
+            new 藏品配置 { name = "混沌魔莲", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 1234.57f }, 价格 = (float)1234567901235,同品质同尺寸出货概率 = 0.0081f }
+        },
+        {
+            藏品Type.诸天葬星塔,
+            new 藏品配置 { name = "诸天葬星塔", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 2631.58f }, 价格 = (float)2631578947368,同品质同尺寸出货概率 = 0.0038f }
+        },
+        {
+            藏品Type.万界归墟图,
+            new 藏品配置 { name = "万界归墟图", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 4761.9f }, 价格 = (float)4761904761905,同品质同尺寸出货概率 = 0.0021f }
+        },
+        {
+            藏品Type.永恒寂灭灯,
+            new 藏品配置 { name = "永恒寂灭灯", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C3x3, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+
+        // ---- 2×4 ----
+        {
+            藏品Type.时之沙,
+            new 藏品配置 { name = "时之沙", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
+        },
+        {
+            藏品Type.空之尺,
+            new 藏品配置 { name = "空之尺", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 跟脚倍数 = 42.02f }, 价格 = (float)42016806723,同品质同尺寸出货概率 = 0.238f }
+        },
+        {
+            藏品Type.星穹罗盘,
+            new 藏品配置 { name = "星穹罗盘", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 跟脚倍数 = 55.22f }, 价格 = (float)55218111541,同品质同尺寸出货概率 = 0.1811f }
+        },
+        {
+            藏品Type.月魄银镜,
+            new 藏品配置 { name = "月魄银镜", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 跟脚倍数 = 77.04f }, 价格 = (float)77041602465,同品质同尺寸出货概率 = 0.1298f }
+        },
+        {
+            藏品Type.日精金轮,
+            new 藏品配置 { name = "日精金轮", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 跟脚倍数 = 118.06f }, 价格 = (float)118063754427,同品质同尺寸出货概率 = 0.0847f }
+        },
+        {
+            藏品Type.雷池灭世壶,
+            new 藏品配置 { name = "雷池灭世壶", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 跟脚倍数 = 213.68f }, 价格 = (float)213675213675,同品质同尺寸出货概率 = 0.0468f }
+        },
+        {
+            藏品Type.风眼吞天囊,
+            new 藏品配置 { name = "风眼吞天囊", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 跟脚倍数 = 568.18f }, 价格 = (float)568181818182,同品质同尺寸出货概率 = 0.0176f }
+        },
+        {
+            藏品Type.雨师泣血瓶,
+            new 藏品配置 { name = "雨师泣血瓶", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x4, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+
+        // ---- 4×2 ----
+        {
+            藏品Type.混沌青莲,
+            new 藏品配置 { name = "混沌青莲", 介绍 = "混沌青莲，蕴混沌生机，莲开而界生。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
+        },
+        {
+            藏品Type.开天斧,
+            new 藏品配置 { name = "开天斧", 介绍 = "开天斧，一斧开天，斧落而混沌判。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 跟脚倍数 = 43.37f }, 价格 = (float)43365134432,同品质同尺寸出货概率 = 0.2306f }
+        },
+        {
+            藏品Type.三生石,
+            new 藏品配置 { name = "三生石", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 跟脚倍数 = 58.41f }, 价格 = (float)58411214953,同品质同尺寸出货概率 = 0.1712f }
+        },
+        {
+            藏品Type.彼岸花,
+            new 藏品配置 { name = "彼岸花", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 跟脚倍数 = 82.24f }, 价格 = (float)82236842105,同品质同尺寸出货概率 = 0.1216f }
+        },
+        {
+            藏品Type.孟婆汤,
+            new 藏品配置 { name = "孟婆汤", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 跟脚倍数 = 123 }, 价格 = (float)123001230012,同品质同尺寸出货概率 = 0.0813f }
+        },
+        {
+            藏品Type.忘川水盂,
+            new 藏品配置 { name = "忘川水盂", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 跟脚倍数 = 200 }, 价格 = (float)200000000000,同品质同尺寸出货概率 = 0.05f }
+        },
+        {
+            藏品Type.黄泉引灯,
+            new 藏品配置 { name = "黄泉引灯", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 跟脚倍数 = 369 }, 价格 = (float)369003690037,同品质同尺寸出货概率 = 0.0271f }
+        },
+        {
+            藏品Type.奈何桥石,
+            new 藏品配置 { name = "奈何桥石", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 跟脚倍数 = 826.45f }, 价格 = (float)826446280992,同品质同尺寸出货概率 = 0.0121f }
+        },
+        {
+            藏品Type.轮回生死簿,
+            new 藏品配置 { name = "轮回生死簿", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 跟脚倍数 = 2439.02f }, 价格 = (float)2439024390244,同品质同尺寸出货概率 = 0.0041f }
+        },
+        {
+            藏品Type.因果命运线,
+            new 藏品配置 { name = "因果命运线", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C4x2, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+
+        // ---- 2×5 ----
+        {
+            藏品Type.阴阳轮,
+            new 藏品配置 { name = "阴阳轮", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
+        },
+        {
+            藏品Type.五行轮,
+            new 藏品配置 { name = "五行轮", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 43.37f }, 价格 = (float)43365134432,同品质同尺寸出货概率 = 0.2306f }
+        },
+        {
+            藏品Type.六道盘,
+            new 藏品配置 { name = "六道盘", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 58.41f }, 价格 = (float)58411214953,同品质同尺寸出货概率 = 0.1712f }
+        },
+        {
+            藏品Type.八卦玄图,
+            new 藏品配置 { name = "八卦玄图", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 82.24f }, 价格 = (float)82236842105,同品质同尺寸出货概率 = 0.1216f }
+        },
+        {
+            藏品Type.九宫星盘,
+            new 藏品配置 { name = "九宫星盘", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 123 }, 价格 = (float)123001230012,同品质同尺寸出货概率 = 0.0813f }
+        },
+        {
+            藏品Type.周天星盘,
+            new 藏品配置 { name = "周天星盘", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 200 }, 价格 = (float)200000000000,同品质同尺寸出货概率 = 0.05f }
+        },
+        {
+            藏品Type.河洛玉书,
+            new 藏品配置 { name = "河洛玉书", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 369 }, 价格 = (float)369003690037,同品质同尺寸出货概率 = 0.0271f }
+        },
+        {
+            藏品Type.七星命灯盏,
+            new 藏品配置 { name = "七星命灯盏", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 826.45f }, 价格 = (float)826446280992,同品质同尺寸出货概率 = 0.0121f }
+        },
+        {
+            藏品Type.混元一气珠,
+            new 藏品配置 { name = "混元一气珠", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 2439.02f }, 价格 = (float)2439024390244,同品质同尺寸出货概率 = 0.0041f }
+        },
+        {
+            藏品Type.鸿蒙紫气瓶,
+            new 藏品配置 { name = "鸿蒙紫气瓶", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C2x5, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
+        },
+
+        // ---- 5×2 ----
+        {
             藏品Type.造化玉牒,
-            new 藏品配置
-            {
-                name = "造化玉牒", 介绍 = "造化玉牒，载造化之秘，牒开而天机现。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2,
-                效果 = new 藏品效果 { 时间流速 = 80 },
-                价格 = 80000000000,同品质同尺寸出货概率 = 10
-            }
+            new 藏品配置 { name = "造化玉牒", 介绍 = "造化玉牒，载造化之秘，牒开而天机现。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 33.33f }, 价格 = (float)33333333333,同品质同尺寸出货概率 = 0.3f }
         },
         {
             藏品Type.弑神枪,
-            new 藏品配置 { name = "弑神枪", 介绍 = "魔祖罗喉的武器，枪名弑神，可破万法。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 时间流速 = 8 }, 价格 = 8000000000 ,同品质同尺寸出货概率 = 90}
+            new 藏品配置 { name = "弑神枪", 介绍 = "魔祖罗喉的武器，枪名弑神，可破万法。", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 44.25f }, 价格 = (float)44247787611,同品质同尺寸出货概率 = 0.226f }
+        },
+        {
+            藏品Type.望乡台,
+            new 藏品配置 { name = "望乡台", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 60.5f }, 价格 = (float)60496067756,同品质同尺寸出货概率 = 0.1653f }
+        },
+        {
+            藏品Type.黄泉路,
+            new 藏品配置 { name = "黄泉路", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 85.62f }, 价格 = (float)85616438356,同品质同尺寸出货概率 = 0.1168f }
+        },
+        {
+            藏品Type.三途灯,
+            new 藏品配置 { name = "三途灯", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 126.74f }, 价格 = (float)126742712294,同品质同尺寸出货概率 = 0.0789f }
+        },
+        {
+            藏品Type.血海沉舟,
+            new 藏品配置 { name = "血海沉舟", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 198.02f }, 价格 = (float)198019801980,同品质同尺寸出货概率 = 0.0505f }
+        },
+        {
+            藏品Type.尸山白骨,
+            new 藏品配置 { name = "尸山白骨", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 332.23f }, 价格 = (float)332225913621,同品质同尺寸出货概率 = 0.0301f }
+        },
+        {
+            藏品Type.幽冥渡口,
+            new 藏品配置 { name = "幽冥渡口", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 609.76f }, 价格 = (float)609756097561,同品质同尺寸出货概率 = 0.0164f }
+        },
+        {
+            藏品Type.忘川渡口,
+            new 藏品配置 { name = "忘川渡口", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 1234.57f }, 价格 = (float)1234567901235,同品质同尺寸出货概率 = 0.0081f }
+        },
+        {
+            藏品Type.冥河渡魂舟,
+            new 藏品配置 { name = "冥河渡魂舟", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 2631.58f }, 价格 = (float)2631578947368,同品质同尺寸出货概率 = 0.0038f }
+        },
+        {
+            藏品Type.白骨葬星塔,
+            new 藏品配置 { name = "白骨葬星塔", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 4761.9f }, 价格 = (float)4761904761905,同品质同尺寸出货概率 = 0.0021f }
+        },
+        {
+            藏品Type.九幽引魂灯,
+            new 藏品配置 { name = "九幽引魂灯", 介绍 = "", QualityType = QualityType.荒品, 藏品尺寸Type = 藏品尺寸Type.C5x2, 效果 = new 藏品效果 { 跟脚倍数 = 5000 }, 价格 = (float)5000000000000,同品质同尺寸出货概率 = 0.002f }
         },
     };
 
