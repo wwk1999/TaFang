@@ -23,6 +23,8 @@ public class PlayerData : XSingleton<PlayerData>
     {
         DontDestroyOnLoad(gameObject);
     }
+    
+    
 
     public bool 自动释放神通 = true;
     public bool 是否解锁破限 = false;
@@ -510,10 +512,19 @@ public class PlayerData : XSingleton<PlayerData>
     /// <summary>仙女数据：仙子Type→仙女，解锁后好感度等级默认为1</summary>
     public Dictionary<仙子Type, 仙女> 仙女Dic = 阴阳殿Config.创建默认仙女Dic();
 
-    public bool 自动拒绝凡品供奉=false;
-    public bool 自动拒绝灵品供奉=false;
-    public bool 自动拒绝仙品供奉=false;
-    public bool 自动拒绝圣品供奉=false;
+    public QualityType 供奉招募最低品质=QualityType.黄品;
+
+    public float 供奉招募最低矿 = 0;
+    public float 供奉招募最低铁 = 0;
+    public float 供奉招募最低玉 = 0;
+    public float 供奉招募最低德 = 0;
+    public float 供奉招募最低贤 = 0;
+    public float 供奉招募最低器 = 0;
+    public float 供奉招募最低丹 = 0;
+    public float 供奉招募最低兽 = 0;
+
+    public List<供奉特性Type> 供奉招募词条List = new List<供奉特性Type>();
+
 
     public List<供奉> 当前供奉列表=new List<供奉>();
     public List<供奉> 供奉申请列表=new List<供奉>();

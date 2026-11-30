@@ -73,6 +73,25 @@ public class 赌坊界面 : MonoBehaviour
     // 藏品Type → 尺寸缓存，热路径不再反复查配置字典 + switch
     private static readonly Dictionary<藏品Type, Vector2Int> 藏品尺寸缓存 = new Dictionary<藏品Type, Vector2Int>();
 
+    // 渲染对象池：按尺寸复用藏品物体，换仓时只更新内容与位置，避免整表 Destroy + Instantiate
+    private sealed class 藏品视图
+    {
+        public GameObject 物体;
+        public Vector2Int 尺寸;
+        public Image 背景;
+        public Transform icon节点;
+        public Image icon图;
+        public Transform name节点;
+        public TextMeshProUGUI name文本;
+    }
+
+    private readonly Dictionary<Vector2Int, Stack<藏品视图>> 藏品空闲池 = new Dictionary<Vector2Int, Stack<藏品视图>>();
+    private readonly List<藏品视图> 藏品使用中 = new List<藏品视图>();
+
+    // 已确认放不下的尺寸：占用只增不减，标记后本次生成内不再重复全表扫描
+    private readonly bool[] 尺寸不可放 = new bool[全部尺寸.Length];
+
+
     private void Awake()
     {
         // 仓库生成完全由本界面控制，避免随机占格背包在启用时自己随机一次
@@ -127,6 +146,23 @@ public class 赌坊界面 : MonoBehaviour
     {
         ObserverModuleManager.S.UnRegisterEvent("赌坊Item点击", 赌坊Item点击);
         ObserverModuleManager.S.UnRegisterEvent("赌坊道具使用", 道具使用事件);
+
+        // 池化节点不由背包统一销毁，界面销毁时自行清理
+        for (int i = 0; i < 藏品使用中.Count; i++)
+        {
+            if (藏品使用中[i] != null && 藏品使用中[i].物体 != null) Destroy(藏品使用中[i].物体);
+        }
+        藏品使用中.Clear();
+
+        foreach (KeyValuePair<Vector2Int, Stack<藏品视图>> kv in 藏品空闲池)
+        {
+            while (kv.Value.Count > 0)
+            {
+                藏品视图 视图 = kv.Value.Pop();
+                if (视图 != null && 视图.物体 != null) Destroy(视图.物体);
+            }
+        }
+        藏品空闲池.Clear();
     }
 
     private void OnEnable()
@@ -336,6 +372,7 @@ public class 赌坊界面 : MonoBehaviour
         藏品背包.行数 = 行;
         藏品背包.列数 = 列;
         藏品背包.开始生成(0);
+        System.Array.Clear(尺寸不可放, 0, 尺寸不可放.Length);
         int 连续失败 = 0;
         while (!藏品背包.已填满 && 连续失败 < 400)
         {
@@ -380,9 +417,16 @@ public class 赌坊界面 : MonoBehaviour
 
         for (int s = 0; s < 全部尺寸.Length; s++)
         {
+            // 占用只会增加，之前放不下的尺寸之后也不可能放下，直接跳过
+            if (尺寸不可放[s]) continue;
+
             藏品尺寸Type sizeType = 全部尺寸[s];
             Vector2Int sizeVec = 赌坊Config.Get藏品尺寸(sizeType);
-            if (!藏品背包.能否放下尺寸(sizeVec)) continue;
+            if (!藏品背包.能否放下尺寸(sizeVec))
+            {
+                尺寸不可放[s] = true;
+                continue;
+            }
 
             赌坊Config.出货抽取池 池 = 赌坊Config.Get抽取池(品质, sizeType);
             int n = 池.藏品.Count;
@@ -446,7 +490,9 @@ public class 赌坊界面 : MonoBehaviour
 
     private void 渲染藏品()
     {
+        // 清理非池化对象（历史路径/自动随机可能残留的），池化节点不在 已生成 里，不受影响
         清空藏品();
+        回收藏品视图();
         if (藏品背包 == null) return;
 
         赌坊存档 存档 = PlayerData.S.赌坊存档;
@@ -460,35 +506,86 @@ public class 赌坊界面 : MonoBehaviour
             bool 显示轮廓 = !全部显示 && !数据.已揭示 && 存档.已显示最大藏品轮廓 && i == 最大索引;
             if (!全部显示 && !数据.已揭示 && !显示轮廓) continue;
 
-            GameObject go = 藏品背包.创建藏品(new Vector2Int(数据.宽, 数据.高), 数据.格X, 数据.格Y);
-            if (go == null) continue;
+            Vector2Int 尺寸 = new Vector2Int(数据.宽, 数据.高);
+            藏品视图 视图 = 借藏品视图(尺寸);
+            if (视图 == null) continue;
+
+            藏品背包.定位藏品(视图.物体, 尺寸, 数据.格X, 数据.格Y);
 
             藏品配置 config = 赌坊Config.藏品配置[数据.藏品Type];
 
-            Image 背景 = go.GetComponent<Image>();
-            if (背景 != null)
+            if (视图.背景 != null)
             {
-                背景.sprite = 显示轮廓
+                视图.背景.sprite = 显示轮廓
                     ? ResourcesConfig.灵植背包格子空
                     : ResourcesConfig.Get灵植背包格子(config.QualityType);
             }
 
-            Transform icon节点 = go.transform.Find("icon");
-            if (icon节点 != null)
+            if (视图.icon节点 != null)
             {
-                icon节点.gameObject.SetActive(全部显示);
-                Image icon = icon节点.GetComponent<Image>();
-                if (icon != null && 全部显示) icon.sprite = ResourcesConfig.Get藏品Sprite(数据.藏品Type);
+                视图.icon节点.gameObject.SetActive(全部显示);
+                if (全部显示 && 视图.icon图 != null) 视图.icon图.sprite = ResourcesConfig.Get藏品Sprite(数据.藏品Type);
             }
 
-            Transform name节点 = go.transform.Find("name");
-            if (name节点 != null)
+            if (视图.name节点 != null)
             {
-                name节点.gameObject.SetActive(全部显示);
-                TextMeshProUGUI name = name节点.GetComponent<TextMeshProUGUI>();
-                if (name != null) name.text = config.name;
+                视图.name节点.gameObject.SetActive(全部显示);
+                if (全部显示 && 视图.name文本 != null) 视图.name文本.text = config.name;
             }
         }
+    }
+
+    /// <summary>把当前在用的节点隐藏并归还空闲池，不销毁</summary>
+    private void 回收藏品视图()
+    {
+        for (int i = 0; i < 藏品使用中.Count; i++)
+        {
+            藏品视图 视图 = 藏品使用中[i];
+            if (视图 == null || 视图.物体 == null) continue;
+
+            视图.物体.SetActive(false);
+            if (!藏品空闲池.TryGetValue(视图.尺寸, out Stack<藏品视图> 栈))
+            {
+                栈 = new Stack<藏品视图>();
+                藏品空闲池[视图.尺寸] = 栈;
+            }
+            栈.Push(视图);
+        }
+
+        藏品使用中.Clear();
+    }
+
+    /// <summary>按尺寸借一个节点：优先复用池里已有的，没有再新建（附带子节点引用缓存）</summary>
+    private 藏品视图 借藏品视图(Vector2Int 尺寸)
+    {
+        if (藏品空闲池.TryGetValue(尺寸, out Stack<藏品视图> 栈) && 栈.Count > 0)
+        {
+            藏品视图 复用 = 栈.Pop();
+            if (复用.物体 != null)
+            {
+                复用.物体.SetActive(true);
+                藏品使用中.Add(复用);
+                return 复用;
+            }
+        }
+
+        if (藏品背包 == null) return null;
+        GameObject go = 藏品背包.创建藏品对象(尺寸);
+        if (go == null) return null;
+
+        藏品视图 视图 = new 藏品视图
+        {
+            物体 = go,
+            尺寸 = 尺寸,
+            背景 = go.GetComponent<Image>(),
+            icon节点 = go.transform.Find("icon"),
+            name节点 = go.transform.Find("name"),
+        };
+        视图.icon图 = 视图.icon节点 != null ? 视图.icon节点.GetComponent<Image>() : null;
+        视图.name文本 = 视图.name节点 != null ? 视图.name节点.GetComponent<TextMeshProUGUI>() : null;
+
+        藏品使用中.Add(视图);
+        return 视图;
     }
 
     private static int 取最大藏品索引(List<赌坊藏品存档> 列表)

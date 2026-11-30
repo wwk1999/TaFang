@@ -410,38 +410,52 @@ public class StoreController : XSingleton<StoreController>
         var 申请list = 道场Config.Get每道年供奉申请列表();
         foreach (var item in 申请list)
         {
+            if (item.矿 < PlayerData.S.供奉招募最低矿 || item.铁 < PlayerData.S.供奉招募最低铁 || item.玉 < PlayerData.S.供奉招募最低玉 ||
+                item.德 < PlayerData.S.供奉招募最低德 || item.贤 < PlayerData.S.供奉招募最低贤 || item.器 < PlayerData.S.供奉招募最低器 ||
+                item.丹 < PlayerData.S.供奉招募最低丹 || item.兽 < PlayerData.S.供奉招募最低兽)
+            {
+                return;
+            }
+
+            List<供奉特性Type> 招募选择词条 = new List<供奉特性Type>();
+            foreach (var 特性item in PlayerData.S.供奉招募词条List)
+            {
+                招募选择词条.Add(特性item);
+            }
+            
+            //item的词条要包含PlayerData.S.供奉招募词条List
             switch (item.供奉品质Type)
             {
                 case 供奉品质Type.凡:
-                    if (!PlayerData.S.自动拒绝凡品供奉 && PlayerData.S.供奉申请列表.Count <
+                    if ( PlayerData.S.供奉招募最低品质<=QualityType.黄品&&PlayerData.S.供奉申请列表.Count <
                         道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉申请个数)
                     {
                         PlayerData.S.供奉申请列表.Add(item);
                     }
                     break;
                 case 供奉品质Type.灵:
-                    if (!PlayerData.S.自动拒绝灵品供奉 && PlayerData.S.供奉申请列表.Count <
+                    if (PlayerData.S.供奉招募最低品质<=QualityType.地品&&PlayerData.S.供奉申请列表.Count <
                         道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉申请个数)
                     {
                         PlayerData.S.供奉申请列表.Add(item);
                     }
                     break;
                 case 供奉品质Type.仙:
-                    if (!PlayerData.S.自动拒绝仙品供奉 && PlayerData.S.供奉申请列表.Count <
+                    if (PlayerData.S.供奉招募最低品质<=QualityType.宇品&&PlayerData.S.供奉申请列表.Count <
                         道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉申请个数)
                     {
                         PlayerData.S.供奉申请列表.Add(item);
                     }
                     break;
                 case 供奉品质Type.圣:
-                    if (!PlayerData.S.自动拒绝圣品供奉 && PlayerData.S.供奉申请列表.Count <
+                    if (PlayerData.S.供奉招募最低品质<=QualityType.洪品&&PlayerData.S.供奉申请列表.Count <
                         道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉申请个数)
                     {
                         PlayerData.S.供奉申请列表.Add(item);
                     }
                     break;
                 case 供奉品质Type.道:
-                    if ( PlayerData.S.供奉申请列表.Count < 道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉申请个数)
+                    if ( PlayerData.S.供奉招募最低品质<=QualityType.荒品&&PlayerData.S.供奉申请列表.Count < 道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉申请个数)
                     {
                         PlayerData.S.供奉申请列表.Add(item);
                     }

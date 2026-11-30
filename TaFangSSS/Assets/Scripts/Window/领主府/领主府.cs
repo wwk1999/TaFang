@@ -23,10 +23,7 @@ public class 领主府 : MonoBehaviour
    public TextMeshProUGUI 当前最大供奉申请个数;
    public TextMeshProUGUI 当前供奉保留个数;
    public TextMeshProUGUI 当前最大供奉保留个数;
-   public Button 自动拒绝凡品;
-   public Button 自动拒绝灵品;
-   public Button 自动拒绝仙品;
-   public Button 自动拒绝圣品;
+  
    public GameObject 当前供奉Content;
    public GameObject 供奉申请Content;
    public Button 申请列表Button;
@@ -89,26 +86,7 @@ public class 领主府 : MonoBehaviour
       {
          gameObject.SetActive(false);
       });
-      自动拒绝凡品.onClick.AddListener(() =>
-      {
-         PlayerData.S.自动拒绝凡品供奉 = !PlayerData.S.自动拒绝凡品供奉;
-         Show供奉信息();
-      });
-      自动拒绝灵品.onClick.AddListener(() =>
-      {
-         PlayerData.S.自动拒绝灵品供奉 = !PlayerData.S.自动拒绝灵品供奉;
-         Show供奉信息();
-      });
-      自动拒绝仙品.onClick.AddListener(() =>
-      {
-         PlayerData.S.自动拒绝仙品供奉 = !PlayerData.S.自动拒绝仙品供奉;
-         Show供奉信息();
-      });
-      自动拒绝圣品.onClick.AddListener(() =>
-      {
-         PlayerData.S.自动拒绝圣品供奉 = !PlayerData.S.自动拒绝圣品供奉;
-         Show供奉信息();
-      });
+     
       供奉按钮.onClick.AddListener(() =>
       {
          显示供奉 = true;
@@ -359,41 +337,7 @@ public class 领主府 : MonoBehaviour
       当前最大供奉申请个数.text = 道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉申请个数.ToString();
       当前供奉保留个数.text = PlayerData.S.供奉保留列表.Count.ToString();
       当前最大供奉保留个数.text = 道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉保留个数.ToString();
-      if (PlayerData.S.自动拒绝凡品供奉)
-      {
-         自动拒绝凡品.image.sprite = ResourcesConfig.toggle亮;
-      }
-      else
-      {
-         自动拒绝凡品.image.sprite = ResourcesConfig.toggle暗;
-      }
-      
-      if (PlayerData.S.自动拒绝灵品供奉)
-      {
-         自动拒绝灵品.image.sprite = ResourcesConfig.toggle亮;
-      }
-      else
-      {
-         自动拒绝灵品.image.sprite = ResourcesConfig.toggle暗;
-      }
-      
-      if (PlayerData.S.自动拒绝仙品供奉)
-      {
-         自动拒绝仙品.image.sprite = ResourcesConfig.toggle亮;
-      }
-      else
-      {
-         自动拒绝仙品.image.sprite = ResourcesConfig.toggle暗;
-      }
-      
-      if (PlayerData.S.自动拒绝圣品供奉)
-      {
-         自动拒绝圣品.image.sprite = ResourcesConfig.toggle亮;
-      }
-      else
-      {
-         自动拒绝圣品.image.sprite = ResourcesConfig.toggle暗;
-      }
+     
    }
 
    public void Show当前供奉列表()

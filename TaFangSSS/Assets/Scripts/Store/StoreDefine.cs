@@ -551,10 +551,21 @@ public List<任务Type> 当前任务列表 = new List<任务Type>();
         public List<供奉> 供奉申请列表=new List<供奉>();
         public List<供奉> 供奉保留列表=new List<供奉>();
         
-        public bool 自动拒绝凡品供奉=false;
-        public bool 自动拒绝灵品供奉=false;
-        public bool 自动拒绝仙品供奉=false;
-        public bool 自动拒绝圣品供奉=false;
+        public QualityType 供奉招募最低品质=QualityType.黄品;
+
+        
+        public float 供奉招募最低矿 = 0;
+        public float 供奉招募最低铁 = 0;
+        public float 供奉招募最低玉 = 0;
+        public float 供奉招募最低德 = 0;
+        public float 供奉招募最低贤 = 0;
+        public float 供奉招募最低器 = 0;
+        public float 供奉招募最低丹 = 0;
+        public float 供奉招募最低兽 = 0;
+
+        public List<供奉特性Type> 供奉招募词条List = new List<供奉特性Type>();
+        
+        
         public bool 领主荒无暇提示 = true;
         public bool 领主洪无暇提示 = true;
         public bool 领主宙无暇提示 = true;
@@ -2825,6 +2836,18 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void CopyFromRuntime(PlayerData runtime)
         {
+            供奉招募最低品质 = runtime.供奉招募最低品质;
+            供奉招募最低矿 = runtime.供奉招募最低矿;
+            供奉招募最低铁 = runtime.供奉招募最低铁;
+            供奉招募最低玉 = runtime.供奉招募最低玉;
+            供奉招募最低德 = runtime.供奉招募最低德;
+            供奉招募最低贤 = runtime.供奉招募最低贤;
+            供奉招募最低丹 = runtime.供奉招募最低丹;
+            供奉招募最低器 = runtime.供奉招募最低器;
+            供奉招募最低兽 = runtime.供奉招募最低兽;
+            供奉招募词条List = runtime.供奉招募词条List;
+            
+            
             灵兽自动分解黄品 = runtime.灵兽自动分解黄品;
             灵兽自动分解玄品 = runtime.灵兽自动分解玄品;
             灵兽自动分解地品 = runtime.灵兽自动分解地品;
@@ -2953,10 +2976,6 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             供奉保留列表 = runtime.供奉保留列表;
             建筑等级Dic = runtime.建筑等级Dic;
             仙女Dic = runtime.仙女Dic;
-            自动拒绝凡品供奉 = runtime.自动拒绝凡品供奉;
-            自动拒绝灵品供奉 = runtime.自动拒绝灵品供奉;
-            自动拒绝仙品供奉 = runtime.自动拒绝仙品供奉;
-            自动拒绝圣品供奉 = runtime.自动拒绝圣品供奉;
             打造List = runtime.打造List;
             是否加入愿望单 =runtime.是否加入愿望单;
             坊市等级 = runtime.坊市等级;
@@ -3044,6 +3063,8 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void ApplyToRuntime(PlayerData runtime)
         {
+            runtime.供奉招募最低品质 =供奉招募最低品质;
+
             runtime.灵兽自动分解黄品 = 灵兽自动分解黄品;
             runtime.灵兽自动分解玄品 = 灵兽自动分解玄品;
             runtime.灵兽自动分解地品 = 灵兽自动分解地品;
@@ -3191,10 +3212,6 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             runtime.供奉保留列表 = 过滤null供奉(供奉保留列表);
             runtime.建筑等级Dic = 建筑等级Dic;
             runtime.仙女Dic = 仙女Dic ?? 阴阳殿Config.创建默认仙女Dic();
-            runtime.自动拒绝凡品供奉 = 自动拒绝凡品供奉;
-            runtime.自动拒绝灵品供奉 = 自动拒绝灵品供奉;
-            runtime.自动拒绝仙品供奉 = 自动拒绝仙品供奉;
-            runtime.自动拒绝圣品供奉 = 自动拒绝圣品供奉;
             runtime.打造List = 打造List;
             runtime.是否加入愿望单 = 是否加入愿望单;
             runtime.坊市等级 = 坊市等级;

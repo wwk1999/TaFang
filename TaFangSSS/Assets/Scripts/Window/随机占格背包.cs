@@ -249,6 +249,20 @@ public class 随机占格背包 : MonoBehaviour
     /// <summary>按尺寸创建藏品物体并定位，返回创建出的物体</summary>
     public GameObject 创建藏品(Vector2Int 尺寸, int 格X, int 格Y)
     {
+        GameObject go = 创建藏品对象(尺寸);
+        if (go == null)
+        {
+            return null;
+        }
+
+        定位藏品(go, 尺寸, 格X, 格Y);
+        已生成.Add(go);
+        return go;
+    }
+
+    /// <summary>只创建藏品物体（不定位、不登记到内部列表），供外部对象池复用</summary>
+    public GameObject 创建藏品对象(Vector2Int 尺寸)
+    {
         if (父节点 == null)
         {
             父节点 = 物品父节点 != null ? 物品父节点 : (RectTransform)transform;
@@ -285,13 +299,6 @@ public class 随机占格背包 : MonoBehaviour
             图片 = go.GetComponent<Image>();
         }
 
-        // 锚点统一为左上角，坐标即格子索引乘以格子尺寸
-        物品.anchorMin = new Vector2(0, 1);
-        物品.anchorMax = new Vector2(0, 1);
-        物品.pivot = new Vector2(0, 1);
-        物品.anchoredPosition = new Vector2(格X * 每格像素 + 物品间距 * 0.5f, -(格Y * 每格像素 + 物品间距 * 0.5f));
-        物品.sizeDelta = new Vector2(尺寸.x * 每格像素 - 物品间距, 尺寸.y * 每格像素 - 物品间距);
-
         if (图片 != null)
         {
             if (物品图标 != null && 物品图标.Length > 0)
@@ -305,8 +312,24 @@ public class 随机占格背包 : MonoBehaviour
             }
         }
 
-        已生成.Add(物品.gameObject);
         return 物品.gameObject;
+    }
+
+    /// <summary>设置藏品物体的锚点、位置和尺寸（复用对象池里的物体时调用）</summary>
+    public void 定位藏品(GameObject go, Vector2Int 尺寸, int 格X, int 格Y)
+    {
+        if (go == null)
+        {
+            return;
+        }
+
+        RectTransform 物品 = (RectTransform)go.transform;
+        // 锚点统一为左上角，坐标即格子索引乘以格子尺寸
+        物品.anchorMin = new Vector2(0, 1);
+        物品.anchorMax = new Vector2(0, 1);
+        物品.pivot = new Vector2(0, 1);
+        物品.anchoredPosition = new Vector2(格X * 每格像素 + 物品间距 * 0.5f, -(格Y * 每格像素 + 物品间距 * 0.5f));
+        物品.sizeDelta = new Vector2(尺寸.x * 每格像素 - 物品间距, 尺寸.y * 每格像素 - 物品间距);
     }
 
     private static bool 能否放下(bool[,] 占用, int x, int y, int 宽, int 高)
