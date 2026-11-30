@@ -13,8 +13,10 @@ public class 藏品仓库种类item : MonoBehaviour
     public Image 标签背景;
     public TextMeshProUGUI title;
     public GameObject content;
-    
-    
+
+    // 藏品item 预制体缓存：原先每件藏品都 Resources.Load 一次，拥有上百件时开销极大
+    private static GameObject 藏品item预制体;
+
     public void SetItem()
     {
         title.text = PropConfig.QualityNameDic[QualityType]+"藏物";
@@ -23,17 +25,25 @@ public class 藏品仓库种类item : MonoBehaviour
             Destroy(item.gameObject);
         }
 
-        var list = 赌坊Config.品质藏品列表[QualityType];
-        foreach (var item in list)
+        if (藏品item预制体 == null)
         {
-            if (PlayerData.S.藏品仓库Dic.ContainsKey(item) && PlayerData.S.藏品仓库Dic[item] > 0)
+            藏品item预制体 = Resources.Load<GameObject>("Prefabs/Window/赌坊/藏品仓库item");
+        }
+
+        var list = 赌坊Config.品质藏品列表[QualityType];
+        if (藏品item预制体 != null)
+        {
+            foreach (var item in list)
             {
-                var 藏品item=Instantiate(Resources.Load("Prefabs/Window/赌坊/藏品仓库item"),content.transform).GetComponent<藏品仓库item>();
+                if (!PlayerData.S.藏品仓库Dic.TryGetValue(item, out int 数量) || 数量 <= 0) continue;
+
+                var 藏品item=Instantiate(藏品item预制体,content.transform).GetComponent<藏品仓库item>();
+                if (藏品item == null) continue;
                 藏品item.藏品Type = item;
                 藏品item.SetItem(item);
             }
-            
         }
+
         switch (QualityType)
         {
             case QualityType.荒品:

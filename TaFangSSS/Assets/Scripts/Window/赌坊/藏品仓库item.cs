@@ -1,7 +1,7 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,7 +24,24 @@ public class 藏品仓库item : MonoBehaviour
     public Image bg;
 
     [NonSerialized] public 藏品Type 藏品Type;
-    private string 获取尺寸文本(藏品尺寸Type size)
+
+    /// <summary>每类藏品的静态展示内容（名称/灵气/效果/尺寸/图标），只需构建一次，
+    /// 避免每次打开仓库都重复查表、反射与数字格式化</summary>
+    private sealed class 展示数据
+    {
+        public string 名称;
+        public string 灵气值;
+        public string 效果;
+        public string 尺寸文本;
+        public string 尺寸Key;
+        public QualityType 品质;
+        public Sprite 图标;
+    }
+
+    private static readonly Dictionary<藏品Type, 展示数据> 展示缓存 = new Dictionary<藏品Type, 展示数据>();
+    private static FieldInfo[] 效果字段缓存;
+
+    private static string 获取尺寸文本(藏品尺寸Type size)
     {
         return size.ToString().Replace("C", "").Replace("x", "X");
     }
@@ -50,33 +67,61 @@ public class 藏品仓库item : MonoBehaviour
     public void SetItem(藏品Type type)
     {
         自动查找引用();
-        bg.sprite = ResourcesConfig.Get灵植背包格子(赌坊Config.藏品配置[type].QualityType);
         藏品Type = type;
-        if (!赌坊Config.藏品配置.TryGetValue(type, out 藏品配置 config)) return;
-        Count.text=PlayerData.S.藏品仓库Dic[type].ToString();
+
+        if (!展示缓存.TryGetValue(type, out 展示数据 数据))
+        {
+            数据 = 构建展示数据(type);
+            if (数据 != null) 展示缓存[type] = 数据;
+        }
+        if (数据 == null) return;
+
+        if (bg != null) bg.sprite = ResourcesConfig.Get灵植背包格子(数据.品质);
+        if (Count != null) Count.text = PlayerData.S.藏品仓库Dic.TryGetValue(type, out int 数量) ? 数量.ToString() : "0";
+
         // 名称
-        if (name != null) name.text = config.name;
+        if (name != null) name.text = 数据.名称;
 
         // 价格（灵气）
-        if (灵气 != null) 灵气.text = PlayerData.S.格式化数字(赌坊Config.藏品价格Dic[type]);
+        if (灵气 != null) 灵气.text = 数据.灵气值;
 
         // 效果文本
         if (效果text != null) 效果text.text = "效果:";
-        if (效果Count != null) 效果Count.text = 获取效果文本(config.效果);
+        if (效果Count != null) 效果Count.text = 数据.效果;
 
         // 轮廓（尺寸）
         if (轮廓text != null) 轮廓text.text = "轮廓:";
-        if (轮廓Count != null) 轮廓Count.text = 获取尺寸文本(config.藏品尺寸Type);
+        if (轮廓Count != null) 轮廓Count.text = 数据.尺寸文本;
 
         // 根据尺寸显示对应icon子物体，其余隐藏
-        刷新尺寸icon(config.藏品尺寸Type, type);
+        刷新尺寸icon(数据.尺寸Key, 数据.图标);
+    }
+
+    private static 展示数据 构建展示数据(藏品Type type)
+    {
+        if (!赌坊Config.藏品配置.TryGetValue(type, out 藏品配置 config)) return null;
+
+        float 价格 = 赌坊Config.藏品价格Dic.TryGetValue(type, out float p) ? p : 0f;
+        return new 展示数据
+        {
+            名称 = config.name,
+            灵气值 = PlayerData.S.格式化数字(价格),
+            效果 = 获取效果文本(config.效果),
+            尺寸文本 = 获取尺寸文本(config.藏品尺寸Type),
+            尺寸Key = config.藏品尺寸Type.ToString().Replace("C", "").Replace("x", ""),
+            品质 = config.QualityType,
+            图标 = ResourcesConfig.Get藏品Sprite(type),
+        };
     }
     
-    private string 获取效果文本(藏品效果 effect)
+    private static string 获取效果文本(藏品效果 effect)
     {
         if (effect == null) return string.Empty;
-        FieldInfo[] fields = typeof(藏品效果).GetFields(BindingFlags.Public | BindingFlags.Instance);
-        foreach (FieldInfo f in fields)
+        if (效果字段缓存 == null)
+        {
+            效果字段缓存 = typeof(藏品效果).GetFields(BindingFlags.Public | BindingFlags.Instance);
+        }
+        foreach (FieldInfo f in 效果字段缓存)
         {
             float v = (float)f.GetValue(effect);
             if (Mathf.Abs(v) > 0.0001f)
@@ -87,13 +132,11 @@ public class 藏品仓库item : MonoBehaviour
         return "无";
     }
     
-    private void 刷新尺寸icon(藏品尺寸Type size, 藏品Type type)
+    private void 刷新尺寸icon(string sizeKey, Sprite 图标)
     {
         if (icon == null) return;
 
         // 尺寸key：C1x2 → "12"
-        string sizeKey = size.ToString().Replace("C", "").Replace("x", "");
-
         Transform target = icon.Find(sizeKey);
         if (target == null)
         {
@@ -117,7 +160,7 @@ public class 藏品仓库item : MonoBehaviour
         {
             target.gameObject.SetActive(true);
             Image img = target.GetComponent<Image>();
-            if (img != null) img.sprite = ResourcesConfig.Get藏品Sprite(type);
+            if (img != null) img.sprite = 图标;
         }
     }
 
