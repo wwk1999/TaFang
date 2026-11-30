@@ -947,46 +947,46 @@ public class 赌坊Config
     public static Dictionary<赌坊Type, 赌坊配置> 赌坊配置 = new Dictionary<赌坊Type, 赌坊配置>()
     {
         {
-            赌坊Type.铜钱巷 ,new 赌坊配置(){name = "青云赌坊",行数=8,首仓价格 = 120000,概率 = new List<float>(){2000,5000,3000,0,0,0,0,0},赌坊QualityType = QualityType.黄品}
+            赌坊Type.铜钱巷 ,new 赌坊配置(){name = "青云赌坊",行数=8,首仓价格 = 130000,概率 = new List<float>(){2000,5000,3000,0,0,0,0,0},赌坊QualityType = QualityType.黄品}
         },
         {
-            赌坊Type.骰子坊 ,new 赌坊配置(){name = "星落赌坊",行数=9,首仓价格 = 250000,概率 = new List<float>(){2000,3500,4000,500,0,0,0,0},赌坊QualityType = QualityType.玄品}
+            赌坊Type.骰子坊 ,new 赌坊配置(){name = "星落赌坊",行数=9,首仓价格 = 260000,概率 = new List<float>(){2000,3500,4000,500,0,0,0,0},赌坊QualityType = QualityType.玄品}
         },
         {
-            赌坊Type.聚宝斋 ,new 赌坊配置(){name = "聚宝赌坊",行数=10,首仓价格 = 400000,概率 = new List<float>(){2000,2000,5000,1000,0,0,0,0},赌坊QualityType = QualityType.地品}
+            赌坊Type.聚宝斋 ,new 赌坊配置(){name = "聚宝赌坊",行数=10,首仓价格 = 420000,概率 = new List<float>(){2000,2000,5000,1000,0,0,0,0},赌坊QualityType = QualityType.地品}
         },
         {
-            赌坊Type.千金楼 ,new 赌坊配置(){name = "千金赌坊",行数=11,首仓价格 = 800000,概率 = new List<float>(){2000,2300,3700,1500,500,0,0,0},赌坊QualityType = QualityType.天品}
+            赌坊Type.千金楼 ,new 赌坊配置(){name = "千金赌坊",行数=11,首仓价格 = 1400000,概率 = new List<float>(){2000,2300,3700,1500,500,0,0,0},赌坊QualityType = QualityType.天品}
         },
         {
-            赌坊Type.灵石台 ,new 赌坊配置(){name = "灵石赌坊",行数=12,首仓价格 = 400000,概率 = new List<float>(){1500,2000,3500,2000,1000,0,0,0},赌坊QualityType = QualityType.宇品}
+            赌坊Type.灵石台 ,new 赌坊配置(){name = "灵石赌坊",行数=12,首仓价格 = 2600000,概率 = new List<float>(){1500,2000,3500,2000,1000,0,0,0},赌坊QualityType = QualityType.宇品}
         },
         {
-            赌坊Type.风云阁 ,new 赌坊配置(){name = "风云赌坊",行数=13,首仓价格 = 800000,概率 = new List<float>(){1000,1750,3000,3000,950,300,0,0},赌坊QualityType = QualityType.宙品}
-        },
-        
-        {
-            赌坊Type.万象庄 ,new 赌坊配置(){name = "万象赌坊",行数=14,首仓价格 = 1550000,概率 = new List<float>(){500,1500,2800,3300,1300,600,0,0},赌坊QualityType = QualityType.宙品}
+            赌坊Type.风云阁 ,new 赌坊配置(){name = "风云赌坊",行数=13,首仓价格 = 12500000,概率 = new List<float>(){1000,1750,3000,3000,950,300,0,0},赌坊QualityType = QualityType.宙品}
         },
         
         {
-            赌坊Type.天机局 ,new 赌坊配置(){name = "天机赌坊",行数=16,首仓价格 = 4100000,概率 = new List<float>(){500,1500,2200,2500,2000,1000,300,0},赌坊QualityType = QualityType.洪品}
+            赌坊Type.万象庄 ,new 赌坊配置(){name = "万象赌坊",行数=14,首仓价格 = 25000000,概率 = new List<float>(){500,1500,2800,3300,1300,600,0,0},赌坊QualityType = QualityType.宙品}
         },
         
         {
-            赌坊Type.玲珑幻境 ,new 赌坊配置(){name = "玲珑赌坊",行数=18,首仓价格 = 10500000,概率 = new List<float>(){500,1500,1400,2000,2500,1500,600,0},赌坊QualityType = QualityType.洪品}
+            赌坊Type.天机局 ,new 赌坊配置(){name = "天机赌坊",行数=16,首仓价格 = 500000000,概率 = new List<float>(){500,1500,2200,2500,2000,1000,300,0},赌坊QualityType = QualityType.洪品}
         },
         
         {
-            赌坊Type.九幽赌窟 ,new 赌坊配置(){name = "九幽赌坊",行数=20,首仓价格 = 42000000,概率 = new List<float>(){500,1000,1200,1500,2500,2000,1000,300},赌坊QualityType = QualityType.荒品}
+            赌坊Type.玲珑幻境 ,new 赌坊配置(){name = "玲珑赌坊",行数=18,首仓价格 = 1100000000,概率 = new List<float>(){500,1500,1400,2000,2500,1500,600,0},赌坊QualityType = QualityType.洪品}
         },
         
         {
-            赌坊Type.星河赌坊 ,new 赌坊配置(){name = "星河赌坊",行数=22,首仓价格 = 125000000,概率 = new List<float>(){300,700,1000,1400,2000,2500,1500,600},赌坊QualityType = QualityType.荒品}
+            赌坊Type.九幽赌窟 ,new 赌坊配置(){name = "九幽赌坊",行数=20,首仓价格 = 240000000000,概率 = new List<float>(){500,1000,1200,1500,2500,2000,1000,300},赌坊QualityType = QualityType.荒品}
         },
         
         {
-            赌坊Type.轮回台 ,new 赌坊配置(){name = "轮回赌坊",行数=24,首仓价格 = 625000000,概率 = new List<float>(){200,800,1000,1500,1500,2000,2000,1000},赌坊QualityType = QualityType.荒品}
+            赌坊Type.星河赌坊 ,new 赌坊配置(){name = "星河赌坊",行数=22,首仓价格 = 520000000000,概率 = new List<float>(){300,700,1000,1400,2000,2500,1500,600},赌坊QualityType = QualityType.荒品}
+        },
+        
+        {
+            赌坊Type.轮回台 ,new 赌坊配置(){name = "轮回赌坊",行数=24,首仓价格 = 950000000000,概率 = new List<float>(){200,800,1000,1500,1500,2000,2000,1000},赌坊QualityType = QualityType.荒品}
         },
     };
 
@@ -1278,6 +1278,18 @@ public class 赌坊Config
         }
         return 总值;
     }
+    
+    public static float Get藏品总元素伤害加成()
+    {
+        float 总值 = 0;
+        foreach (KeyValuePair<藏品Type, int> kv in PlayerData.S.藏品仓库Dic)
+        {
+            if (kv.Value <= 0) continue;
+            if (!藏品配置.TryGetValue(kv.Key, out 藏品配置 config)) continue;
+            总值 += config.效果.元素伤害 * Get藏品生效数量(config, kv.Value);
+        }
+        return 总值;
+    }
     public static Dictionary<int, float> 轮数价格倍数 = new Dictionary<int, float>()
     {
         {1,1},
@@ -1315,52 +1327,52 @@ public class 赌坊Config
         // ===== 随机看品质 =====
         {
             赌坊道具Type.随机看品质1,
-            new 道具配置 { QualityType = QualityType.黄品, 价格 = 100, 名称 = "窥微镜",效果 = "随机看一件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.黄品, 价格 = 450, 名称 = "窥微镜",效果 = "随机看一件藏品的品质"}
         },
         {
             赌坊道具Type.随机看品质2,
-            new 道具配置 { QualityType = QualityType.玄品, 价格 = 250, 名称 = "照影镜" ,效果 = "随机看二件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.玄品, 价格 = 1200, 名称 = "照影镜" ,效果 = "随机看二件藏品的品质"}
         },
         {
             赌坊道具Type.随机看品质3,
-            new 道具配置 { QualityType = QualityType.地品, 价格 = 400, 名称 = "鉴真镜" ,效果 = "随机看三件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.地品, 价格 = 2000, 名称 = "鉴真镜" ,效果 = "随机看三件藏品的品质"}
         },
         {
             赌坊道具Type.随机看品质4,
-            new 道具配置 { QualityType = QualityType.天品, 价格 = 600, 名称 = "通玄镜" ,效果 = "随机看四件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.天品, 价格 = 3000, 名称 = "通玄镜" ,效果 = "随机看四件藏品的品质"}
         },
         {
             赌坊道具Type.随机看品质5,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 1000, 名称 = "观天镜" ,效果 = "随机看五件藏品的品质"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 4500, 名称 = "观天镜" ,效果 = "随机看五件藏品的品质"}
         },
 
         // ===== 随机看尺寸 =====
       
         {
             赌坊道具Type.藏品平均价值,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 150, 名称 = "丈虚尺" ,效果 = "查看所有藏品的平均价值"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 600, 名称 = "丈虚尺" ,效果 = "查看所有藏品的平均价值"}
         },
 
         // ===== 仓库信息 =====
         {
             赌坊道具Type.看仓库总格子数,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 150, 名称 = "乾坤盘" ,效果 = "查看仓库总藏品数"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 600, 名称 = "乾坤盘" ,效果 = "查看仓库总藏品数"}
         },
         {
             赌坊道具Type.白格子数量,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 150, 名称 = "白露签" ,效果 = "查看仓库白色藏品总格子数"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 600, 名称 = "白露签" ,效果 = "查看仓库白色藏品总格子数"}
         },
         {
             赌坊道具Type.绿格子数量,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 150, 名称 = "青岚签" ,效果 = "查看仓库绿色藏品总格子数"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 600, 名称 = "青岚签" ,效果 = "查看仓库绿色藏品总格子数"}
         },
         {
             赌坊道具Type.蓝格子数量,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 150, 名称 = "沧澜签" ,效果 = "查看仓库蓝色藏品总格子数"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 600, 名称 = "沧澜签" ,效果 = "查看仓库蓝色藏品总格子数"}
         },
         {
             赌坊道具Type.看最大藏品轮廓,
-            new 道具配置 { QualityType = QualityType.宇品, 价格 = 100, 名称 = "照世镜" ,效果 ="查看最大藏品轮廓"}
+            new 道具配置 { QualityType = QualityType.宇品, 价格 = 400, 名称 = "照世镜" ,效果 ="查看最大藏品轮廓"}
         },
     };
 
@@ -1369,16 +1381,16 @@ public class 赌坊Config
     {
         { 赌坊Type.铜钱巷, 1 },
         { 赌坊Type.骰子坊, 2f },
-        { 赌坊Type.聚宝斋, 4f },
-        { 赌坊Type.千金楼, 8 },
-        { 赌坊Type.灵石台, 15 },
-        { 赌坊Type.风云阁, 30 },
-        { 赌坊Type.万象庄, 50 },
-        { 赌坊Type.天机局, 100 },
-        { 赌坊Type.玲珑幻境, 200 },
-        { 赌坊Type.九幽赌窟, 500 },
-        { 赌坊Type.星河赌坊, 1500 },
-        { 赌坊Type.轮回台, 4000 },
+        { 赌坊Type.聚宝斋, 3.5f },
+        { 赌坊Type.千金楼, 12 },
+        { 赌坊Type.灵石台, 23 },
+        { 赌坊Type.风云阁, 110 },
+        { 赌坊Type.万象庄, 210 },
+        { 赌坊Type.天机局, 4000 },
+        { 赌坊Type.玲珑幻境, 8000 },
+        { 赌坊Type.九幽赌窟, 1600000 },
+        { 赌坊Type.星河赌坊, 3200000 },
+        { 赌坊Type.轮回台, 5500000 },
     };
 
     /// <summary>取某赌坊中指定道具的实际价格</summary>

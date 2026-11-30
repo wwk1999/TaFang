@@ -13,6 +13,7 @@ public class 藏品仓库 : MonoBehaviour
     public GameObject content;
     public TextMeshProUGUI 总最终伤害;
     public TextMeshProUGUI 总跟脚倍数;
+    public TextMeshProUGUI 总元素伤害;
 
     private void OnEnable()
     {
@@ -34,8 +35,9 @@ public class 藏品仓库 : MonoBehaviour
             Destroy(item.gameObject);
         }
 
-        总最终伤害.text = PlayerData.S.格式化数字(赌坊Config.Get藏品总最终伤害加成());
-        总跟脚倍数.text = PlayerData.S.格式化数字(赌坊Config.Get藏品总跟脚倍数加成());
+        总最终伤害.text = PlayerData.S.格式化数字(赌坊Config.Get藏品总最终伤害加成())+"%";
+        总跟脚倍数.text = PlayerData.S.格式化数字(赌坊Config.Get藏品总跟脚倍数加成())+"%";
+        总元素伤害.text = PlayerData.S.格式化数字(赌坊Config.Get藏品总元素伤害加成())+"%";
 
         var 荒藏品 = Instantiate(Resources.Load("Prefabs/Window/赌坊/藏品仓库种类item"), content.transform)
             .GetComponent<藏品仓库种类item>();

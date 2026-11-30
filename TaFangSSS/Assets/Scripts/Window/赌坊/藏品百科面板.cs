@@ -31,8 +31,8 @@ public class 藏品百科面板 : MonoBehaviour
     public TextMeshProUGUI 轮廓标题;
 
     // 筛选状态：None 表示不筛选（显示全部）
-    private QualityType 当前品质 = QualityType.None;
-    private 藏品尺寸Type 当前轮廓 = 藏品尺寸Type.None;
+    private QualityType 当前品质 = QualityType.荒品;
+    private 藏品尺寸Type 当前轮廓 = 藏品尺寸Type.C1x1;
 
     // 品质筛选按钮（按 黄玄地天宇宙洪荒 顺序）
     private readonly List<Button> 品质按钮 = new List<Button>();

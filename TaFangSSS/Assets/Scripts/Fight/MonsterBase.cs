@@ -540,14 +540,26 @@ public class MonsterBase : MonoBehaviour
       if (瑶池冰辅助 > 0)
       {
          被辅助暴击 += FightController.S.英雄技能树属性[HeroType.瑶池仙女].被辅助英雄暴击伤害 / 100f;
+         if (PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽 != null)
+         {
+            被辅助暴击 += 灵兽坊Config.Get灵兽暴击伤害总增幅(PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽) / 100f;
+         }
       }
       if (妲己黑暗辅助 || 妲己神通)
       {
          被辅助暴击 += FightController.S.英雄技能树属性[HeroType.妲己].被辅助英雄暴击伤害 / 100f;
+         if (PlayerData.S.HeroDataDic[HeroType.妲己].灵兽 != null)
+         {
+            被辅助暴击 += 灵兽坊Config.Get灵兽暴击伤害总增幅(PlayerData.S.HeroDataDic[HeroType.妲己].灵兽) / 100f;
+         }
       }
       if (女娲电辅助 || 女娲神通)
       {
          被辅助暴击 += FightController.S.英雄技能树属性[HeroType.女娲].被辅助英雄暴击伤害 / 100f;
+         if (PlayerData.S.HeroDataDic[HeroType.女娲].灵兽 != null)
+         {
+            被辅助暴击 += 灵兽坊Config.Get灵兽暴击伤害总增幅(PlayerData.S.HeroDataDic[HeroType.女娲].灵兽) / 100f;
+         }
       }
       乘区 *= 被辅助暴击;
 
@@ -772,7 +784,49 @@ public class MonsterBase : MonoBehaviour
       return damage;
    }
 
+
+
+   public BigDouble 辅助灵兽最终伤害(BigDouble 最终Damage)
+   {
+      float 辅助灵兽最终伤害 = 1;
+      if (瑶池冰辅助 > 0 && PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽 != null)
+      {
+         辅助灵兽最终伤害 += 灵兽坊Config.Get灵兽最终伤害总增幅(PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽) / 100f;
+      }
+
+      if ((妲己黑暗辅助 || 妲己神通) && PlayerData.S.HeroDataDic[HeroType.妲己].灵兽 != null)
+      {
+         辅助灵兽最终伤害 += 灵兽坊Config.Get灵兽最终伤害总增幅(PlayerData.S.HeroDataDic[HeroType.妲己].灵兽) / 100f;
+      };
+      
+      if ((女娲电辅助 || 女娲神通) && PlayerData.S.HeroDataDic[HeroType.女娲].灵兽 != null)
+      {
+         辅助灵兽最终伤害 += 灵兽坊Config.Get灵兽最终伤害总增幅(PlayerData.S.HeroDataDic[HeroType.女娲].灵兽) / 100f;
+      };
+      最终Damage *= 辅助灵兽最终伤害;
+      return 最终Damage;
+   }
    
+   public BigDouble 辅助灵兽元素伤害(BigDouble 最终Damage,HeroType heroType)
+   {
+      float 辅助灵兽最终伤害 = 1;
+      if (瑶池冰辅助 > 0 && PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽 != null&&PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽.元素Type==HeroConfig.HeroZhiYeDic[heroType].yuanSuType)
+      {
+         辅助灵兽最终伤害 += 灵兽坊Config.Get灵兽元素伤害总增幅(PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽) / 100f;
+      }
+
+      if ((妲己黑暗辅助 || 妲己神通) && PlayerData.S.HeroDataDic[HeroType.妲己].灵兽 != null&&PlayerData.S.HeroDataDic[HeroType.妲己].灵兽.元素Type==HeroConfig.HeroZhiYeDic[heroType].yuanSuType)
+      {
+         辅助灵兽最终伤害 += 灵兽坊Config.Get灵兽元素伤害总增幅(PlayerData.S.HeroDataDic[HeroType.妲己].灵兽) / 100f;
+      };
+      
+      if ((女娲电辅助 || 女娲神通) && PlayerData.S.HeroDataDic[HeroType.女娲].灵兽 != null&&PlayerData.S.HeroDataDic[HeroType.女娲].灵兽.元素Type==HeroConfig.HeroZhiYeDic[heroType].yuanSuType)
+      {
+         辅助灵兽最终伤害 += 灵兽坊Config.Get灵兽元素伤害总增幅(PlayerData.S.HeroDataDic[HeroType.女娲].灵兽) / 100f;
+      };
+      最终Damage *= 辅助灵兽最终伤害;
+      return 最终Damage;
+   }
    
    // 受击扣血：只改 CurrentHP + 置脏 + 启动残影，不直接刷主 Slider（0.1s 节流在 Update 统一做）；
    // 残影从当前显示值追向新血量，连续 AOE 时平滑下拖不跳变；死亡判定仍由各调用处立即执行
@@ -896,6 +950,10 @@ public class MonsterBase : MonoBehaviour
       {
          最终Damage *= 1f + 灵兽坊Config.Get灵兽最终伤害总增幅(hero灵兽) / 100f;
       }
+      //辅助的灵兽最终伤害
+      最终Damage = 辅助灵兽最终伤害(最终Damage);
+      最终Damage = 辅助灵兽元素伤害(最终Damage,heroType);
+      
       // 主英雄法器+在场辅助法器聚合成一份（字段相加），伤害只乘一次、穿透只除一次，不再连乘
       法器属性 聚合法器 = 获取聚合法器属性(heroType);
       最终Damage=计算法器伤害(最终Damage,heroType,聚合法器);
@@ -920,7 +978,7 @@ public class MonsterBase : MonoBehaviour
       最终Damage = 元素伤害(最终Damage, yuanSu);
       // 灵兽元素伤害（英雄专属，不在总属性里）
       var hero灵兽2 = PlayerData.S.HeroDataDic[heroType].灵兽;
-      if (hero灵兽2 != null)
+      if (hero灵兽2 != null&&hero灵兽2.元素Type==HeroConfig.HeroZhiYeDic[heroType].yuanSuType)
       {
          最终Damage *= 1f + 灵兽坊Config.Get灵兽元素伤害总增幅(hero灵兽2) / 100f;
       }
@@ -1560,8 +1618,8 @@ public class MonsterBase : MonoBehaviour
       }
       累加(heroType);
       if (瑶池冰辅助 > 0) 累加(HeroType.瑶池仙女);
-      if (妲己黑暗辅助) 累加(HeroType.妲己);
-      if (女娲电辅助) 累加(HeroType.女娲);
+      if (妲己黑暗辅助||妲己神通) 累加(HeroType.妲己);
+      if (女娲电辅助||女娲神通) 累加(HeroType.女娲);
       return 聚合;
    }
 
