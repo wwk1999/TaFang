@@ -50,6 +50,29 @@ public class 赌坊界面 : MonoBehaviour
     private 赌坊Type 待切换赌坊 = 赌坊Type.None;
     private readonly Dictionary<QualityType, List<藏品Type>> 品质候选缓存 = new Dictionary<QualityType, List<藏品Type>>();
 
+    // 预制体缓存：避免每次开仓/换仓/刷新列表都触发 Resources.Load 同步读盘
+    private GameObject 赌坊item预制体;
+    private GameObject 赌坊商品item预制体;
+    private GameObject 道具信息Item预制体;
+
+    // 全部藏品尺寸（去掉 None），固定顺序，避免热路径反复 Enum.GetValues 分配
+    private static readonly 藏品尺寸Type[] 全部尺寸 =
+    {
+        藏品尺寸Type.C1x1, 藏品尺寸Type.C1x2, 藏品尺寸Type.C2x1,
+        藏品尺寸Type.C1x3, 藏品尺寸Type.C3x1, 藏品尺寸Type.C2x2,
+        藏品尺寸Type.C3x3, 藏品尺寸Type.C2x4, 藏品尺寸Type.C4x2,
+        藏品尺寸Type.C2x5, 藏品尺寸Type.C5x2,
+    };
+
+    // 生成仓库每轮复用的「当前背包还放得下的藏品」池，避免反复 new 列表与遍历全量候选
+    private readonly List<藏品Type> 本轮候选 = new List<藏品Type>();
+    private readonly List<float> 本轮权重 = new List<float>();
+    private readonly List<Vector2Int> 本轮尺寸 = new List<Vector2Int>();
+    private float 本轮总权重;
+
+    // 藏品Type → 尺寸缓存，热路径不再反复查配置字典 + switch
+    private static readonly Dictionary<藏品Type, Vector2Int> 藏品尺寸缓存 = new Dictionary<藏品Type, Vector2Int>();
+
     private void Awake()
     {
         // 仓库生成完全由本界面控制，避免随机占格背包在启用时自己随机一次
@@ -189,7 +212,8 @@ public class 赌坊界面 : MonoBehaviour
         if (赌坊列表Content == null) return;
 
         清空列表(赌坊列表Content);
-        GameObject prefab = Resources.Load<GameObject>("Prefabs/Window/赌坊/赌坊item");
+        if (赌坊item预制体 == null) 赌坊item预制体 = Resources.Load<GameObject>("Prefabs/Window/赌坊/赌坊item");
+        GameObject prefab = 赌坊item预制体;
         if (prefab == null) return;
 
         赌坊存档 存档 = PlayerData.S.赌坊存档;
@@ -246,7 +270,8 @@ public class 赌坊界面 : MonoBehaviour
         if (商店Content == null) return;
 
         清空列表(商店Content);
-        GameObject prefab = Resources.Load<GameObject>("Prefabs/Window/赌坊/赌坊商品item");
+        if (赌坊商品item预制体 == null) 赌坊商品item预制体 = Resources.Load<GameObject>("Prefabs/Window/赌坊/赌坊商品item");
+        GameObject prefab = 赌坊商品item预制体;
         if (prefab == null) return;
 
         foreach (KeyValuePair<赌坊道具Type, 道具配置> kv in 赌坊Config.道具配置)
@@ -315,24 +340,26 @@ public class 赌坊界面 : MonoBehaviour
         while (!藏品背包.已填满 && 连续失败 < 400)
         {
             QualityType 品质 = 按概率抽取品质();
-            List<藏品Type> 候选 = 取品质候选(品质);
-            bool 已放置 = false;
+            // 只汇总当前背包还放得下的藏品，避免抽到放不下的尺寸白白浪费大量 尝试放置 探测
+            构建本轮可放候选(品质);
 
-            if (候选.Count > 0)
+            bool 已放置 = false;
+            int 候选数 = 本轮候选.Count;
+            if (候选数 > 0)
             {
-                int 尝试次数 = Mathf.Min(候选.Count, 8);
+                bool 宙以上 = 品质 >= QualityType.宙品;
+                // 候选已限定为放得下的尺寸，放置成功率极高，少量重试即可
+                int 尝试次数 = Mathf.Min(候选数, 4);
                 for (int i = 0; i < 尝试次数; i++)
                 {
-                    // 宙品及以上：按 同品质同尺寸出货概率 加权抽取；其余品质维持均匀随机
-                    藏品Type type = 品质 >= QualityType.宙品
-                        ? 赌坊Config.按出货概率抽藏品(候选)
-                        : 候选[Random.Range(0, 候选.Count)];
-                    Vector2Int 尺寸 = 取藏品尺寸(type);
+                    int idx = 本轮抽候选索引(宙以上);
+                    藏品Type type = 本轮候选[idx];
+                    Vector2Int 尺寸 = 本轮尺寸[idx];
                     if (藏品背包.尝试放置(尺寸, out int 格X, out int 格Y))
                     {
                         记录藏品(type, 尺寸, 格X, 格Y);
                         已放置 = true;
-                         break;
+                        break;
                     }
                 }
             }
@@ -341,6 +368,50 @@ public class 赌坊界面 : MonoBehaviour
         }
 
         补满空格(行, 列);
+    }
+
+    /// <summary>把当前品质下「背包还放得下」的藏品汇总到 本轮候选/权重/尺寸，复用列表避免热路径分配</summary>
+    private void 构建本轮可放候选(QualityType 品质)
+    {
+        本轮候选.Clear();
+        本轮权重.Clear();
+        本轮尺寸.Clear();
+        本轮总权重 = 0f;
+
+        for (int s = 0; s < 全部尺寸.Length; s++)
+        {
+            藏品尺寸Type sizeType = 全部尺寸[s];
+            Vector2Int sizeVec = 赌坊Config.Get藏品尺寸(sizeType);
+            if (!藏品背包.能否放下尺寸(sizeVec)) continue;
+
+            赌坊Config.出货抽取池 池 = 赌坊Config.Get抽取池(品质, sizeType);
+            int n = 池.藏品.Count;
+            for (int i = 0; i < n; i++)
+            {
+                本轮候选.Add(池.藏品[i]);
+                // 宙品及以上用出货权重；其余品质每件权重 1（等效均匀随机）
+                float w = 品质 >= QualityType.宙品 ? 池.权重[i] : 1f;
+                本轮权重.Add(w);
+                本轮尺寸.Add(sizeVec);
+                本轮总权重 += w;
+            }
+        }
+    }
+
+    /// <summary>按 本轮权重 抽一个候选索引（非宙品或总权重<=0 时退化为均匀随机）</summary>
+    private int 本轮抽候选索引(bool 宙以上)
+    {
+        int n = 本轮候选.Count;
+        if (n <= 1) return 0;
+        if (!宙以上 || 本轮总权重 <= 0f) return Random.Range(0, n);
+
+        float r = Random.Range(0f, 本轮总权重);
+        for (int i = 0; i < n; i++)
+        {
+            r -= 本轮权重[i];
+            if (r <= 0f) return i;
+        }
+        return n - 1;
     }
 
     private void 补满空格(int 行, int 列)
@@ -440,14 +511,8 @@ public class 赌坊界面 : MonoBehaviour
     private void 清空藏品()
     {
         if (藏品背包 == null) return;
-
-        Transform 父节点 = 藏品背包.物品父节点 != null ? 藏品背包.物品父节点 : 藏品背包.transform;
-        for (int i = 父节点.childCount - 1; i >= 0; i--)
-        {
-            GameObject child = 父节点.GetChild(i).gameObject;
-            child.SetActive(false);
-            Destroy(child);
-        }
+        // 走背包自带的清理：同步清空 已生成 列表，避免多次开仓后列表累积 null 引用、清理越来越慢
+        藏品背包.清除已有物品();
     }
 
     #endregion
@@ -497,10 +562,14 @@ public class 赌坊界面 : MonoBehaviour
 
     private 藏品Type 取单格藏品(QualityType 品质)
     {
-        藏品Type none = 藏品Type.None;
-        if (取单格候选(品质, ref none)) return none;
-        if (取单格候选(QualityType.黄品, ref none)) return none;
+        // 走预计算的 1×1 抽取池，避免 补满空格 每格都 new 列表 + 遍历该品质全部候选
+        藏品Type 结果 = 从1x1池抽取(品质);
+        if (结果 != 藏品Type.None) return 结果;
 
+        结果 = 从1x1池抽取(QualityType.黄品);
+        if (结果 != 藏品Type.None) return 结果;
+
+        // 兜底：配置里任意一件 1×1 藏品
         foreach (KeyValuePair<藏品Type, 藏品配置> kv in 赌坊Config.藏品配置)
         {
             if (取藏品尺寸(kv.Key) == new Vector2Int(1, 1)) return kv.Key;
@@ -509,32 +578,28 @@ public class 赌坊界面 : MonoBehaviour
         return 藏品Type.None;
     }
 
-    /// <summary>从指定品质的 1×1 候选中随机取一件，避免补格阶段总是同一个旧藏品</summary>
-    private bool 取单格候选(QualityType 品质, ref 藏品Type 结果)
+    /// <summary>从指定品质的 1×1 预计算池中抽一件：宙品及以上按出货权重，其余均匀随机</summary>
+    private 藏品Type 从1x1池抽取(QualityType 品质)
     {
-        List<藏品Type> 单格 = new List<藏品Type>();
-        foreach (藏品Type type in 取品质候选(品质))
-        {
-            if (取藏品尺寸(type) == new Vector2Int(1, 1)) 单格.Add(type);
-        }
+        赌坊Config.出货抽取池 池 = 赌坊Config.Get抽取池(品质, 藏品尺寸Type.C1x1);
+        if (池.藏品.Count == 0) return 藏品Type.None;
 
-        if (单格.Count == 0) return false;
-
-        // 宙品及以上：1×1 候选内按 同品质同尺寸出货概率 加权抽取；其余品质维持均匀随机
-        结果 = 品质 >= QualityType.宙品
-            ? 赌坊Config.按出货概率抽藏品(单格)
-            : 单格[Random.Range(0, 单格.Count)];
-        return true;
+        return 品质 >= QualityType.宙品
+            ? 赌坊Config.按出货概率抽藏品(池)
+            : 池.藏品[Random.Range(0, 池.藏品.Count)];
     }
 
     private static Vector2Int 取藏品尺寸(藏品Type type)
     {
-        if (!赌坊Config.藏品配置.TryGetValue(type, out 藏品配置 config))
-        {
-            return new Vector2Int(1, 1);
-        }
+        if (藏品尺寸缓存.TryGetValue(type, out Vector2Int 尺寸)) return 尺寸;
 
-        return 赌坊Config.Get藏品尺寸(config.藏品尺寸Type);
+        尺寸 = new Vector2Int(1, 1);
+        if (赌坊Config.藏品配置.TryGetValue(type, out 藏品配置 config))
+        {
+            尺寸 = 赌坊Config.Get藏品尺寸(config.藏品尺寸Type);
+        }
+        藏品尺寸缓存[type] = 尺寸;
+        return 尺寸;
     }
 
     private static int 取行数()
@@ -965,7 +1030,8 @@ public class 赌坊界面 : MonoBehaviour
     {
         if (道具信息Content == null) return;
 
-        GameObject prefab = Resources.Load<GameObject>("Prefabs/Window/赌坊/道具信息Item");
+        if (道具信息Item预制体 == null) 道具信息Item预制体 = Resources.Load<GameObject>("Prefabs/Window/赌坊/道具信息Item");
+        GameObject prefab = 道具信息Item预制体;
         if (prefab == null) return;
 
         道具信息Item item = Instantiate(prefab, 道具信息Content.transform).GetComponent<道具信息Item>();

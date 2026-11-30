@@ -53,6 +53,7 @@ public class 赌坊配置
     public float 行数;
     public float 首仓价格;
     public List<float> 概率=new List<float>();
+    public QualityType 赌坊QualityType;
 }
 public enum 藏品Type
 {
@@ -941,51 +942,51 @@ public class 赌坊存档
 public class 赌坊Config
 {
     /// <summary>藏品配置版本：新增/调整藏品后递增，旧存档的仓库存档会自动重新开仓</summary>
-    public const int 赌坊配置版本 = 5;
+    public const int 赌坊配置版本 = 6;
 
     public static Dictionary<赌坊Type, 赌坊配置> 赌坊配置 = new Dictionary<赌坊Type, 赌坊配置>()
     {
         {
-            赌坊Type.铜钱巷 ,new 赌坊配置(){name = "青云赌坊",行数=5,首仓价格 = 35000,概率 = new List<float>(){7000,3000,0,0,0,0,0,0}}
+            赌坊Type.铜钱巷 ,new 赌坊配置(){name = "青云赌坊",行数=8,首仓价格 = 120000,概率 = new List<float>(){2000,5000,3000,0,0,0,0,0},赌坊QualityType = QualityType.黄品}
         },
         {
-            赌坊Type.骰子坊 ,new 赌坊配置(){name = "星落赌坊",行数=6,首仓价格 = 65000,概率 = new List<float>(){4000,5000,1000,0,0,0,0,0}}
+            赌坊Type.骰子坊 ,new 赌坊配置(){name = "星落赌坊",行数=9,首仓价格 = 250000,概率 = new List<float>(){2000,3500,4000,500,0,0,0,0},赌坊QualityType = QualityType.玄品}
         },
         {
-            赌坊Type.聚宝斋 ,new 赌坊配置(){name = "聚宝赌坊",行数=7,首仓价格 = 120000,概率 = new List<float>(){2000,5000,3000,0,0,0,0,0}}
+            赌坊Type.聚宝斋 ,new 赌坊配置(){name = "聚宝赌坊",行数=10,首仓价格 = 400000,概率 = new List<float>(){2000,2000,5000,1000,0,0,0,0},赌坊QualityType = QualityType.地品}
         },
         {
-            赌坊Type.千金楼 ,new 赌坊配置(){name = "千金赌坊",行数=8,首仓价格 = 250000,概率 = new List<float>(){2000,3500,4000,500,0,0,0,0}}
+            赌坊Type.千金楼 ,new 赌坊配置(){name = "千金赌坊",行数=11,首仓价格 = 800000,概率 = new List<float>(){2000,2300,3700,1500,500,0,0,0},赌坊QualityType = QualityType.天品}
         },
         {
-            赌坊Type.灵石台 ,new 赌坊配置(){name = "灵石赌坊",行数=9,首仓价格 = 400000,概率 = new List<float>(){2000,2000,5000,1000,0,0,0,0}}
+            赌坊Type.灵石台 ,new 赌坊配置(){name = "灵石赌坊",行数=12,首仓价格 = 400000,概率 = new List<float>(){1500,2000,3500,2000,1000,0,0,0},赌坊QualityType = QualityType.宇品}
         },
         {
-            赌坊Type.风云阁 ,new 赌坊配置(){name = "风云赌坊",行数=10,首仓价格 = 800000,概率 = new List<float>(){2000,2300,4000,1500,200,0,0,0}}
-        },
-        
-        {
-            赌坊Type.万象庄 ,new 赌坊配置(){name = "万象赌坊",行数=11,首仓价格 = 1550000,概率 = new List<float>(){1500,2000,4000,2000,500,0,0,0}}
+            赌坊Type.风云阁 ,new 赌坊配置(){name = "风云赌坊",行数=13,首仓价格 = 800000,概率 = new List<float>(){1000,1750,3000,3000,950,300,0,0},赌坊QualityType = QualityType.宙品}
         },
         
         {
-            赌坊Type.天机局 ,new 赌坊配置(){name = "天机赌坊",行数=12,首仓价格 = 4100000,概率 = new List<float>(){1000,2000,3000,3000,950,50,0,0}}
+            赌坊Type.万象庄 ,new 赌坊配置(){name = "万象赌坊",行数=14,首仓价格 = 1550000,概率 = new List<float>(){500,1500,2800,3300,1300,600,0,0},赌坊QualityType = QualityType.宙品}
         },
         
         {
-            赌坊Type.玲珑幻境 ,new 赌坊配置(){name = "玲珑赌坊",行数=13,首仓价格 = 10500000,概率 = new List<float>(){500,1500,3000,3400,1370,230,0,0}}
+            赌坊Type.天机局 ,new 赌坊配置(){name = "天机赌坊",行数=16,首仓价格 = 4100000,概率 = new List<float>(){500,1500,2200,2500,2000,1000,300,0},赌坊QualityType = QualityType.洪品}
         },
         
         {
-            赌坊Type.九幽赌窟 ,new 赌坊配置(){name = "九幽赌坊",行数=14,首仓价格 = 42000000,概率 = new List<float>(){500,1000,2500,3700,1800,450,50,0}}
+            赌坊Type.玲珑幻境 ,new 赌坊配置(){name = "玲珑赌坊",行数=18,首仓价格 = 10500000,概率 = new List<float>(){500,1500,1400,2000,2500,1500,600,0},赌坊QualityType = QualityType.洪品}
         },
         
         {
-            赌坊Type.星河赌坊 ,new 赌坊配置(){name = "星河赌坊",行数=15,首仓价格 = 125000000,概率 = new List<float>(){500,1000,2000,3300,2200,800,200,0}}
+            赌坊Type.九幽赌窟 ,new 赌坊配置(){name = "九幽赌坊",行数=20,首仓价格 = 42000000,概率 = new List<float>(){500,1000,1200,1500,2500,2000,1000,300},赌坊QualityType = QualityType.荒品}
         },
         
         {
-            赌坊Type.轮回台 ,new 赌坊配置(){name = "轮回赌坊",行数=16,首仓价格 = 625000000,概率 = new List<float>(){500,500,2000,2500,2450,1540,500,10}}
+            赌坊Type.星河赌坊 ,new 赌坊配置(){name = "星河赌坊",行数=22,首仓价格 = 125000000,概率 = new List<float>(){300,700,1000,1400,2000,2500,1500,600},赌坊QualityType = QualityType.荒品}
+        },
+        
+        {
+            赌坊Type.轮回台 ,new 赌坊配置(){name = "轮回赌坊",行数=24,首仓价格 = 625000000,概率 = new List<float>(){200,800,1000,1500,1500,2000,2000,1000},赌坊QualityType = QualityType.荒品}
         },
     };
 
@@ -1238,8 +1239,8 @@ public class 赌坊Config
     };
 
     public static float 宙品藏品最大生效数量=10000;
-    public static float 洪品藏品最大生效数量=100;
-    public static float 荒品藏品最大生效数量=3;
+    public static float 洪品藏品最大生效数量=1000;
+    public static float 荒品藏品最大生效数量=100;
 
     /// <summary>单件藏品的实际生效数量：超出该品质上限的持有数量不再提供加成</summary>
     public static int Get藏品生效数量(藏品配置 config, int 持有数量)
@@ -4422,6 +4423,72 @@ public class 赌坊Config
             if (r <= 0) return type;
         }
         return 候选[候选.Count - 1];
+    }
+
+    /// <summary>按 (品质, 尺寸) 预计算的出货抽取池：藏品列表 + 对应出货权重 + 总权重，
+    /// 避免生成仓库热路径每次都遍历全量配置并重复算总权重</summary>
+    public class 出货抽取池
+    {
+        public readonly List<藏品Type> 藏品 = new List<藏品Type>();
+        public float[] 权重;
+        public float 总权重;
+    }
+
+    // (品质 → 尺寸 → 池) 的两级缓存，首次访问懒构建后永久复用
+    private static readonly Dictionary<QualityType, Dictionary<藏品尺寸Type, 出货抽取池>> 抽取池缓存
+        = new Dictionary<QualityType, Dictionary<藏品尺寸Type, 出货抽取池>>();
+
+    /// <summary>获取指定品质+尺寸的出货抽取池（懒构建并缓存）。
+    /// 池内 权重/总权重 取 Get出货权重；宙品以下品质调用方可忽略权重、自行均匀随机，
+    /// 语义与原「按出货概率抽藏品(List)」保持一致。</summary>
+    public static 出货抽取池 Get抽取池(QualityType 品质, 藏品尺寸Type 尺寸)
+    {
+        if (!抽取池缓存.TryGetValue(品质, out Dictionary<藏品尺寸Type, 出货抽取池> 尺寸表))
+        {
+            尺寸表 = new Dictionary<藏品尺寸Type, 出货抽取池>();
+            抽取池缓存[品质] = 尺寸表;
+        }
+
+        if (尺寸表.TryGetValue(尺寸, out 出货抽取池 池))
+        {
+            return 池;
+        }
+
+        池 = new 出货抽取池();
+        foreach (KeyValuePair<藏品Type, 藏品配置> kv in 藏品配置)
+        {
+            if (kv.Value.QualityType != 品质 || kv.Value.藏品尺寸Type != 尺寸) continue;
+            池.藏品.Add(kv.Key);
+        }
+
+        int n = 池.藏品.Count;
+        池.权重 = new float[n];
+        池.总权重 = 0f;
+        for (int i = 0; i < n; i++)
+        {
+            float w = Get出货权重(池.藏品[i]);
+            池.权重[i] = w;
+            池.总权重 += w;
+        }
+
+        尺寸表[尺寸] = 池;
+        return 池;
+    }
+
+    /// <summary>在预计算抽取池内按权重抽一件藏品（总权重<=0 时退化为均匀随机）</summary>
+    public static 藏品Type 按出货概率抽藏品(出货抽取池 池)
+    {
+        if (池 == null || 池.藏品.Count == 0) return 藏品Type.None;
+        if (池.藏品.Count == 1) return 池.藏品[0];
+        if (池.总权重 <= 0f) return 池.藏品[Random.Range(0, 池.藏品.Count)];
+
+        float r = Random.Range(0f, 池.总权重);
+        for (int i = 0; i < 池.藏品.Count; i++)
+        {
+            r -= 池.权重[i];
+            if (r <= 0f) return 池.藏品[i];
+        }
+        return 池.藏品[池.藏品.Count - 1];
     }
 
     /// <summary>藏品尺寸类型转宽高（单位：格）</summary>

@@ -51,6 +51,8 @@ public class 随机占格背包 : MonoBehaviour
     };
 
     private readonly List<GameObject> 已生成 = new List<GameObject>();
+    // 尺寸预制体按尺寸缓存：11 种尺寸各加载一次，避免每次创建藏品都触发 Resources.Load 同步读盘
+    private static readonly Dictionary<string, RectTransform> 尺寸预制体缓存 = new Dictionary<string, RectTransform>();
     private System.Random 随机数;
     private bool[,] 占用;
     private int 占用格数;
@@ -208,6 +210,42 @@ public class 随机占格背包 : MonoBehaviour
         return true;
     }
 
+    /// <summary>按尺寸取预制体（首次加载后缓存，命中缓存不再读盘）</summary>
+    private static RectTransform 获取尺寸预制体(int 宽, int 高)
+    {
+        string key = 宽 + "x" + 高;
+        if (尺寸预制体缓存.TryGetValue(key, out RectTransform 预制体))
+        {
+            return 预制体;
+        }
+
+        预制体 = Resources.Load<RectTransform>($"Prefabs/Window/赌坊/藏品{宽}{高}");
+        尺寸预制体缓存[key] = 预制体;
+        return 预制体;
+    }
+
+    /// <summary>背包内是否还存在能放下指定尺寸的空位（不占用，仅探测）</summary>
+    public bool 能否放下尺寸(Vector2Int 尺寸)
+    {
+        if (占用 == null || 尺寸.x <= 0 || 尺寸.y <= 0 || 尺寸.x > 总列数 || 尺寸.y > 总行数)
+        {
+            return false;
+        }
+
+        for (int y = 0; y <= 总行数 - 尺寸.y; y++)
+        {
+            for (int x = 0; x <= 总列数 - 尺寸.x; x++)
+            {
+                if (能否放下(占用, x, y, 尺寸.x, 尺寸.y))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     /// <summary>按尺寸创建藏品物体并定位，返回创建出的物体</summary>
     public GameObject 创建藏品(Vector2Int 尺寸, int 格X, int 格Y)
     {
@@ -225,7 +263,7 @@ public class 随机占格背包 : MonoBehaviour
         Image 图片 = null;
 
         // 按尺寸加载对应藏品预制体：1×1 用「藏品11」，1×2 用「藏品12」，以此类推
-        RectTransform 尺寸预制体 = Resources.Load<RectTransform>($"Prefabs/Window/赌坊/藏品{尺寸.x}{尺寸.y}");
+        RectTransform 尺寸预制体 = 获取尺寸预制体(尺寸.x, 尺寸.y);
         if (尺寸预制体 != null)
         {
             物品 = Instantiate(尺寸预制体, 父节点);
@@ -287,7 +325,8 @@ public class 随机占格背包 : MonoBehaviour
         return true;
     }
 
-    private void 清除已有物品()
+    /// <summary>清空已生成物品并同步清理内部列表，供外部在重渲染前调用</summary>
+    public void 清除已有物品()
     {
         for (int i = 0; i < 已生成.Count; i++)
         {
