@@ -904,11 +904,11 @@ public class 藏品配置
 public class 藏品效果
 {
     //粉
-    public float 最终伤害;//可重复
+    public float 最终伤害;//
     //红
-    public float 跟脚倍数;//可重复
+    public float 元素伤害;
     //彩
-    public float 时间流速;
+    public float 跟脚倍数;//
 }
 
 /// <summary>单个藏品的仓库存档：格子坐标、尺寸、类型与揭晓状态</summary>

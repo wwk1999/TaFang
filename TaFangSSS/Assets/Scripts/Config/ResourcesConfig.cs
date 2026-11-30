@@ -759,6 +759,349 @@ public static Sprite 烬空焚天幡藏品;
 public static Sprite 破军戟藏品;
 public static Sprite 震岳火鞭藏品;
 public static Sprite 缚霞流光绫藏品;
+	// ===== new2 赌坊icon/新2/ =====
+	// 粉11
+	public static Sprite 南离火枣藏品;
+	public static Sprite 戊土玄精藏品;
+	public static Sprite 太阳金翎藏品;
+	public static Sprite 共工玄珠藏品;
+	public static Sprite 厚坤晶藏品;
+	public static Sprite 玄冥晶藏品;
+	public static Sprite 共工珀藏品;
+	public static Sprite 九凤衔珠簪藏品;
+	public static Sprite 雷祖震岳令藏品;
+	// 粉12
+	public static Sprite 玄穹星晷藏品;
+	public static Sprite 金阙云箓藏品;
+	public static Sprite 青华月佩藏品;
+	public static Sprite 杳冥晷藏品;
+	public static Sprite 青琳佩藏品;
+	public static Sprite 璇玑霞帔藏品;
+	public static Sprite 天孙云锦藏品;
+	public static Sprite 东华紫敕藏品;
+	// 粉21
+	public static Sprite 紫霄雷泽印藏品;
+	public static Sprite 玉清紫霞灯藏品;
+	public static Sprite 斗枢盏藏品;
+	public static Sprite 青华月露瓶藏品;
+	public static Sprite 西昆玉髓藏品;
+	public static Sprite 北冥玄鳍藏品;
+	public static Sprite 东华紫府符藏品;
+	public static Sprite 西昆玄玉壶藏品;
+	// 粉13
+	public static Sprite 北冥鲲鳍甲藏品;
+	public static Sprite 雷祖金锤藏品;
+	public static Sprite 斗母星灯藏品;
+	public static Sprite 太阴霜绡藏品;
+	public static Sprite 紫虚牒藏品;
+	public static Sprite 玉晨诰藏品;
+	public static Sprite 戊土厚德塔藏品;
+	public static Sprite 螭吻砚藏品;
+	public static Sprite 斗母璇光盏藏品;
+	public static Sprite 太阴广寒帕藏品;
+	public static Sprite 太阳扶桑扇藏品;
+	public static Sprite 勾陈玄甲胄藏品;
+	// 粉31
+	public static Sprite 囚牛瑟藏品;
+	public static Sprite 睚眦锋藏品;
+	public static Sprite 白泽册藏品;
+	public static Sprite 重明鉴藏品;
+	public static Sprite 毕方翮藏品;
+	public static Sprite 九凤簪藏品;
+	public static Sprite 囚牛听琴藏品;
+	public static Sprite 重明照镜藏品;
+	public static Sprite 狻猊烟炉藏品;
+	public static Sprite 椒图衔环藏品;
+	public static Sprite 勾陈镇甲藏品;
+	public static Sprite 毕方焚羽藏品;
+	// 粉22
+	public static Sprite 太乙璋藏品;
+	public static Sprite 九凤鸣钗藏品;
+	public static Sprite 陆吾守印藏品;
+	public static Sprite 英招巡符藏品;
+	public static Sprite 帝江空鼓藏品;
+	public static Sprite 烛龙衔烛藏品;
+	public static Sprite 蓐收金戈藏品;
+	public static Sprite 句芒青令藏品;
+	public static Sprite 玄冥寒髓藏品;
+	// 粉33
+	public static Sprite 后土息盏藏品;
+	public static Sprite 天吴水纹袍藏品;
+	public static Sprite 九婴焚天瓶藏品;
+	public static Sprite 帝江囊藏品;
+	public static Sprite 陆吾镇山玺藏品;
+	public static Sprite 英招巡天节藏品;
+	public static Sprite 帝江混元鼓藏品;
+	public static Sprite 祝融火旗藏品;
+	public static Sprite 璇光帔藏品;
+	// 粉24
+	public static Sprite 紫垣星珪藏品;
+	public static Sprite 玉衡月璜藏品;
+	public static Sprite 丹枢霞璧藏品;
+	public static Sprite 碧落云玦藏品;
+	public static Sprite 角木剑藏品;
+	public static Sprite 亢金塔藏品;
+	public static Sprite 氐土印藏品;
+	public static Sprite 房日镜藏品;
+	// 粉42
+	public static Sprite 昆仑玉虚钟藏品;
+	public static Sprite 蓬莱碧游鼎藏品;
+	public static Sprite 方丈瀛洲印藏品;
+	public static Sprite 心月琴藏品;
+	public static Sprite 尾火旗藏品;
+	public static Sprite 七杀金戈藏品;
+	public static Sprite 紫微天钟藏品;
+	public static Sprite 天梁玉鼎藏品;
+	// 粉25
+	public static Sprite 破军雷鼓藏品;
+	public static Sprite 贪狼火铃藏品;
+	public static Sprite 文昌玉简藏品;
+	public static Sprite 武曲金印藏品;
+	public static Sprite 巨门玄镜藏品;
+	public static Sprite 虚日珠藏品;
+	public static Sprite 危月佩藏品;
+	public static Sprite 牛金锁藏品;
+	public static Sprite 十洲三岛图藏品;
+	public static Sprite 弱水三千舟藏品;
+	// 粉52
+	public static Sprite 若木扶桑灯藏品;
+	public static Sprite 蟠桃瑶池盏藏品;
+	public static Sprite 广寒桂魄琴藏品;
+	public static Sprite 扶桑金乌杖藏品;
+	public static Sprite 太阴玄兔杵藏品;
+	public static Sprite 星河鹊桥绫藏品;
+	public static Sprite 雷泽华胥鼓藏品;
+	public static Sprite 解神玉钥藏品;
+	public static Sprite 天马星鞍藏品;
+	public static Sprite 天寿玄杖藏品;
+	// 洪11
+	public static Sprite 血煞魂珠藏品;
+	public static Sprite 蚀运魔晶藏品;
+	public static Sprite 劫灰灵珠藏品;
+	public static Sprite 煞魂血晶藏品;
+	public static Sprite 冥血魂珠藏品;
+	public static Sprite 戮魂煞晶藏品;
+	public static Sprite 孽煞劫珠藏品;
+	public static Sprite 葬魂冥晶藏品;
+	public static Sprite 焚劫血晶藏品;
+	// 洪12
+	public static Sprite 血魂骨幡藏品;
+	public static Sprite 煞骨阴旗藏品;
+	public static Sprite 劫运血锁藏品;
+	public static Sprite 镇魂鬼铃藏品;
+	public static Sprite 裂命血钉藏品;
+	public static Sprite 吞灵袋藏品;
+	public static Sprite 断运刀藏品;
+	public static Sprite 蚀魂照骨镜藏品;
+	// 洪21
+	public static Sprite 焚城火罐藏品;
+	public static Sprite 裂海骨叉藏品;
+	public static Sprite 镇魂血印藏品;
+	public static Sprite 削运金刀藏品;
+	public static Sprite 斩劫魔剑藏品;
+	public static Sprite 殛劫锤藏品;
+	public static Sprite 囚道锁藏品;
+	public static Sprite 吞灵血纹袋藏品;
+	// 洪13
+	public static Sprite 尸山骨塔藏品;
+	public static Sprite 照魂血镜藏品;
+	public static Sprite 血莲宝座藏品;
+	public static Sprite 枯骨阴幡藏品;
+	public static Sprite 噬魂血瓮藏品;
+	public static Sprite 镇魄阴玺藏品;
+	public static Sprite 断头血斧藏品;
+	public static Sprite 裂魂钩藏品;
+	public static Sprite 饮血钵藏品;
+	public static Sprite 焚尸鉴藏品;
+	public static Sprite 锁魂寒铁匣藏品;
+	public static Sprite 葬骨灰纹坛藏品;
+	// 洪31
+	public static Sprite 灭运血尺藏品;
+	public static Sprite 吞劫雷囊藏品;
+	public static Sprite 斩运骨刀藏品;
+	public static Sprite 蚀魂黑镜藏品;
+	public static Sprite 镇煞血碑藏品;
+	public static Sprite 囚魂铁笼藏品;
+	public static Sprite 屠仙骨戟藏品;
+	public static Sprite 戮神枪藏品;
+	public static Sprite 焚道炉藏品;
+	public static Sprite 裂天锥藏品;
+	public static Sprite 吞月魔纹壶藏品;
+	public static Sprite 镇劫血纹鼎藏品;
+	// 洪22
+	public static Sprite 血煞魂棺藏品;
+	public static Sprite 蚀运魔冕藏品;
+	public static Sprite 雷罚血台藏品;
+	public static Sprite 吞星血瓮藏品;
+	public static Sprite 镇狱血令藏品;
+	public static Sprite 裂命匣藏品;
+	public static Sprite 焚魂杯藏品;
+	public static Sprite 锁星玄铁匣藏品;
+	public static Sprite 血煞镇魂棺藏品;
+	// 洪33
+	public static Sprite 饮血魔镰藏品;
+	public static Sprite 破煞黑伞藏品;
+	public static Sprite 断运血幡藏品;
+	public static Sprite 囚天铁笼藏品;
+	public static Sprite 葬星塔藏品;
+	public static Sprite 摄魄笛藏品;
+	public static Sprite 断岳魔纹戟藏品;
+	public static Sprite 焚城赤火罐藏品;
+	public static Sprite 裂海白骨叉藏品;
+	// 洪24
+	public static Sprite 镇魄幽印藏品;
+	public static Sprite 吞灵血瓶藏品;
+	public static Sprite 斩劫雷刃藏品;
+	public static Sprite 殛劫裂锥藏品;
+	public static Sprite 囚道天枷藏品;
+	public static Sprite 血魂舟藏品;
+	public static Sprite 照心鉴藏品;
+	public static Sprite 血河噬魂舟藏品;
+	// 洪42
+	public static Sprite 孽镜照魂藏品;
+	public static Sprite 血莲法台藏品;
+	public static Sprite 万骨枯幡藏品;
+	public static Sprite 噬魂血罐藏品;
+	public static Sprite 镇魄冥玺藏品;
+	public static Sprite 断头斧藏品;
+	public static Sprite 裂魂钉藏品;
+	public static Sprite 饮血魔纹盏藏品;
+	// 洪25
+	public static Sprite 饮煞血镰藏品;
+	public static Sprite 破煞黑盖藏品;
+	public static Sprite 囚天血笼藏品;
+	public static Sprite 葬星骨塔藏品;
+	public static Sprite 断岳魔戟藏品;
+	public static Sprite 蚀魂铃藏品;
+	public static Sprite 镇魄幽河印藏品;
+	public static Sprite 削运金纹刀藏品;
+	public static Sprite 斩劫雷文剑藏品;
+	public static Sprite 殛劫裂岳锤藏品;
+	// 洪52
+	public static Sprite 吞星骨瓮藏品;
+	public static Sprite 镇狱血牌藏品;
+	public static Sprite 裂命血匣藏品;
+	public static Sprite 焚魂血杯藏品;
+	public static Sprite 锁星寒匣藏品;
+	public static Sprite 屠厄旗藏品;
+	public static Sprite 血煞葬魂棺藏品;
+	public static Sprite 蚀运夺星冕藏品;
+	public static Sprite 斩劫焚天台藏品;
+	public static Sprite 吞星蚀月瓮藏品;
+	// 荒11
+	public static Sprite 鸿蒙晶藏品;
+	public static Sprite 混沌珠藏品;
+	public static Sprite 开天髓藏品;
+	public static Sprite 造化玉核藏品;
+	public static Sprite 轮回命晶藏品;
+	public static Sprite 因果线珠藏品;
+	public static Sprite 鸿蒙未判珠藏品;
+	public static Sprite 混沌未开匣藏品;
+	public static Sprite 万界源核晶藏品;
+	// 荒12
+	public static Sprite 终焉锁藏品;
+	public static Sprite 起源钥藏品;
+	public static Sprite 虚空之眼藏品;
+	public static Sprite 寂灭之瞳藏品;
+	public static Sprite 永恒之灯藏品;
+	public static Sprite 万道归源盘藏品;
+	public static Sprite 诸天寂灭轮藏品;
+	public static Sprite 纪元葬地碑藏品;
+	// 荒21
+	public static Sprite 大道眼藏品;
+	public static Sprite 虚无门藏品;
+	public static Sprite 不朽座藏品;
+	public static Sprite 时空尽头藏品;
+	public static Sprite 因果裂痕藏品;
+	public static Sprite 命运星轨藏品;
+	public static Sprite 永寂沉眠棺藏品;
+	public static Sprite 万劫不复塔藏品;
+	// 荒13
+	public static Sprite 魔祖心藏品;
+	public static Sprite 神皇血藏品;
+	public static Sprite 仙帝骨藏品;
+	public static Sprite 圣人泪藏品;
+	public static Sprite 天道之轮藏品;
+	public static Sprite 大道之碑藏品;
+	public static Sprite 鸿蒙之树藏品;
+	public static Sprite 混沌之卵藏品;
+	public static Sprite 开天第一痕藏品;
+	public static Sprite 辟地第一痕藏品;
+	public static Sprite 补天五彩石藏品;
+	public static Sprite 镇天不朽柱藏品;
+	// 荒31
+	public static Sprite 道祖影藏品;
+	public static Sprite 圣人心藏品;
+	public static Sprite 天道锁藏品;
+	public static Sprite 寂灭海藏品;
+	public static Sprite 诸天葬歌藏品;
+	public static Sprite 万界坟场藏品;
+	public static Sprite 永恒神座藏品;
+	public static Sprite 不朽王座藏品;
+	public static Sprite 万界起源井藏品;
+	public static Sprite 诸天终焉渊藏品;
+	public static Sprite 因果轮回剪藏品;
+	public static Sprite 命运葬星笔藏品;
+	// 荒22
+	public static Sprite 九幽心藏品;
+	public static Sprite 黄泉眼藏品;
+	public static Sprite 忘川源藏品;
+	public static Sprite 彼岸之舟藏品;
+	public static Sprite 尸山骨王藏品;
+	public static Sprite 魔渊之主藏品;
+	public static Sprite 血海噬魂源藏品;
+	public static Sprite 幽冥不闭门藏品;
+	public static Sprite 万劫不朽母藏品;
+	// 荒33
+	public static Sprite 葬星井藏品;
+	public static Sprite 渡厄舟藏品;
+	public static Sprite 噬道剑藏品;
+	public static Sprite 万灵归墟藏品;
+	public static Sprite 星墟葬道藏品;
+	public static Sprite 混沌魔莲藏品;
+	public static Sprite 诸天葬星塔藏品;
+	public static Sprite 万界归墟图藏品;
+	public static Sprite 永恒寂灭灯藏品;
+	// 荒24
+	public static Sprite 时之沙藏品;
+	public static Sprite 空之尺藏品;
+	public static Sprite 星穹罗盘藏品;
+	public static Sprite 月魄银镜藏品;
+	public static Sprite 日精金轮藏品;
+	public static Sprite 雷池灭世壶藏品;
+	public static Sprite 风眼吞天囊藏品;
+	public static Sprite 雨师泣血瓶藏品;
+	// 荒42
+	public static Sprite 三生石藏品;
+	public static Sprite 彼岸花藏品;
+	public static Sprite 孟婆汤藏品;
+	public static Sprite 忘川水盂藏品;
+	public static Sprite 黄泉引灯藏品;
+	public static Sprite 奈何桥石藏品;
+	public static Sprite 轮回生死簿藏品;
+	public static Sprite 因果命运线藏品;
+	// 荒25
+	public static Sprite 阴阳轮藏品;
+	public static Sprite 五行轮藏品;
+	public static Sprite 六道盘藏品;
+	public static Sprite 八卦玄图藏品;
+	public static Sprite 九宫星盘藏品;
+	public static Sprite 周天星盘藏品;
+	public static Sprite 河洛玉书藏品;
+	public static Sprite 七星命灯盏藏品;
+	public static Sprite 混元一气珠藏品;
+	public static Sprite 鸿蒙紫气瓶藏品;
+	// 荒52
+	public static Sprite 望乡台藏品;
+	public static Sprite 黄泉路藏品;
+	public static Sprite 三途灯藏品;
+	public static Sprite 血海沉舟藏品;
+	public static Sprite 尸山白骨藏品;
+	public static Sprite 幽冥渡口藏品;
+	public static Sprite 忘川渡口藏品;
+	public static Sprite 冥河渡魂舟藏品;
+	public static Sprite 白骨葬星塔藏品;
+	public static Sprite 九幽引魂灯藏品;
 	
 	public static Sprite 灰标签;
 	public static Sprite 红标签;
@@ -8146,6 +8489,348 @@ public static Sprite 缚霞流光绫藏品;
         case 藏品Type.弑神枪:           return 破军戟藏品;
         case 藏品Type.震岳火鞭:           return 震岳火鞭藏品;
         case 藏品Type.缚霞流光绫:           return 缚霞流光绫藏品;
+        // ===== 粉11 =====
+        case 藏品Type.南离火枣:           return 南离火枣藏品;
+        case 藏品Type.戊土玄精:           return 戊土玄精藏品;
+        case 藏品Type.太阳金翎:           return 太阳金翎藏品;
+        case 藏品Type.共工玄珠:           return 共工玄珠藏品;
+        case 藏品Type.厚坤晶:           return 厚坤晶藏品;
+        case 藏品Type.玄冥晶:           return 玄冥晶藏品;
+        case 藏品Type.共工珀:           return 共工珀藏品;
+        case 藏品Type.九凤衔珠簪:           return 九凤衔珠簪藏品;
+        case 藏品Type.雷祖震岳令:           return 雷祖震岳令藏品;
+        // ===== 粉12 =====
+        case 藏品Type.玄穹星晷:           return 玄穹星晷藏品;
+        case 藏品Type.金阙云箓:           return 金阙云箓藏品;
+        case 藏品Type.青华月佩:           return 青华月佩藏品;
+        case 藏品Type.杳冥晷:           return 杳冥晷藏品;
+        case 藏品Type.青琳佩:           return 青琳佩藏品;
+        case 藏品Type.璇玑霞帔:           return 璇玑霞帔藏品;
+        case 藏品Type.天孙云锦:           return 天孙云锦藏品;
+        case 藏品Type.东华紫敕:           return 东华紫敕藏品;
+        // ===== 粉21 =====
+        case 藏品Type.紫霄雷泽印:           return 紫霄雷泽印藏品;
+        case 藏品Type.玉清紫霞灯:           return 玉清紫霞灯藏品;
+        case 藏品Type.斗枢盏:           return 斗枢盏藏品;
+        case 藏品Type.青华月露瓶:           return 青华月露瓶藏品;
+        case 藏品Type.西昆玉髓:           return 西昆玉髓藏品;
+        case 藏品Type.北冥玄鳍:           return 北冥玄鳍藏品;
+        case 藏品Type.东华紫府符:           return 东华紫府符藏品;
+        case 藏品Type.西昆玄玉壶:           return 西昆玄玉壶藏品;
+        // ===== 粉13 =====
+        case 藏品Type.北冥鲲鳍甲:           return 北冥鲲鳍甲藏品;
+        case 藏品Type.雷祖金锤:           return 雷祖金锤藏品;
+        case 藏品Type.斗母星灯:           return 斗母星灯藏品;
+        case 藏品Type.太阴霜绡:           return 太阴霜绡藏品;
+        case 藏品Type.紫虚牒:           return 紫虚牒藏品;
+        case 藏品Type.玉晨诰:           return 玉晨诰藏品;
+        case 藏品Type.戊土厚德塔:           return 戊土厚德塔藏品;
+        case 藏品Type.螭吻砚:           return 螭吻砚藏品;
+        case 藏品Type.斗母璇光盏:           return 斗母璇光盏藏品;
+        case 藏品Type.太阴广寒帕:           return 太阴广寒帕藏品;
+        case 藏品Type.太阳扶桑扇:           return 太阳扶桑扇藏品;
+        case 藏品Type.勾陈玄甲胄:           return 勾陈玄甲胄藏品;
+        // ===== 粉31 =====
+        case 藏品Type.囚牛瑟:           return 囚牛瑟藏品;
+        case 藏品Type.睚眦锋:           return 睚眦锋藏品;
+        case 藏品Type.白泽册:           return 白泽册藏品;
+        case 藏品Type.重明鉴:           return 重明鉴藏品;
+        case 藏品Type.毕方翮:           return 毕方翮藏品;
+        case 藏品Type.九凤簪:           return 九凤簪藏品;
+        case 藏品Type.囚牛听琴:           return 囚牛听琴藏品;
+        case 藏品Type.重明照镜:           return 重明照镜藏品;
+        case 藏品Type.狻猊烟炉:           return 狻猊烟炉藏品;
+        case 藏品Type.椒图衔环:           return 椒图衔环藏品;
+        case 藏品Type.勾陈镇甲:           return 勾陈镇甲藏品;
+        case 藏品Type.毕方焚羽:           return 毕方焚羽藏品;
+        // ===== 粉22 =====
+        case 藏品Type.太乙璋:           return 太乙璋藏品;
+        case 藏品Type.九凤鸣钗:           return 九凤鸣钗藏品;
+        case 藏品Type.陆吾守印:           return 陆吾守印藏品;
+        case 藏品Type.英招巡符:           return 英招巡符藏品;
+        case 藏品Type.帝江空鼓:           return 帝江空鼓藏品;
+        case 藏品Type.烛龙衔烛:           return 烛龙衔烛藏品;
+        case 藏品Type.蓐收金戈:           return 蓐收金戈藏品;
+        case 藏品Type.句芒青令:           return 句芒青令藏品;
+        case 藏品Type.玄冥寒髓:           return 玄冥寒髓藏品;
+        // ===== 粉33 =====
+        case 藏品Type.后土息盏:           return 后土息盏藏品;
+        case 藏品Type.天吴水纹袍:           return 天吴水纹袍藏品;
+        case 藏品Type.九婴焚天瓶:           return 九婴焚天瓶藏品;
+        case 藏品Type.帝江囊:           return 帝江囊藏品;
+        case 藏品Type.陆吾镇山玺:           return 陆吾镇山玺藏品;
+        case 藏品Type.英招巡天节:           return 英招巡天节藏品;
+        case 藏品Type.帝江混元鼓:           return 帝江混元鼓藏品;
+        case 藏品Type.祝融火旗:           return 祝融火旗藏品;
+        case 藏品Type.璇光帔:           return 璇光帔藏品;
+        // ===== 粉24 =====
+        case 藏品Type.紫垣星珪:           return 紫垣星珪藏品;
+        case 藏品Type.玉衡月璜:           return 玉衡月璜藏品;
+        case 藏品Type.丹枢霞璧:           return 丹枢霞璧藏品;
+        case 藏品Type.碧落云玦:           return 碧落云玦藏品;
+        case 藏品Type.角木剑:           return 角木剑藏品;
+        case 藏品Type.亢金塔:           return 亢金塔藏品;
+        case 藏品Type.氐土印:           return 氐土印藏品;
+        case 藏品Type.房日镜:           return 房日镜藏品;
+        // ===== 粉42 =====
+        case 藏品Type.昆仑玉虚钟:           return 昆仑玉虚钟藏品;
+        case 藏品Type.蓬莱碧游鼎:           return 蓬莱碧游鼎藏品;
+        case 藏品Type.方丈瀛洲印:           return 方丈瀛洲印藏品;
+        case 藏品Type.心月琴:           return 心月琴藏品;
+        case 藏品Type.尾火旗:           return 尾火旗藏品;
+        case 藏品Type.七杀金戈:           return 七杀金戈藏品;
+        case 藏品Type.紫微天钟:           return 紫微天钟藏品;
+        case 藏品Type.天梁玉鼎:           return 天梁玉鼎藏品;
+        // ===== 粉25 =====
+        case 藏品Type.破军雷鼓:           return 破军雷鼓藏品;
+        case 藏品Type.贪狼火铃:           return 贪狼火铃藏品;
+        case 藏品Type.文昌玉简:           return 文昌玉简藏品;
+        case 藏品Type.武曲金印:           return 武曲金印藏品;
+        case 藏品Type.巨门玄镜:           return 巨门玄镜藏品;
+        case 藏品Type.虚日珠:           return 虚日珠藏品;
+        case 藏品Type.危月佩:           return 危月佩藏品;
+        case 藏品Type.牛金锁:           return 牛金锁藏品;
+        case 藏品Type.十洲三岛图:           return 十洲三岛图藏品;
+        case 藏品Type.弱水三千舟:           return 弱水三千舟藏品;
+        // ===== 粉52 =====
+        case 藏品Type.若木扶桑灯:           return 若木扶桑灯藏品;
+        case 藏品Type.蟠桃瑶池盏:           return 蟠桃瑶池盏藏品;
+        case 藏品Type.广寒桂魄琴:           return 广寒桂魄琴藏品;
+        case 藏品Type.扶桑金乌杖:           return 扶桑金乌杖藏品;
+        case 藏品Type.太阴玄兔杵:           return 太阴玄兔杵藏品;
+        case 藏品Type.星河鹊桥绫:           return 星河鹊桥绫藏品;
+        case 藏品Type.雷泽华胥鼓:           return 雷泽华胥鼓藏品;
+        case 藏品Type.解神玉钥:           return 解神玉钥藏品;
+        case 藏品Type.天马星鞍:           return 天马星鞍藏品;
+        case 藏品Type.天寿玄杖:           return 天寿玄杖藏品;
+        // ===== 洪11 =====
+        case 藏品Type.血煞魂珠:           return 血煞魂珠藏品;
+        case 藏品Type.蚀运魔晶:           return 蚀运魔晶藏品;
+        case 藏品Type.劫灰灵珠:           return 劫灰灵珠藏品;
+        case 藏品Type.煞魂血晶:           return 煞魂血晶藏品;
+        case 藏品Type.冥血魂珠:           return 冥血魂珠藏品;
+        case 藏品Type.戮魂煞晶:           return 戮魂煞晶藏品;
+        case 藏品Type.孽煞劫珠:           return 孽煞劫珠藏品;
+        case 藏品Type.葬魂冥晶:           return 葬魂冥晶藏品;
+        case 藏品Type.焚劫血晶:           return 焚劫血晶藏品;
+        // ===== 洪12 =====
+        case 藏品Type.血魂骨幡:           return 血魂骨幡藏品;
+        case 藏品Type.煞骨阴旗:           return 煞骨阴旗藏品;
+        case 藏品Type.劫运血锁:           return 劫运血锁藏品;
+        case 藏品Type.镇魂鬼铃:           return 镇魂鬼铃藏品;
+        case 藏品Type.裂命血钉:           return 裂命血钉藏品;
+        case 藏品Type.吞灵袋:           return 吞灵袋藏品;
+        case 藏品Type.断运刀:           return 断运刀藏品;
+        case 藏品Type.蚀魂照骨镜:           return 蚀魂照骨镜藏品;
+        // ===== 洪21 =====
+        case 藏品Type.焚城火罐:           return 焚城火罐藏品;
+        case 藏品Type.裂海骨叉:           return 裂海骨叉藏品;
+        case 藏品Type.镇魂血印:           return 镇魂血印藏品;
+        case 藏品Type.削运金刀:           return 削运金刀藏品;
+        case 藏品Type.斩劫魔剑:           return 斩劫魔剑藏品;
+        case 藏品Type.殛劫锤:           return 殛劫锤藏品;
+        case 藏品Type.囚道锁:           return 囚道锁藏品;
+        case 藏品Type.吞灵血纹袋:           return 吞灵血纹袋藏品;
+        // ===== 洪13 =====
+        case 藏品Type.尸山骨塔:           return 尸山骨塔藏品;
+        case 藏品Type.照魂血镜:           return 照魂血镜藏品;
+        case 藏品Type.血莲宝座:           return 血莲宝座藏品;
+        case 藏品Type.枯骨阴幡:           return 枯骨阴幡藏品;
+        case 藏品Type.噬魂血瓮:           return 噬魂血瓮藏品;
+        case 藏品Type.镇魄阴玺:           return 镇魄阴玺藏品;
+        case 藏品Type.断头血斧:           return 断头血斧藏品;
+        case 藏品Type.裂魂钩:           return 裂魂钩藏品;
+        case 藏品Type.饮血钵:           return 饮血钵藏品;
+        case 藏品Type.焚尸鉴:           return 焚尸鉴藏品;
+        case 藏品Type.锁魂寒铁匣:           return 锁魂寒铁匣藏品;
+        case 藏品Type.葬骨灰纹坛:           return 葬骨灰纹坛藏品;
+        // ===== 洪31 =====
+        case 藏品Type.灭运血尺:           return 灭运血尺藏品;
+        case 藏品Type.吞劫雷囊:           return 吞劫雷囊藏品;
+        case 藏品Type.斩运骨刀:           return 斩运骨刀藏品;
+        case 藏品Type.蚀魂黑镜:           return 蚀魂黑镜藏品;
+        case 藏品Type.镇煞血碑:           return 镇煞血碑藏品;
+        case 藏品Type.囚魂铁笼:           return 囚魂铁笼藏品;
+        case 藏品Type.屠仙骨戟:           return 屠仙骨戟藏品;
+        case 藏品Type.戮神枪:           return 戮神枪藏品;
+        case 藏品Type.焚道炉:           return 焚道炉藏品;
+        case 藏品Type.裂天锥:           return 裂天锥藏品;
+        case 藏品Type.吞月魔纹壶:           return 吞月魔纹壶藏品;
+        case 藏品Type.镇劫血纹鼎:           return 镇劫血纹鼎藏品;
+        // ===== 洪22 =====
+        case 藏品Type.血煞魂棺:           return 血煞魂棺藏品;
+        case 藏品Type.蚀运魔冕:           return 蚀运魔冕藏品;
+        case 藏品Type.雷罚血台:           return 雷罚血台藏品;
+        case 藏品Type.吞星血瓮:           return 吞星血瓮藏品;
+        case 藏品Type.镇狱血令:           return 镇狱血令藏品;
+        case 藏品Type.裂命匣:           return 裂命匣藏品;
+        case 藏品Type.焚魂杯:           return 焚魂杯藏品;
+        case 藏品Type.锁星玄铁匣:           return 锁星玄铁匣藏品;
+        case 藏品Type.血煞镇魂棺:           return 血煞镇魂棺藏品;
+        // ===== 洪33 =====
+        case 藏品Type.饮血魔镰:           return 饮血魔镰藏品;
+        case 藏品Type.破煞黑伞:           return 破煞黑伞藏品;
+        case 藏品Type.断运血幡:           return 断运血幡藏品;
+        case 藏品Type.囚天铁笼:           return 囚天铁笼藏品;
+        case 藏品Type.葬星塔:           return 葬星塔藏品;
+        case 藏品Type.摄魄笛:           return 摄魄笛藏品;
+        case 藏品Type.断岳魔纹戟:           return 断岳魔纹戟藏品;
+        case 藏品Type.焚城赤火罐:           return 焚城赤火罐藏品;
+        case 藏品Type.裂海白骨叉:           return 裂海白骨叉藏品;
+        // ===== 洪24 =====
+        case 藏品Type.镇魄幽印:           return 镇魄幽印藏品;
+        case 藏品Type.吞灵血瓶:           return 吞灵血瓶藏品;
+        case 藏品Type.斩劫雷刃:           return 斩劫雷刃藏品;
+        case 藏品Type.殛劫裂锥:           return 殛劫裂锥藏品;
+        case 藏品Type.囚道天枷:           return 囚道天枷藏品;
+        case 藏品Type.血魂舟:           return 血魂舟藏品;
+        case 藏品Type.照心鉴:           return 照心鉴藏品;
+        case 藏品Type.血河噬魂舟:           return 血河噬魂舟藏品;
+        // ===== 洪42 =====
+        case 藏品Type.孽镜照魂:           return 孽镜照魂藏品;
+        case 藏品Type.血莲法台:           return 血莲法台藏品;
+        case 藏品Type.万骨枯幡:           return 万骨枯幡藏品;
+        case 藏品Type.噬魂血罐:           return 噬魂血罐藏品;
+        case 藏品Type.镇魄冥玺:           return 镇魄冥玺藏品;
+        case 藏品Type.断头斧:           return 断头斧藏品;
+        case 藏品Type.裂魂钉:           return 裂魂钉藏品;
+        case 藏品Type.饮血魔纹盏:           return 饮血魔纹盏藏品;
+        // ===== 洪25 =====
+        case 藏品Type.饮煞血镰:           return 饮煞血镰藏品;
+        case 藏品Type.破煞黑盖:           return 破煞黑盖藏品;
+        case 藏品Type.囚天血笼:           return 囚天血笼藏品;
+        case 藏品Type.葬星骨塔:           return 葬星骨塔藏品;
+        case 藏品Type.断岳魔戟:           return 断岳魔戟藏品;
+        case 藏品Type.蚀魂铃:           return 蚀魂铃藏品;
+        case 藏品Type.镇魄幽河印:           return 镇魄幽河印藏品;
+        case 藏品Type.削运金纹刀:           return 削运金纹刀藏品;
+        case 藏品Type.斩劫雷文剑:           return 斩劫雷文剑藏品;
+        case 藏品Type.殛劫裂岳锤:           return 殛劫裂岳锤藏品;
+        // ===== 洪52 =====
+        case 藏品Type.吞星骨瓮:           return 吞星骨瓮藏品;
+        case 藏品Type.镇狱血牌:           return 镇狱血牌藏品;
+        case 藏品Type.裂命血匣:           return 裂命血匣藏品;
+        case 藏品Type.焚魂血杯:           return 焚魂血杯藏品;
+        case 藏品Type.锁星寒匣:           return 锁星寒匣藏品;
+        case 藏品Type.屠厄旗:           return 屠厄旗藏品;
+        case 藏品Type.血煞葬魂棺:           return 血煞葬魂棺藏品;
+        case 藏品Type.蚀运夺星冕:           return 蚀运夺星冕藏品;
+        case 藏品Type.斩劫焚天台:           return 斩劫焚天台藏品;
+        case 藏品Type.吞星蚀月瓮:           return 吞星蚀月瓮藏品;
+        // ===== 荒11 =====
+        case 藏品Type.鸿蒙晶:           return 鸿蒙晶藏品;
+        case 藏品Type.混沌珠:           return 混沌珠藏品;
+        case 藏品Type.开天髓:           return 开天髓藏品;
+        case 藏品Type.造化玉核:           return 造化玉核藏品;
+        case 藏品Type.轮回命晶:           return 轮回命晶藏品;
+        case 藏品Type.因果线珠:           return 因果线珠藏品;
+        case 藏品Type.鸿蒙未判珠:           return 鸿蒙未判珠藏品;
+        case 藏品Type.混沌未开匣:           return 混沌未开匣藏品;
+        case 藏品Type.万界源核晶:           return 万界源核晶藏品;
+        // ===== 荒12 =====
+        case 藏品Type.终焉锁:           return 终焉锁藏品;
+        case 藏品Type.起源钥:           return 起源钥藏品;
+        case 藏品Type.虚空之眼:           return 虚空之眼藏品;
+        case 藏品Type.寂灭之瞳:           return 寂灭之瞳藏品;
+        case 藏品Type.永恒之灯:           return 永恒之灯藏品;
+        case 藏品Type.万道归源盘:           return 万道归源盘藏品;
+        case 藏品Type.诸天寂灭轮:           return 诸天寂灭轮藏品;
+        case 藏品Type.纪元葬地碑:           return 纪元葬地碑藏品;
+        // ===== 荒21 =====
+        case 藏品Type.大道眼:           return 大道眼藏品;
+        case 藏品Type.虚无门:           return 虚无门藏品;
+        case 藏品Type.不朽座:           return 不朽座藏品;
+        case 藏品Type.时空尽头:           return 时空尽头藏品;
+        case 藏品Type.因果裂痕:           return 因果裂痕藏品;
+        case 藏品Type.命运星轨:           return 命运星轨藏品;
+        case 藏品Type.永寂沉眠棺:           return 永寂沉眠棺藏品;
+        case 藏品Type.万劫不复塔:           return 万劫不复塔藏品;
+        // ===== 荒13 =====
+        case 藏品Type.魔祖心:           return 魔祖心藏品;
+        case 藏品Type.神皇血:           return 神皇血藏品;
+        case 藏品Type.仙帝骨:           return 仙帝骨藏品;
+        case 藏品Type.圣人泪:           return 圣人泪藏品;
+        case 藏品Type.天道之轮:           return 天道之轮藏品;
+        case 藏品Type.大道之碑:           return 大道之碑藏品;
+        case 藏品Type.鸿蒙之树:           return 鸿蒙之树藏品;
+        case 藏品Type.混沌之卵:           return 混沌之卵藏品;
+        case 藏品Type.开天第一痕:           return 开天第一痕藏品;
+        case 藏品Type.辟地第一痕:           return 辟地第一痕藏品;
+        case 藏品Type.补天五彩石:           return 补天五彩石藏品;
+        case 藏品Type.镇天不朽柱:           return 镇天不朽柱藏品;
+        // ===== 荒31 =====
+        case 藏品Type.道祖影:           return 道祖影藏品;
+        case 藏品Type.圣人心:           return 圣人心藏品;
+        case 藏品Type.天道锁:           return 天道锁藏品;
+        case 藏品Type.寂灭海:           return 寂灭海藏品;
+        case 藏品Type.诸天葬歌:           return 诸天葬歌藏品;
+        case 藏品Type.万界坟场:           return 万界坟场藏品;
+        case 藏品Type.永恒神座:           return 永恒神座藏品;
+        case 藏品Type.不朽王座:           return 不朽王座藏品;
+        case 藏品Type.万界起源井:           return 万界起源井藏品;
+        case 藏品Type.诸天终焉渊:           return 诸天终焉渊藏品;
+        case 藏品Type.因果轮回剪:           return 因果轮回剪藏品;
+        case 藏品Type.命运葬星笔:           return 命运葬星笔藏品;
+        // ===== 荒22 =====
+        case 藏品Type.九幽心:           return 九幽心藏品;
+        case 藏品Type.黄泉眼:           return 黄泉眼藏品;
+        case 藏品Type.忘川源:           return 忘川源藏品;
+        case 藏品Type.彼岸之舟:           return 彼岸之舟藏品;
+        case 藏品Type.尸山骨王:           return 尸山骨王藏品;
+        case 藏品Type.魔渊之主:           return 魔渊之主藏品;
+        case 藏品Type.血海噬魂源:           return 血海噬魂源藏品;
+        case 藏品Type.幽冥不闭门:           return 幽冥不闭门藏品;
+        case 藏品Type.万劫不朽母:           return 万劫不朽母藏品;
+        // ===== 荒33 =====
+        case 藏品Type.葬星井:           return 葬星井藏品;
+        case 藏品Type.渡厄舟:           return 渡厄舟藏品;
+        case 藏品Type.噬道剑:           return 噬道剑藏品;
+        case 藏品Type.万灵归墟:           return 万灵归墟藏品;
+        case 藏品Type.星墟葬道:           return 星墟葬道藏品;
+        case 藏品Type.混沌魔莲:           return 混沌魔莲藏品;
+        case 藏品Type.诸天葬星塔:           return 诸天葬星塔藏品;
+        case 藏品Type.万界归墟图:           return 万界归墟图藏品;
+        case 藏品Type.永恒寂灭灯:           return 永恒寂灭灯藏品;
+        // ===== 荒24 =====
+        case 藏品Type.时之沙:           return 时之沙藏品;
+        case 藏品Type.空之尺:           return 空之尺藏品;
+        case 藏品Type.星穹罗盘:           return 星穹罗盘藏品;
+        case 藏品Type.月魄银镜:           return 月魄银镜藏品;
+        case 藏品Type.日精金轮:           return 日精金轮藏品;
+        case 藏品Type.雷池灭世壶:           return 雷池灭世壶藏品;
+        case 藏品Type.风眼吞天囊:           return 风眼吞天囊藏品;
+        case 藏品Type.雨师泣血瓶:           return 雨师泣血瓶藏品;
+        // ===== 荒42 =====
+        case 藏品Type.三生石:           return 三生石藏品;
+        case 藏品Type.彼岸花:           return 彼岸花藏品;
+        case 藏品Type.孟婆汤:           return 孟婆汤藏品;
+        case 藏品Type.忘川水盂:           return 忘川水盂藏品;
+        case 藏品Type.黄泉引灯:           return 黄泉引灯藏品;
+        case 藏品Type.奈何桥石:           return 奈何桥石藏品;
+        case 藏品Type.轮回生死簿:           return 轮回生死簿藏品;
+        case 藏品Type.因果命运线:           return 因果命运线藏品;
+        // ===== 荒25 =====
+        case 藏品Type.阴阳轮:           return 阴阳轮藏品;
+        case 藏品Type.五行轮:           return 五行轮藏品;
+        case 藏品Type.六道盘:           return 六道盘藏品;
+        case 藏品Type.八卦玄图:           return 八卦玄图藏品;
+        case 藏品Type.九宫星盘:           return 九宫星盘藏品;
+        case 藏品Type.周天星盘:           return 周天星盘藏品;
+        case 藏品Type.河洛玉书:           return 河洛玉书藏品;
+        case 藏品Type.七星命灯盏:           return 七星命灯盏藏品;
+        case 藏品Type.混元一气珠:           return 混元一气珠藏品;
+        case 藏品Type.鸿蒙紫气瓶:           return 鸿蒙紫气瓶藏品;
+        // ===== 荒52 =====
+        case 藏品Type.望乡台:           return 望乡台藏品;
+        case 藏品Type.黄泉路:           return 黄泉路藏品;
+        case 藏品Type.三途灯:           return 三途灯藏品;
+        case 藏品Type.血海沉舟:           return 血海沉舟藏品;
+        case 藏品Type.尸山白骨:           return 尸山白骨藏品;
+        case 藏品Type.幽冥渡口:           return 幽冥渡口藏品;
+        case 藏品Type.忘川渡口:           return 忘川渡口藏品;
+        case 藏品Type.冥河渡魂舟:           return 冥河渡魂舟藏品;
+        case 藏品Type.白骨葬星塔:           return 白骨葬星塔藏品;
+        case 藏品Type.九幽引魂灯:           return 九幽引魂灯藏品;
 
         default:                          return null;
     }
@@ -9389,6 +10074,348 @@ public static Sprite 缚霞流光绫藏品;
 				破军戟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新1/52_2")[5];
 				震岳火鞭藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新1/52_2")[6];
 				缚霞流光绫藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新1/52_2")[7];
+			// 粉11 - 粉 1x1
+			南离火枣藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉11")[0];
+			戊土玄精藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉11")[1];
+			太阳金翎藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉11")[2];
+			共工玄珠藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉11")[3];
+			厚坤晶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉11")[4];
+			玄冥晶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉11")[5];
+			共工珀藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉11")[6];
+			九凤衔珠簪藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉11")[7];
+			雷祖震岳令藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉11")[8];
+			// 粉12 - 粉 1x2
+			玄穹星晷藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉12")[0];
+			金阙云箓藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉12")[1];
+			青华月佩藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉12")[2];
+			杳冥晷藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉12")[3];
+			青琳佩藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉12")[4];
+			璇玑霞帔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉12")[5];
+			天孙云锦藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉12")[6];
+			东华紫敕藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉12")[7];
+			// 粉21 - 粉 2x1
+			紫霄雷泽印藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉21")[0];
+			玉清紫霞灯藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉21")[1];
+			斗枢盏藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉21")[2];
+			青华月露瓶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉21")[3];
+			西昆玉髓藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉21")[4];
+			北冥玄鳍藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉21")[5];
+			东华紫府符藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉21")[6];
+			西昆玄玉壶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉21")[7];
+			// 粉13 - 粉 1x3
+			北冥鲲鳍甲藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[0];
+			雷祖金锤藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[1];
+			斗母星灯藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[2];
+			太阴霜绡藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[3];
+			紫虚牒藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[4];
+			玉晨诰藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[5];
+			戊土厚德塔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[6];
+			螭吻砚藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[7];
+			斗母璇光盏藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[8];
+			太阴广寒帕藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[9];
+			太阳扶桑扇藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[10];
+			勾陈玄甲胄藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉13")[11];
+			// 粉31 - 粉 3x1
+			囚牛瑟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[0];
+			睚眦锋藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[1];
+			白泽册藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[2];
+			重明鉴藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[3];
+			毕方翮藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[4];
+			九凤簪藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[5];
+			囚牛听琴藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[6];
+			重明照镜藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[7];
+			狻猊烟炉藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[8];
+			椒图衔环藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[9];
+			勾陈镇甲藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[10];
+			毕方焚羽藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉31")[11];
+			// 粉22 - 粉 2x2
+			太乙璋藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉22")[0];
+			九凤鸣钗藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉22")[1];
+			陆吾守印藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉22")[2];
+			英招巡符藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉22")[3];
+			帝江空鼓藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉22")[4];
+			烛龙衔烛藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉22")[5];
+			蓐收金戈藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉22")[6];
+			句芒青令藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉22")[7];
+			玄冥寒髓藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉22")[8];
+			// 粉33 - 粉 3x3
+			后土息盏藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉33")[0];
+			天吴水纹袍藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉33")[1];
+			九婴焚天瓶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉33")[2];
+			帝江囊藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉33")[3];
+			陆吾镇山玺藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉33")[4];
+			英招巡天节藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉33")[5];
+			帝江混元鼓藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉33")[6];
+			祝融火旗藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉33")[7];
+			璇光帔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉33")[8];
+			// 粉24 - 粉 2x4
+			紫垣星珪藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉24")[0];
+			玉衡月璜藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉24")[1];
+			丹枢霞璧藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉24")[2];
+			碧落云玦藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉24")[3];
+			角木剑藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉24")[4];
+			亢金塔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉24")[5];
+			氐土印藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉24")[6];
+			房日镜藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉24")[7];
+			// 粉42 - 粉 4x2
+			昆仑玉虚钟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉42")[0];
+			蓬莱碧游鼎藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉42")[1];
+			方丈瀛洲印藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉42")[2];
+			心月琴藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉42")[3];
+			尾火旗藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉42")[4];
+			七杀金戈藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉42")[5];
+			紫微天钟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉42")[6];
+			天梁玉鼎藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉42")[7];
+			// 粉25 - 粉 2x5
+			破军雷鼓藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉25")[0];
+			贪狼火铃藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉25")[1];
+			文昌玉简藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉25")[2];
+			武曲金印藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉25")[3];
+			巨门玄镜藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉25")[4];
+			虚日珠藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉25")[5];
+			危月佩藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉25")[6];
+			牛金锁藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉25")[7];
+			十洲三岛图藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉25")[8];
+			弱水三千舟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉25")[9];
+			// 粉52 - 粉 5x2
+			若木扶桑灯藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉52")[0];
+			蟠桃瑶池盏藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉52")[1];
+			广寒桂魄琴藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉52")[2];
+			扶桑金乌杖藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉52")[3];
+			太阴玄兔杵藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉52")[4];
+			星河鹊桥绫藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉52")[5];
+			雷泽华胥鼓藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉52")[6];
+			解神玉钥藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉52")[7];
+			天马星鞍藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉52")[8];
+			天寿玄杖藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/粉52")[9];
+			// 洪11 - 洪 1x1
+			血煞魂珠藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪11")[0];
+			蚀运魔晶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪11")[1];
+			劫灰灵珠藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪11")[2];
+			煞魂血晶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪11")[3];
+			冥血魂珠藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪11")[4];
+			戮魂煞晶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪11")[5];
+			孽煞劫珠藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪11")[6];
+			葬魂冥晶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪11")[7];
+			焚劫血晶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪11")[8];
+			// 洪12 - 洪 1x2
+			血魂骨幡藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪12")[0];
+			煞骨阴旗藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪12")[1];
+			劫运血锁藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪12")[2];
+			镇魂鬼铃藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪12")[3];
+			裂命血钉藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪12")[4];
+			吞灵袋藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪12")[5];
+			断运刀藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪12")[6];
+			蚀魂照骨镜藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪12")[7];
+			// 洪21 - 洪 2x1
+			焚城火罐藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪21")[0];
+			裂海骨叉藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪21")[1];
+			镇魂血印藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪21")[2];
+			削运金刀藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪21")[3];
+			斩劫魔剑藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪21")[4];
+			殛劫锤藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪21")[5];
+			囚道锁藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪21")[6];
+			吞灵血纹袋藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪21")[7];
+			// 洪13 - 洪 1x3
+			尸山骨塔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[0];
+			照魂血镜藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[1];
+			血莲宝座藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[2];
+			枯骨阴幡藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[3];
+			噬魂血瓮藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[4];
+			镇魄阴玺藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[5];
+			断头血斧藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[6];
+			裂魂钩藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[7];
+			饮血钵藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[8];
+			焚尸鉴藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[9];
+			锁魂寒铁匣藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[10];
+			葬骨灰纹坛藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪13")[11];
+			// 洪31 - 洪 3x1
+			灭运血尺藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[0];
+			吞劫雷囊藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[1];
+			斩运骨刀藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[2];
+			蚀魂黑镜藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[3];
+			镇煞血碑藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[4];
+			囚魂铁笼藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[5];
+			屠仙骨戟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[6];
+			戮神枪藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[7];
+			焚道炉藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[8];
+			裂天锥藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[9];
+			吞月魔纹壶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[10];
+			镇劫血纹鼎藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪31")[11];
+			// 洪22 - 洪 2x2
+			血煞魂棺藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪22")[0];
+			蚀运魔冕藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪22")[1];
+			雷罚血台藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪22")[2];
+			吞星血瓮藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪22")[3];
+			镇狱血令藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪22")[4];
+			裂命匣藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪22")[5];
+			焚魂杯藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪22")[6];
+			锁星玄铁匣藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪22")[7];
+			血煞镇魂棺藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪22")[8];
+			// 洪33 - 洪 3x3
+			饮血魔镰藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪33")[0];
+			破煞黑伞藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪33")[1];
+			断运血幡藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪33")[2];
+			囚天铁笼藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪33")[3];
+			葬星塔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪33")[4];
+			摄魄笛藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪33")[5];
+			断岳魔纹戟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪33")[6];
+			焚城赤火罐藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪33")[7];
+			裂海白骨叉藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪33")[8];
+			// 洪24 - 洪 2x4
+			镇魄幽印藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪24")[0];
+			吞灵血瓶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪24")[1];
+			斩劫雷刃藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪24")[2];
+			殛劫裂锥藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪24")[3];
+			囚道天枷藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪24")[4];
+			血魂舟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪24")[5];
+			照心鉴藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪24")[6];
+			血河噬魂舟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪24")[7];
+			// 洪42 - 洪 4x2
+			孽镜照魂藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪42")[0];
+			血莲法台藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪42")[1];
+			万骨枯幡藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪42")[2];
+			噬魂血罐藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪42")[3];
+			镇魄冥玺藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪42")[4];
+			断头斧藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪42")[5];
+			裂魂钉藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪42")[6];
+			饮血魔纹盏藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪42")[7];
+			// 洪25 - 洪 2x5
+			饮煞血镰藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪25")[0];
+			破煞黑盖藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪25")[1];
+			囚天血笼藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪25")[2];
+			葬星骨塔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪25")[3];
+			断岳魔戟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪25")[4];
+			蚀魂铃藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪25")[5];
+			镇魄幽河印藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪25")[6];
+			削运金纹刀藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪25")[7];
+			斩劫雷文剑藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪25")[8];
+			殛劫裂岳锤藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪25")[9];
+			// 洪52 - 洪 5x2
+			吞星骨瓮藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪52")[0];
+			镇狱血牌藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪52")[1];
+			裂命血匣藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪52")[2];
+			焚魂血杯藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪52")[3];
+			锁星寒匣藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪52")[4];
+			屠厄旗藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪52")[5];
+			血煞葬魂棺藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪52")[6];
+			蚀运夺星冕藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪52")[7];
+			斩劫焚天台藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪52")[8];
+			吞星蚀月瓮藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/洪52")[9];
+			// 荒11 - 荒 1x1
+			鸿蒙晶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒11")[0];
+			混沌珠藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒11")[1];
+			开天髓藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒11")[2];
+			造化玉核藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒11")[3];
+			轮回命晶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒11")[4];
+			因果线珠藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒11")[5];
+			鸿蒙未判珠藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒11")[6];
+			混沌未开匣藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒11")[7];
+			万界源核晶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒11")[8];
+			// 荒12 - 荒 1x2
+			终焉锁藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒12")[0];
+			起源钥藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒12")[1];
+			虚空之眼藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒12")[2];
+			寂灭之瞳藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒12")[3];
+			永恒之灯藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒12")[4];
+			万道归源盘藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒12")[5];
+			诸天寂灭轮藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒12")[6];
+			纪元葬地碑藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒12")[7];
+			// 荒21 - 荒 2x1
+			大道眼藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒21")[0];
+			虚无门藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒21")[1];
+			不朽座藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒21")[2];
+			时空尽头藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒21")[3];
+			因果裂痕藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒21")[4];
+			命运星轨藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒21")[5];
+			永寂沉眠棺藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒21")[6];
+			万劫不复塔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒21")[7];
+			// 荒13 - 荒 1x3
+			魔祖心藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[0];
+			神皇血藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[1];
+			仙帝骨藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[2];
+			圣人泪藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[3];
+			天道之轮藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[4];
+			大道之碑藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[5];
+			鸿蒙之树藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[6];
+			混沌之卵藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[7];
+			开天第一痕藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[8];
+			辟地第一痕藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[9];
+			补天五彩石藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[10];
+			镇天不朽柱藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒13")[11];
+			// 荒31 - 荒 3x1
+			道祖影藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[0];
+			圣人心藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[1];
+			天道锁藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[2];
+			寂灭海藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[3];
+			诸天葬歌藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[4];
+			万界坟场藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[5];
+			永恒神座藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[6];
+			不朽王座藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[7];
+			万界起源井藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[8];
+			诸天终焉渊藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[9];
+			因果轮回剪藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[10];
+			命运葬星笔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒31")[11];
+			// 荒22 - 荒 2x2
+			九幽心藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒22")[0];
+			黄泉眼藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒22")[1];
+			忘川源藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒22")[2];
+			彼岸之舟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒22")[3];
+			尸山骨王藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒22")[4];
+			魔渊之主藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒22")[5];
+			血海噬魂源藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒22")[6];
+			幽冥不闭门藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒22")[7];
+			万劫不朽母藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒22")[8];
+			// 荒33 - 荒 3x3
+			葬星井藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒33")[0];
+			渡厄舟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒33")[1];
+			噬道剑藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒33")[2];
+			万灵归墟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒33")[3];
+			星墟葬道藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒33")[4];
+			混沌魔莲藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒33")[5];
+			诸天葬星塔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒33")[6];
+			万界归墟图藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒33")[7];
+			永恒寂灭灯藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒33")[8];
+			// 荒24 - 荒 2x4
+			时之沙藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒24")[0];
+			空之尺藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒24")[1];
+			星穹罗盘藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒24")[2];
+			月魄银镜藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒24")[3];
+			日精金轮藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒24")[4];
+			雷池灭世壶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒24")[5];
+			风眼吞天囊藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒24")[6];
+			雨师泣血瓶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒24")[7];
+			// 荒42 - 荒 4x2
+			三生石藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒42")[0];
+			彼岸花藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒42")[1];
+			孟婆汤藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒42")[2];
+			忘川水盂藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒42")[3];
+			黄泉引灯藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒42")[4];
+			奈何桥石藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒42")[5];
+			轮回生死簿藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒42")[6];
+			因果命运线藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒42")[7];
+			// 荒25 - 荒 2x5
+			阴阳轮藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒25")[0];
+			五行轮藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒25")[1];
+			六道盘藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒25")[2];
+			八卦玄图藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒25")[3];
+			九宫星盘藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒25")[4];
+			周天星盘藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒25")[5];
+			河洛玉书藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒25")[6];
+			七星命灯盏藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒25")[7];
+			混元一气珠藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒25")[8];
+			鸿蒙紫气瓶藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒25")[9];
+			// 荒52 - 荒 5x2
+			望乡台藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒52")[0];
+			黄泉路藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒52")[1];
+			三途灯藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒52")[2];
+			血海沉舟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒52")[3];
+			尸山白骨藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒52")[4];
+			幽冥渡口藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒52")[5];
+			忘川渡口藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒52")[6];
+			冥河渡魂舟藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒52")[7];
+			白骨葬星塔藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒52")[8];
+			九幽引魂灯藏品 = Resources.LoadAll<Sprite>("Sprite/赌坊icon/新2/荒52")[9];
 
 			灰标签=Resources.Load<Sprite>("Sprite/仙女殿/灰标签");
 		红标签=Resources.Load<Sprite>("Sprite/仙女殿/红标签");
