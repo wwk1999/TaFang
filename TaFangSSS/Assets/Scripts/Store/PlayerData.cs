@@ -222,7 +222,8 @@ public class PlayerData : XSingleton<PlayerData>
     public bool 灵兽自动分解洪品=false;
     public bool 灵兽自动分解荒品=false;
 
-    
+    public float 功德时间倍速 = 1;
+    public 功德时间倍速Type 功德时间倍速Type = 功德时间倍速Type.T1;
     public float Exp;
     public int 当前出战编队 = 1;
     public int 长生道体年数 = 0;

@@ -414,16 +414,16 @@ public class StoreController : XSingleton<StoreController>
                 item.德 < PlayerData.S.供奉招募最低德 || item.贤 < PlayerData.S.供奉招募最低贤 || item.器 < PlayerData.S.供奉招募最低器 ||
                 item.丹 < PlayerData.S.供奉招募最低丹 || item.兽 < PlayerData.S.供奉招募最低兽)
             {
-                return;
+                continue;
             }
 
-            List<供奉特性Type> 招募选择词条 = new List<供奉特性Type>();
-            foreach (var 特性item in PlayerData.S.供奉招募词条List)
+            // 申请人必须包含全部已选招募词条；未选择词条时不做限制
+            if (!PlayerData.S.供奉招募词条List.All(词条 =>
+                    item.特性list.Any(特性 => 特性.供奉特性Type == 词条)))
             {
-                招募选择词条.Add(特性item);
+                continue;
             }
-            
-            //item的词条要包含PlayerData.S.供奉招募词条List
+
             switch (item.供奉品质Type)
             {
                 case 供奉品质Type.凡:
@@ -624,6 +624,7 @@ public class StoreController : XSingleton<StoreController>
         if (PlayerData.S.道龄S >= 属性config.每年秒数)
         {
             增加灵兽道龄();
+            功德时间倍数消耗();
             每道年供奉申请();
             减少辅助丹药时间();
             ObserverModuleManager.S.SendEvent("刷新主页Buff");
@@ -676,6 +677,18 @@ public class StoreController : XSingleton<StoreController>
                 Debug.LogWarning("[存盘] 尚未成功读档，跳过本次自动保存");
             }
         }
+    }
+
+    public void 功德时间倍数消耗()
+    {
+        if (PlayerData.S.PropListDic[PropType.功德] < 道场Config.时间倍速功德数[PlayerData.S.功德时间倍速Type])
+        {
+            ObserverModuleManager.S.SendEvent("SendUIToast","功德不足，时间加速终止");
+            PlayerData.S.功德时间倍速 = 1;
+            PlayerData.S.功德时间倍速Type = 功德时间倍速Type.T1;
+            return;
+        }
+        PlayerData.S.PropListDic[PropType.功德] -= 道场Config.时间倍速功德数[PlayerData.S.功德时间倍速Type];
     }
 
     /// <summary>

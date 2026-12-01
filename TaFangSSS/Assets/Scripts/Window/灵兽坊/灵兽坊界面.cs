@@ -149,7 +149,7 @@ public class 灵兽坊界面 : MonoBehaviour
         Slider.maxValue = PlayerData.S.灵兽蛋数量;
         Slider.value = 当前砸蛋数量;
         砸蛋数量.text = 当前砸蛋数量.ToString();
-        每道年灵蛋数.text = 道场Config.Get灵兽蛋速度().ToString();
+        每道年灵蛋数.text = PlayerData.S.格式化数字(道场Config.Get灵兽蛋速度());
     }
 
     public void Show灵兽背包()

@@ -603,7 +603,7 @@ public class 属性config
     public float 二次暴击 => _神物.二次暴击;
     public float 轮回次数加伤 => (1+_神物.轮回次数加伤)*(1f+体质Config.当前体质总属性.轮回次数加伤害/100f)-1;
     public float 轮回系数 => (1+_神物.轮回系数*100f+体质Config.当前体质总属性.轮回系数+天外天Config.秘宝总轮回系数)/100f;
-    public float 时间流速加快 => (1+_神物.时间流速加快)*(1+体质Config.当前体质总属性.时间流速加成/100f) *(1+ 灵植总属性.时间流速/100f)*(1+仙子总属性.时间流速/100f)-1;
+    public float 时间流速加快 => (1+_神物.时间流速加快)*(1+体质Config.当前体质总属性.时间流速加成/100f) *(1+ 灵植总属性.时间流速/100f)*(1+仙子总属性.时间流速/100f)*PlayerData.S.功德时间倍速-1;
 
     // 灵植为独立乘区；灵植"职业伤害"分别加到 战士/射手/控制/法师 4 种职业上；体质全局乘算
     private float 纯战士伤害增幅 => _装备.战士增幅 *(1+_神物.全职业增伤)*(1f+体质Config.当前体质总属性.战士伤害/100f)*(1f+灵植总属性.战士伤害/100f)*(1f+灵植总属性.职业伤害/100f)*(1f+仙子总属性.职业伤害/100f)*天外天Config.秘宝总职业伤害;
@@ -740,7 +740,7 @@ public class 属性config
                * (1f + 法器元素 / 100f)
                * (1f + 技能树元素 / 100f)
                * (1f + 丹药元素 / 100f);
-          if (有灵兽)
+          if (有灵兽&&灵兽.元素Type==职业元素.yuanSuType)
           {
                元素倍率 *= 1f + 灵兽坊Config.Get灵兽元素伤害总增幅(灵兽) / 100f;
           }
@@ -850,7 +850,7 @@ public class 属性config
           {
                value *= 1.2f;
           }
-          value *= (1f + (PlayerData.S.混沌虚空最大层数 - 1) / 100f);
+          value *= (1f + (PlayerData.S.混沌虚空最大层数 - 1) / 300f);
           value *= 天外天Config.秘宝总掉宝;
           return value;
      }
@@ -871,7 +871,7 @@ public class 属性config
      }
 
      // 灵气增幅：混沌虚空层数 + 灵植服用效果（各处灵魂/灵气获取按 1+灵气增幅 结算）
-     public static float 灵气增幅 => ((PlayerData.S.混沌虚空最大层数 - 1) / 100f+1) * (1+灵植总属性.灵气增幅/100f) * (1+仙子总属性.灵气增幅/100f) - 1;
+     public static float 灵气增幅 => (1+灵植总属性.灵气增幅/100f) * (1+仙子总属性.灵气增幅/100f) - 1;
      public static float Get丹药修炼速度()
      {
           float count = 0;

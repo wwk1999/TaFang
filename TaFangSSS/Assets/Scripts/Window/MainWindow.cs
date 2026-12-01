@@ -22,6 +22,8 @@ public enum 主页地图Type
 }
 public class MainWindow : MonoBehaviour
 {
+    public Button 时间加速Button;
+    public GameObject 时间加速窗口;
     public GameObject 须弥宫窗口;
     public GameObject 娲皇宫窗口;
     public GameObject 碧游宫窗口;
@@ -174,7 +176,7 @@ public class MainWindow : MonoBehaviour
         var 世界树list = PlayerData.S.获取世界树所有道具();
         世界树收获弹窗.gameObject.SetActive(世界树list.Count>0);
         道龄剩余时间.text = "道年剩余时间:" + (int)(属性config.每年秒数 - PlayerData.S.道龄S) + "S";
-        道龄所需时间.text = "(当前每道年时间：" + 属性config.每年秒数 + "S)";
+        道龄所需时间.text = "(当前每道年时间：" + 属性config.每年秒数.ToString("F1") + "S)";
         道龄.text = PlayerData.S.道龄年 + "年";
         Name.text = PlayerData.S.Name;
         JingJie.text=JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界];
@@ -497,6 +499,10 @@ public class MainWindow : MonoBehaviour
                 WindowController.强制刷新画布排序(obj);
             });
         }
+        时间加速Button.onClick.AddListener(() =>
+        {
+            时间加速窗口.gameObject.SetActive(true);
+        });
         任务栏Button.onClick.AddListener(() =>
         {
             任务区域.gameObject.SetActive(true);

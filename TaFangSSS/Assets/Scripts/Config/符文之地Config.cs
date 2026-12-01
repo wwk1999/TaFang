@@ -232,16 +232,16 @@ public class 符文之地Config
 
     public static Dictionary<符文之地Type, List<float>> 符文之地掉落概率Dic = new Dictionary<符文之地Type, List<float>>()
     {
-        { 符文之地Type.青木林, new List<float>(){30,0,0,0,0,0,0,0} },
-        { 符文之地Type.赤炎窟, new List<float>(){50,10,0,0,0,0,0,0} },
-        { 符文之地Type.黑风谷, new List<float>(){70,20,0,0,0,0,0,0} },
-        { 符文之地Type.玄水深渊, new List<float>(){90,30,5,0,0,0,0,0} },
-        { 符文之地Type.紫雷泽, new List<float>(){100,40,10,0,0,0,0,0} },
-        { 符文之地Type.白骨荒原, new List<float>(){100,60,15,0,0,0,0,0} },
-        { 符文之地Type.金戈壁, new List<float>(){100,80,20,3,0,0,0,0} },
-        { 符文之地Type.幻梦泽, new List<float>(){0,100,30,5,0,0,0,0} },
-        { 符文之地Type.混沌墟, new List<float>(){0,100,40,8,0,0,0,0} },
-        { 符文之地Type.天道台, new List<float>(){0,0,50,12,1,0,0,0} },
+        { 符文之地Type.青木林, new List<float>(){80,20,0,0,0,0,0,0} },
+        { 符文之地Type.赤炎窟, new List<float>(){0,80,30,0,0,0,0,0} },
+        { 符文之地Type.黑风谷, new List<float>(){0,80,40,30,0,0,0,0} },
+        { 符文之地Type.玄水深渊, new List<float>(){0,0,80,40,10,0,0,0} },
+        { 符文之地Type.紫雷泽, new List<float>(){0,0,80,50,20,0,0,0} },
+        { 符文之地Type.白骨荒原, new List<float>(){0,0,0,85,30,5,0,0} },
+        { 符文之地Type.金戈壁, new List<float>(){0,0,0,80,40,10,0,0} },
+        { 符文之地Type.幻梦泽, new List<float>(){0,0,0,0,80,20,0.5f,0} },
+        { 符文之地Type.混沌墟, new List<float>(){0,0,0,0,80,30,1,0} },
+        { 符文之地Type.天道台, new List<float>(){0,0,0,0,80,40,2,0.1f} },
     };
 
     private static QualityType 应用仙子掉落加成(QualityType quality)
@@ -276,10 +276,19 @@ public class 符文之地Config
         foreach (var item in list)
         {
             float random=Random.Range(0f, 100f)/属性config.总掉宝率;
+            if (index >= 4)
+            {
+                random /= (1 + 属性config.仙子总属性.宇品以上符文掉落概率 / 100f);
+            }
+
+            if (index >= 7)
+            {
+                random /= (1 + 属性config.仙子总属性.荒品符文掉落概率 / 100f);
+            }
             if (random < item)
             {
                 符文 符文 = new 符文();
-                符文.quality = 应用仙子掉落加成((QualityType)(index + 1));
+                符文.quality = (QualityType)(index + 1);
                 符文.type = (符文Type)Random.Range(1, Enum.GetValues(typeof(符文Type)).Length);
                 minmax mm = 符文Config.Get符文minmax(符文.type, 符文.quality);
                 符文.count = Random.Range(mm.min, mm.max);

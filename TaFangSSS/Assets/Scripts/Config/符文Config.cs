@@ -336,166 +336,166 @@ public class 符文Config
         {
             符文Type.技能伤害减少神通伤害增加, new List<minmax>()
             {
-                new minmax() { min = 53f, max = 80f }, new minmax() { min = 65f, max = 98f },
-                new minmax() { min = 80f, max = 120f }, new minmax() { min = 98f, max = 147f },
-                new minmax() { min = 120f, max = 200f }, new minmax() { min = 200f, max = 400f },
-                new minmax() { min = 400f, max = 800f }, new minmax() { min = 800f, max = 2000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.技能伤害增加不能释放神通, new List<minmax>()
             {
-                new minmax() { min = 53f, max = 80f }, new minmax() { min = 65f, max = 98f },
-                new minmax() { min = 80f, max = 120f }, new minmax() { min = 98f, max = 147f },
-                new minmax() { min = 120f, max = 200f }, new minmax() { min = 200f, max = 400f },
-                new minmax() { min = 400f, max = 800f }, new minmax() { min = 800f, max = 2000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
 
         {
             符文Type.献祭自身加强相邻英雄, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.火同气连枝, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.冰同气连枝, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.黑暗同气连枝, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.雷电同气连枝, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.物理同气连枝, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.战士同气连枝, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.射手同气连枝, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.控制同气连枝, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.法师同气连枝, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.辅助同气连枝, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.辅助印记增伤, new List<minmax>()
             {
-                new minmax() { min = 7f, max = 13f }, new minmax() { min = 8f, max = 16f },
-                new minmax() { min = 10f, max = 20f }, new minmax() { min = 12f, max = 24f },
-                new minmax() { min = 20f, max = 40f }, new minmax() { min = 40f, max = 100f },
-                new minmax() { min = 100f, max = 200f }, new minmax() { min = 200f, max = 500f }
+                new minmax() { min = 10f, max = 20f }, new minmax() { min = 20f, max = 40f },
+                new minmax() { min = 40f, max = 100f }, new minmax() { min = 100f, max = 200f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 5000f, max = 10000f }
             }
         },
 
         {
             符文Type.元素每有一个不同增伤, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.职业每有一个不同增伤, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
 
         {
             符文Type.对怪物的第一次伤害增加, new List<minmax>()
             {
-                new minmax() { min = 53f, max = 80f }, new minmax() { min = 65f, max = 98f },
-                new minmax() { min = 80f, max = 120f }, new minmax() { min = 98f, max = 147f },
-                new minmax() { min = 120f, max = 200f }, new minmax() { min = 200f, max = 400f },
-                new minmax() { min = 400f, max = 800f }, new minmax() { min = 800f, max = 2000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.对怪物攻击次数越多越加伤害, new List<minmax>()
             {
-                new minmax() { min = 7f, max = 13f }, new minmax() { min = 8f, max = 16f },
-                new minmax() { min = 10f, max = 20f }, new minmax() { min = 12f, max = 24f },
-                new minmax() { min = 20f, max = 40f }, new minmax() { min = 40f, max = 100f },
-                new minmax() { min = 100f, max = 200f }, new minmax() { min = 200f, max = 500f }
+                new minmax() { min = 10f, max = 20f }, new minmax() { min = 20f, max = 40f },
+                new minmax() { min = 40f, max = 100f }, new minmax() { min = 100f, max = 200f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 5000f, max = 10000f }
             }
         },
         {
@@ -510,49 +510,49 @@ public class 符文Config
         {
             符文Type.碎甲为0时加伤害, new List<minmax>()
             {
-                new minmax() { min = 53f, max = 80f }, new minmax() { min = 65f, max = 98f },
-                new minmax() { min = 80f, max = 120f }, new minmax() { min = 98f, max = 147f },
-                new minmax() { min = 120f, max = 200f }, new minmax() { min = 200f, max = 400f },
-                new minmax() { min = 400f, max = 800f }, new minmax() { min = 800f, max = 2000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
 
         {
             符文Type.每层火焰灼烧加伤, new List<minmax>()
             {
-                new minmax() { min = 7f, max = 13f }, new minmax() { min = 8f, max = 16f },
-                new minmax() { min = 10f, max = 20f }, new minmax() { min = 12f, max = 24f },
-                new minmax() { min = 20f, max = 40f }, new minmax() { min = 40f, max = 100f },
-                new minmax() { min = 100f, max = 200f }, new minmax() { min = 200f, max = 500f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
 
         {
             符文Type.每层黑暗印记加伤, new List<minmax>()
             {
-                new minmax() { min = 7f, max = 13f }, new minmax() { min = 8f, max = 16f },
-                new minmax() { min = 10f, max = 20f }, new minmax() { min = 12f, max = 24f },
-                new minmax() { min = 20f, max = 40f }, new minmax() { min = 40f, max = 100f },
-                new minmax() { min = 100f, max = 200f }, new minmax() { min = 200f, max = 500f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.引爆时造成范围爆炸, new List<minmax>()
             {
-                new minmax() { min = 53f, max = 80f }, new minmax() { min = 65f, max = 98f },
-                new minmax() { min = 80f, max = 120f }, new minmax() { min = 98f, max = 147f },
-                new minmax() { min = 120f, max = 200f }, new minmax() { min = 200f, max = 400f },
-                new minmax() { min = 400f, max = 800f }, new minmax() { min = 800f, max = 2000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
 
         {
             符文Type.雷属性打易电状态加伤害, new List<minmax>()
             {
-                new minmax() { min = 53f, max = 80f }, new minmax() { min = 65f, max = 98f },
-                new minmax() { min = 80f, max = 120f }, new minmax() { min = 98f, max = 147f },
-                new minmax() { min = 120f, max = 200f }, new minmax() { min = 200f, max = 400f },
-                new minmax() { min = 400f, max = 800f }, new minmax() { min = 800f, max = 2000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
@@ -568,10 +568,10 @@ public class 符文Config
         {
             符文Type.取消冰冻每冰冻概率增伤, new List<minmax>()
             {
-                new minmax() { min = 7f, max = 13f }, new minmax() { min = 8f, max = 16f },
-                new minmax() { min = 10f, max = 20f }, new minmax() { min = 12f, max = 24f },
-                new minmax() { min = 20f, max = 40f }, new minmax() { min = 40f, max = 100f },
-                new minmax() { min = 100f, max = 200f }, new minmax() { min = 200f, max = 500f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
@@ -587,28 +587,28 @@ public class 符文Config
         {
             符文Type.每有一个异常状态增伤, new List<minmax>()
             {
-                new minmax() { min = 20f, max = 33f }, new minmax() { min = 24f, max = 41f },
-                new minmax() { min = 30f, max = 50f }, new minmax() { min = 37f, max = 61f },
-                new minmax() { min = 50f, max = 100f }, new minmax() { min = 100f, max = 200f },
-                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 1000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.没有异常状态增伤, new List<minmax>()
             {
-                new minmax() { min = 53f, max = 80f }, new minmax() { min = 65f, max = 98f },
-                new minmax() { min = 80f, max = 120f }, new minmax() { min = 98f, max = 147f },
-                new minmax() { min = 120f, max = 200f }, new minmax() { min = 200f, max = 400f },
-                new minmax() { min = 400f, max = 800f }, new minmax() { min = 800f, max = 2000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
         {
             符文Type.清除异常状态增伤, new List<minmax>()
             {
-                new minmax() { min = 53f, max = 80f }, new minmax() { min = 65f, max = 98f },
-                new minmax() { min = 80f, max = 120f }, new minmax() { min = 98f, max = 147f },
-                new minmax() { min = 120f, max = 200f }, new minmax() { min = 200f, max = 400f },
-                new minmax() { min = 400f, max = 800f }, new minmax() { min = 800f, max = 2000f }
+                new minmax() { min = 50f, max = 80f }, new minmax() { min = 80f, max = 150f },
+                new minmax() { min = 200f, max = 400f }, new minmax() { min = 400f, max = 800f },
+                new minmax() { min = 1000f, max = 2000f }, new minmax() { min = 2000f, max = 5000f },
+                new minmax() { min = 8000f, max = 20000f }, new minmax() { min = 40000f, max = 100000f }
             }
         },
     };

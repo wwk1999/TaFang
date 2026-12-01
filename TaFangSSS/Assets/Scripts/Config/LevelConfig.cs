@@ -1683,7 +1683,7 @@ public static Dictionary<洞天关卡Item, SmallLevelInfo> 洞天LevelInfos = ne
              value = 250000+(层数 - 1) * 50;
          }
      }
-     return value;
+     return value*(1f+属性config.灵气增幅);
  }
    
 

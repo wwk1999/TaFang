@@ -32,7 +32,7 @@ public class 洞天掉宝概率弹窗 : MonoBehaviour
     {
         体质Count.text = 体质Config.当前体质总属性.掉宝率 + "%";
         丹药Count.text = 属性config.Get丹药掉宝率() + "%";
-        三十三重天Count.text = (PlayerData.S.混沌虚空最大层数-1) + "%";
+        三十三重天Count.text = PlayerData.S.格式化数字((PlayerData.S.混沌虚空最大层数-1)*0.3f) + "%";
         foreach (Transform child in Content.transform)
         {
             Destroy(child.gameObject);

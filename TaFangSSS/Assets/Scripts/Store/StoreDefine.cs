@@ -486,7 +486,9 @@ public List<任务Type> 当前任务列表 = new List<任务Type>();
         public bool 灵兽自动分解洪品=false;
         public bool 灵兽自动分解荒品=false;
         
-        
+        public float 功德时间倍速 = 1;
+        public 功德时间倍速Type 功德时间倍速Type = 功德时间倍速Type.T1;
+
         public bool 灵兽分解性别所有 = false;
         public bool 灵兽分解性别公 = false;
         public bool 灵兽分解性别母 = false;
@@ -2836,6 +2838,8 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void CopyFromRuntime(PlayerData runtime)
         {
+            功德时间倍速Type = runtime.功德时间倍速Type;
+            功德时间倍速 = runtime.功德时间倍速;
             供奉招募最低品质 = runtime.供奉招募最低品质;
             供奉招募最低矿 = runtime.供奉招募最低矿;
             供奉招募最低铁 = runtime.供奉招募最低铁;
@@ -3063,8 +3067,19 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void ApplyToRuntime(PlayerData runtime)
         {
+            runtime.功德时间倍速 = 功德时间倍速;
+            runtime.功德时间倍速Type = 功德时间倍速Type;
             runtime.供奉招募最低品质 =供奉招募最低品质;
-
+            runtime.供奉招募最低矿 = 供奉招募最低矿;
+            runtime.供奉招募最低铁 = 供奉招募最低铁;
+            runtime.供奉招募最低玉 = 供奉招募最低玉;
+            runtime.供奉招募最低德 = 供奉招募最低德;
+            runtime.供奉招募最低贤 = 供奉招募最低贤;
+            runtime.供奉招募最低丹 = 供奉招募最低丹;
+            runtime.供奉招募最低器 = 供奉招募最低器;
+            runtime.供奉招募最低兽 = 供奉招募最低兽;
+            runtime.供奉招募词条List = 供奉招募词条List;
+            
             runtime.灵兽自动分解黄品 = 灵兽自动分解黄品;
             runtime.灵兽自动分解玄品 = 灵兽自动分解玄品;
             runtime.灵兽自动分解地品 = 灵兽自动分解地品;

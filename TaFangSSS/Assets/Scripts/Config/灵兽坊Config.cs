@@ -145,7 +145,9 @@ public class 灵兽坊Config
         血脉Type 血脉2 = b.血脉Type;
         float 时间=品级孵化时间[qualityType];
         float scale = 血脉孵化时间基础倍数[血脉1] + 血脉孵化时间基础倍数[血脉2];
-        return 时间 * scale;
+        float value=时间 * scale;
+        value/=(1f+道场Config.供奉总属性.灵兽坊孵化速度/100f);
+        return value;
     }
 
     public static void Get孵化灵兽(灵兽 a, 灵兽 b)
