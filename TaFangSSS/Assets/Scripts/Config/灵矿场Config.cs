@@ -894,6 +894,11 @@ public static string Get矿工名称(矿工类型 矿工类型)
         return 道场Config.女供奉名List[Random.Range(0, 道场Config.女供奉名List.Count)];
     }
 }
+
+public static float Get词条效果(List<矿工词条类型> 矿工词条)
+{
+    
+}
 public static 矿工 生成招募矿工(矿工类型 矿工类型, int 阶数, QualityType qualityType)
     {
         矿工 矿工 = new 矿工();
@@ -2294,6 +2299,8 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
                 基础*=升星品质倍数[4];
                 break;
         }
+
+        基础 *= (1f + 当前总宝物属性.解雇增多 / 100f);
         return 基础;
     }
 

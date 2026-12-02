@@ -19,7 +19,13 @@ public class 矿工招募弹窗 : MonoBehaviour
     public  矿工招募详情弹窗 矿工招募详情弹窗;
     public TextMeshProUGUI 刷新灵魂;
     public Button 刷新;
-    
+    public 招募item 招募item1;
+    public 招募item 招募item2;
+    public 招募item 招募item3;
+    public 招募item 招募item4;
+    public 招募item 招募item5;
+    public Button 招募十次;
+    public Button 招募百次;
     
     private void OnEnable()
     {
@@ -58,6 +64,14 @@ public class 矿工招募弹窗 : MonoBehaviour
         ObserverModuleManager.S.RegisterEvent("矿工列表item点击",矿工列表item点击);
 
         ObserverModuleManager.S.RegisterEvent("矿工招募",矿工招募);
+        招募十次.onClick.AddListener(() =>
+        {
+            刷新招募十次();
+        });
+        招募百次.onClick.AddListener(() =>
+        {
+            刷新招募百次();
+        });
         自动招募.onClick.AddListener(() =>
         {
             矿工招募详情弹窗.gameObject.SetActive(true);
@@ -88,138 +102,8 @@ public class 矿工招募弹窗 : MonoBehaviour
         灵矿场Config.刷新招募列表(HeroWindowController.S.灵矿场当前招募阶数);
         foreach (var item in PlayerData.S.当前招募矿工列表)
         {
-            switch (item.QualityType)
-            {
-                case QualityType.黄品:
-                    if (PlayerData.S.自动招募白)
-                    {
-                        var 灵魂 = 灵矿场Config.Get矿工价格(HeroWindowController.S.灵矿场当前招募阶数, QualityType.黄品);
-                        if (PlayerData.S.PropListDic[PropType.灵魂] < 灵魂)
-                        {
-                            ObserverModuleManager.S.SendEvent("SendUIToast","灵魂不足");
-                            continue;
-                        }
-
-                        if (PlayerData.S.矿工列表.Count >= 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数)
-                        {
-                            ObserverModuleManager.S.SendEvent("SendUIToast","矿工人数已满");
-                            continue;
-                        }
-
-                        PlayerData.S.PropListDic[PropType.灵魂] -= 灵魂;
-                        PlayerData.S.矿工列表.Add(item);
-                        item.已被招募 = true;
-                        PlayerData.S.任务完成字典[任务Type.招募矿工] = true;
-                        ObserverModuleManager.S.SendEvent("刷新任务栏");
-                        ObserverModuleManager.S.SendEvent("SendUIToast","招募成功");
-
-                    }
-                    break;
-                
-                case QualityType.地品:
-                    if (PlayerData.S.自动招募蓝)
-                    {
-                        var 灵魂 = 灵矿场Config.Get矿工价格(HeroWindowController.S.灵矿场当前招募阶数, QualityType.地品);
-                        if (PlayerData.S.PropListDic[PropType.灵魂] < 灵魂)
-                        {
-                            ObserverModuleManager.S.SendEvent("SendUIToast","灵魂不足");
-                            continue;
-                        }
-
-                        if (PlayerData.S.矿工列表.Count >= 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数)
-                        {
-                            ObserverModuleManager.S.SendEvent("SendUIToast","矿工人数已满");
-                            continue;
-                        }
-
-                        PlayerData.S.PropListDic[PropType.灵魂] -= 灵魂;
-                        PlayerData.S.矿工列表.Add(item);
-                        item.已被招募 = true;
-                        PlayerData.S.任务完成字典[任务Type.招募矿工] = true;
-                        ObserverModuleManager.S.SendEvent("刷新任务栏");
-                        ObserverModuleManager.S.SendEvent("SendUIToast","招募成功");
-
-                    }
-                    break;
-                
-                case QualityType.宇品:
-                    if (PlayerData.S.自动招募橙)
-                    {
-                        var 灵魂 = 灵矿场Config.Get矿工价格(HeroWindowController.S.灵矿场当前招募阶数, QualityType.宇品);
-                        if (PlayerData.S.PropListDic[PropType.灵魂] < 灵魂)
-                        {
-                            ObserverModuleManager.S.SendEvent("SendUIToast","灵魂不足");
-                            continue;
-                        }
-
-                        if (PlayerData.S.矿工列表.Count >= 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数)
-                        {
-                            ObserverModuleManager.S.SendEvent("SendUIToast","矿工人数已满");
-                            continue;
-                        }
-
-                        PlayerData.S.PropListDic[PropType.灵魂] -= 灵魂;
-                        PlayerData.S.矿工列表.Add(item);
-                        item.已被招募 = true;
-                        PlayerData.S.任务完成字典[任务Type.招募矿工] = true;
-                        ObserverModuleManager.S.SendEvent("刷新任务栏");
-                        ObserverModuleManager.S.SendEvent("SendUIToast","招募成功");
-
-                    }
-                    break;
-                
-                case QualityType.洪品:
-                    if (PlayerData.S.自动招募红)
-                    {
-                        var 灵魂 = 灵矿场Config.Get矿工价格(HeroWindowController.S.灵矿场当前招募阶数, QualityType.洪品);
-                        if (PlayerData.S.PropListDic[PropType.灵魂] < 灵魂)
-                        {
-                            ObserverModuleManager.S.SendEvent("SendUIToast","灵魂不足");
-                            continue;
-                        }
-
-                        if (PlayerData.S.矿工列表.Count >= 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数)
-                        {
-                            ObserverModuleManager.S.SendEvent("SendUIToast","矿工人数已满");
-                            continue;
-                        }
-
-                        PlayerData.S.PropListDic[PropType.灵魂] -= 灵魂;
-                        PlayerData.S.矿工列表.Add(item);
-                        item.已被招募 = true;
-                        PlayerData.S.任务完成字典[任务Type.招募矿工] = true;
-                        ObserverModuleManager.S.SendEvent("刷新任务栏");
-                        ObserverModuleManager.S.SendEvent("SendUIToast","招募成功");
-
-                    }
-                    break;
-                
-                case QualityType.荒品:
-                    if (PlayerData.S.自动招募彩)
-                    {
-                        var 灵魂 = 灵矿场Config.Get矿工价格(HeroWindowController.S.灵矿场当前招募阶数, QualityType.荒品);
-                        if (PlayerData.S.PropListDic[PropType.灵魂] < 灵魂)
-                        {
-                            ObserverModuleManager.S.SendEvent("SendUIToast","灵魂不足");
-                            continue;
-                        }
-
-                        if (PlayerData.S.矿工列表.Count >= 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数)
-                        {
-                            ObserverModuleManager.S.SendEvent("SendUIToast","矿工人数已满");
-                            continue;
-                        }
-
-                        PlayerData.S.PropListDic[PropType.灵魂] -= 灵魂;
-                        PlayerData.S.矿工列表.Add(item);
-                        item.已被招募 = true;
-                        PlayerData.S.任务完成字典[任务Type.招募矿工] = true;
-                        ObserverModuleManager.S.SendEvent("刷新任务栏");
-                        ObserverModuleManager.S.SendEvent("SendUIToast","招募成功");
-
-                    }
-                    break;
-            }
+            if (!是否符合自动招募条件(item)) continue;
+            执行招募(item);
         }
         Show招募列表();
         PlayerData.S.PropListDic[PropType.灵魂] -= 价格;
@@ -227,21 +111,161 @@ public class 矿工招募弹窗 : MonoBehaviour
         灵魂.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
     }
     
+    public void 刷新招募十次()
+    {
+        float 价格 = 灵矿场Config.Get刷新价格(HeroWindowController.S.灵矿场当前招募阶数)*10;
+        if (PlayerData.S.PropListDic[PropType.灵魂] < 价格)
+        {
+            ObserverModuleManager.S.SendEvent("SendUIToast","灵魂不足");
+            return;
+        }
+
+        for (int i = 0; i < 10; i++)
+        {
+             灵矿场Config.刷新招募列表(HeroWindowController.S.灵矿场当前招募阶数);
+             foreach (var item in PlayerData.S.当前招募矿工列表)
+             {
+                 if (!是否符合自动招募条件(item)) continue;
+                 执行招募(item);
+             }
+        }
+        Show招募列表();
+        PlayerData.S.PropListDic[PropType.灵魂] -= 价格;
+        矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
+        灵魂.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
+    }
+    
+    public void 刷新招募百次()
+    {
+        float 价格 = 灵矿场Config.Get刷新价格(HeroWindowController.S.灵矿场当前招募阶数)*100;
+        if (PlayerData.S.PropListDic[PropType.灵魂] < 价格)
+        {
+            ObserverModuleManager.S.SendEvent("SendUIToast","灵魂不足");
+            return;
+        }
+
+        for (int i = 0; i < 100; i++)
+        {
+            灵矿场Config.刷新招募列表(HeroWindowController.S.灵矿场当前招募阶数);
+            foreach (var item in PlayerData.S.当前招募矿工列表)
+            {
+                if (!是否符合自动招募条件(item)) continue;
+                执行招募(item);
+            }
+        }
+        Show招募列表();
+        PlayerData.S.PropListDic[PropType.灵魂] -= 价格;
+        矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
+        灵魂.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
+    }
+
+    /// <summary>
+    /// 检查品质自动招募开关
+    /// </summary>
+    private bool 检查品质开关(QualityType qualityType)
+    {
+        switch (qualityType)
+        {
+            case QualityType.黄品: return PlayerData.S.自动招募白;
+            case QualityType.地品: return PlayerData.S.自动招募蓝;
+            case QualityType.宇品: return PlayerData.S.自动招募橙;
+            case QualityType.洪品: return PlayerData.S.自动招募红;
+            case QualityType.荒品: return PlayerData.S.自动招募彩;
+            default: return false;
+        }
+    }
+
+    /// <summary>
+    /// 检查矿工类型自动招募开关
+    /// </summary>
+    private bool 检查矿工类型开关(矿工类型 type)
+    {
+        switch (type)
+        {
+            case 矿工类型.疾行矿工: return PlayerData.S.自动招募疾行;
+            case 矿工类型.多宝矿工: return PlayerData.S.自动招募多宝;
+            case 矿工类型.秀灵矿工: return PlayerData.S.自动招募秀灵;
+            case 矿工类型.守脉矿工: return PlayerData.S.自动招募守脉;
+            case 矿工类型.全脉矿工: return PlayerData.S.自动招募全脉;
+            default: return false;
+        }
+    }
+
+    /// <summary>
+    /// 综合检查矿工是否符合所有自动招募条件（品质、类型、数值、词条）
+    /// </summary>
+    private bool 是否符合自动招募条件(矿工 item)
+    {
+        // 1. 检查品质开关
+        if (!检查品质开关(item.QualityType)) return false;
+
+        // 2. 检查矿工类型开关
+        if (item.矿工类型 != 矿工类型.None && !检查矿工类型开关(item.矿工类型)) return false;
+
+        // 3. 检查四维属性阈值
+        var 最终属性 = 灵矿场Config.Get矿工最终四维属性(item);
+        if (最终属性.挖掘速度 < PlayerData.S.自动招募挖掘速度) return false;
+        if (最终属性.固定收益 < PlayerData.S.自动招募固定收益) return false;
+        if (最终属性.成长速度 < PlayerData.S.自动招募成长速度) return false;
+        if (最终属性.挖宝时间 < PlayerData.S.自动招募挖宝速度) return false;
+
+        // 4. 检查词条要求（配置了词条则矿工必须包含所有配置的词条）
+        if (PlayerData.S.自动招募矿工词条.Count > 0)
+        {
+            foreach (var 配置词条 in PlayerData.S.自动招募矿工词条)
+            {
+                if (!item.词条列表.Contains(配置词条)) return false;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// 执行招募逻辑
+    /// </summary>
+    private void 执行招募(矿工 item)
+    {
+        var 招募价格 = 灵矿场Config.Get矿工价格(HeroWindowController.S.灵矿场当前招募阶数, item.QualityType);
+
+        if (PlayerData.S.PropListDic[PropType.灵魂] < 招募价格)
+        {
+            ObserverModuleManager.S.SendEvent("SendUIToast","灵魂不足");
+            return;
+        }
+
+        if (PlayerData.S.矿工列表.Count >= 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数)
+        {
+            ObserverModuleManager.S.SendEvent("SendUIToast","矿工人数已满");
+            return;
+        }
+
+        PlayerData.S.PropListDic[PropType.灵魂] -= 招募价格;
+        PlayerData.S.矿工列表.Add(item);
+        item.已被招募 = true;
+        if (PlayerData.S.任务完成字典[任务Type.招募矿工] == false)
+        {
+           PlayerData.S.任务完成字典[任务Type.招募矿工] = true;
+            ObserverModuleManager.S.SendEvent("刷新任务栏"); 
+        }
+        ObserverModuleManager.S.SendEvent("矿工招募");
+        ObserverModuleManager.S.SendEvent("SendUIToast","招募成功");
+    }
+    
 
     public void Show招募列表()
     {
         刷新灵魂.text = "灵魂"+PlayerData.S.格式化数字(灵矿场Config.Get刷新价格(HeroWindowController.S.灵矿场当前招募阶数));
-        foreach (Transform item in 招募列表.transform)
-        {
-            Destroy(item.gameObject);
-        }
-
-        foreach (var item in PlayerData.S.当前招募矿工列表)
-        {
-            var 矿工 = Instantiate(Resources.Load("Prefabs/Window/灵矿场/招募item"), 招募列表.transform).GetComponent<招募item>();
-            矿工.矿工 = item;
-            矿工.SetItem();
-        }
+        招募item1.矿工 = PlayerData.S.当前招募矿工列表[0];
+        招募item1.SetItem();
+        招募item2.矿工 = PlayerData.S.当前招募矿工列表[1];
+        招募item2.SetItem();
+        招募item3.矿工 = PlayerData.S.当前招募矿工列表[2];
+        招募item3.SetItem();
+        招募item4.矿工 = PlayerData.S.当前招募矿工列表[3];
+        招募item4.SetItem();
+        招募item5.矿工 = PlayerData.S.当前招募矿工列表[4];
+        招募item5.SetItem();
     }
     public void Show阶数列表()
     {

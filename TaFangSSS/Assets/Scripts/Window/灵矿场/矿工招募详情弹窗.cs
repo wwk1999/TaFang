@@ -76,6 +76,7 @@ public class 矿工招募详情弹窗 : MonoBehaviour
         Show词条();
         Show品质();
         Show数值();
+        Set矿工类型();
     }
 
     private void Start()
@@ -155,27 +156,27 @@ public class 矿工招募详情弹窗 : MonoBehaviour
         疾行矿工.onClick.AddListener(() =>
         {
             PlayerData.S.自动招募疾行 = !PlayerData.S.自动招募疾行;
-            Show品质();
+            Set矿工类型();
         });
         守脉矿工.onClick.AddListener(() =>
         {
             PlayerData.S.自动招募守脉 = !PlayerData.S.自动招募守脉;
-            Show品质();
+            Set矿工类型();
         });
         全脉矿工.onClick.AddListener(() =>
         {
             PlayerData.S.自动招募全脉 = !PlayerData.S.自动招募全脉;
-            Show品质();
+            Set矿工类型();
         });
         秀灵矿工.onClick.AddListener(() =>
         {
             PlayerData.S.自动招募秀灵 = !PlayerData.S.自动招募秀灵;
-            Show品质();
+            Set矿工类型();
         });
         多宝矿工.onClick.AddListener(() =>
         {
             PlayerData.S.自动招募多宝 = !PlayerData.S.自动招募多宝;
-            Show品质();
+            Set矿工类型();
         });
         
         挖掘速度加1.onClick.AddListener(() =>
