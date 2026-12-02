@@ -895,9 +895,52 @@ public static string Get矿工名称(矿工类型 矿工类型)
     }
 }
 
-public static float Get词条效果(List<矿工词条类型> 矿工词条)
+public static float Get词条效果值(List<矿工词条类型> 矿工词条)
 {
-    
+    if (矿工词条 == null || 矿工词条.Count == 0) return 100;
+
+    Dictionary<矿工词条类型, int> 同名词条个数 = new Dictionary<矿工词条类型, int>();
+    int 最大同名个数 = 0;
+    foreach (var item in 矿工词条)
+    {
+        if (item == 矿工词条类型.None) continue;
+        同名词条个数.TryGetValue(item, out int 个数);
+        个数++;
+        同名词条个数[item] = 个数;
+        if (个数 > 最大同名个数) 最大同名个数 = 个数;
+    }
+
+    switch (最大同名个数)
+    {
+        case 1: return 100;
+        case 2: return 200;
+        case 3: return 400;
+        default: return 0;
+    }
+}
+
+public static 矿工词条类型 Get词条效果类型(List<矿工词条类型> 矿工词条)
+{
+    if (矿工词条 == null || 矿工词条.Count == 0) return 矿工词条类型.None;
+
+    Dictionary<矿工词条类型, int> 同名词条个数 = new Dictionary<矿工词条类型, int>();
+    矿工词条类型 最多词条 = 矿工词条类型.None;
+    int 最大同名个数 = 0;
+    foreach (var item in 矿工词条)
+    {
+        if (item == 矿工词条类型.None) continue;
+        同名词条个数.TryGetValue(item, out int 个数);
+        个数++;
+        同名词条个数[item] = 个数;
+        // 用严格大于，保证并列最多时返回最先出现的那个
+        if (个数 > 最大同名个数)
+        {
+            最大同名个数 = 个数;
+            最多词条 = item;
+        }
+    }
+
+    return 最多词条;
 }
 public static 矿工 生成招募矿工(矿工类型 矿工类型, int 阶数, QualityType qualityType)
     {
@@ -922,21 +965,54 @@ public static 矿工 生成招募矿工(矿工类型 矿工类型, int 阶数, Q
         float 词条固定收益 = 0;
         float 词条挖宝速度 = 0;
         float 词条成长速度 = 0;
+        float 词条效果 = 100;
+        矿工词条类型 词条效果类型 = 矿工词条类型.None;
+        if (矿工词条.Count >= 2)
+        {
+            词条效果 = Get词条效果值(矿工词条);
+            词条效果类型 = Get词条效果类型(矿工词条);
+        }
         foreach (var item in 矿工词条)
         {
             switch (item)
             {
                 case 矿工词条类型.百分比加挖掘速度:
-                    词条挖掘速度+= Get矿工词条属性(item, qualityType);
+                    if (词条效果类型 == item)
+                    {
+                        词条挖掘速度+= Get矿工词条属性(item, qualityType)*词条效果/100f;
+                    }
+                    else
+                    {
+                        词条挖掘速度+= Get矿工词条属性(item, qualityType);
+                    }
                     break;
                 case 矿工词条类型.百分比加固定收益:
-                    词条固定收益+= Get矿工词条属性(item, qualityType);
-                    break;
+                    if (词条效果类型 == item)
+                    {
+                        词条固定收益+= Get矿工词条属性(item, qualityType)*词条效果/100f;
+                    }
+                    else
+                    {
+                        词条固定收益+= Get矿工词条属性(item, qualityType);
+                    }                    break;
                 case 矿工词条类型.百分比加挖宝速度:
-                    词条挖宝速度+= Get矿工词条属性(item, qualityType);
-                    break;
+                    if (词条效果类型 == item)
+                    {
+                        词条挖宝速度+= Get矿工词条属性(item, qualityType)*词条效果/100f;
+                    }
+                    else
+                    {
+                        词条挖宝速度+= Get矿工词条属性(item, qualityType);
+                    }                    break;
                 case 矿工词条类型.百分比加成长速度:
-                    词条成长速度+= Get矿工词条属性(item, qualityType);
+                    if (词条效果类型 == item)
+                    {
+                        词条成长速度+= Get矿工词条属性(item, qualityType)*词条效果/100f;
+                    }
+                    else
+                    {
+                        词条成长速度+= Get矿工词条属性(item, qualityType);
+                    }                   
                     break;
             }
         }
