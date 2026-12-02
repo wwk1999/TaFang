@@ -873,19 +873,19 @@ public class 丹药Config
             case 1:
                 return QualityType.黄品;
             case 2:
-                return QualityType.黄品;
-            case 3:
                 return QualityType.玄品;
-            case 4:
+            case 3:
                 return QualityType.地品;
-            case 5:
+            case 4:
                 return QualityType.天品;
-            case 6:
+            case 5:
                 return QualityType.宇品;
-            case 7:
+            case 6:
                 return QualityType.宙品;
-            case 8:
+            case 7:
                 return QualityType.洪品;
+            case 8:
+                return QualityType.荒品;
             case 9:
                 return QualityType.荒品;
         }
@@ -895,33 +895,34 @@ public class 丹药Config
     /// <summary>阶数→丹方展示品质（1白/2绿/3蓝/4紫/5-6橙/7-8粉/9-10红/11-16彩）</summary>
     public static QualityType Get丹方品质(int 阶数)
     {
-        if (阶数 <= 1) return QualityType.黄品;
-        if (阶数 == 2) return QualityType.玄品;
-        if (阶数 == 3) return QualityType.地品;
-        if (阶数 == 4) return QualityType.天品;
-        if (阶数 <= 6) return QualityType.宇品;
-        if (阶数 <= 8) return QualityType.宙品;
-        if (阶数 <= 10) return QualityType.洪品;
-        return QualityType.荒品;
+        switch (阶数)
+        {
+            case 1:
+                return QualityType.黄品;
+            case 2:
+                return QualityType.玄品;
+            case 3:
+                return QualityType.地品;
+            case 4:
+                return QualityType.天品;
+            case 5:
+                return QualityType.宇品;
+            case 6:
+                return QualityType.宙品;
+            case 7:
+                return QualityType.宇品;
+            case 8:
+                return QualityType.荒品;
+        }
+        return QualityType.黄品;
     }
 
     /// <summary>阶数→单种材料数量（奇数阶1个，偶数阶3个：1阶1/2阶3/3阶1/4阶3...）</summary>
     public static int Get单种材料数量(int 阶数)
     {
-        return 阶数 % 2 == 0 ? 3 : 1;
+        return 阶数 % 2 == 0 ? 1 : 1;
     }
-
-    /// <summary>炼制造化丹药时，灵植品质→可用灵植Type列表（每种品质取前4种，不足4则取该品质全部）</summary>
-    public static List<灵植Type> Get造化灵植列表(QualityType qualityType)
-    {
-        var list = new List<灵植Type>();
-        foreach (var kvp in 灵植园Config.灵植品质Dic)
-        {
-            if (kvp.Value == qualityType) list.Add(kvp.Key);
-            if (list.Count >= 4) break;
-        }
-        return list;
-    }
+    
 
     /// <summary>造化丹药（加跟脚）的基础灵植类型配置（按品质轮序排列）</summary>
     public static Dictionary<QualityType, List<灵植Type>> 造化丹药灵植Dic = new Dictionary<QualityType, List<灵植Type>>

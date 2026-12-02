@@ -209,12 +209,28 @@ public class 矿工招募弹窗 : MonoBehaviour
         if (最终属性.成长速度 < PlayerData.S.自动招募成长速度) return false;
         if (最终属性.挖宝时间 < PlayerData.S.自动招募挖宝速度) return false;
 
-        // 4. 检查词条要求（配置了词条则矿工必须包含所有配置的词条）
+        // 4. 检查词条要求：必须完全包含配置的词条，且同类词条数量也要满足
+        //    （例如配置了2个“掘速如风”，矿工身上必须至少有2个“掘速如风”）
         if (PlayerData.S.自动招募矿工词条.Count > 0)
         {
+            Dictionary<矿工词条类型, int> 需求个数 = new Dictionary<矿工词条类型, int>();
             foreach (var 配置词条 in PlayerData.S.自动招募矿工词条)
             {
-                if (!item.词条列表.Contains(配置词条)) return false;
+                需求个数.TryGetValue(配置词条, out int 需求);
+                需求个数[配置词条] = 需求 + 1;
+            }
+
+            Dictionary<矿工词条类型, int> 拥有个数 = new Dictionary<矿工词条类型, int>();
+            foreach (var 矿工词条 in item.词条列表)
+            {
+                拥有个数.TryGetValue(矿工词条, out int 拥有);
+                拥有个数[矿工词条] = 拥有 + 1;
+            }
+
+            foreach (var pair in 需求个数)
+            {
+                拥有个数.TryGetValue(pair.Key, out int 拥有);
+                if (拥有 < pair.Value) return false;
             }
         }
 

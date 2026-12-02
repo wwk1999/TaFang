@@ -200,7 +200,7 @@ public class 灵植园Config
         { 土地Type.普通土地 ,1000},
         { 土地Type.黑土地 ,50000},
         { 土地Type.紫土地 ,10000000},
-        { 土地Type.金土地 ,1000000000},
+        { 土地Type.金土地 ,300000000},
     };
     
     public static Dictionary<QualityType, float> 延时肥料数值 = new Dictionary<QualityType, float>()

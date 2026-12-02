@@ -123,10 +123,14 @@ public class 灵兽坊Config
     public static float 默认分解宇品数量=300000;
     public static float 默认分解宙品数量=1000000;
     public static float 默认分解洪品数量=10000000;
+    public static List<float> 阶段倍数 = new List<float>() { 1,2,5,10,20,50,200,1500};
+    public static List<float> 血脉倍数 = new List<float>() { 1,2,5,10,20,50,200,1500};
+
     public static float Get灵兽最终伤害总增幅(灵兽 灵兽)
-    {
-        return 灵兽.最终伤害 * 灵兽.道龄 * 血脉倍数[(int)(灵兽.血脉Type - 1)]
-            * (1f + 属性config.仙子总属性.灵兽增幅 / 100f);
+    { 
+        float value=灵兽.最终伤害 * 灵兽.道龄 * 血脉倍数[(int)(灵兽.血脉Type - 1)]
+                 * (1f + 属性config.仙子总属性.灵兽增幅 / 100f);
+        return value;
     }
     public static float Get灵兽暴击伤害总增幅(灵兽 灵兽)
     {
@@ -417,9 +421,7 @@ public class 灵兽坊Config
         }
         return 灵兽;
     }
-    public static List<float> 阶段倍数 = new List<float>() { 1,2,5,10,20,50,200,1500};
-    public static List<float> 血脉倍数 = new List<float>() { 1,2,5,10,20,50,200,1500};
-
+   
     public static Dictionary<QualityType, float> 品级最大资质 = new Dictionary<QualityType, float>()
     {
         { QualityType.黄品, 10 },

@@ -47,6 +47,7 @@ public class 土地item : MonoBehaviour
       if (当前土地.延时肥料 != QualityType.None)
       {
          产量 *= 1 + 灵植园Config.延时肥料数值[当前土地.延时肥料];
+         经验 *= 1 + 灵植园Config.延时肥料数值[当前土地.延时肥料];
       }
       // 土地加成与肥料加成为不同乘区
       产量 *= 1 + 土地数值.增产 / 100f;

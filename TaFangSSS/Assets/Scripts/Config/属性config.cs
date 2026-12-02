@@ -5,17 +5,17 @@ using Config;
 public class 英雄属性
 {
      public float 真灵;//基础真灵
-     public float 暴击率;
-     public float 暴击伤害;
-     public float 元素增幅;
-     public float 职业增幅;
-     public float 最终伤害;
+     public BigDouble 暴击率;
+     public BigDouble 暴击伤害;
+     public BigDouble 元素增幅;
+     public BigDouble 职业增幅;
+     public BigDouble 最终伤害;
      public float 冷却缩减;
      public float 效果范围;
-     public float 普通怪增伤;
-     public float 精英怪增伤;
-     public float 首领怪增伤;
-     public float 元素穿透;
+     public BigDouble 普通怪增伤;
+     public BigDouble 精英怪增伤;
+     public BigDouble 首领怪增伤;
+     public BigDouble 元素穿透;
      public float 寻宝速度增幅;
      public float 攻击距离;
      public float 普通攻击间隔;//多长时间攻击一次，不是神通

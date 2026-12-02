@@ -64,7 +64,7 @@ public class 肥料信息弹窗 : MonoBehaviour
                 break;
             case 肥料Type.延时:
                 float v = 灵植园Config.延时肥料数值[quality];
-                效果描述 = "延长成熟时间并增加产量";
+                效果描述 = "延长成熟时间并增加产量和经验";
                 数值文本 = $"X{1 + v:0.##}倍";
                 break;
             default:
