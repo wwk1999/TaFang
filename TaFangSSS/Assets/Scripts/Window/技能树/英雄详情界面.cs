@@ -1148,7 +1148,7 @@ public class 英雄详情界面 : MonoBehaviour
         阶段.text = 灵兽坊Config.阶段Name[当前灵兽.阶段Type];
         血脉.text = 灵兽坊Config.血脉Name[当前灵兽.血脉Type];
         desc.text = 灵兽坊Config.灵兽介绍[当前灵兽.灵兽Type];
-        道龄.text = 当前灵兽.道龄 + "年";
+        道龄.text = PlayerData.S.格式化数字(当前灵兽.道龄) + "年";
         最终伤害资质.text = PlayerData.S.格式化数字(当前灵兽.最终伤害);
         暴击伤害资质.text = PlayerData.S.格式化数字(当前灵兽.暴击伤害);
         元素伤害资质.text = PlayerData.S.格式化数字(当前灵兽.元素伤害);

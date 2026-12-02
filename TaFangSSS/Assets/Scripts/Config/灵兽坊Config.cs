@@ -100,7 +100,7 @@ public class 灵兽
     public 性别 性别;
     public 血脉Type 血脉Type;
     public 阶段Type 阶段Type;
-    public float 道龄;
+    public BigDouble 道龄;
     public bool 最终伤害无暇 = false;
     public bool 暴击伤害无暇 = false;
     public bool 元素伤害无暇 = false;
@@ -126,20 +126,20 @@ public class 灵兽坊Config
     public static List<float> 阶段倍数 = new List<float>() { 1,2,5,10,20,50,200,1500};
     public static List<float> 血脉倍数 = new List<float>() { 1,2,5,10,20,50,200,1500};
 
-    public static float Get灵兽最终伤害总增幅(灵兽 灵兽)
+    public static BigDouble Get灵兽最终伤害总增幅(灵兽 灵兽)
     { 
-        float value=灵兽.最终伤害 * 灵兽.道龄 * 血脉倍数[(int)(灵兽.血脉Type - 1)]
+        BigDouble value = (BigDouble)灵兽.最终伤害 * 灵兽.道龄 * 血脉倍数[(int)(灵兽.血脉Type - 1)]
                  * (1f + 属性config.仙子总属性.灵兽增幅 / 100f);
         return value;
     }
-    public static float Get灵兽暴击伤害总增幅(灵兽 灵兽)
+    public static BigDouble Get灵兽暴击伤害总增幅(灵兽 灵兽)
     {
-        return 灵兽.暴击伤害 * 灵兽.道龄 * 血脉倍数[(int)(灵兽.血脉Type - 1)]
+        return (BigDouble)灵兽.暴击伤害 * 灵兽.道龄 * 血脉倍数[(int)(灵兽.血脉Type - 1)]
             * (1f + 属性config.仙子总属性.灵兽增幅 / 100f);
     }
-    public static float Get灵兽元素伤害总增幅(灵兽 灵兽)
+    public static BigDouble Get灵兽元素伤害总增幅(灵兽 灵兽)
     {
-        return 灵兽.元素伤害 * 灵兽.道龄 * 血脉倍数[(int)(灵兽.血脉Type - 1)]
+        return (BigDouble)灵兽.元素伤害 * 灵兽.道龄 * 血脉倍数[(int)(灵兽.血脉Type - 1)]
             * (1f + 属性config.仙子总属性.灵兽增幅 / 100f);
     }
     public static float Get灵兽孵化时间(灵兽 a,灵兽 b)

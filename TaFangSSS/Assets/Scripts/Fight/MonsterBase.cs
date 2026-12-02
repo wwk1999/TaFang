@@ -536,7 +536,7 @@ public class MonsterBase : MonoBehaviour
       }
 
       // 被辅助暴击伤害（来自辅助英雄技能树的 buff，主/二次暴击都吃）
-      float 被辅助暴击 = 1f;
+      BigDouble 被辅助暴击 = 1f;
       if (瑶池冰辅助 > 0)
       {
          被辅助暴击 += FightController.S.英雄技能树属性[HeroType.瑶池仙女].被辅助英雄暴击伤害 / 100f;
@@ -788,7 +788,7 @@ public class MonsterBase : MonoBehaviour
 
    public BigDouble 辅助灵兽最终伤害(BigDouble 最终Damage)
    {
-      float 辅助灵兽最终伤害 = 1;
+      BigDouble 辅助灵兽最终伤害 = 1;
       if (瑶池冰辅助 > 0 && PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽 != null)
       {
          辅助灵兽最终伤害 += 灵兽坊Config.Get灵兽最终伤害总增幅(PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽) / 100f;
@@ -809,7 +809,7 @@ public class MonsterBase : MonoBehaviour
    
    public BigDouble 辅助灵兽元素伤害(BigDouble 最终Damage,HeroType heroType)
    {
-      float 辅助灵兽最终伤害 = 1;
+      BigDouble 辅助灵兽最终伤害 = 1;
       if (瑶池冰辅助 > 0 && PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽 != null&&PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽.元素Type==HeroConfig.HeroZhiYeDic[heroType].yuanSuType)
       {
          辅助灵兽最终伤害 += 灵兽坊Config.Get灵兽元素伤害总增幅(PlayerData.S.HeroDataDic[HeroType.瑶池仙女].灵兽) / 100f;
