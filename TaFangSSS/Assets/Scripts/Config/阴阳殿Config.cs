@@ -30,8 +30,8 @@ public class 仙子属性
     public float 炼丹经验;
     public float 丹药效果;
     public float 一炉双丹概率;
-    public float 提升品质概率;
-    public float 提升阶数概率;
+    public float 丹药宇品以上概率;
+    public float 丹药提升荒品概率;
     
     public float 炼器速度;
     public float 法器效果;
@@ -117,8 +117,8 @@ public class 阴阳殿Config
             new 仙子等级解锁属性()
             {
                 仙子属性1 = new 仙子属性() { 炼丹速度 = 10 }, 仙子属性2 = new 仙子属性() { 炼丹经验 = 20 }, 仙子属性3 = new 仙子属性() { 丹药效果 = 30 },
-                仙子属性4 = new 仙子属性() { 一炉双丹概率 = 15 }, 仙子属性5 = new 仙子属性() { 提升品质概率 = 10 },
-                仙子属性6 = new 仙子属性() { 提升阶数概率 = 5 }
+                仙子属性4 = new 仙子属性() { 一炉双丹概率 = 15 }, 仙子属性5 = new 仙子属性() { 丹药宇品以上概率 = 30 },
+                仙子属性6 = new 仙子属性() { 丹药提升荒品概率 = 100 }
             }
         },
         {

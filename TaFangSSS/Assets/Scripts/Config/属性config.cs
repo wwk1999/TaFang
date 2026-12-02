@@ -214,8 +214,8 @@ public class 属性config
           public float 炼丹经验 => 汇总(e => e.炼丹经验);
           public float 丹药效果 => 汇总(e => e.丹药效果);
           public float 一炉双丹概率 => 汇总(e => e.一炉双丹概率);
-          public float 提升品质概率 => 汇总(e => e.提升品质概率);
-          public float 提升阶数概率 => 汇总(e => e.提升阶数概率);
+          public float 宇品以上丹药概率 => 汇总(e => e.丹药宇品以上概率);
+          public float 荒品丹药概率 => 汇总(e => e.丹药提升荒品概率);
 
           public float 炼器速度 => 汇总(e => e.炼器速度);
           public float 法器效果 => 汇总(e => e.法器效果);

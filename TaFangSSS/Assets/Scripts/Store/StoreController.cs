@@ -1007,12 +1007,8 @@ public class StoreController : XSingleton<StoreController>
                 }
 
                 // ========== 3. 成品品质随机 ==========
-                QualityType 成品品质 = 丹药Config.随机品质();
-                // 仙子属性提升品质概率（在随机结果上再+1阶）
-                if (Random.Range(0f, 100f) < 属性config.仙子总属性.提升品质概率)
-                {
-                    成品品质 = (QualityType)Mathf.Min((int)成品品质 + 1, (int)QualityType.荒品);
-                }
+                QualityType 成品品质 = 丹药Config.随机品质(当前炼制.阶数);
+              
                 // 仙子属性提升阶数概率：不再影响成品阶段，保持玩家选的阶数
 
                 // 一炉双丹概率

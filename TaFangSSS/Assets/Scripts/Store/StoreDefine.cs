@@ -77,6 +77,18 @@ public class StoreDefine : XSingleton<StoreController>
         public bool 自动招募橙;
         public bool 自动招募红;
         public bool 自动招募彩;
+        
+        public bool 自动招募疾行;
+        public bool 自动招募多宝;
+        public bool 自动招募全脉;
+        public bool 自动招募秀灵;
+        public bool 自动招募守脉;
+    
+        public float 自动招募挖掘速度 = 0;
+        public float 自动招募固定收益 = 0;
+        public float 自动招募挖宝速度 = 0;
+        public float 自动招募成长速度 = 0;
+        public List<矿工词条类型> 自动招募矿工词条 = new List<矿工词条类型>();
         public List<矿工> 当前招募矿工列表 = new List<矿工>();   
         public float 当前米数;
     public List<矿工> 矿工列表 = new List<矿工>();
@@ -2877,6 +2889,19 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             自动招募橙 = runtime.自动招募橙;
             自动招募红 = runtime.自动招募红;
             自动招募彩 = runtime.自动招募彩;
+            自动招募疾行 = runtime.自动招募疾行;
+            自动招募多宝 = runtime.自动招募多宝;
+            自动招募守脉 = runtime.自动招募守脉;
+            自动招募全脉 = runtime.自动招募全脉;
+            自动招募秀灵 = runtime.自动招募秀灵;
+            
+            自动招募挖掘速度 = runtime.自动招募挖掘速度;
+            自动招募固定收益 = runtime.自动招募固定收益;
+            自动招募成长速度 = runtime.自动招募成长速度;
+            自动招募挖宝速度 = runtime.自动招募挖宝速度;
+            自动招募矿工词条 = runtime.自动招募矿工词条;
+            
+
 
         当前米数=runtime.灵矿场当前米数;
         矿工列表=runtime.矿工列表;

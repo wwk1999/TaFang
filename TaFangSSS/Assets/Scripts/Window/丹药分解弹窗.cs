@@ -116,7 +116,7 @@ public class 丹药分解弹窗 : MonoBehaviour
                 }
                 if (分解)
                 {
-                    PlayerData.S.PropListDic[PropType.灵石] += 丹药Config.Get丹药分解价格(丹药Type, qualityType, 阶段) * item.Value;
+                    PlayerData.S.PropListDic[PropType.灵石] += 丹药Config.Get丹药分解值(丹药Config.丹药类型Dic[丹药Type], 阶段, qualityType) * item.Value;
                     PlayerData.S.Set丹药数量(丹药Type, qualityType, 0, 阶段);
                 }
             }

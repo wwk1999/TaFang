@@ -324,87 +324,50 @@ public class 丹药Config
         { 丹药类型.造化丹药, "造化丹药" },
         { 丹药类型.辅助丹药, "辅助丹药" },
     };
-    
-
-    /// <summary>按阶数获取固定品质的灵药列表（新接口）</summary>
-    public static List<灵药> Get炼制灵药按阶数(丹药Type type, int 阶数)
+    public static Dictionary<丹药类型, Dictionary<int, long>> 炼丹经验Dic = new Dictionary<丹药类型, Dictionary<int, long>>
     {
-        if (type == 丹药Type.None) return null;
-        QualityType 材料品质 = Get材料品质(阶数);
+        { 丹药类型.战斗丹药, new Dictionary<int, long>
+            { {1,30},{2,60},{3,120},{4,240},{5,500},{6,1000},{7,2000},{8,4000},{9,8000},} },
+        { 丹药类型.辅助丹药, new Dictionary<int, long>
+            { {1,50},{2,100},{3,200},{4,400},{5,800},{6,1500},{7,3000},{8,6000},{9,12000},} },
+        { 丹药类型.根基丹药, new Dictionary<int, long>
+            { {1,100},{2,200},{3,400},{4,800},{5,1500},{6,3000},{7,6000},{8,12000},{9,25000},} },
+        { 丹药类型.造化丹药, new Dictionary<int, long>
+            { {1,300},{2,600},{3,1200},{4,2400},{5,5000},{6,10000},{7,20000},{8,40000},{9,80000}, } },
+    };
 
-        // 造化丹药（加跟脚）用灵植，不走灵药流程
-        if (丹药类型Dic[type] == 丹药类型.造化丹药)
-            return null;
-
-        var 灵药list = 丹方Dic[type];
-        var list = new List<灵药>();
-        for (int i = 0; i < 4; i++)
-        {
-            list.Add(new 灵药 { 灵药Type = 灵药list[i], QualityType = 材料品质 });
-        }
-        return list;
-    }
+    
     public static Dictionary<float, float> 炼丹等级经验Dic = new Dictionary<float, float>()
 {
     // 1-10级：每级+100
     {1,100}, {2,200}, {3,300}, {4,400}, {5,500}, {6,600}, {7,700}, {8,800}, {9,900}, {10,1000},
 
     // 11-20级：每级+300
-    {11,1200}, {12,1500}, {13,1800}, {14,2100}, {15,2400}, {16,2700}, {17,3000}, {18,3300}, {19,3600}, {20,3900},
+    {11,1500}, {12,2000}, {13,2500}, {14,3000}, {15,3500}, {16,4000}, {17,4500}, {18,5000}, {19,5500}, {20,6000},
 
     // 21-30级：每级+1000
-    {21,4000}, {22,5000}, {23,6000}, {24,7000}, {25,8000}, {26,9000}, {27,10000}, {28,11000}, {29,12000}, {30,13000},
+    {21,8000}, {22,10000}, {23,12000}, {24,14000}, {25,16000}, {26,18000}, {27,20000}, {28,22000}, {29,24000}, {30,26000},
 
     // 31-40级：每级+3000
-    {31,14000}, {32,17000}, {33,20000}, {34,23000}, {35,26000}, {36,29000}, {37,32000}, {38,35000}, {39,38000}, {40,41000},
+    {31,30000}, {32,35000}, {33,40000}, {34,45000}, {35,50000}, {36,55000}, {37,60000}, {38,65000}, {39,70000}, {40,75000},
 
     // 41-50级：每级+10000
-    {41,42000}, {42,52000}, {43,62000}, {44,72000}, {45,82000}, {46,92000}, {47,102000}, {48,112000}, {49,122000}, {50,132000},
+    {41,100000}, {42,120000}, {43,140000}, {44,160000}, {45,180000}, {46,200000}, {47,220000}, {48,240000}, {49,260000}, {50,280000},
 
     // 51-60级：每级+30000
-    {51,135000}, {52,165000}, {53,195000}, {54,225000}, {55,255000}, {56,285000}, {57,315000}, {58,345000}, {59,375000}, {60,405000},
+    {51,350000}, {52,400000}, {53,450000}, {54,500000}, {55,550000}, {56,600000}, {57,650000}, {58,700000}, {59,750000}, {60,800000},
 
     // 61-70级：每级+100000
-    {61,410000}, {62,510000}, {63,610000}, {64,710000}, {65,810000}, {66,910000}, {67,1010000}, {68,1110000}, {69,1210000}, {70,1310000},
+    {61,1000000}, {62,1500000}, {63,2000000}, {64,2500000}, {65,3000000}, {66,3500000}, {67,4000000}, {68,4500000}, {69,5000000}, {70,5500000},
 
     // 71-80级：每级+300000
-    {71,1350000}, {72,1650000}, {73,1950000}, {74,2250000}, {75,2550000}, {76,2850000}, {77,3150000}, {78,3450000}, {79,3750000}, {80,4050000},
+    {71,10000000}, {72,15000000}, {73,20000000}, {74,25000000}, {75,30000000}, {76,35000000}, {77,40000000}, {78,45000000}, {79,50000000}, {80,55000000},
 
     // 81-90级：每级+1000000
-    {81,4100000}, {82,5100000}, {83,6100000}, {84,7100000}, {85,8100000}, {86,9100000}, {87,10100000}, {88,11100000}, {89,12100000}, {90,13100000},
+    {81,70000000}, {82,100000000}, {83,130000000}, {84,160000000}, {85,190000000}, {86,220000000}, {87,250000000}, {88,280000000}, {89,310000000}, {90,340000000},
 
     // 91-100级：每级+3000000
-    {91,13500000}, {92,16500000}, {93,19500000}, {94,22500000}, {95,25500000}, {96,28500000}, {97,31500000}, {98,34500000}, {99,37500000}, {100,40500000},
-
-    // 101-110级：每级+10000000
-    {101,41000000}, {102,51000000}, {103,61000000}, {104,71000000}, {105,81000000}, {106,91000000}, {107,101000000}, {108,111000000}, {109,121000000}, {110,131000000},
-
-    // 111-120级：每级+30000000
-    {111,135000000}, {112,165000000}, {113,195000000}, {114,225000000}, {115,255000000}, {116,285000000}, {117,315000000}, {118,345000000}, {119,375000000}, {120,405000000},
-
-    // 121-130级：每级+100000000
-    {121,410000000}, {122,510000000}, {123,610000000}, {124,710000000}, {125,810000000}, {126,910000000}, {127,1010000000}, {128,1110000000}, {129,1210000000}, {130,1310000000},
-
-    // 131-140级：每级+300000000
-    {131,1350000000}, {132,1650000000}, {133,1950000000}, {134,2250000000}, {135,2550000000}, {136,2850000000}, {137,3150000000}, {138,3450000000}, {139,3750000000}, {140,4050000000},
-
-    // 141-150级：每级+1000000000
-    {141,4100000000}, {142,5100000000}, {143,6100000000}, {144,7100000000}, {145,8100000000}, {146,9100000000}, {147,10100000000}, {148,11100000000}, {149,12100000000}, {150,13100000000},
-
-    // 151-160级：每级+3000000000
-    {151,13500000000}, {152,16500000000}, {153,19500000000}, {154,22500000000}, {155,25500000000}, {156,28500000000}, {157,31500000000}, {158,34500000000}, {159,37500000000}, {160,40500000000},
-
-    // 161-170级：每级+10000000000
-    {161,41000000000}, {162,51000000000}, {163,61000000000}, {164,71000000000}, {165,81000000000}, {166,91000000000}, {167,101000000000}, {168,111000000000}, {169,121000000000}, {170,131000000000},
-
-    // 171-180级：每级+30000000000
-    {171,135000000000}, {172,165000000000}, {173,195000000000}, {174,225000000000}, {175,255000000000}, {176,285000000000}, {177,315000000000}, {178,345000000000}, {179,375000000000}, {180,405000000000},
-
-    // 181-190级：每级+100000000000
-    {181,410000000000}, {182,510000000000}, {183,610000000000}, {184,710000000000}, {185,810000000000}, {186,910000000000}, {187,1010000000000}, {188,1110000000000}, {189,1210000000000}, {190,1310000000000},
-
-    // 191-200级：每级+300000000000
-    {191,1350000000000}, {192,1650000000000}, {193,1950000000000}, {194,2250000000000}, {195,2550000000000}, {196,2850000000000}, {197,3150000000000}, {198,3450000000000}, {199,3750000000000}, {200,4050000000000},
+    {91,400000000}, {92,500000000}, {93,600000000}, {94,700000000}, {95,800000000}, {96,900000000}, {97,1000000000}, {98,1100000000}, {99,1200000000}, {100,1300000000},{101,1800000000},
 };
     
     public static Dictionary<灵药Type, string> 灵药名Dic = new Dictionary<灵药Type, string>()
@@ -502,12 +465,42 @@ public class 丹药Config
 
 
     /// <summary>获取丹药效果数值。1阶为基础值，每升一阶翻 丹药阶数倍数 倍</summary>
-    public static float Get丹药值(丹药Type type, QualityType qualityType, int 阶段 = 1)
+    public static float Get丹药值(丹药Type type, QualityType qualityType,int 阶数)
     {
-        return Get丹药值基础(type, qualityType) * (float)Math.Pow(丹药阶数倍数, 阶段 - 1);
+        float value = Get丹药值阶数基础值(type, 阶数);
+        switch (qualityType)
+        {
+            case QualityType.黄品:
+                value *= 丹药品质倍数[0];
+                break;
+            case QualityType.玄品:
+                value *= 丹药品质倍数[1];
+                break;
+            case QualityType.地品:
+                value *= 丹药品质倍数[2];
+                break;
+            case QualityType.天品:
+                value *= 丹药品质倍数[3];
+                break;
+            case QualityType.宇品:
+                value *= 丹药品质倍数[4];
+                break;
+            case QualityType.宙品:
+                value *= 丹药品质倍数[5];
+                break;
+            case QualityType.洪品:
+                value *= 丹药品质倍数[6];
+                break;
+            case QualityType.荒品:
+                value *= 丹药品质倍数[7];
+                break;
+        }
+
+        return value;
     }
 
-    private static float Get丹药值基础(丹药Type type, QualityType qualityType)
+    public static List<float> 丹药品质倍数 = new List<float>() { 1,1.2f,1.5f,2f,2.8f,4f,6f,10f};
+        private static float Get丹药值阶数基础值(丹药Type type, int 阶数)
     {
         switch (type)
         {
@@ -520,30 +513,32 @@ public class 丹药Config
             case 丹药Type.射手伤害:
             case 丹药Type.法师伤害:
             case 丹药Type.控制伤害:
-                switch (qualityType)
+                switch (阶数)
                 {
-                    case QualityType.黄品: return 10;
-                    case QualityType.玄品: return 20;
-                    case QualityType.地品: return 30;
-                    case QualityType.天品: return 50;
-                    case QualityType.宇品: return 80;
-                    case QualityType.宙品: return 120;
-                    case QualityType.洪品: return 180;
-                    case QualityType.荒品: return 300;
+                    case 1: return 10;
+                    case 2: return 20;
+                    case 3: return 50;
+                    case 4: return 100;
+                    case 5: return 300;
+                    case 6: return 1000;
+                    case 7: return 10000;
+                    case 8: return 100000;
+                    case 9: return 1000000;
                 }
 
                 break;
             case 丹药Type.最终伤害:
-                switch (qualityType)
+                switch (阶数)
                 {
-                    case QualityType.黄品: return 5;
-                    case QualityType.玄品: return 10;
-                    case QualityType.地品: return 20;
-                    case QualityType.天品: return 30;
-                    case QualityType.宇品: return 50;
-                    case QualityType.宙品: return 80;
-                    case QualityType.洪品: return 120;
-                    case QualityType.荒品: return 180;
+                    case 1: return 5;
+                    case 2: return 10;
+                    case 3: return 20;
+                    case 4: return 50;
+                    case 5: return 200;
+                    case 6: return 500;
+                    case 7: return 5000;
+                    case 8: return 50000;
+                    case 9: return 500000;
                 }
 
                 break;
@@ -554,68 +549,147 @@ public class 丹药Config
             case 丹药Type.英雄雷电伤害:
             case 丹药Type.英雄黑暗伤害:
             case 丹药Type.英雄物理伤害:
-                switch (qualityType)
+                switch (阶数)
                 {
-                    case QualityType.黄品: return 5;
-                    case QualityType.玄品: return 10;
-                    case QualityType.地品: return 20;
-                    case QualityType.天品: return 30;
-                    case QualityType.宇品: return 50;
-                    case QualityType.宙品: return 80;
-                    case QualityType.洪品: return 120;
-                    case QualityType.荒品: return 180;
+                    case 1: return 5;
+                    case 2: return 10;
+                    case 3: return 20;
+                    case 4: return 50;
+                    case 5: return 200;
+                    case 6: return 500;
+                    case 7: return 5000;
+                    case 8: return 50000;
+                    case 9: return 500000;
                 }
 
                 break;
 
             case 丹药Type.掉宝率:
-                switch (qualityType)
+                switch (阶数)
                 {
-                    case QualityType.黄品: return 5;
-                    case QualityType.玄品: return 10;
-                    case QualityType.地品: return 15;
-                    case QualityType.天品: return 25;
-                    case QualityType.宇品: return 40;
-                    case QualityType.宙品: return 60;
-                    case QualityType.洪品: return 100;
-                    case QualityType.荒品: return 200;
+                    case 1: return 5;
+                    case 2: return 10;
+                    case 3: return 20;
+                    case 4: return 30;
+                    case 5: return 50;
+                    case 6: return 80;
+                    case 7: return 120;
+                    case 8: return 180;
+                    case 9: return 260;
                 }
 
                 break;
 
             case 丹药Type.修炼速度:
-                switch (qualityType)
+                switch (阶数)
                 {
-                    case QualityType.黄品: return 10;
-                    case QualityType.玄品: return 20;
-                    case QualityType.地品: return 30;
-                    case QualityType.天品: return 50;
-                    case QualityType.宇品: return 80;
-                    case QualityType.宙品: return 120;
-                    case QualityType.洪品: return 180;
-                    case QualityType.荒品: return 300;
+                    case 1: return 10;
+                    case 2: return 20;
+                    case 3: return 35;
+                    case 4: return 60;
+                    case 5: return 100;
+                    case 6: return 150;
+                    case 7: return 220;
+                    case 8: return 350;
+                    case 9: return 500;
                 }
 
                 break;
 
             case 丹药Type.加跟脚:
-                switch (qualityType)
+                switch (阶数)
                 {
-                    case QualityType.黄品: return 3;
-                    case QualityType.玄品: return 5;
-                    case QualityType.地品: return 10;
-                    case QualityType.天品: return 15;
-                    case QualityType.宇品: return 25;
-                    case QualityType.宙品: return 40;
-                    case QualityType.洪品: return 60;
-                    case QualityType.荒品: return 100;
+                    case 1: return 10;
+                    case 2: return 20;
+                    case 3: return 35;
+                    case 4: return 60;
+                    case 5: return 100;
+                    case 6: return 150;
+                    case 7: return 220;
+                    case 8: return 350;
+                    case 9: return 500;
                 }
-
                 break;
         }
 
         return 0;
     }
+
+    public static float Get丹药分解值(丹药类型 type, int 阶数, QualityType qualityType)
+    {
+        float value = Get丹药分解值阶数基础值(type, 阶数);
+        value *= 丹药分解品质倍数[(int)(qualityType - 1)];
+        return value;
+    }
+        public static List<float> 丹药分解品质倍数=new List<float>(){1,1.2f,1.5f,2f,2.8f,4f,6f,10f};
+        public static float Get丹药分解值阶数基础值(丹药类型 type, int 阶数)
+    {
+        switch (type)
+        {
+            case 丹药类型.战斗丹药:
+                switch (阶数)
+                {
+                    case 1: return 100;
+                    case 2: return 300;
+                    case 3: return 1000;
+                    case 4: return 3000;
+                    case 5: return 10000;
+                    case 6: return 30000;
+                    case 7: return 100000;
+                    case 8: return 300000;
+                    case 9: return 1000000;
+                }
+                break;
+            case 丹药类型.辅助丹药:
+                switch (阶数)
+                {
+                    case 1: return 200;
+                    case 2: return 600;
+                    case 3: return 2000;
+                    case 4: return 6000;
+                    case 5: return 20000;
+                    case 6: return 60000;
+                    case 7: return 200000;
+                    case 8: return 600000;
+                    case 9: return 2000000;
+                }
+                break;
+
+            case 丹药类型.根基丹药:
+                switch (阶数)
+                {
+                    case 1: return 300;
+                    case 2: return 1000;
+                    case 3: return 3000;
+                    case 4: return 10000;
+                    case 5: return 30000;
+                    case 6: return 100000;
+                    case 7: return 300000;
+                    case 8: return 1000000;
+                    case 9: return 3000000;
+                }
+
+                break;
+
+            case 丹药类型.造化丹药:
+                switch (阶数)
+                {
+                    case 1: return 1000;
+                    case 2: return 3000;
+                    case 3: return 10000;
+                    case 4: return 30000;
+                    case 5: return 100000;
+                    case 6: return 300000;
+                    case 7: return 1000000;
+                    case 8: return 3000000;
+                    case 9: return 10000000;
+                }
+                break;
+        }
+
+        return 0;
+    }
+
 
     public static float Get造化丹药总值()
     {
@@ -629,28 +703,6 @@ public class 丹药Config
 
         return count*(1f+体质Config.当前体质总属性.丹药效果/100f);
     }
-
-    
-    public static float Get丹药分解价格(丹药Type 丹药Type, QualityType qualityType, int 阶段 = 1)
-    {
-        var 丹药类型 = 丹药类型Dic[丹药Type];
-        // 分解价格与属性一致按阶段翻倍：N阶 = 基础价 × 丹药阶数倍数^(N-1)
-        float 倍率 = (float)Math.Pow(丹药阶数倍数, 阶段 - 1);
-        switch (丹药类型)
-        {
-            case 丹药类型.战斗丹药:
-                return 坊市Config.战斗丹药分解价格Dic[qualityType] * 倍率;
-            case 丹药类型.辅助丹药:
-                return 坊市Config.辅助丹药分解价格Dic[qualityType] * 倍率;
-            case 丹药类型.根基丹药:
-                return 坊市Config.根基丹药分解价格Dic[qualityType] * 倍率;
-            case 丹药类型.造化丹药:
-                return 坊市Config.造化丹药分解价格Dic[qualityType] * 倍率;
-        }
-
-        return 0;
-    }
-    
 
     public static string Get丹药Desc(丹药Type 丹药Type, QualityType qualityType, int 阶段 = 1)
     {
@@ -811,13 +863,33 @@ public class 丹药Config
     // ============ 新增：按阶数维度的配置（替代旧的品质维度Dic） ============
 
     /// <summary>丹药阶数上限：阶数与品质互相独立，任何品质都可存在 1-16 阶</summary>
-    public const int 丹药最高阶数 = 16;
+    public const int 丹药最高阶数 = 9;
 
     /// <summary>阶数→品质映射（每2阶一组：1-2黄/3-4玄/5-6地/7-8天/9-10宇/11-12宙/13-14洪/15-16荒）</summary>
     public static QualityType Get材料品质(int 阶数)
     {
-        if (阶数 < 1 || 阶数 > 16) return QualityType.黄品;
-        return (QualityType)((阶数 - 1) / 2 + 1);
+        switch (阶数)
+        {
+            case 1:
+                return QualityType.黄品;
+            case 2:
+                return QualityType.黄品;
+            case 3:
+                return QualityType.玄品;
+            case 4:
+                return QualityType.地品;
+            case 5:
+                return QualityType.天品;
+            case 6:
+                return QualityType.宇品;
+            case 7:
+                return QualityType.宙品;
+            case 8:
+                return QualityType.洪品;
+            case 9:
+                return QualityType.荒品;
+        }
+        return QualityType.黄品;
     }
 
     /// <summary>阶数→丹方展示品质（1白/2绿/3蓝/4紫/5-6橙/7-8粉/9-10红/11-16彩）</summary>
@@ -868,39 +940,26 @@ public class 丹药Config
     public static Dictionary<丹药类型, Dictionary<int, long>> 炼丹等级要求Dic = new Dictionary<丹药类型, Dictionary<int, long>>
     {
         { 丹药类型.战斗丹药, new Dictionary<int, long>
-            { {1,1},{2,3},{3,5},{4,8},{5,12},{6,16},{7,20},{8,25},{9,30},{10,36},{11,42},{12,48},{13,55},{14,62},{15,70},{16,80} } },
+            { {1,1},{2,5},{3,10},{4,16},{5,25},{6,35},{7,48},{8,65},{9,80}, } },
         { 丹药类型.辅助丹药, new Dictionary<int, long>
-            { {1,2},{2,5},{3,8},{4,12},{5,17},{6,22},{7,28},{8,34},{9,40},{10,47},{11,54},{12,62},{13,70},{14,80},{15,90},{16,100} } },
+            { {1,3},{2,8},{3,13},{4,20},{5,30},{6,43},{7,55},{8,70},{9,85},} },
         { 丹药类型.根基丹药, new Dictionary<int, long>
-            { {1,4},{2,8},{3,14},{4,20},{5,27},{6,34},{7,42},{8,50},{9,58},{10,68},{11,78},{12,90},{13,102},{14,115},{15,130},{16,150} } },
+            { {1,6},{2,12},{3,20},{4,30},{5,38},{6,50},{7,62},{8,75},{9,90},} },
         { 丹药类型.造化丹药, new Dictionary<int, long>
-            { {1,5},{2,12},{3,20},{4,28},{5,37},{6,47},{7,58},{8,70},{9,82},{10,96},{11,110},{12,126},{13,142},{14,160},{15,180},{16,200} } },
+            { {1,10},{2,16},{3,25},{4,36},{5,48},{6,60},{7,72},{8,85},{9,100},} },
     };
 
     // ============ 炼制时间（按阶数1-16，单位=基础时间×每年秒数系数，替代旧品质Dic） ============
     public static Dictionary<丹药类型, Dictionary<int, float>> 炼丹时间Dic = new Dictionary<丹药类型, Dictionary<int, float>>
     {
         { 丹药类型.战斗丹药, new Dictionary<int, float>
-            { {1,0.1f},{2,0.15f},{3,0.2f},{4,0.25f},{5,0.3f},{6,0.35f},{7,0.4f},{8,0.5f},{9,0.6f},{10,0.7f},{11,0.8f},{12,0.9f},{13,1.0f},{14,1.2f},{15,1.4f},{16,1.6f} } },
+            { {1,0.1f},{2,0.15f},{3,0.2f},{4,0.3f},{5,0.4f},{6,0.6f},{7,0.9f},{8,1.3f},{9,1.8f}, } },
         { 丹药类型.辅助丹药, new Dictionary<int, float>
-            { {1,0.15f},{2,0.25f},{3,0.35f},{4,0.45f},{5,0.55f},{6,0.65f},{7,0.8f},{8,0.9f},{9,1.1f},{10,1.3f},{11,1.5f},{12,1.7f},{13,2.0f},{14,2.3f},{15,2.6f},{16,3.0f} } },
+            { {1,0.15f},{2,0.25f},{3,0.4f},{4,0.55f},{5,0.7f},{6,0.9f},{7,1.2f},{8,1.6f},{9,2f},} },
         { 丹药类型.根基丹药, new Dictionary<int, float>
-            { {1,0.2f},{2,0.35f},{3,0.5f},{4,0.65f},{5,0.8f},{6,0.95f},{7,1.1f},{8,1.3f},{9,1.5f},{10,1.7f},{11,2.0f},{12,2.3f},{13,2.6f},{14,3.0f},{15,3.4f},{16,4.0f} } },
+            { {1,0.2f},{2,0.35f},{3,0.5f},{4,0.65f},{5,0.8f},{6,1f},{7,1.3f},{8,1.8f},{9,2.3f}, } },
         { 丹药类型.造化丹药, new Dictionary<int, float>
-            { {1,0.3f},{2,0.5f},{3,0.7f},{4,0.9f},{5,1.2f},{6,1.5f},{7,1.8f},{8,2.1f},{9,2.5f},{10,3.0f},{11,3.5f},{12,4.0f},{13,4.5f},{14,5.0f},{15,6.0f},{16,7.0f} } },
-    };
-
-    // ============ 炼制经验（按阶数1-16，替代旧品质Dic） ============
-    public static Dictionary<丹药类型, Dictionary<int, long>> 炼丹经验Dic = new Dictionary<丹药类型, Dictionary<int, long>>
-    {
-        { 丹药类型.战斗丹药, new Dictionary<int, long>
-            { {1,30},{2,60},{3,120},{4,240},{5,500},{6,1000},{7,2000},{8,4000},{9,8000},{10,15000},{11,30000},{12,60000},{13,120000},{14,250000},{15,500000},{16,1000000} } },
-        { 丹药类型.辅助丹药, new Dictionary<int, long>
-            { {1,50},{2,100},{3,200},{4,400},{5,800},{6,1500},{7,3000},{8,6000},{9,12000},{10,25000},{11,50000},{12,100000},{13,200000},{14,400000},{15,800000},{16,1500000} } },
-        { 丹药类型.根基丹药, new Dictionary<int, long>
-            { {1,100},{2,200},{3,400},{4,800},{5,1500},{6,3000},{7,6000},{8,12000},{9,25000},{10,50000},{11,100000},{12,200000},{13,400000},{14,800000},{15,1600000},{16,3000000} } },
-        { 丹药类型.造化丹药, new Dictionary<int, long>
-            { {1,300},{2,600},{3,1200},{4,2400},{5,5000},{6,10000},{7,20000},{8,40000},{9,80000},{10,150000},{11,300000},{12,600000},{13,1200000},{14,2500000},{15,5000000},{16,10000000} } },
+            { {1,0.3f},{2,0.5f},{3,0.7f},{4,0.9f},{5,1.2f},{6,1.5f},{7,2f},{8,3f},{9,5f},} },
     };
 
     // ============ 炼丹等级升级经验 ============
@@ -908,27 +967,49 @@ public class 丹药Config
 
     // ============ 品质概率（固定值，品质随机时按此概率抽取） ============
     // 顺序：黄、玄、地、天、宇、宙、洪、荒，权重越高越容易出
-    public static Dictionary<QualityType, float> 品质概率Dic = new Dictionary<QualityType, float>
+    public static Dictionary<int, List<float>> 阶数品质概率 = new Dictionary<int, List<float>>()
     {
-        { QualityType.黄品, 45 },
-        { QualityType.玄品, 30 },
-        { QualityType.地品, 15 },
-        { QualityType.天品, 6 },
-        { QualityType.宇品, 2.5f },
-        { QualityType.宙品, 1 },
-        { QualityType.洪品, 0.4f },
-        { QualityType.荒品, 0.1f },
+        {1,new List<float>(){100,25,5,0,0,0,0,0}},
+        {2,new List<float>(){100,40,10,0,0,0,0,0}},
+        {3,new List<float>(){100,52,15,3,0,0,0,0}},
+        {4,new List<float>(){0,100,20,6,0,0,0,0}},
+        {5,new List<float>(){0,100,30,10,2,0,0,0}},
+        {6,new List<float>(){0,100,40,15,5,2,0,0}},
+        {7,new List<float>(){0,0,100,30,10,5,2,0}},
+        {8,new List<float>(){0,0,100,40,14,10,5,1}},
+        {9,new List<float>(){0,0,0,100,20,15,8,2}},
     };
+   
 
     /// <summary>按品质概率Dic随机抽取品质</summary>
-    public static QualityType 随机品质()
+    public static QualityType 随机品质(int 阶数)
     {
         float random = UnityEngine.Random.value * 100f;
         float 累计 = 0;
-        foreach (var kvp in 品质概率Dic)
+        var list = 阶数品质概率[阶数];
+        for (int i = 7; i >= 0; i--)
         {
-            累计 += kvp.Value;
-            if (random <= 累计) return kvp.Key;
+            if (i == 7)
+            {
+                if (random < list[i] * (1f + 属性config.仙子总属性.荒品丹药概率/100f)* (1f + 属性config.仙子总属性.宇品以上丹药概率/100f))
+                {
+                    return QualityType.荒品;
+                }
+            }
+            else if (i >= 4)
+            {
+                if (random < list[i] *  (1f + 属性config.仙子总属性.宇品以上丹药概率/100f))
+                {
+                    return (QualityType)(i+1);
+                }
+            }
+            else
+            {
+                if (random < list[i])
+                {
+                    return (QualityType)(i+1);
+                }
+            }
         }
         return QualityType.黄品;
     }
@@ -970,14 +1051,4 @@ public class 丹药Config
         return 需要时间 / (1f + 体质Config.当前体质总属性.炼丹速度 / 100f);
     }
 
-    /// <summary>获取炼丹品质概率说明文本</summary>
-    public static string Get品质概率说明()
-    {
-        var sb = new System.Text.StringBuilder();
-        foreach (var kvp in 品质概率Dic)
-        {
-            sb.AppendLine($"{PropConfig.QualityNameDic[kvp.Key]}品: {kvp.Value}%");
-        }
-        return sb.ToString();
-    }
 }

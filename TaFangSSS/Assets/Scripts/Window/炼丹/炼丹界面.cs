@@ -114,12 +114,6 @@ public class 炼丹界面 : MonoBehaviour
         丹药信息.阶数 = 阶数;
         丹药信息.SetItem();
 
-        // 品质概率展示（只读）
-        if (品质概率Text != null)
-        {
-            品质概率Text.text = 丹药Config.Get品质概率说明();
-        }
-
         炼制ButtonText.text = "开始炼制";
         炼制数量Slider.value = 0;
         炼制数量Slider.maxValue = 0; // 由SetMax炼制数量按钮/逻辑设置

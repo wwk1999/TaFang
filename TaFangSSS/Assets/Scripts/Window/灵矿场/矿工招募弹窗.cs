@@ -15,11 +15,8 @@ public class 矿工招募弹窗 : MonoBehaviour
     public GameObject 阶数列表;
     public GameObject 招募列表;
     public TextMeshProUGUI 矿工人数;
-    public Button 自动招募普通;
-    public Button 自动招募稀有;
-    public Button 自动招募罕见;
-    public Button 自动招募神话;
-    public Button 自动招募永恒;
+    public Button 自动招募;
+    public  矿工招募详情弹窗 矿工招募详情弹窗;
     public TextMeshProUGUI 刷新灵魂;
     public Button 刷新;
     
@@ -38,7 +35,6 @@ public class 矿工招募弹窗 : MonoBehaviour
 
         Show阶数列表();
         Show招募列表();
-        Show自动招募();
         灵魂.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
     }
 
@@ -62,6 +58,10 @@ public class 矿工招募弹窗 : MonoBehaviour
         ObserverModuleManager.S.RegisterEvent("矿工列表item点击",矿工列表item点击);
 
         ObserverModuleManager.S.RegisterEvent("矿工招募",矿工招募);
+        自动招募.onClick.AddListener(() =>
+        {
+            矿工招募详情弹窗.gameObject.SetActive(true);
+        });
         exitButton.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
@@ -74,31 +74,7 @@ public class 矿工招募弹窗 : MonoBehaviour
         {
             刷新招募();
         });
-        自动招募普通.onClick.AddListener(() =>
-        {
-            PlayerData.S.自动招募白 = !PlayerData.S.自动招募白;
-            Show自动招募();
-        });
-        自动招募稀有.onClick.AddListener(() =>
-        {
-            PlayerData.S.自动招募蓝 = !PlayerData.S.自动招募蓝;
-            Show自动招募();
-        });
-        自动招募罕见.onClick.AddListener(() =>
-        {
-            PlayerData.S.自动招募橙 = !PlayerData.S.自动招募橙;
-            Show自动招募();
-        });
-        自动招募神话.onClick.AddListener(() =>
-        {
-            PlayerData.S.自动招募红 = !PlayerData.S.自动招募红;
-            Show自动招募();
-        });
-        自动招募永恒.onClick.AddListener(() =>
-        {
-            PlayerData.S.自动招募彩 = !PlayerData.S.自动招募彩;
-            Show自动招募();
-        });
+      
     }
 
     public void 刷新招募()
@@ -250,55 +226,7 @@ public class 矿工招募弹窗 : MonoBehaviour
         矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
         灵魂.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
     }
-
-    public void Show自动招募()
-    {
-        矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
-        if (PlayerData.S.自动招募白)
-        {
-            自动招募普通.image.sprite = ResourcesConfig.灵矿场勾选框亮;
-        }
-        else
-        {
-            自动招募普通.image.sprite = ResourcesConfig.灵矿场勾选框暗;
-        }
-        
-        if (PlayerData.S.自动招募蓝)
-        {
-            自动招募稀有.image.sprite = ResourcesConfig.灵矿场勾选框亮;
-        }
-        else
-        {
-            自动招募稀有.image.sprite = ResourcesConfig.灵矿场勾选框暗;
-        }
-        
-        if (PlayerData.S.自动招募橙)
-        {
-            自动招募罕见.image.sprite = ResourcesConfig.灵矿场勾选框亮;
-        }
-        else
-        {
-            自动招募罕见.image.sprite = ResourcesConfig.灵矿场勾选框暗;
-        }
-        
-        if (PlayerData.S.自动招募红)
-        {
-            自动招募神话.image.sprite = ResourcesConfig.灵矿场勾选框亮;
-        }
-        else
-        {
-            自动招募神话.image.sprite = ResourcesConfig.灵矿场勾选框暗;
-        }
-        
-        if (PlayerData.S.自动招募彩)
-        {
-            自动招募永恒.image.sprite = ResourcesConfig.灵矿场勾选框亮;
-        }
-        else
-        {
-            自动招募永恒.image.sprite = ResourcesConfig.灵矿场勾选框暗;
-        }
-    }
+    
 
     public void Show招募列表()
     {
