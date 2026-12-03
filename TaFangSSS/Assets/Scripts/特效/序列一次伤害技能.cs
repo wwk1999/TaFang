@@ -22,7 +22,7 @@ public class 序列一次伤害技能 : MonoBehaviour
         if (spine != null && !string.IsNullOrEmpty(spine动画名))
         {
             spine.AnimationState.Event += OnSpineEvent;
-            spine.AnimationState.End += OnSpineEnd;
+            spine.AnimationState.Complete += OnSpineEnd;
         }
     }
 
@@ -31,7 +31,7 @@ public class 序列一次伤害技能 : MonoBehaviour
         if (spine != null && !string.IsNullOrEmpty(spine动画名))
         {
             spine.AnimationState.Event -= OnSpineEvent;
-            spine.AnimationState.End -= OnSpineEnd;
+            spine.AnimationState.Complete -= OnSpineEnd;
         }
     }
 
@@ -50,11 +50,16 @@ public class 序列一次伤害技能 : MonoBehaviour
 
     private void OnEnable()
     {
-        // 对象池复用时确保子对象(sprite)是激活状态，并强制动画从0帧重新播放
         if (脚本 != null)
         {
             脚本.gameObject.SetActive(true);
-            if (anim != null)
+            if (spine != null && !string.IsNullOrEmpty(spine动画名))
+            {
+                spine.AnimationState.ClearTracks();
+                spine.Skeleton.SetupPose();
+                spine.AnimationState.SetAnimation(0, spine动画名, false);
+            }
+            else if (anim != null)
             {
                 anim.Rebind();
                 anim.Update(0f);
