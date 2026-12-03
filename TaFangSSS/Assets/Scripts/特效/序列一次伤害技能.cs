@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
+using Spine;
+using Spine.Unity;
 using UnityEngine;
 
 public class 序列一次伤害技能 : MonoBehaviour
@@ -11,6 +13,40 @@ public class 序列一次伤害技能 : MonoBehaviour
     public HeroType heroType;
     public Animator anim;
     public bool 是否神通=false;
+    public SkeletonAnimation spine;
+    public string spine动画名;
+    public string spine事件帧名;
+
+    private void Start()
+    {
+        if (spine != null && !string.IsNullOrEmpty(spine动画名))
+        {
+            spine.AnimationState.Event += OnSpineEvent;
+            spine.AnimationState.End += OnSpineEnd;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (spine != null && !string.IsNullOrEmpty(spine动画名))
+        {
+            spine.AnimationState.Event -= OnSpineEvent;
+            spine.AnimationState.End -= OnSpineEnd;
+        }
+    }
+
+    private void OnSpineEvent(TrackEntry trackEntry, Spine.Event e)
+    {
+        if (e.Data.Name != spine事件帧名) return;
+        if (脚本 == null) return;
+        // 事件帧命中：两段抓痕范围同时结算伤害（与 Animator 两个碰撞事件的判定一致）
+        脚本.CheckCollisionWithMonsters();
+    }
+    
+    private void OnSpineEnd(TrackEntry trackEntry)
+    {
+        脚本.Hide();
+    }
 
     private void OnEnable()
     {

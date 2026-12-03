@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
+using Spine;
 using Spine.Unity;
 using UnityEngine;
 
@@ -11,21 +12,37 @@ public class 黑暗抓痕 : MonoBehaviour
     public HeroType  HeroType;
     private Vector2 原始scale=new Vector2(1f,1f);
     public Animator anim;
-    public SpineAnimation spine;
+    public SkeletonAnimation spine;
     public string spine动画名;
-    public string spine事件帧名;
-
+    public string spine事件帧名1;
+    public string spine事件帧名2;
+    private void Start()
+    {
+        if (spine != null && !string.IsNullOrEmpty(spine动画名))
+        {
+            spine.AnimationState.Event += OnSpineEvent;
+            spine.AnimationState.End += OnSpineEnd;
+        }
+    }
+    private void OnDestroy()
+    {
+        if (spine != null && !string.IsNullOrEmpty(spine动画名))
+        {
+            spine.AnimationState.Event -= OnSpineEvent;
+            spine.AnimationState.End -= OnSpineEnd;
+        }
+    }
     private void OnEnable()
     {
         脚本.heroType = HeroType;
         // 对象池复用时确保子对象(sprite)是激活状态，并强制动画从0帧重新播放
-        if (脚本 != null)
+        if (spine != null)
+        {
+            spine.AnimationState.SetAnimation(0,spine动画名,false);
+        }
+        else if (脚本 != null)
         {
             脚本.gameObject.SetActive(true);
-            if (spine != null)
-            {
-                
-            }
             if (anim != null)
             {
                 anim.Rebind();
@@ -49,5 +66,29 @@ public class 黑暗抓痕 : MonoBehaviour
         }
 
         transform.localScale = new Vector3(原始scale.x * 目标scale, 原始scale.y * 目标scale, 1);
+    }
+
+    private void OnDisable()
+    {
+        if (spine != null)
+            spine.AnimationState.Event -= OnSpineEvent;
+    }
+
+    private void OnSpineEvent(TrackEntry trackEntry, Spine.Event e)
+    {
+        if (脚本 == null) return;
+        if (e.Data.Name == spine事件帧名1)
+        {
+            脚本.CheckCollisionWithMonsters1();
+        }
+        if(e.Data.Name == spine事件帧名2)
+        {
+            脚本.CheckCollisionWithMonsters2();
+        }
+    }
+    
+    private void OnSpineEnd(TrackEntry trackEntry)
+    {
+        脚本.Hide();
     }
 }
