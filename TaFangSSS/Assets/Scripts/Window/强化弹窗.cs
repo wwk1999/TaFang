@@ -638,8 +638,24 @@ public class 强化弹窗 : MonoBehaviour
          强化需要数量.text = (EquipConfig.洗练材料Dic[EquipConfig.GetEquipQuality(equipType)].材料数量*Math.Pow(2,锁count)).ToString();
          需要灵石Count.text=PlayerData.S.格式化数字(EquipConfig.洗练材料Dic[EquipConfig.GetEquipQuality(equipType)].灵气数量*Math.Pow(2,锁count)).ToString();
       }
+
+      StartCoroutine(延迟刷新());
+   }
+
+   IEnumerator 延迟刷新()
+   {
+      yield return null;
       LayoutRebuilder.ForceRebuildLayoutImmediate(布局);
       Canvas.ForceUpdateCanvases();
+   }
+
+   /// <summary>让数字文本按内容自适应宽度，避免文字变长后溢出固定框导致重叠</summary>
+   private void 自适应文字宽度(TextMeshProUGUI text)
+   {
+      if (text == null) return;
+      var 适配 = text.GetComponent<ContentSizeFitter>();
+      if (适配 == null) 适配 = text.gameObject.AddComponent<ContentSizeFitter>();
+      适配.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
    }
 
    public void Set装备()
