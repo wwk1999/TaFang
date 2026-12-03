@@ -18,7 +18,7 @@ public class 黑暗抓痕 : MonoBehaviour
     public string spine事件帧名2;
     private void Start()
     {
-        if (spine != null && !string.IsNullOrEmpty(spine动画名))
+        if (spine != null)
         {
             spine.AnimationState.Event += OnSpineEvent;
             spine.AnimationState.End += OnSpineEnd;
@@ -26,7 +26,7 @@ public class 黑暗抓痕 : MonoBehaviour
     }
     private void OnDestroy()
     {
-        if (spine != null && !string.IsNullOrEmpty(spine动画名))
+        if (spine != null)
         {
             spine.AnimationState.Event -= OnSpineEvent;
             spine.AnimationState.End -= OnSpineEnd;
@@ -36,9 +36,11 @@ public class 黑暗抓痕 : MonoBehaviour
     {
         脚本.heroType = HeroType;
         // 对象池复用时确保子对象(sprite)是激活状态，并强制动画从0帧重新播放
-        if (spine != null)
+        if (spine != null && !string.IsNullOrEmpty(spine动画名))
         {
-            spine.AnimationState.SetAnimation(0,spine动画名,false);
+            spine.AnimationState.ClearTracks();
+            spine.Skeleton.SetupPose();
+            spine.AnimationState.SetAnimation(0, spine动画名, false);
         }
         else if (脚本 != null)
         {
@@ -68,11 +70,7 @@ public class 黑暗抓痕 : MonoBehaviour
         transform.localScale = new Vector3(原始scale.x * 目标scale, 原始scale.y * 目标scale, 1);
     }
 
-    private void OnDisable()
-    {
-        if (spine != null)
-            spine.AnimationState.Event -= OnSpineEvent;
-    }
+ 
 
     private void OnSpineEvent(TrackEntry trackEntry, Spine.Event e)
     {
