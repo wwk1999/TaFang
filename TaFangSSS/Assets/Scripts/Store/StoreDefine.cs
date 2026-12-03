@@ -2998,6 +2998,9 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             runtime.当前轮回境界 = 当前轮回境界;            
             runtime.Exp = Exp;
             runtime.PropListDic = PropListDic;
+            // 读档自愈：旧版本分解符文时按int累加会溢出成负数，这里把负的符箓兜底归零
+            if (runtime.PropListDic.TryGetValue(PropType.符箓, out float 符箓数) && 符箓数 < 0)
+                runtime.PropListDic[PropType.符箓] = 0;
             runtime.HeroDataDic = HeroDataDic;
             runtime.出战英雄List = 出战英雄List;
             runtime.编队名List = 编队名List;

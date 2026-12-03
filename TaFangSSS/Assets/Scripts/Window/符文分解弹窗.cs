@@ -81,13 +81,13 @@ public class 符文分解弹窗 : MonoBehaviour
     /// 分解某品质符文：跳过被锁住的符文，其余全部移除并按数量产出符箓。
     /// 返回该品质分解获得的符箓数量。
     /// </summary>
-    private int 分解品质(QualityType 品质)
+    private float 分解品质(QualityType 品质)
     {
         var list = PlayerData.S.Get符文List(品质);
         if (list == null || list.Count == 0) return 0;
 
-        int 单位符箓 = Mathf.RoundToInt(符文Config.符文分解Dictionary[品质]);
-        int 获得符箓 = 0;
+        float 单位符箓 = 符文Config.符文分解Dictionary[品质];
+        float 获得符箓 = 0;
         // 从后往前遍历，边删边结算
         for (int i = list.Count - 1; i >= 0; i--)
         {
@@ -95,7 +95,7 @@ public class 符文分解弹窗 : MonoBehaviour
             list.RemoveAt(i);
             获得符箓 += 单位符箓;
         }
-        return Mathf.RoundToInt(获得符箓 * (1f + 属性config.仙子总属性.分解符箓增加 / 100f));
+        return 获得符箓 * (1f + 属性config.仙子总属性.分解符箓增加 / 100f);
     }
 
     private void Start()
@@ -107,7 +107,7 @@ public class 符文分解弹窗 : MonoBehaviour
 
         分解Button.onClick.AddListener(() =>
         {
-            int 符箓总数 = 0;
+            float 符箓总数 = 0;
             if (黄) 符箓总数 += 分解品质(QualityType.黄品);
             if (玄) 符箓总数 += 分解品质(QualityType.玄品);
             if (地) 符箓总数 += 分解品质(QualityType.地品);
@@ -123,7 +123,7 @@ public class 符文分解弹窗 : MonoBehaviour
                 return;
             }
             PlayerData.S.PropListDic[PropType.符箓] += 符箓总数;
-            ObserverModuleManager.S.SendEvent("SendUIToast", 多语言Config.Get("分解完成，获得{0}符箓", 符箓总数));
+            ObserverModuleManager.S.SendEvent("SendUIToast", 多语言Config.Get("分解完成，获得{0}符箓", PlayerData.S.格式化数字(符箓总数)));
             ObserverModuleManager.S.SendEvent("刷新背包");
             gameObject.SetActive(false);
         });

@@ -52,8 +52,8 @@
 
  public class 材料Item
  {
-     public int 材料数量;
-     public int 灵气数量;
+     public float 材料数量;
+     public float 灵气数量;
  }
 
  public class 词条Item
@@ -155,7 +155,7 @@
          { QualityType.荒品, new List<float>() { 0,0,0,45,20,25,10} },
      };
 
-     public static int Get洗练灵气(int 基础灵气)
+     public static float Get洗练灵气(float 基础灵气)
      {
           return Mathf.RoundToInt(基础灵气 * (1f - Mathf.Clamp(属性config.仙子总属性.洗练灵气消耗减少, 0f, 100f) / 100f));
      }
@@ -170,64 +170,51 @@
          }else if (level <= 20)
          {
              材料Item.材料数量 = 5;
-             材料Item.灵气数量 = 500;
+             材料Item.灵气数量 = 1000;
          }
          else if (level <= 30)
          {
              材料Item.材料数量 = 20;
-             材料Item.灵气数量 = 2000;
+             材料Item.灵气数量 = 10000;
          }
          else if (level <= 40)
          {
              材料Item.材料数量 = 60;
-             材料Item.灵气数量 = 10000;
+             材料Item.灵气数量 = 100000;
          }
          else if (level <= 50)
          {
              材料Item.材料数量 = 120;
-             材料Item.灵气数量 = 50000;
+             材料Item.灵气数量 = 1000000;
          }
          else if (level <= 60)
          {
              材料Item.材料数量 = 200;
-             材料Item.灵气数量 = 200000;
+             材料Item.灵气数量 = 30000000;
          }
          else if (level <= 70)
          {
              材料Item.材料数量 = 300;
-             材料Item.灵气数量 = 1000000;
+             材料Item.灵气数量 = 1000000000;
          }else if (level <= 80)
          {
              材料Item.材料数量 = 500;
-             材料Item.灵气数量 = 5000000;
+             材料Item.灵气数量 = 100000000000f;
          }
          else if (level <= 90)
          {
              材料Item.材料数量 = 800;
-             材料Item.灵气数量 = 30000000;
+             材料Item.灵气数量 = 10000000000000f;
          }
          else 
          {
              材料Item.材料数量 = 1200;
-             材料Item.灵气数量 = 120000000;
+             材料Item.灵气数量 = 100000000000000f;
          }
 
          材料Item.灵气数量 = Mathf.RoundToInt(材料Item.灵气数量 * (1f - Mathf.Clamp(属性config.仙子总属性.强化灵气消耗减少, 0f, 100f) / 100f));
          return 材料Item;
      }
-     public static Dictionary<QualityType, 材料Item> 强化材料Dic = new Dictionary<QualityType, 材料Item>()
-     {
-         { QualityType.黄品 ,new 材料Item(){材料数量 = 2,灵气数量=200}},
-         { QualityType.玄品 ,new 材料Item(){材料数量 = 5,灵气数量=500}},
-         { QualityType.地品 ,new 材料Item(){材料数量 = 20,灵气数量=2000}},
-         { QualityType.天品 ,new 材料Item(){材料数量 = 60,灵气数量=10000}},
-         { QualityType.宇品 ,new 材料Item(){材料数量 = 120,灵气数量=50000}},
-         { QualityType.宙品 ,new 材料Item(){材料数量 = 200,灵气数量=200000}},
-         { QualityType.洪品 ,new 材料Item(){材料数量 = 300,灵气数量=1000000}},
-         { QualityType.荒品 ,new 材料Item(){材料数量 = 500,灵气数量=5000000}},
-
-     };
-     
      public static Dictionary<QualityType, 材料Item> 洗练材料Dic = new Dictionary<QualityType, 材料Item>()
      {
          { QualityType.黄品 ,new 材料Item(){材料数量 = 0,灵气数量=0}},
@@ -621,13 +608,13 @@
              附加属性Type.装备基础属性增幅,
              new List<附加属性Item>()
              {
-                 new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.玄品, minCount = 5f,maxCount = 10f },
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 10f,maxCount = 20f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 300f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 1000f,maxCount = 3000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 10000,maxCount = 30000f},
 
              }
          },
@@ -637,12 +624,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -651,12 +638,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -665,12 +652,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -679,12 +666,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -695,10 +682,10 @@
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 5f,maxCount = 10f},
                  new 附加属性Item() { Type = QualityType.地品, minCount = 10f,maxCount = 20f },
                  new 附加属性Item() { Type = QualityType.天品, minCount = 20f,maxCount = 35f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 35f,maxCount = 60f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 60f,maxCount = 100f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 100f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 150f,maxCount = 300f},
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 40f,maxCount = 100f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 200f,maxCount = 500f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 1000f,maxCount = 2000f },
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 5000f,maxCount = 10000f},
              }
          },
 
@@ -708,12 +695,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 70 },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 70,maxCount = 120f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 120f,maxCount = 200f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 200f,maxCount = 500f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 500,maxCount = 1200f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -722,12 +709,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 70 },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 70,maxCount = 120f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 120f,maxCount = 200f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 200f,maxCount = 500f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 500,maxCount = 1200f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -736,12 +723,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 70 },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 70,maxCount = 120f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 120f,maxCount = 200f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 200f,maxCount = 500f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 500,maxCount = 1200f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -750,12 +737,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 70 },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 70,maxCount = 120f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 120f,maxCount = 200f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 200f,maxCount = 500f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 500,maxCount = 1200f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -764,12 +751,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -778,12 +765,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -792,12 +779,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -806,12 +793,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -820,12 +807,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -834,12 +821,12 @@
              new List<附加属性Item>()
              {
                  new 附加属性Item() { Type = QualityType.玄品, minCount = 10f,maxCount = 20f },
-                 new 附加属性Item() { Type = QualityType.地品, minCount = 20f,maxCount = 40f },
-                 new 附加属性Item() { Type = QualityType.天品, minCount = 40f,maxCount = 80f },
-                 new 附加属性Item() { Type = QualityType.宇品, minCount = 80f,maxCount = 150f },
-                 new 附加属性Item() { Type = QualityType.宙品, minCount = 150f,maxCount = 300f },
-                 new 附加属性Item() { Type = QualityType.洪品, minCount = 300f,maxCount = 600f},
-                 new 附加属性Item() { Type = QualityType.荒品, minCount = 600,maxCount = 1500f},
+                 new 附加属性Item() { Type = QualityType.地品, minCount = 30f,maxCount = 60f },
+                 new 附加属性Item() { Type = QualityType.天品, minCount = 100f,maxCount = 200f },
+                 new 附加属性Item() { Type = QualityType.宇品, minCount = 500f,maxCount = 1000f },
+                 new 附加属性Item() { Type = QualityType.宙品, minCount = 3000f,maxCount = 10000f },
+                 new 附加属性Item() { Type = QualityType.洪品, minCount = 20000f,maxCount = 50000f},
+                 new 附加属性Item() { Type = QualityType.荒品, minCount = 100000,maxCount = 300000f},
              }
          },
          
@@ -854,7 +841,7 @@
          }
          else
          {
-             return 装备基础攻击1Dic[100] + (level - 100) * 500;
+             return 装备基础攻击1Dic[100] + (level - 100) * 10000000;
          }
      }
      public static Dictionary<int, int> 装备基础攻击1Dic = new Dictionary<int, int>()
@@ -869,98 +856,98 @@
          {8, 8},
          {9, 9},
          {10, 10},
-         {11, 12},
-         {12, 14},
-         {13, 16},
-         {14, 18},
-         {15, 20},
-         {16, 22},
-         {17, 24},
-         {18, 26},
-         {19, 28},
-         {20, 30},
-         {21, 33},
-         {22, 36},
-         {23, 39},
-         {24, 42},
-         {25, 45},
-         {26, 48},
-         {27, 51},
-         {28, 54},
-         {29, 57},
-         {30, 60},
-         {31, 65},
-         {32, 70},
-         {33, 75},
-         {34, 80},
-         {35, 85},
-         {36, 90},
-         {37, 95},
-         {38, 100},
-         {39, 105},
-         {40, 110},
-         {41, 120},
-         {42, 130},
-         {43, 140},
-         {44, 150},
-         {45, 160},
-         {46, 170},
-         {47, 180},
-         {48, 190},
-         {49, 200},
-         {50, 210},
-         {51, 230},
-         {52, 250},
-         {53, 270},
-         {54, 290},
-         {55, 310},
-         {56, 330},
-         {57, 350},
-         {58, 370},
-         {59, 390},
-         {60, 410},
-         {61, 450},
-         {62, 490},
-         {63, 530},
-         {64, 570},
-         {65, 610},
-         {66, 650},
-         {67, 690},
-         {68, 730},
-         {69, 770},
-         {70, 810},
-         {71, 900},
-         {72, 1000},
-         {73, 1100},
-         {74, 1200},
-         {75, 1300},
-         {76, 1400},
-         {77, 1500},
-         {78, 1600},
-         {79, 1700},
-         {80, 1800},
+         {11, 13},
+         {12, 16},
+         {13, 19},
+         {14, 22},
+         {15, 25},
+         {16, 28},
+         {17, 31},
+         {18, 34},
+         {19, 37},
+         {20, 40},
+         {21, 50},
+         {22, 60},
+         {23, 70},
+         {24, 80},
+         {25, 90},
+         {26, 100},
+         {27, 110},
+         {28, 120},
+         {29, 130},
+         {30, 150},
+         {31, 200},
+         {32, 250},
+         {33, 300},
+         {34, 350},
+         {35, 400},
+         {36, 450},
+         {37, 500},
+         {38, 550},
+         {39, 600},
+         {40, 700},
+         {41, 1000},
+         {42, 1300},
+         {43, 1600},
+         {44, 1900},
+         {45, 2200},
+         {46, 2500},
+         {47, 2800},
+         {48, 3100},
+         {49, 3400},
+         {50, 4000},
+         {51, 5000},
+         {52, 6000},
+         {53, 7000},
+         {54, 8000},
+         {55, 9000},
+         {56, 10000},
+         {57, 11000},
+         {58, 12000},
+         {59, 13000},
+         {60, 15000},
+         {61, 20000},
+         {62, 25000},
+         {63, 30000},
+         {64, 35000},
+         {65, 40000},
+         {66, 45000},
+         {67, 50000},
+         {68, 55000},
+         {69, 60000},
+         {70, 100000},
+         {71, 150000},
+         {72, 200000},
+         {73, 250000},
+         {74, 300000},
+         {75, 350000},
+         {76, 400000},
+         {77, 450000},
+         {78, 500000},
+         {79, 550000},
+         {80, 600000},
          
-         {81, 2000},
-         {82, 2200},
-         {83, 2400},
-         {84, 2600},
-         {85, 2800},
-         {86, 3000},
-         {87, 3200},
-         {88, 3400},
-         {89, 3600},
-         {90, 3800},
+         {81, 1000000},
+         {82, 2000000},
+         {83, 3000000},
+         {84, 4000000},
+         {85, 5000000},
+         {86, 6000000},
+         {87, 7000000},
+         {88, 8000000},
+         {89, 9000000},
+         {90, 10000000},
          
-         {91, 4300},
-         {92, 4800},
-         {93, 5300},
-         {94, 5800},
-         {95, 6300},
-         {96, 6800},
-         {97, 7300},
-         {98, 7800},
-         {99, 8300},
-         {100, 8800},
+         {91, 20000000},
+         {92, 30000000},
+         {93, 40000000},
+         {94, 50000000},
+         {95, 60000000},
+         {96, 70000000},
+         {97, 80000000},
+         {98, 90000000},
+         {99, 100000000},
+         {100, 110000000},
      };
 
      
