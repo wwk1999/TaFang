@@ -240,8 +240,8 @@ public class 土地item : MonoBehaviour
 
    public void SetItem()
    {
-      进度条canvas.sortingOrder = (int)(进度条canvas.gameObject.transform.position.y * -10)+11000;
-      canvas.sortingOrder = (int)(transform.position.y * -10)+10000;
+      进度条canvas.sortingOrder = (int)(进度条canvas.gameObject.transform.position.y * -10)+16000;
+      canvas.sortingOrder = (int)(transform.position.y * -10)+15000;
       收获动画.gameObject.SetActive(false);
       土地Image.image.alphaHitTestMinimumThreshold = 0.3f;
       土地 土地 = PlayerData.S.灵植土地列表[index];

@@ -815,7 +815,7 @@ public class 储物袋界面 : MonoBehaviour
 
       foreach (var item in PlayerData.S.PropListDic)
       {
-         if (item.Value > 0)
+         if (item.Value >= 1)
          {
             itemList.Add(((int)PropConfig.GetProp品质(item.Key), false, item.Key, 0, 0));
          }
