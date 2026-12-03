@@ -833,7 +833,7 @@
      };
 
 
-     public static int Get装备基础攻击力(int level)
+     public static float Get装备基础攻击力(int level)
      {
          if (level <= 100)
          {
@@ -844,7 +844,7 @@
              return 装备基础攻击1Dic[100] + (level - 100) * 10000000;
          }
      }
-     public static Dictionary<int, int> 装备基础攻击1Dic = new Dictionary<int, int>()
+     public static Dictionary<int, float> 装备基础攻击1Dic = new Dictionary<int, float>()
      {
          {1, 1},
          {2, 2},
