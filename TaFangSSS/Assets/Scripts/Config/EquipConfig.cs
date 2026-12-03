@@ -157,7 +157,8 @@
 
      public static float Get洗练灵气(float 基础灵气)
      {
-          return Mathf.RoundToInt(基础灵气 * (1f - Mathf.Clamp(属性config.仙子总属性.洗练灵气消耗减少, 0f, 100f) / 100f));
+          // 必须保持float运算，不能RoundToInt：高等级灵气远超int上限，转int会溢出成负数
+          return 基础灵气 * (1f - Mathf.Clamp(属性config.仙子总属性.洗练灵气消耗减少, 0f, 100f) / 100f);
      }
 
      public static 材料Item Get强化材料(int level)
@@ -212,7 +213,8 @@
              材料Item.灵气数量 = 100000000000000f;
          }
 
-         材料Item.灵气数量 = Mathf.RoundToInt(材料Item.灵气数量 * (1f - Mathf.Clamp(属性config.仙子总属性.强化灵气消耗减少, 0f, 100f) / 100f));
+         // 必须保持float运算，不能RoundToInt：高等级灵气远超int上限，转int会溢出成负数
+         材料Item.灵气数量 = 材料Item.灵气数量 * (1f - Mathf.Clamp(属性config.仙子总属性.强化灵气消耗减少, 0f, 100f) / 100f);
          return 材料Item;
      }
      public static Dictionary<QualityType, 材料Item> 洗练材料Dic = new Dictionary<QualityType, 材料Item>()

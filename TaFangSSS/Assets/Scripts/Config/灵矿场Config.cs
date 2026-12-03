@@ -775,10 +775,10 @@ public static List<string> 矿工名称List = new List<string>()
 };
 
 public static 宝物属性 当前总宝物属性 => Get当前宝物属性();
-public static float 星星加成 = 10;
-public static float 月亮加成 = 80;
-public static float 太阳加成 = 600;
-public static float 钻石加成 = 5000;
+public static float 星星加成 = 5;
+public static float 月亮加成 = 40;
+public static float 太阳加成 = 300;
+public static float 钻石加成 = 2000;
 
 public static float Get星级加成(int 星级)
 {
