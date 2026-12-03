@@ -310,7 +310,7 @@ public class 人物item : MonoBehaviour
             {
                 if (heroType == HeroType.广目天王)//上场
                 {
-                    上场技能(攻击特效Type.黑暗抓痕, new Vector2(targetPos.x - 1f, targetPos.y), 0.5f, false,false);
+                    上场技能(攻击特效Type.黑暗抓痕, new Vector2(targetPos.x - 1f, targetPos.y), 1.2f, false,false);
                 }
                 else if(heroType == HeroType.牛魔王)//上场
                 {
