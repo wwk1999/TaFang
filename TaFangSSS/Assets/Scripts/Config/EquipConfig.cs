@@ -220,11 +220,11 @@
          { QualityType.黄品 ,new 材料Item(){材料数量 = 0,灵气数量=0}},
          { QualityType.玄品 ,new 材料Item(){材料数量 = 1,灵气数量=500}},
          { QualityType.地品 ,new 材料Item(){材料数量 = 2,灵气数量=1500}},
-         { QualityType.天品 ,new 材料Item(){材料数量 = 3,灵气数量=3000}},
-         { QualityType.宇品 ,new 材料Item(){材料数量 = 4,灵气数量=6000}},
-         { QualityType.宙品 ,new 材料Item(){材料数量 = 5,灵气数量=10000}},
-         { QualityType.洪品 ,new 材料Item(){材料数量 = 6,灵气数量=20000}},
-         { QualityType.荒品 ,new 材料Item(){材料数量 = 7,灵气数量=50000}},
+         { QualityType.天品 ,new 材料Item(){材料数量 = 3,灵气数量=5000}},
+         { QualityType.宇品 ,new 材料Item(){材料数量 = 4,灵气数量=30000}},
+         { QualityType.宙品 ,new 材料Item(){材料数量 = 5,灵气数量=100000}},
+         { QualityType.洪品 ,new 材料Item(){材料数量 = 6,灵气数量=500000}},
+         { QualityType.荒品 ,new 材料Item(){材料数量 = 7,灵气数量=3000000}},
 
      };
      public static Dictionary<EquipType, List<string>> EquipNameDic = new Dictionary<EquipType, List<string>>()
@@ -841,7 +841,8 @@
          }
          else
          {
-             return 装备基础攻击1Dic[100] + (level - 100) * 10000000;
+             // 等级超过100后每级+1000万；必须用float运算，否则level很高时int相乘会溢出变成负数
+             return 装备基础攻击1Dic[100] + (level - 100) * 10000000f;
          }
      }
      public static Dictionary<int, float> 装备基础攻击1Dic = new Dictionary<int, float>()

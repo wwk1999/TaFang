@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 public class 强化弹窗 : MonoBehaviour
 {
+   public RectTransform 布局;
    public 无暇提示弹窗 无暇提示弹窗;
    public Button 概率Button;
    public 洗练概率弹窗 概率弹窗;
@@ -555,8 +556,8 @@ public class 强化弹窗 : MonoBehaviour
                float lingqi = EquipConfig.Get洗练灵气(item.灵气数量);
                
                当前数量.text = PlayerData.S.PropListDic[PropType.头盔锻造石].ToString();
-               强化需要数量.text = cailiao.ToString();
-               需要灵石Count.text=lingqi.ToString();
+               强化需要数量.text = PlayerData.S.格式化数字(cailiao);
+               需要灵石Count.text=PlayerData.S.格式化数字(lingqi);
                break;
             case EquipType.鞋子:
                材料image.sprite = ResourcesConfig.鞋子锻造石;
@@ -566,8 +567,8 @@ public class 强化弹窗 : MonoBehaviour
                float lingqi1 = EquipConfig.Get洗练灵气(item1.灵气数量);
                
                当前数量.text = PlayerData.S.PropListDic[PropType.鞋子锻造石].ToString();
-               强化需要数量.text = cailiao1.ToString();
-               需要灵石Count.text=lingqi1.ToString();
+               强化需要数量.text = PlayerData.S.格式化数字(cailiao1);
+               需要灵石Count.text=PlayerData.S.格式化数字(lingqi1);
                break;
             case EquipType.护手:
                材料image.sprite = ResourcesConfig.护手锻造石;
@@ -577,8 +578,8 @@ public class 强化弹窗 : MonoBehaviour
                float lingqi2 = EquipConfig.Get洗练灵气(item2.灵气数量);
                
                当前数量.text = PlayerData.S.PropListDic[PropType.护手锻造石].ToString();
-               强化需要数量.text = cailiao2.ToString();
-               需要灵石Count.text=lingqi2.ToString();
+               强化需要数量.text = PlayerData.S.格式化数字(cailiao2);
+               需要灵石Count.text=PlayerData.S.格式化数字(lingqi2);
                break;
             case EquipType.衣服:
                材料image.sprite = ResourcesConfig.衣服锻造石;
@@ -588,8 +589,8 @@ public class 强化弹窗 : MonoBehaviour
                float lingqi3 = EquipConfig.Get洗练灵气(item3.灵气数量);
                
                当前数量.text = PlayerData.S.PropListDic[PropType.衣服锻造石].ToString();
-               强化需要数量.text = cailiao3.ToString();
-               需要灵石Count.text=lingqi3.ToString();
+               强化需要数量.text = PlayerData.S.格式化数字(cailiao3);
+               需要灵石Count.text=PlayerData.S.格式化数字(lingqi3);
                break;
             case EquipType.戒指:
                材料image.sprite = ResourcesConfig.戒指锻造石;
@@ -599,8 +600,8 @@ public class 强化弹窗 : MonoBehaviour
                float lingqi4 = EquipConfig.Get洗练灵气(item4.灵气数量);
                
                当前数量.text = PlayerData.S.PropListDic[PropType.戒指锻造石].ToString();
-               强化需要数量.text = cailiao4.ToString();
-               需要灵石Count.text=lingqi4.ToString();
+               强化需要数量.text = PlayerData.S.格式化数字(cailiao4);
+               需要灵石Count.text=PlayerData.S.格式化数字(lingqi4);
                break;
             case EquipType.项链:
                材料image.sprite = ResourcesConfig.项链锻造石;
@@ -610,8 +611,8 @@ public class 强化弹窗 : MonoBehaviour
                float lingqi5 = EquipConfig.Get洗练灵气(item5.灵气数量);
                
                当前数量.text = PlayerData.S.PropListDic[PropType.项链锻造石].ToString();
-               强化需要数量.text = cailiao5.ToString();
-               需要灵石Count.text=lingqi5.ToString();
+               强化需要数量.text = PlayerData.S.格式化数字(cailiao5);
+               需要灵石Count.text=PlayerData.S.格式化数字(lingqi5);
                break;
          }
       }
@@ -635,8 +636,10 @@ public class 强化弹窗 : MonoBehaviour
          当前数量.text = PlayerData.S.PropListDic[PropType.洗练石].ToString();
          所有灵石Count.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵石]);
          强化需要数量.text = (EquipConfig.洗练材料Dic[EquipConfig.GetEquipQuality(equipType)].材料数量*Math.Pow(2,锁count)).ToString();
-         需要灵石Count.text=(EquipConfig.洗练材料Dic[EquipConfig.GetEquipQuality(equipType)].灵气数量*Math.Pow(2,锁count)).ToString();
+         需要灵石Count.text=PlayerData.S.格式化数字(EquipConfig.洗练材料Dic[EquipConfig.GetEquipQuality(equipType)].灵气数量*Math.Pow(2,锁count)).ToString();
       }
+      LayoutRebuilder.ForceRebuildLayoutImmediate(布局);
+      Canvas.ForceUpdateCanvases();
    }
 
    public void Set装备()
@@ -673,10 +676,10 @@ public class 强化弹窗 : MonoBehaviour
       无暇conut.text=count.ToString();
       当前等级.text = "+" + PlayerData.S.EquipLevelDic[equipType];
       强化后等级.text = "+" + (PlayerData.S.EquipLevelDic[equipType]+1);
-      当前攻击力.text = 多语言Config.Get("攻击力+{0}", EquipConfig.Get装备基础攻击力(PlayerData.S.EquipLevelDic[equipType]));
-      强化后攻击力.text = 多语言Config.Get("攻击力+{0}", EquipConfig.Get装备基础攻击力(PlayerData.S.EquipLevelDic[equipType]+1));
-      当前词条效果.text = 多语言Config.Get("词条效果+{0}%", 2*PlayerData.S.EquipLevelDic[equipType]);
-      强化后词条效果.text = 多语言Config.Get("词条效果+{0}%", 2*(PlayerData.S.EquipLevelDic[equipType]+1));
+      当前攻击力.text = "攻击力+"+PlayerData.S.格式化数字(EquipConfig.Get装备基础攻击力(PlayerData.S.EquipLevelDic[equipType]));
+      强化后攻击力.text = "攻击力+"+PlayerData.S.格式化数字(EquipConfig.Get装备基础攻击力(PlayerData.S.EquipLevelDic[equipType]+1));
+      当前词条效果.text = "词条效果+"+2*PlayerData.S.EquipLevelDic[equipType]+"%";
+      强化后词条效果.text = "词条效果+"+2*(PlayerData.S.EquipLevelDic[equipType]+1)+"%";
       绿附加属性.JieSuoQualityType = QualityType.玄品;
       绿附加属性.EquipType = equipType;
       绿附加属性.IsQiangHua = IsQiangHua;
