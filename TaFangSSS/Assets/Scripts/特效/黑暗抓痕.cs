@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
+using Spine.Unity;
 using UnityEngine;
 
 public class 黑暗抓痕 : MonoBehaviour
@@ -10,6 +11,9 @@ public class 黑暗抓痕 : MonoBehaviour
     public HeroType  HeroType;
     private Vector2 原始scale=new Vector2(1f,1f);
     public Animator anim;
+    public SpineAnimation spine;
+    public string spine动画名;
+    public string spine事件帧名;
 
     private void OnEnable()
     {
@@ -18,6 +22,10 @@ public class 黑暗抓痕 : MonoBehaviour
         if (脚本 != null)
         {
             脚本.gameObject.SetActive(true);
+            if (spine != null)
+            {
+                
+            }
             if (anim != null)
             {
                 anim.Rebind();
