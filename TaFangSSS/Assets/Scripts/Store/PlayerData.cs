@@ -547,7 +547,7 @@ public class PlayerData : XSingleton<PlayerData>
     {
         HeroType.丹童
     };
-
+    
     public Dictionary<法器Type, bool> 坊市自动购买法器配置 = new Dictionary<法器Type, bool>()
 {
     { 法器Type.None, false },
@@ -582,271 +582,94 @@ public class PlayerData : XSingleton<PlayerData>
     { 法器Type.法师衣服, false },
     { 法器Type.法师鞋子, false },
 };
-public Dictionary<string, bool> 坊市自动购买丹药配置 = new Dictionary<string, bool>()
+public Dictionary<丹药Type, bool> 坊市自动购买丹药配置1 = new Dictionary<丹药Type, bool>()
 {
     // 火焰伤害
-    {"火焰伤害_黄品", false},
-    {"火焰伤害_玄品", false},
-    {"火焰伤害_地品", false},
-    {"火焰伤害_天品", false},
-    {"火焰伤害_宇品", false},
-    {"火焰伤害_宙品", false},
-    {"火焰伤害_洪品", false},
-    {"火焰伤害_荒品", false},
-    
+    {丹药Type.火焰伤害, false},
     // 冰霜伤害
-    {"冰霜伤害_黄品", false},
-    {"冰霜伤害_玄品", false},
-    {"冰霜伤害_地品", false},
-    {"冰霜伤害_天品", false},
-    {"冰霜伤害_宇品", false},
-    {"冰霜伤害_宙品", false},
-    {"冰霜伤害_洪品", false},
-    {"冰霜伤害_荒品", false},
-    
+    {丹药Type.冰霜伤害, false},
     // 雷电伤害
-    {"雷电伤害_黄品", false},
-    {"雷电伤害_玄品", false},
-    {"雷电伤害_地品", false},
-    {"雷电伤害_天品", false},
-    {"雷电伤害_宇品", false},
-    {"雷电伤害_宙品", false},
-    {"雷电伤害_洪品", false},
-    {"雷电伤害_荒品", false},
-    
+    {丹药Type.雷电伤害, false},
     // 黑暗伤害
-    {"黑暗伤害_黄品", false},
-    {"黑暗伤害_玄品", false},
-    {"黑暗伤害_地品", false},
-    {"黑暗伤害_天品", false},
-    {"黑暗伤害_宇品", false},
-    {"黑暗伤害_宙品", false},
-    {"黑暗伤害_洪品", false},
-    {"黑暗伤害_荒品", false},
-    
+    {丹药Type.黑暗伤害, false},
     // 物理伤害
-    {"物理伤害_黄品", false},
-    {"物理伤害_玄品", false},
-    {"物理伤害_地品", false},
-    {"物理伤害_天品", false},
-    {"物理伤害_宇品", false},
-    {"物理伤害_宙品", false},
-    {"物理伤害_洪品", false},
-    {"物理伤害_荒品", false},
-    
+    {丹药Type.物理伤害, false},
     // 战士伤害
-    {"战士伤害_黄品", false},
-    {"战士伤害_玄品", false},
-    {"战士伤害_地品", false},
-    {"战士伤害_天品", false},
-    {"战士伤害_宇品", false},
-    {"战士伤害_宙品", false},
-    {"战士伤害_洪品", false},
-    {"战士伤害_荒品", false},
-    
+    {丹药Type.战士伤害, false},
     // 法师伤害
-    {"法师伤害_黄品", false},
-    {"法师伤害_玄品", false},
-    {"法师伤害_地品", false},
-    {"法师伤害_天品", false},
-    {"法师伤害_宇品", false},
-    {"法师伤害_宙品", false},
-    {"法师伤害_洪品", false},
-    {"法师伤害_荒品", false},
-    
+    {丹药Type.法师伤害, false},
     // 射手伤害
-    {"射手伤害_黄品", false},
-    {"射手伤害_玄品", false},
-    {"射手伤害_地品", false},
-    {"射手伤害_天品", false},
-    {"射手伤害_宇品", false},
-    {"射手伤害_宙品", false},
-    {"射手伤害_洪品", false},
-    {"射手伤害_荒品", false},
-    
+    {丹药Type.射手伤害, false},
     // 控制伤害
-    {"控制伤害_黄品", false},
-    {"控制伤害_玄品", false},
-    {"控制伤害_地品", false},
-    {"控制伤害_天品", false},
-    {"控制伤害_宇品", false},
-    {"控制伤害_宙品", false},
-    {"控制伤害_洪品", false},
-    {"控制伤害_荒品", false},
-    
-    // 辅助伤害
-    {"辅助伤害_黄品", false},
-    {"辅助伤害_玄品", false},
-    {"辅助伤害_地品", false},
-    {"辅助伤害_天品", false},
-    {"辅助伤害_宇品", false},
-    {"辅助伤害_宙品", false},
-    {"辅助伤害_洪品", false},
-    {"辅助伤害_荒品", false},
-    
+    {丹药Type.控制伤害, false},
     // 最终伤害
-    {"最终伤害_黄品", false},
-    {"最终伤害_玄品", false},
-    {"最终伤害_地品", false},
-    {"最终伤害_天品", false},
-    {"最终伤害_宇品", false},
-    {"最终伤害_宙品", false},
-    {"最终伤害_洪品", false},
-    {"最终伤害_荒品", false},
-    
+    {丹药Type.最终伤害, false},
     // 修炼速度
-    {"修炼速度_黄品", false},
-    {"修炼速度_玄品", false},
-    {"修炼速度_地品", false},
-    {"修炼速度_天品", false},
-    {"修炼速度_宇品", false},
-    {"修炼速度_宙品", false},
-    {"修炼速度_洪品", false},
-    {"修炼速度_荒品", false},
-    
+    {丹药Type.修炼速度, false},
     // 掉宝率
-    {"掉宝率_黄品", false},
-    {"掉宝率_玄品", false},
-    {"掉宝率_地品", false},
-    {"掉宝率_天品", false},
-    {"掉宝率_宇品", false},
-    {"掉宝率_宙品", false},
-    {"掉宝率_洪品", false},
-    {"掉宝率_荒品", false},
-    
+    {丹药Type.掉宝率, false},
     // 英雄暴击伤害
-    {"英雄暴击伤害_黄品", false},
-    {"英雄暴击伤害_玄品", false},
-    {"英雄暴击伤害_地品", false},
-    {"英雄暴击伤害_天品", false},
-    {"英雄暴击伤害_宇品", false},
-    {"英雄暴击伤害_宙品", false},
-    {"英雄暴击伤害_洪品", false},
-    {"英雄暴击伤害_荒品", false},
-    
+    {丹药Type.英雄暴击伤害, false},
     // 加跟脚
-    {"加跟脚_黄品", false},
-    {"加跟脚_玄品", false},
-    {"加跟脚_地品", false},
-    {"加跟脚_天品", false},
-    {"加跟脚_宇品", false},
-    {"加跟脚_宙品", false},
-    {"加跟脚_洪品", false},
-    {"加跟脚_荒品", false},
-    
+    {丹药Type.加跟脚, false},
     // 英雄火焰伤害
-    {"英雄火焰伤害_黄品", false},
-    {"英雄火焰伤害_玄品", false},
-    {"英雄火焰伤害_地品", false},
-    {"英雄火焰伤害_天品", false},
-    {"英雄火焰伤害_宇品", false},
-    {"英雄火焰伤害_宙品", false},
-    {"英雄火焰伤害_洪品", false},
-    {"英雄火焰伤害_荒品", false},
-    
+    {丹药Type.英雄火焰伤害, false},
     // 英雄冰霜伤害
-    {"英雄冰霜伤害_黄品", false},
-    {"英雄冰霜伤害_玄品", false},
-    {"英雄冰霜伤害_地品", false},
-    {"英雄冰霜伤害_天品", false},
-    {"英雄冰霜伤害_宇品", false},
-    {"英雄冰霜伤害_宙品", false},
-    {"英雄冰霜伤害_洪品", false},
-    {"英雄冰霜伤害_荒品", false},
-    
+    {丹药Type.英雄冰霜伤害, false},
     // 英雄雷电伤害
-    {"英雄雷电伤害_黄品", false},
-    {"英雄雷电伤害_玄品", false},
-    {"英雄雷电伤害_地品", false},
-    {"英雄雷电伤害_天品", false},
-    {"英雄雷电伤害_宇品", false},
-    {"英雄雷电伤害_宙品", false},
-    {"英雄雷电伤害_洪品", false},
-    {"英雄雷电伤害_荒品", false},
-    
+    {丹药Type.英雄雷电伤害, false},
     // 英雄黑暗伤害
-    {"英雄黑暗伤害_黄品", false},
-    {"英雄黑暗伤害_玄品", false},
-    {"英雄黑暗伤害_地品", false},
-    {"英雄黑暗伤害_天品", false},
-    {"英雄黑暗伤害_宇品", false},
-    {"英雄黑暗伤害_宙品", false},
-    {"英雄黑暗伤害_洪品", false},
-    {"英雄黑暗伤害_荒品", false},
-    
+    {丹药Type.英雄黑暗伤害, false},
     // 英雄物理伤害
-    {"英雄物理伤害_黄品", false},
-    {"英雄物理伤害_玄品", false},
-    {"英雄物理伤害_地品", false},
-    {"英雄物理伤害_天品", false},
-    {"英雄物理伤害_宇品", false},
-    {"英雄物理伤害_宙品", false},
-    {"英雄物理伤害_洪品", false},
-    {"英雄物理伤害_荒品", false},
-    
-    // 英雄战士伤害
-    {"英雄战士伤害_黄品", false},
-    {"英雄战士伤害_玄品", false},
-    {"英雄战士伤害_地品", false},
-    {"英雄战士伤害_天品", false},
-    {"英雄战士伤害_宇品", false},
-    {"英雄战士伤害_宙品", false},
-    {"英雄战士伤害_洪品", false},
-    {"英雄战士伤害_荒品", false},
-    
-    // 英雄法师伤害
-    {"英雄法师伤害_黄品", false},
-    {"英雄法师伤害_玄品", false},
-    {"英雄法师伤害_地品", false},
-    {"英雄法师伤害_天品", false},
-    {"英雄法师伤害_宇品", false},
-    {"英雄法师伤害_宙品", false},
-    {"英雄法师伤害_洪品", false},
-    {"英雄法师伤害_荒品", false},
-    
-    // 英雄射手伤害
-    {"英雄射手伤害_黄品", false},
-    {"英雄射手伤害_玄品", false},
-    {"英雄射手伤害_地品", false},
-    {"英雄射手伤害_天品", false},
-    {"英雄射手伤害_宇品", false},
-    {"英雄射手伤害_宙品", false},
-    {"英雄射手伤害_洪品", false},
-    {"英雄射手伤害_荒品", false},
-    
-    // 英雄控制伤害
-    {"英雄控制伤害_黄品", false},
-    {"英雄控制伤害_玄品", false},
-    {"英雄控制伤害_地品", false},
-    {"英雄控制伤害_天品", false},
-    {"英雄控制伤害_宇品", false},
-    {"英雄控制伤害_宙品", false},
-    {"英雄控制伤害_洪品", false},
-    {"英雄控制伤害_荒品", false},
-    
-    // 英雄辅助伤害
-    {"英雄辅助伤害_黄品", false},
-    {"英雄辅助伤害_玄品", false},
-    {"英雄辅助伤害_地品", false},
-    {"英雄辅助伤害_天品", false},
-    {"英雄辅助伤害_宇品", false},
-    {"英雄辅助伤害_宙品", false},
-    {"英雄辅助伤害_洪品", false},
-    {"英雄辅助伤害_荒品", false},
-    
+    {丹药Type.英雄物理伤害, false},
     // 英雄最终伤害
-    {"英雄最终伤害_黄品", false},
-    {"英雄最终伤害_玄品", false},
-    {"英雄最终伤害_地品", false},
-    {"英雄最终伤害_天品", false},
-    {"英雄最终伤害_宇品", false},
-    {"英雄最终伤害_宙品", false},
-    {"英雄最终伤害_洪品", false},
-    {"英雄最终伤害_荒品", false},
+    {丹药Type.英雄最终伤害, false},
 };
 
-// [重构] 丹方自动购买：丹方无品质概念，只按Type维度，key=丹药Type.ToString()
-public Dictionary<string, bool> 坊市自动购买丹方配置 = new Dictionary<string, bool>();
+public Dictionary<丹药Type, bool> 坊市自动购买丹方配置1 = new Dictionary<丹药Type, bool>()
+{
+    // 火焰伤害
+    {丹药Type.火焰伤害, false},
+    // 冰霜伤害
+    {丹药Type.冰霜伤害, false},
+    // 雷电伤害
+    {丹药Type.雷电伤害, false},
+    // 黑暗伤害
+    {丹药Type.黑暗伤害, false},
+    // 物理伤害
+    {丹药Type.物理伤害, false},
+    // 战士伤害
+    {丹药Type.战士伤害, false},
+    // 法师伤害
+    {丹药Type.法师伤害, false},
+    // 射手伤害
+    {丹药Type.射手伤害, false},
+    // 控制伤害
+    {丹药Type.控制伤害, false},
+    // 最终伤害
+    {丹药Type.最终伤害, false},
+    // 修炼速度
+    {丹药Type.修炼速度, false},
+    // 掉宝率
+    {丹药Type.掉宝率, false},
+    // 英雄暴击伤害
+    {丹药Type.英雄暴击伤害, false},
+    // 加跟脚
+    {丹药Type.加跟脚, false},
+    // 英雄火焰伤害
+    {丹药Type.英雄火焰伤害, false},
+    // 英雄冰霜伤害
+    {丹药Type.英雄冰霜伤害, false},
+    // 英雄雷电伤害
+    {丹药Type.英雄雷电伤害, false},
+    // 英雄黑暗伤害
+    {丹药Type.英雄黑暗伤害, false},
+    // 英雄物理伤害
+    {丹药Type.英雄物理伤害, false},
+    // 英雄最终伤害
+    {丹药Type.英雄最终伤害, false},
+};
+
 
 public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Dictionary<仙石Type, bool>()
 {
@@ -1641,84 +1464,6 @@ public QualityType 当前轮回造化丹药QualityType = QualityType.None;
         return true;
     }
     
-    public bool Get坊市丹药自动购买(丹药Type type, QualityType qualityType)
-    {
-        string key = type.ToString() + "_" + qualityType.ToString();
-    
-        if (坊市自动购买丹药配置.TryGetValue(key, out bool count))
-        {
-            return count;
-        }
-    
-        return false;
-    }
-    
-    public void Set坊市丹药自动购买(丹药Type type, QualityType qualityType, bool count)
-    {
-        // 索引器写入：老存档反序列化会整体替换字典，新增丹药（如掉宝率_寻龙丹）的
-        // key 在旧存档里不存在，ContainsKey 旧写法会把数量静默吞掉
-        string key = type.ToString() + "_" + qualityType.ToString();
-        坊市自动购买丹药配置[key] = count;
-    }
-    
-    // 丹方自动购买：只按Type维度（丹方无品质概念）
-    public bool Get坊市丹方自动购买(丹药Type type)
-    {
-        string key = type.ToString();
-    
-        if (坊市自动购买丹方配置.TryGetValue(key, out bool count))
-        {
-            return count;
-        }
-    
-        return false;
-    }
-    
-    public void Set坊市丹方自动购买(丹药Type type, bool count)
-    {
-        string key = type.ToString();
-        坊市自动购买丹方配置[key] = count;
-    }
-    
-    
-    public bool Get坊市法器自动购买(法器Type type)
-    {
-    
-        if (坊市自动购买法器配置.TryGetValue(type, out bool count))
-        {
-            return count;
-        }
-    
-        return false;
-    }
-    
-    public void Set坊市法器自动购买(法器Type type, bool count)
-    {
-        // 索引器写入：老存档反序列化会整体替换字典，新增法器（如掉宝率_寻龙丹）的
-        // key 在旧存档里不存在，ContainsKey 旧写法会把数量静默吞掉
-        坊市自动购买法器配置[type] = count;
-    }
-    
-    
-    
-    public bool Get坊市仙石自动购买(仙石Type type)
-    {
-        if (坊市自动购买仙石配置.TryGetValue(type, out bool count))
-        {
-            return count;
-        }
-
-        return false;
-    }
-
-
-
-    public void Set坊市仙石自动购买(仙石Type type, bool count)
-    {
-        // 索引器写入：老存档反序列化会整体替换字典，新增仙石的 key 在旧存档里不存在，
-        // ContainsKey 旧写法会把数量静默吞掉
-        坊市自动购买仙石配置[type] = count;
-    }
 
     /// <summary>获取指定分解类型的筛选存档（不存在则新建默认值，全不勾）</summary>
     public 分解筛选存档 获取分解筛选存档(分解类型 type)

@@ -16,7 +16,7 @@ public class 自动购买配置窗口 : MonoBehaviour
   public Button maskButton;
 
   public GameObject content;
-
+  
   public void SetButton()
   {
     switch (显示类型)
@@ -54,7 +54,7 @@ public class 自动购买配置窗口 : MonoBehaviour
       Destroy(item.gameObject);
     }
 
-    foreach (var item in 法器Config.法器名Dic)
+    foreach (var item in 法器Config.法器类型Dic)
     {
       var 配置Item = Instantiate(Resources.Load("Prefabs/Window/坊市/坊市自动购买Item"), content.transform)
         .GetComponent<坊市自动购买Item>();
@@ -90,19 +90,14 @@ public class 自动购买配置窗口 : MonoBehaviour
     {
       Destroy(item.gameObject);
     }
-
-    foreach (var quality in PropConfig.QualityNameDic)
-    {
       foreach (var 丹药 in 丹药Config.丹药名Dic)
       {
         if(丹药.Key==丹药Type.None)continue;
         var 配置Item = Instantiate(Resources.Load("Prefabs/Window/坊市/坊市自动购买Item"), content.transform)
           .GetComponent<坊市自动购买Item>();
         配置Item.丹药Type = 丹药.Key;
-        配置Item.QualityType = quality.Key;
         配置Item.SetItem();
       }
-    }
   }
   
   
@@ -112,19 +107,14 @@ public class 自动购买配置窗口 : MonoBehaviour
     {
       Destroy(item.gameObject);
     }
-
-    foreach (var quality in PropConfig.QualityNameDic)
-    {
       foreach (var 丹方 in 丹药Config.丹方名Dic)
       {
         if(丹方.Key==丹药Type.None)continue;
         var 配置Item = Instantiate(Resources.Load("Prefabs/Window/坊市/坊市自动购买Item"), content.transform)
           .GetComponent<坊市自动购买Item>();
         配置Item.丹方Type = 丹方.Key;
-        配置Item.QualityType = quality.Key;
         配置Item.SetItem();
       }
-    }
   }
 
   public void Show()
