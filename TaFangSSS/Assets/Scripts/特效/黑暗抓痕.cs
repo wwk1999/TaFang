@@ -21,7 +21,7 @@ public class 黑暗抓痕 : MonoBehaviour
         if (spine != null)
         {
             spine.AnimationState.Event += OnSpineEvent;
-            spine.AnimationState.End += OnSpineEnd;
+            spine.AnimationState.Complete += OnSpineComplete;
         }
     }
     private void OnDestroy()
@@ -29,7 +29,7 @@ public class 黑暗抓痕 : MonoBehaviour
         if (spine != null)
         {
             spine.AnimationState.Event -= OnSpineEvent;
-            spine.AnimationState.End -= OnSpineEnd;
+            spine.AnimationState.Complete -= OnSpineComplete;
         }
     }
     private void OnEnable()
@@ -85,7 +85,7 @@ public class 黑暗抓痕 : MonoBehaviour
         }
     }
     
-    private void OnSpineEnd(TrackEntry trackEntry)
+    private void OnSpineComplete(TrackEntry trackEntry)
     {
         脚本.Hide();
     }
