@@ -147,6 +147,7 @@ GameObject:
   - component: {fileID: 1626471042333983368}
   - component: {fileID: 96102601611262729}
   - component: {fileID: 5736072854825145268}
+  - component: {fileID: 8337375457288945353}
   m_Layer: 0
   m_Name: bg
   m_TagString: Untagged
@@ -174,7 +175,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -20, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &555359543510101154
 CanvasRenderer:
@@ -259,6 +260,21 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &5736072854825145268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1619944958229185006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4472093c1a571ab4cbd8247e517e95dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popupPrefabPath: "Prefabs/Window/\u7075\u690D\u56ED/\u79CD\u5B50\u4FE1\u606F\u5F39\u7A97"
+  popupOffset: {x: 0, y: 0}
+  destroyOnExit: 1
+--- !u!114 &8337375457288945353
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -495,7 +511,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -10, y: -10}
+  m_SizeDelta: {x: -20, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3546872765745546510
 CanvasRenderer:
@@ -525,7 +541,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2013090415, guid: 275455c95ea531b40b4d36adca0dabb4, type: 3}
+  m_Sprite: {fileID: 2008832195, guid: 275455c95ea531b40b4d36adca0dabb4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -644,6 +660,6 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1.7034, y: -32.322083}
-  m_SizeDelta: {x: 103.4067, y: 23.6986}
+  m_AnchoredPosition: {x: -1.5052, y: -30.5}
+  m_SizeDelta: {x: 96.989, y: 23.6986}
   m_Pivot: {x: 0.5, y: 0.5}

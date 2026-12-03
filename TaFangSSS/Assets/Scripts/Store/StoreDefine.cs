@@ -207,6 +207,8 @@ public class StoreDefine : XSingleton<StoreController>
             { 灵植Type.幻樱木, 0 },
             { 灵植Type.白玉莲, 0 },
         };
+        public bool 一键种植 = false;
+
         public int 灵植园等级=1;
         public float 灵植园经验=0;
         public Dictionary<灵植Type, float> 普通收获Dic = new Dictionary<灵植Type, float>()
@@ -2901,6 +2903,7 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             变异服用次数Dic = runtime.变异服用次数Dic ?? 灵植园Config.创建服用次数Dic();
             肥料数量Dic = runtime.肥料数量Dic;
             青石 = runtime.青石;
+            一键种植 = runtime.一键种植;
             灵植园等级=runtime.灵植园等级;
             灵植园经验=runtime.灵植园经验;
             大道配置 = runtime.大道配置;
@@ -3163,6 +3166,7 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             runtime.变异服用次数Dic = 变异服用次数Dic ?? 灵植园Config.创建服用次数Dic();
             runtime.肥料数量Dic = 肥料数量Dic;
             runtime.青石 = 青石;
+            runtime.一键种植 = 一键种植;
             runtime.灵植园等级=灵植园等级;
             runtime.灵植园经验=灵植园经验;
             runtime.大道配置 = 大道配置;

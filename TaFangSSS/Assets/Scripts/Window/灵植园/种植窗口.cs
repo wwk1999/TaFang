@@ -10,9 +10,11 @@ public class 种植窗口 : MonoBehaviour
 {
     public Button mask;
     public GameObject 背包;
+    public Button 一键种植;
 
     private void OnEnable()
     {
+        一键种植.image.sprite = PlayerData.S.一键种植 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
         HeroWindowController.S.当前选择灵植 = 灵植Type.None;
         HeroWindowController.设置光标(null);
         Show背包();
@@ -20,6 +22,11 @@ public class 种植窗口 : MonoBehaviour
 
     private void Start()
     {
+        一键种植.onClick.AddListener(() =>
+        {
+            PlayerData.S.一键种植 = !PlayerData.S.一键种植;
+            一键种植.image.sprite = PlayerData.S.一键种植 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
+        });
         mask.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);

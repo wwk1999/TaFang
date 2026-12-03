@@ -476,8 +476,8 @@ public class PlayerData : XSingleton<PlayerData>
         // 本源
         { 大道Type.力, new 大道(){ 大道Type = 大道Type.力, 等级 = 0, 经验 = 0 } },
     };
-    
-    
+
+    public bool 一键种植 = false;
     public Dictionary<int, 土地> 灵植土地列表 = new Dictionary<int, 土地>()
     {
         {1,new 土地(){index = 1,土地Type =土地Type.普通土地,灵植Type = 灵植Type.None,当前time=0,所需time = 9999999}},
@@ -683,6 +683,23 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
     { 仙石Type.玄灵晶, false },
     { 仙石Type.天罡石, false },
 };
+
+    public bool Get坊市法器自动购买(法器Type type)
+    {
+        return 坊市自动购买法器配置.TryGetValue(type, out bool v) && v;
+    }
+    public bool Get坊市仙石自动购买(仙石Type type)
+    {
+        return 坊市自动购买仙石配置.TryGetValue(type, out bool v) && v;
+    }
+    public bool Get坊市丹药自动购买(丹药Type type, QualityType quality)
+    {
+        return 坊市自动购买丹药配置1.TryGetValue(type, out bool v) && v;
+    }
+    public bool Get坊市丹方自动购买(丹药Type type)
+    {
+        return 坊市自动购买丹方配置1.TryGetValue(type, out bool v) && v;
+    }
 
     public Dictionary<HeroType, List<List<int>>> 英雄技能树Dic = new Dictionary<HeroType, List<List<int>>>()
 {

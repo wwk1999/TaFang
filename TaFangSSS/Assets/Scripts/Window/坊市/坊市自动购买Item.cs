@@ -25,7 +25,7 @@ public class 坊市自动购买Item : MonoBehaviour
             }
             if (丹方Type != 丹药Type.None)
             {
-                PlayerData.S.坊市自动购买丹方配置1[丹药Type] = !PlayerData.S.坊市自动购买丹方配置1[丹药Type];
+                PlayerData.S.坊市自动购买丹方配置1[丹方Type] = !PlayerData.S.坊市自动购买丹方配置1[丹方Type];
             }
             
             if (法器Type != 法器Type.None)
@@ -85,7 +85,7 @@ public class 坊市自动购买Item : MonoBehaviour
         if (丹方Type != 丹药Type.None)
         {
             // 丹方自动购买只按Type维度（丹方无品质概念）
-            if (PlayerData.S.坊市自动购买丹方配置1.TryGetValue(丹方Type, out bool value) && value)
+            if (PlayerData.S.坊市自动购买丹方配置1[丹方Type])
             {
                 btn.image.sprite = ResourcesConfig.toggle亮;
             }

@@ -29,6 +29,8 @@ public class 土地item : MonoBehaviour
    public TextMeshProUGUI 收获count;
    public TextMeshProUGUI 经验count;
    public Canvas canvas;
+   public Canvas 进度条canvas;
+
    public Image 收获Image;
    [NonSerialized] public int index;
 
@@ -238,7 +240,8 @@ public class 土地item : MonoBehaviour
 
    public void SetItem()
    {
-      canvas.sortingOrder = index + 3;
+      进度条canvas.sortingOrder = (int)(进度条canvas.gameObject.transform.position.y * -10)+11000;
+      canvas.sortingOrder = (int)(transform.position.y * -10)+10000;
       收获动画.gameObject.SetActive(false);
       土地Image.image.alphaHitTestMinimumThreshold = 0.3f;
       土地 土地 = PlayerData.S.灵植土地列表[index];
