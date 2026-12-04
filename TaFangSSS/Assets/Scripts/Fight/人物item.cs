@@ -310,7 +310,7 @@ public class 人物item : MonoBehaviour
             {
                 if (heroType == HeroType.广目天王)//上场
                 {
-                    上场技能(攻击特效Type.黑暗抓痕, new Vector2(targetPos.x - 1f, targetPos.y), 1.2f, false,false);
+                    上场技能(攻击特效Type.黑暗抓痕, new Vector2(targetPos.x - 1f, targetPos.y), 0.5f, false,false);
                 }
                 else if(heroType == HeroType.牛魔王)//上场
                 {
@@ -537,7 +537,7 @@ public class 人物item : MonoBehaviour
             牛魔王神通脚本.HeroType = HeroType.牛魔王;
             牛魔王神通脚本.damage = 属性config.总属性.总攻击力 * HeroConfig.英雄神通配置Dic[HeroType.牛魔王].damage / 100f;
             牛魔王神通obj.gameObject.SetActive(true);
-            牛魔王神通Animator.Play("392牛魔王神通_Anim", 0, 0f);
+            //牛魔王神通Animator.Play("392牛魔王神通_Anim", 0, 0f);
 
             // 等待攻击间隔
             yield return new WaitForSeconds(waitTime);
