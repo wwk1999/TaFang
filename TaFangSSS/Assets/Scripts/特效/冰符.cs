@@ -17,6 +17,7 @@ public class 冰符 : MonoBehaviour
     public string spine动画名;
     public string spine事件帧名1;
     public string spine事件帧名2;
+    public string spine事件帧名3;
     public string audio事件帧名;
     private void Start()
     {
@@ -92,7 +93,7 @@ public class 冰符 : MonoBehaviour
                     脚本.播放常曦音效();
                     break;
                 case HeroType.盘古:
-                    脚本.播放常曦音效();
+                    脚本.播放盘古音效();
                     break;
             }
         }
@@ -103,6 +104,10 @@ public class 冰符 : MonoBehaviour
         if(e.Data.Name == spine事件帧名2)
         {
             脚本.CheckCollisionWithMonsters2();
+        }
+        if(e.Data.Name == spine事件帧名3)
+        {
+            脚本.CheckCollisionWithMonsters3();
         }
     }
     
