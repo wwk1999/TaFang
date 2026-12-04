@@ -41,6 +41,30 @@ public class 序列一次伤害技能 : MonoBehaviour
         if (脚本 == null) return;
         // 事件帧命中：两段抓痕范围同时结算伤害（与 Animator 两个碰撞事件的判定一致）
         脚本.CheckCollisionWithMonsters();
+        switch (heroType)
+        {
+            case HeroType.碧霄:
+               脚本.播放碧霄音效();
+                break;
+            case HeroType.琼霄:
+                脚本.播放琼霄音效();
+                break;
+            case HeroType.河伯:
+                脚本.播放河伯音效1();
+                break;
+            case HeroType.龟丞相:
+                脚本.播放龟丞相音效();
+                break;
+            case HeroType.嫦娥:
+                脚本.播放嫦娥音效();
+                break;
+            case HeroType.玄女:
+                脚本.播放玄女音效();
+                break;
+            case HeroType.雷震子:
+                脚本.播放雷震子音效();
+                break;
+        }
     }
     
     private void OnSpineEnd(TrackEntry trackEntry)

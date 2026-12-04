@@ -77,10 +77,28 @@ public class 黑暗抓痕 : MonoBehaviour
         if (脚本 == null) return;
         if (e.Data.Name == spine事件帧名1)
         {
+            switch (HeroType)
+            {
+                case HeroType.广目天王:
+                    脚本.播放广木天王音效();
+                    break;
+                case HeroType.牛魔王:
+                    脚本.播放牛魔王音效();
+                    break;
+            }
             脚本.CheckCollisionWithMonsters1();
         }
         if(e.Data.Name == spine事件帧名2)
         {
+            switch (HeroType)
+            {
+                case HeroType.广目天王:
+                    脚本.播放广木天王音效();
+                    break;
+                case HeroType.牛魔王:
+                    脚本.播放牛魔王音效();
+                    break;
+            }
             脚本.CheckCollisionWithMonsters2();
         }
     }

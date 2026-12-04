@@ -336,7 +336,17 @@ public class 丹药Config
             { {1,300},{2,600},{3,1200},{4,2400},{5,5000},{6,10000},{7,20000},{8,40000},{9,80000}, } },
     };
 
-    
+    public static float Get炼丹经验(int 等级)
+    {
+        if (等级 <= 100)
+        {
+            return 炼丹等级经验Dic[等级];
+        }
+        else
+        {
+            return 2000000000;
+        }
+    }
     public static Dictionary<float, float> 炼丹等级经验Dic = new Dictionary<float, float>()
 {
     // 1-10级：每级+100
@@ -368,6 +378,7 @@ public class 丹药Config
 
     // 91-100级：每级+3000000
     {91,400000000}, {92,500000000}, {93,600000000}, {94,700000000}, {95,800000000}, {96,900000000}, {97,1000000000}, {98,1100000000}, {99,1200000000}, {100,1300000000},{101,1800000000},
+    
 };
     
     public static Dictionary<灵药Type, string> 灵药名Dic = new Dictionary<灵药Type, string>()

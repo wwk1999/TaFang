@@ -1026,9 +1026,9 @@ public class StoreController : XSingleton<StoreController>
 
 
                 // ========== 6. 炼丹等级升级 ==========
-                if (PlayerData.S.炼丹经验 >= 丹药Config.炼丹等级经验Dic[PlayerData.S.炼丹等级])
+                if (PlayerData.S.炼丹经验 >= 丹药Config.Get炼丹经验(PlayerData.S.炼丹等级))
                 {
-                    PlayerData.S.炼丹经验 -= 丹药Config.炼丹等级经验Dic[PlayerData.S.炼丹等级];
+                    PlayerData.S.炼丹经验 -= 丹药Config.Get炼丹经验(PlayerData.S.炼丹等级);
                     PlayerData.S.炼丹等级++;
                 }
 
