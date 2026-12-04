@@ -19,6 +19,10 @@ public class 冰符 : MonoBehaviour
     public string spine事件帧名2;
     public string spine事件帧名3;
     public string audio事件帧名;
+    public string 改变位置事件帧名1;
+    public string 改变位置事件帧名2;
+    public string 改变位置事件帧名3;
+    public string 改变位置事件帧名4;
     private void Start()
     {
         if (spine != null)
@@ -82,6 +86,11 @@ public class 冰符 : MonoBehaviour
     private void OnSpineEvent(TrackEntry trackEntry, Spine.Event e)
     {
         if (脚本 == null) return;
+        if (e.Data.Name == 改变位置事件帧名1||e.Data.Name == 改变位置事件帧名2||e.Data.Name == 改变位置事件帧名3||e.Data.Name == 改变位置事件帧名4)
+        {
+            脚本.改变到随机怪物位置();
+        }
+
         if (e.Data.Name == audio事件帧名)
         {
             switch (HeroType)
