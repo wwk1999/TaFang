@@ -81,18 +81,18 @@ public class 储物袋界面 : MonoBehaviour
    public void Set境界()
    {
       Set头像框();
-      体质.text = 多语言Config.Get(体质Config.体质名Dic[PlayerData.S.当前体质]);
+      体质.text = 体质Config.体质名Dic[PlayerData.S.当前体质];
       体质.colorGradientPreset = ResourcesConfig.Get品质TMP(体质Config.体质品质Dic[PlayerData.S.当前体质]);
       修炼速度count.text = 属性config.显示修炼速度 + "%";
       if (JingJieConfig.跟脚 > 10000)
       {
-         跟脚.text = PlayerData.S.格式化数字(JingJieConfig.跟脚)+多语言Config.Get("({0}阶)", PlayerData.S.Get数字阶数(JingJieConfig.跟脚));
+         跟脚.text = PlayerData.S.格式化数字(JingJieConfig.跟脚)+"("+PlayerData.S.Get数字阶数(JingJieConfig.跟脚)+")";
       }
       else
       {
          跟脚.text = Math.Round((double)JingJieConfig.跟脚,2).ToString();
       }
-      境界Name.text=多语言Config.Get(JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界]);
+      境界Name.text=JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界];
    }
    public void 突破成功(object[] obj)
    {
@@ -537,7 +537,6 @@ public class 储物袋界面 : MonoBehaviour
 
    private void OnEnable()
    {
-      多语言Config.语言变化事件 += 语言切换时刷新;
       显示类型 = 1;
       ShowProp();
       ShowEquip();
@@ -549,7 +548,6 @@ public class 储物袋界面 : MonoBehaviour
 
    private void OnDisable()
    {
-      多语言Config.语言变化事件 -= 语言切换时刷新;
    }
 
    private void 语言切换时刷新()

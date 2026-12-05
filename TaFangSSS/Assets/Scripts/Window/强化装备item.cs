@@ -52,6 +52,6 @@ public class 强化装备item : MonoBehaviour
 
       }
       image.sprite=ResourcesConfig.GetEquipSprite(equipType,EquipConfig.GetEquipQuality(equipType));
-      Name.text = 多语言Config.Get(equipType.ToString());
+      Name.text = equipType.ToString();
    }
 }

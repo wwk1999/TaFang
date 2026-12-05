@@ -3099,6 +3099,10 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             {
                 runtime.建筑等级Dic[建筑Type.坊市] = 8;
             }
+            if (runtime.建筑等级Dic[建筑Type.炼器室] >= 32)
+            {
+                runtime.建筑等级Dic[建筑Type.炼器室] = 32;
+            }
             runtime.仙女Dic = 仙女Dic ?? 阴阳殿Config.创建默认仙女Dic();
             runtime.打造List = 打造List;
             runtime.是否加入愿望单 = 是否加入愿望单;

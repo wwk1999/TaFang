@@ -747,7 +747,6 @@ public class 强化弹窗 : MonoBehaviour
    }
    private void OnEnable()
    {
-      多语言Config.语言变化事件 += 语言切换时刷新;
       Set无暇Toggle();
       Set装备();
       Set强化Info();
@@ -757,7 +756,6 @@ public class 强化弹窗 : MonoBehaviour
 
    private void OnDisable()
    {
-      多语言Config.语言变化事件 -= 语言切换时刷新;
    }
 
    private void 语言切换时刷新()

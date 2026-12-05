@@ -17,7 +17,7 @@ public class 设置界面 : MonoBehaviour
    public TMP_Dropdown  分辨率Dropdown;
    public Slider BGMSlider;
    public Slider 音效Slider;
-   public Toggle 窗口模式Toggle;
+   public Button 窗口模式Toggle;
 
    public void Set开关()
    {
@@ -38,18 +38,9 @@ public class 设置界面 : MonoBehaviour
          职业人人为我.image.sprite = ResourcesConfig.toggle暗;
       }
    }
-   private void 初始化语言Dropdown()
-   {
-      if (语言Dropdown == null) return;
-      语言Dropdown.ClearOptions();
-      语言Dropdown.AddOptions(new List<string>(多语言Config.语言显示名));
-      语言Dropdown.SetValueWithoutNotify((int)多语言Config.当前语言);
-      语言Dropdown.onValueChanged.AddListener(v => 多语言Config.设置语言((语言Type)v));
-   }
-
+  
    public void Start()
    {
-      初始化语言Dropdown();
       Set开关();
       元素人人为我.onClick.AddListener(() =>
       {
@@ -63,7 +54,7 @@ public class 设置界面 : MonoBehaviour
       });
       BGMSlider.value = PlayerData.S.BGM音量;
       音效Slider.value = PlayerData.S.音效音量;
-      窗口模式Toggle.isOn = PlayerData.S.是否窗口;
+      窗口模式Toggle.image.sprite = PlayerData.S.是否窗口?ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
       switch (PlayerData.S.分辨率.x)
       {
          case 2560:
@@ -90,12 +81,12 @@ public class 设置界面 : MonoBehaviour
          PlayerData.S.音效音量 = 音效Slider.value;
          ObserverModuleManager.S.SendEvent("设置音效音量");
       });
-      窗口模式Toggle.onValueChanged.AddListener(delegate
+      窗口模式Toggle.onClick.AddListener(delegate
       {
-         PlayerData.S.是否窗口=窗口模式Toggle.isOn;
+         PlayerData.S.是否窗口=!PlayerData.S.是否窗口;
          int x = (int)PlayerData.S.分辨率.x;
          int y = (int)PlayerData.S.分辨率.y;
-         if (!窗口模式Toggle.isOn)
+         if (!PlayerData.S.是否窗口)
          {
             Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
             Screen.SetResolution(x, y, FullScreenMode.ExclusiveFullScreen);

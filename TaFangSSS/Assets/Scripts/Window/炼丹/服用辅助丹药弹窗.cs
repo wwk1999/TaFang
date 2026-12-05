@@ -45,7 +45,7 @@ public class 服用辅助丹药弹窗 : MonoBehaviour
             // 生效期间不可再次服用：该类型任何品质任何阶数仍有剩余时间即拦截
             if (已服用过())
             {
-                ObserverModuleManager.S.SendEvent("SendUIToast", 多语言Config.Get("已经服用过{0}了", 丹药Config.丹药名Dic[丹药Type]));
+                ObserverModuleManager.S.SendEvent("SendUIToast", "已经服用过{0}了", 丹药Config.丹药名Dic[丹药Type]);
                 return;
             }
             int 库存 = PlayerData.S.Get丹药数量(丹药Type, QualityType, 阶段);
@@ -96,7 +96,7 @@ public class 服用辅助丹药弹窗 : MonoBehaviour
         数量.text = "1";
         bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
         icon.sprite = ResourcesConfig.Get丹药icon(丹药Type, 阶段);
-        name.text = 多语言Config.Get("{0}·{1}阶", 丹药Config.丹药名Dic[丹药Type], 阶段);
+        name.text = PlayerData.S.Get阶数string(阶段)+"·"+丹药Config.丹药名Dic[丹药Type];
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
     }
 }

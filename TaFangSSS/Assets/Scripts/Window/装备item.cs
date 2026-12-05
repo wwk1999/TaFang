@@ -29,6 +29,6 @@ public class 装备item : MonoBehaviour
     bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(quality);
     image.sprite=ResourcesConfig.GetEquipSprite(EquipType,quality);
     Level.text=PlayerData.S.EquipLevelDic[EquipType].ToString();
-    Name.text = 多语言Config.Get(EquipType.ToString());
+    Name.text = EquipType.ToString();
   }
 }

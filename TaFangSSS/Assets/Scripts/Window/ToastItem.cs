@@ -40,7 +40,7 @@ public class ToastItem : MonoBehaviour
       {
          奖励obj.gameObject.SetActive(true);
          Text.gameObject.SetActive(false);
-         countText.text = 多语言Config.Get("X{0}", count);
+         countText.text = count.ToString();
          奖励.text=name;
          奖励.colorGradientPreset=ResourcesConfig.Get品质TMP(quality);
       }
