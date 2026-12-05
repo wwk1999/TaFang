@@ -18,15 +18,26 @@ public class 任务item : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler
     public void SetItem()
     {
         任务类型 任务类型 = 任务Config.任务配置[任务Type].任务类型;
-        string str = 任务类型 == 任务类型.主线任务 ? "[主线]" : "[支线]";
+        string str = 任务类型 == 任务类型.主线任务 ? "["+任务Config.Get多语言类型名(任务类型.主线任务)+"]" : "["+任务Config.Get多语言类型名(任务类型.支线任务)+"]";
         类别.text= str;
-        name.text = 任务Config.任务配置[任务Type].任务名;
-        desc.text = 任务Config.任务配置[任务Type].任务目标;
+        name.text = 任务Config.Get多语言任务名(任务Type);
+        desc.text = 任务Config.Get多语言任务目标(任务Type);
         勾.SetActive(PlayerData.S.任务完成字典[任务Type]);
+    }
+
+    public void 切换语言(object[] obj)
+    {
+        SetItem();
+    }
+
+    private void OnDestroy()
+    {
+        ObserverModuleManager.S.UnRegisterEvent("切换语言",切换语言);
     }
 
     private void Start()
     {
+        ObserverModuleManager.S.RegisterEvent("切换语言",切换语言);
         bg.onClick.AddListener(() =>
         {
             HeroWindowController.S.当前显示任务Type = 任务Type;

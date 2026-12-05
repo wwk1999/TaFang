@@ -37,9 +37,9 @@ public class 任务界面item : MonoBehaviour
     {
         已完成.SetActive(PlayerData.S.任务完成字典[任务Type]);
         任务类型 任务类型 = 任务Config.任务配置[任务Type].任务类型;
-        string 类型 = 任务类型 == 任务类型.主线任务 ? "[主线]" : "[支线]";
-        name.text = 类型 + 任务Config.任务配置[任务Type].任务名;
-        desc.text = 任务Config.任务配置[任务Type].任务目标;
+        string 类型 = 任务类型 == 任务类型.主线任务 ? "["+任务Config.Get多语言类型名(任务类型.主线任务)+"]" : "["+任务Config.Get多语言类型名(任务类型.支线任务)+"]";
+        name.text = 类型 +  任务Config.Get多语言任务名(任务Type);
+        desc.text = 任务Config.Get多语言任务目标(任务Type);
         if (任务Type == HeroWindowController.S.当前显示任务Type)
         {
             bg.image.sprite = ResourcesConfig.建筑item亮;

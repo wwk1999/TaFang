@@ -29,11 +29,11 @@ public class 任务界面 : MonoBehaviour
         任务信息.SetActive(true);
         完成任务按钮.interactable = PlayerData.S.任务完成字典[HeroWindowController.S.当前显示任务Type];
         任务类型 任务类型 = 任务Config.任务配置[HeroWindowController.S.当前显示任务Type].任务类型;
-        string 类型 = 任务类型 == 任务类型.主线任务 ? "[主线]" : "[支线]";
-        name.text = 类型 + 任务Config.任务配置[HeroWindowController.S.当前显示任务Type].任务名;
-        目标.text = 任务Config.任务配置[HeroWindowController.S.当前显示任务Type].任务目标;
-        详情.text = 任务Config.任务配置[HeroWindowController.S.当前显示任务Type].任务详情;
-        灵气.text = "灵魂X" + 任务Config.任务配置[HeroWindowController.S.当前显示任务Type].灵气;
+        string 类型 = 任务类型 == 任务类型.主线任务 ? "["+任务Config.Get多语言类型名(任务类型.主线任务)+"]"  : "["+任务Config.Get多语言类型名(任务类型.支线任务)+"]" ;
+        name.text = 类型 + 任务Config.Get多语言任务名(HeroWindowController.S.当前显示任务Type);
+        目标.text = 任务Config.Get多语言任务目标(HeroWindowController.S.当前显示任务Type);
+        详情.text = 任务Config.Get多语言任务详情(HeroWindowController.S.当前显示任务Type);
+        灵气.text = 多语言Config.Get多语言(36)+ "X" + 任务Config.任务配置[HeroWindowController.S.当前显示任务Type].灵气;
     }
 
     public void 刷新列表()
