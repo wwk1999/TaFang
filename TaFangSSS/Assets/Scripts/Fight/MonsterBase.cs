@@ -1336,7 +1336,7 @@ public class MonsterBase : MonoBehaviour
                      if (PlayerData.S.混沌虚空最大层数 >=1000)
                      {
                         PlayerData.S.最大主线关卡++;
-                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.主线关卡NameDic[PlayerData.S.最大主线关卡]}");
+                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.Get多语言主线关卡名(PlayerData.S.最大主线关卡)}");
                      }
                   }
                   else if (LevelConfig.当前主线关卡Type == 主线关卡Type.须弥宫)
@@ -1344,7 +1344,7 @@ public class MonsterBase : MonoBehaviour
                      if (PlayerData.S.须弥宫最大层数 >=1000)
                      {
                         PlayerData.S.最大主线关卡++;
-                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.主线关卡NameDic[PlayerData.S.最大主线关卡]}");
+                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.Get多语言主线关卡名(PlayerData.S.最大主线关卡)}");
 
                      }
                   }
@@ -1353,7 +1353,7 @@ public class MonsterBase : MonoBehaviour
                      if (PlayerData.S.娲皇宫最大层数 >=1000)
                      {
                         PlayerData.S.最大主线关卡++;
-                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.主线关卡NameDic[PlayerData.S.最大主线关卡]}");
+                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.Get多语言主线关卡名(PlayerData.S.最大主线关卡)}");
 
                      }
                   }else if (LevelConfig.当前主线关卡Type == 主线关卡Type.碧游宫)
@@ -1361,7 +1361,7 @@ public class MonsterBase : MonoBehaviour
                      if (PlayerData.S.碧游宫最大层数 >=1000)
                      {
                         PlayerData.S.最大主线关卡++;
-                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.主线关卡NameDic[PlayerData.S.最大主线关卡]}");
+                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.Get多语言主线关卡名(PlayerData.S.最大主线关卡)}");
 
                      }
                   }else if (LevelConfig.当前主线关卡Type == 主线关卡Type.玉虚宫)
@@ -1369,7 +1369,7 @@ public class MonsterBase : MonoBehaviour
                      if (PlayerData.S.玉虚宫最大层数 >=1000)
                      {
                         PlayerData.S.最大主线关卡++;
-                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.主线关卡NameDic[PlayerData.S.最大主线关卡]}");
+                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.Get多语言主线关卡名(PlayerData.S.最大主线关卡)}");
 
                      }
                   }else if (LevelConfig.当前主线关卡Type == 主线关卡Type.八景宫)
@@ -1377,7 +1377,7 @@ public class MonsterBase : MonoBehaviour
                      if (PlayerData.S.八景宫最大层数 >=1000)
                      {
                         PlayerData.S.最大主线关卡++;
-                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.主线关卡NameDic[PlayerData.S.最大主线关卡]}");
+                        ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.Get多语言主线关卡名(PlayerData.S.最大主线关卡)}");
                      }
                   }else
                   {
@@ -1392,7 +1392,7 @@ public class MonsterBase : MonoBehaviour
                      PlayerData.S.最大主线关卡++;
                   }
                   
-                  ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.主线关卡NameDic[PlayerData.S.最大主线关卡]}");
+                  ObserverModuleManager.S.SendEvent("SendUIToast",$"恭喜解锁{LevelConfig.Get多语言主线关卡名(PlayerData.S.最大主线关卡)}");
                }
                if (LevelConfig.当前关卡类型==关卡类型.主线关卡&&LevelConfig.当前主线关卡Type==主线关卡Type.混沌虚空 && LevelConfig.战斗混沌虚空层数 == PlayerData.S.混沌虚空最大层数)
                {

@@ -175,8 +175,8 @@ public class MainWindow : MonoBehaviour
         血海收获弹窗.gameObject.SetActive(血海list.Count>0);
         var 世界树list = PlayerData.S.获取世界树所有道具();
         世界树收获弹窗.gameObject.SetActive(世界树list.Count>0);
-        道龄剩余时间.text = "道年剩余时间:" + (int)(属性config.每年秒数 - PlayerData.S.道龄S) + "S";
-        道龄所需时间.text = "(当前每道年时间：" + 属性config.每年秒数.ToString("F1") + "S)";
+        道龄剩余时间.text = 多语言Config.Get多语言(41)+":"+ (int)(属性config.每年秒数 - PlayerData.S.道龄S) + "S";
+        道龄所需时间.text = "("+多语言Config.Get多语言(42)+"：" + 属性config.每年秒数.ToString("F1") + "S)";
         道龄.text = PlayerData.S.道龄年 + "年";
         Name.text = PlayerData.S.Name;
         JingJie.text=JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界];
@@ -618,7 +618,7 @@ public class MainWindow : MonoBehaviour
             if (PlayerData.S.最大主线关卡 <= 关卡限制)
             {
                 ObserverModuleManager.S.SendEvent("播放音效",音效Type.错误);
-                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.主线关卡NameDic[关卡限制]}解锁");
+                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.Get多语言主线关卡名(关卡限制)}解锁");
                 return;
             }
             激活窗口(远古遗迹窗口);
@@ -629,7 +629,7 @@ public class MainWindow : MonoBehaviour
             if (PlayerData.S.最大主线关卡 <= 关卡限制)
             {
                 ObserverModuleManager.S.SendEvent("播放音效",音效Type.错误);
-                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.主线关卡NameDic[关卡限制]}解锁");
+                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.Get多语言主线关卡名(关卡限制)}解锁");
                 return;
             }
             激活窗口(洞天秘境窗口);
@@ -641,7 +641,7 @@ public class MainWindow : MonoBehaviour
             if (PlayerData.S.最大主线关卡 <= 关卡限制)
             {
                 ObserverModuleManager.S.SendEvent("播放音效",音效Type.错误);
-                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.主线关卡NameDic[关卡限制]}解锁");
+                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.Get多语言主线关卡名(关卡限制)}解锁");
                 return;
             }
             HeroWindowController.S.当前显示关卡类型 = 当前显示关卡类型.符文之地;
@@ -660,7 +660,7 @@ public class MainWindow : MonoBehaviour
             if (PlayerData.S.最大主线关卡 <= 关卡限制)
             {
                 ObserverModuleManager.S.SendEvent("播放音效",音效Type.错误);
-                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.主线关卡NameDic[关卡限制]}解锁");
+                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.Get多语言主线关卡名(关卡限制)}解锁");
                 return;
             }
             激活窗口(紫霄宫传道窗口);
@@ -671,7 +671,7 @@ public class MainWindow : MonoBehaviour
             if (PlayerData.S.最大主线关卡 <= 关卡限制)
             {
                 ObserverModuleManager.S.SendEvent("播放音效",音效Type.错误);
-                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.主线关卡NameDic[关卡限制]}解锁");
+                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.Get多语言主线关卡名(关卡限制)}解锁");
                 return;
             }
             HeroWindowController.S.当前显示关卡类型 = 当前显示关卡类型.通天塔;
@@ -683,7 +683,7 @@ public class MainWindow : MonoBehaviour
             if (PlayerData.S.最大主线关卡 <= 关卡限制)
             {
                 ObserverModuleManager.S.SendEvent("播放音效",音效Type.错误);
-                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.主线关卡NameDic[关卡限制]}解锁");
+                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.Get多语言主线关卡名(关卡限制)}解锁");
                 return;
             }
             HeroWindowController.S.当前显示关卡类型 = 当前显示关卡类型.血海;
@@ -695,7 +695,7 @@ public class MainWindow : MonoBehaviour
             if (PlayerData.S.最大主线关卡 <= 关卡限制)
             {
                 ObserverModuleManager.S.SendEvent("播放音效",音效Type.错误);
-                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.主线关卡NameDic[关卡限制]}解锁");
+                ObserverModuleManager.S.SendEvent("SendUIToast",$"通关{LevelConfig.Get多语言主线关卡名(关卡限制)}解锁");
                 return;
             }
             HeroWindowController.S.当前显示关卡类型 = 当前显示关卡类型.世界树;

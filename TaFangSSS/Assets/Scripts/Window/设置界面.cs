@@ -51,6 +51,10 @@ public class 设置界面 : MonoBehaviour
   
    public void Start()
    {
+      // 在开始界面打开设置时，ResourcesConfig.Init 还没执行（资源初始化在进入 StartLoadScene 后才做），
+      // 这里兜底加载开关图标，避免 toggle 显示成空白方块
+      if (ResourcesConfig.toggle亮 == null) ResourcesConfig.toggle亮 = Resources.Load<Sprite>("Sprite/按钮/toggle亮");
+      if (ResourcesConfig.toggle暗 == null) ResourcesConfig.toggle暗 = Resources.Load<Sprite>("Sprite/按钮/toggle暗");
       Set开关();
       结束游戏.onClick.AddListener(() =>
       {

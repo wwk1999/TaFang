@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,8 +14,25 @@ public class 主线关卡地图item : MonoBehaviour
     public TextMeshProUGUI name;
     public 主线关卡Type 主线关卡Type;
 
+    public void 切换语言(object[] obj)
+    {
+        切换语言();
+    }
+
+    public void 切换语言()
+    {
+        name.text = (int)主线关卡Type+"."+LevelConfig.Get多语言主线关卡名(主线关卡Type);
+    }
+
+    private void OnDestroy()
+    {
+        ObserverModuleManager.S.UnRegisterEvent("切换语言",切换语言);
+    }
+
     private void Start()
     {
+        ObserverModuleManager.S.RegisterEvent("切换语言",切换语言);
+
         image.image.alphaHitTestMinimumThreshold = 0.1f;
         image.onClick.AddListener(() =>
         {
@@ -40,7 +58,7 @@ public class 主线关卡地图item : MonoBehaviour
         {
             标签.gameObject.SetActive(true);
             image.image.raycastTarget = true;
-            name.text = (int)主线关卡Type+"."+LevelConfig.主线关卡NameDic[主线关卡Type];
+            name.text = (int)主线关卡Type+"."+LevelConfig.Get多语言主线关卡名(主线关卡Type);
         }
     }
 }

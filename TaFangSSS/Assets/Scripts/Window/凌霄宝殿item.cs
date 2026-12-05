@@ -65,7 +65,7 @@ public class 凌霄宝殿item : MonoBehaviour
     else
     {
       关卡名.gameObject.SetActive(true);
-      关卡名.text = (int)(主线关卡Type - 15) + ". "+LevelConfig.主线关卡NameDic[主线关卡Type];
+      关卡名.text = (int)(主线关卡Type - 15) + ". "+LevelConfig.Get多语言主线关卡名(主线关卡Type);;
       bg.image.sprite = ResourcesConfig.凌霄宝殿按钮;
       当前icon.gameObject.SetActive(false);
       锁.gameObject.SetActive(false);

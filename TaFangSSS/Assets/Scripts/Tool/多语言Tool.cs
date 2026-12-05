@@ -49,8 +49,14 @@ public class 多语言Tool : MonoBehaviour
    {
       ObserverModuleManager.S.RegisterEvent("切换语言",切换语言);
       text.enableAutoSizing = true;
-      text.fontSizeMin = 12;
+      text.fontSizeMin = 8;
       text.fontSizeMax = text.fontSize;
+      StartCoroutine(延迟切换语言());
+   }
+
+   public IEnumerator 延迟切换语言()
+   {
+      yield return null;
       切换语言();
    }
 }

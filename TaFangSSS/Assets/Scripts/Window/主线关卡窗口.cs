@@ -92,7 +92,7 @@ public class 主线关卡窗口 : MonoBehaviour
       重复挑战Toggle.isOn = PlayerData.S.重复挑战;
 
       image.sprite = ResourcesConfig.Get主线关卡Sprite(主线关卡Type);
-      title.text = LevelConfig.主线关卡NameDic[主线关卡Type];
+      title.text = LevelConfig.Get多语言主线关卡名(主线关卡Type);
       description.text = LevelConfig.主线关卡介绍Dic[主线关卡Type];
       境界.text = JingJieConfig.JingJieNameDic[LevelConfig.主线关卡境界Dic[主线关卡Type]];
       通关奖励.text = $"修炼速度+<color=green>{LevelConfig.主线关卡通关奖励Dic[主线关卡Type]}%</color>";

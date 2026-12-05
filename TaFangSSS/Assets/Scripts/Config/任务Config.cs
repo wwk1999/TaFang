@@ -130,6 +130,19 @@ public class 任务Config
     {
         PlayerData.S.当前任务列表.Add(type);
     }
+
+    public static string Get多语言任务名(任务Type 任务Type)
+    {
+        
+    }
+    public static string Get多语言任务目标(任务Type 任务Type)
+    {
+        
+    }
+    public static string Get多语言任务详情(任务Type 任务Type)
+    {
+        
+    }
     public static Dictionary<任务Type, 任务配置> 任务配置 = new Dictionary<任务Type, 任务配置>()
     {
         // 主线关卡

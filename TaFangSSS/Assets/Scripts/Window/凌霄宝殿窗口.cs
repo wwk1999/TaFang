@@ -122,7 +122,7 @@ public class 凌霄宝殿窗口 : MonoBehaviour
     public void Show凌霄宝殿窗口(主线关卡Type Type)
     {
         image.sprite = ResourcesConfig.Get主线关卡Sprite(Type);
-        title.text = LevelConfig.主线关卡NameDic[Type];
+        title.text = LevelConfig.Get多语言主线关卡名(Type);
         description.text = LevelConfig.主线关卡介绍Dic[Type];
         境界.text = JingJieConfig.JingJieNameDic[LevelConfig.主线关卡境界Dic[Type]];
         通关奖励.text = $"修炼速度+<color=green>{LevelConfig.主线关卡通关奖励Dic[Type]}%</color>";
