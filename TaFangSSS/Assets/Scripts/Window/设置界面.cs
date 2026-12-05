@@ -21,6 +21,15 @@ public class 设置界面 : MonoBehaviour
 
    public void Set开关()
    {
+      if (PlayerData.S.是否窗口)
+      {
+         窗口模式Toggle.image.sprite = ResourcesConfig.toggle亮;
+      }
+      else
+      {
+         窗口模式Toggle.image.sprite = ResourcesConfig.toggle暗;
+      }
+      
       if (PlayerData.S.元素人人为我开关)
       {
          元素人人为我.image.sprite = ResourcesConfig.toggle亮;
@@ -96,8 +105,28 @@ public class 设置界面 : MonoBehaviour
             Screen.fullScreenMode = FullScreenMode.Windowed;
             Screen.SetResolution(x, y, FullScreenMode.Windowed);
          }
+         Set开关();
       }
    );
+      语言Dropdown.onValueChanged.AddListener(delegate
+      {
+         FullScreenMode mode = PlayerData.S.是否窗口 ? FullScreenMode.Windowed : FullScreenMode.ExclusiveFullScreen;
+         switch (分辨率Dropdown.value)
+         {
+            case 0:
+               PlayerData.S.分辨率 = new Vector2(2560, 1440);
+               Screen.SetResolution(2560, 1440, mode);
+               break;
+            case 1:
+               PlayerData.S.分辨率 = new Vector2(1920, 1080);
+               Screen.SetResolution(1920, 1080, mode);
+               break;
+            case 2:
+               PlayerData.S.分辨率 = new Vector2(1366, 768);
+               Screen.SetResolution(1366, 768, mode);
+               break;
+         }
+      });
 
    分辨率Dropdown.onValueChanged.AddListener(delegate
       {
