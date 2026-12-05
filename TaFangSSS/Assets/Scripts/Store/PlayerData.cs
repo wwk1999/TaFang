@@ -23,7 +23,9 @@ public class PlayerData : XSingleton<PlayerData>
     {
         DontDestroyOnLoad(gameObject);
     }
-    
+
+    public 语言Type 当前语言 = 语言Type.简体中文;
+
     
 
     public bool 自动释放神通 = true;

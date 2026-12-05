@@ -149,7 +149,8 @@ public class StoreDefine : XSingleton<StoreController>
     };
         
         
-        
+    public 语言Type 当前语言 = 语言Type.简体中文;
+
         public bool 是否自动下一关=true;
         public bool 是否第一次游戏=true;
         public bool 消耗传道次数=true;
@@ -2675,6 +2676,7 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void CopyFromRuntime(PlayerData runtime)
         {
+            当前语言 = runtime.当前语言;
             功德时间倍速Type = runtime.功德时间倍速Type;
             功德时间倍速 = runtime.功德时间倍速;
             供奉招募最低品质 = runtime.供奉招募最低品质;
@@ -2921,6 +2923,7 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void ApplyToRuntime(PlayerData runtime)
         {
+            runtime.当前语言 = 当前语言;
             runtime.功德时间倍速 = 功德时间倍速;
             runtime.功德时间倍速Type = 功德时间倍速Type;
             runtime.供奉招募最低品质 =供奉招募最低品质;

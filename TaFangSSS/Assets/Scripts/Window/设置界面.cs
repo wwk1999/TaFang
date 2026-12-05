@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 public class 设置界面 : MonoBehaviour
 {
+   public Button 结束游戏;
    public Button 元素人人为我;
    public Button 职业人人为我;
 
@@ -51,6 +52,13 @@ public class 设置界面 : MonoBehaviour
    public void Start()
    {
       Set开关();
+      结束游戏.onClick.AddListener(() =>
+      {
+         // 先存盘，等后台落盘真正写完再退出，避免最后一次保存没写完进程就结束
+         StoreController.S.SaveStoreData();
+         StoreController.S.等待后台保存完成(5f);
+         Application.Quit();
+      });
       元素人人为我.onClick.AddListener(() =>
       {
          PlayerData.S.元素人人为我开关 = !PlayerData.S.元素人人为我开关;
@@ -106,26 +114,12 @@ public class 设置界面 : MonoBehaviour
             Screen.SetResolution(x, y, FullScreenMode.Windowed);
          }
          Set开关();
+         StoreController.S.SaveStoreData();
       }
    );
       语言Dropdown.onValueChanged.AddListener(delegate
       {
-         FullScreenMode mode = PlayerData.S.是否窗口 ? FullScreenMode.Windowed : FullScreenMode.ExclusiveFullScreen;
-         switch (分辨率Dropdown.value)
-         {
-            case 0:
-               PlayerData.S.分辨率 = new Vector2(2560, 1440);
-               Screen.SetResolution(2560, 1440, mode);
-               break;
-            case 1:
-               PlayerData.S.分辨率 = new Vector2(1920, 1080);
-               Screen.SetResolution(1920, 1080, mode);
-               break;
-            case 2:
-               PlayerData.S.分辨率 = new Vector2(1366, 768);
-               Screen.SetResolution(1366, 768, mode);
-               break;
-         }
+         多语言Config.设置语言((语言Type)语言Dropdown.value);
       });
 
    分辨率Dropdown.onValueChanged.AddListener(delegate
@@ -146,6 +140,7 @@ public class 设置界面 : MonoBehaviour
                Screen.SetResolution(1366, 768, mode);
                break;
          }
+         StoreController.S.SaveStoreData();
       });
    }
 }

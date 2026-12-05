@@ -44,19 +44,10 @@ public class StartWindow : MonoBehaviour
 
    private void Awake()
    {
-      // 存档已在 BeforeSplashScreen 阶段应用；此处兜底，防止存档读取失败或切换场景后状态丢失
-      int x = (int)PlayerData.S.分辨率.x;
-      int y = (int)PlayerData.S.分辨率.y;
-      if (!PlayerData.S.是否窗口)
-      {
-         Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
-         Screen.SetResolution(x, y, FullScreenMode.ExclusiveFullScreen);
-      }
-      else
-      {
-         Screen.fullScreenMode = FullScreenMode.Windowed;
-         Screen.SetResolution(x, y, FullScreenMode.Windowed);
-      }
+      // 注意：此时 StoreController.LoadStoreData() 还没执行（它在 Start 里），
+      // PlayerData.S.分辨率 仍是默认的 1920x1080，不能在这里用，否则会把存档分辨率覆盖掉。
+      // 这里直接按存档文件再应用一次，作为 BeforeSplashScreen 的兜底。
+      ApplySavedDisplaySettings();
    }
 
    private void Start()
