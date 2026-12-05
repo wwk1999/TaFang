@@ -72,6 +72,27 @@ public class 设置界面 : MonoBehaviour
       BGMSlider.value = PlayerData.S.BGM音量;
       音效Slider.value = PlayerData.S.音效音量;
       窗口模式Toggle.image.sprite = PlayerData.S.是否窗口?ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
+      switch (PlayerData.S.当前语言)
+      {
+         case 语言Type.简体中文:
+            语言Dropdown.value = 0;
+            break;
+         case 语言Type.繁体中文:
+            语言Dropdown.value = 1;
+            break;
+         case 语言Type.英文:
+            语言Dropdown.value = 2;
+            break;
+         case 语言Type.日文:
+            语言Dropdown.value = 3;
+            break;
+         case 语言Type.韩文:
+            语言Dropdown.value = 4;
+            break;
+         case 语言Type.泰文:
+            语言Dropdown.value = 5;
+            break;
+      }
       switch (PlayerData.S.分辨率.x)
       {
          case 2560:
