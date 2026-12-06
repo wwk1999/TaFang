@@ -1033,7 +1033,7 @@ public class 赌坊界面 : MonoBehaviour
         // 信息类道具已直接弹出信息toast，不再额外提示使用了什么道具
         if (赌坊Config.品质道具数量.ContainsKey(type))
         {
-            提示($"使用了{赌坊Config.道具配置[type].名称}");
+            提示($"使用了{赌坊Config.Get多语言道具名(type)}");
         }
 
         StoreController.S.SaveStoreData();

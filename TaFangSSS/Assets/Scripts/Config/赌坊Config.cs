@@ -1322,6 +1322,73 @@ public class 赌坊Config
         { 赌坊道具Type.看最大藏品轮廓, 10 },
     };
 
+    private static string 取多语言(语言Key key)
+    {
+        if (key == null) return "";
+        switch (PlayerData.S.当前语言)
+        {
+            case 语言Type.繁体中文: return key.繁体中文;
+            case 语言Type.英文: return key.英文;
+            case 语言Type.日文: return key.日文;
+            case 语言Type.韩文: return key.韩文;
+            case 语言Type.泰文: return key.泰文;
+            default: return key.简体中文;
+        }
+    }
+
+    private static readonly Dictionary<赌坊道具Type, 语言Key> 道具名多语言原文 = new Dictionary<赌坊道具Type, 语言Key>()
+    {
+        { 赌坊道具Type.随机看品质1, new 语言Key(){ 简体中文="窥微镜", 繁体中文="窺微鏡", 英文="Peering Mirror", 日文="窺微鏡", 韩文="규미경", 泰文="กระจกส่องละเอียด" } },
+        { 赌坊道具Type.随机看品质2, new 语言Key(){ 简体中文="照影镜", 繁体中文="照影鏡", 英文="Shadow Mirror", 日文="照影鏡", 韩文="조영경", 泰文="กระจกสะท้อนเงา" } },
+        { 赌坊道具Type.随机看品质3, new 语言Key(){ 简体中文="鉴真镜", 繁体中文="鑑真鏡", 英文="Truth Mirror", 日文="鑑真鏡", 韩文="감진경", 泰文="กระจกพิสูจน์จริง" } },
+        { 赌坊道具Type.随机看品质4, new 语言Key(){ 简体中文="通玄镜", 繁体中文="通玄鏡", 英文="Mystic Mirror", 日文="通玄鏡", 韩文="통현경", 泰文="กระจกทะลุวิเศษ" } },
+        { 赌坊道具Type.随机看品质5, new 语言Key(){ 简体中文="观天镜", 繁体中文="觀天鏡", 英文="Sky-Watching Mirror", 日文="観天鏡", 韩文="관천경", 泰文="กระจกดูฟ้า" } },
+        { 赌坊道具Type.看仓库总格子数, new 语言Key(){ 简体中文="乾坤盘", 繁体中文="乾坤盤", 英文="Universe Plate", 日文="乾坤盤", 韩文="건곤반", 泰文="จานจักรวาล" } },
+        { 赌坊道具Type.白格子数量, new 语言Key(){ 简体中文="白露签", 繁体中文="白露籤", 英文="White Dew Slip", 日文="白露籤", 韩文="백로첨", 泰文="ป้ายน้ำค้างขาว" } },
+        { 赌坊道具Type.绿格子数量, new 语言Key(){ 简体中文="青岚签", 繁体中文="青嵐籤", 英文="Azure Mist Slip", 日文="青嵐籤", 韩文="청람첨", 泰文="ป้ายหมอกเขียว" } },
+        { 赌坊道具Type.蓝格子数量, new 语言Key(){ 简体中文="沧澜签", 繁体中文="滄瀾籤", 英文="Vast Wave Slip", 日文="滄瀾籤", 韩文="창란첨", 泰文="ป้ายคลื่นสมุทร" } },
+        { 赌坊道具Type.看最大藏品轮廓, new 语言Key(){ 简体中文="照世镜", 繁体中文="照世鏡", 英文="World-Reflecting Mirror", 日文="照世鏡", 韩文="조세경", 泰文="กระจกส่องโลก" } },
+        { 赌坊道具Type.藏品平均价值, new 语言Key(){ 简体中文="丈虚尺", 繁体中文="丈虛尺", 英文="Void-Measuring Ruler", 日文="丈虚尺", 韩文="장허척", 泰文="ไม้บรรทัดวัดสุญญากาศ" } },
+    };
+
+    private static readonly Dictionary<赌坊道具Type, 语言Key> 道具效果多语言原文 = new Dictionary<赌坊道具Type, 语言Key>()
+    {
+        { 赌坊道具Type.随机看品质1, new 语言Key(){ 简体中文="随机看一件藏品的品质", 繁体中文="隨機看一件藏品的品質", 英文="View the quality of 1 random collectible", 日文="ランダムに1つの藏品の品質を見る", 韩文="무작위로 藏品 1개의 품질을 본다", 泰文="ดูคุณภาพของของสะสม 1 ชิ้นแบบสุ่ม" } },
+        { 赌坊道具Type.随机看品质2, new 语言Key(){ 简体中文="随机看二件藏品的品质", 繁体中文="隨機看二件藏品的品質", 英文="View the quality of 2 random collectibles", 日文="ランダムに2つの藏品の品質を見る", 韩文="무작위로 藏品 2개의 품질을 본다", 泰文="ดูคุณภาพของของสะสม 2 ชิ้นแบบสุ่ม" } },
+        { 赌坊道具Type.随机看品质3, new 语言Key(){ 简体中文="随机看三件藏品的品质", 繁体中文="隨機看三件藏品的品質", 英文="View the quality of 3 random collectibles", 日文="ランダムに3つの藏品の品質を見る", 韩文="무작위로 藏品 3개의 품질을 본다", 泰文="ดูคุณภาพของของสะสม 3 ชิ้นแบบสุ่ม" } },
+        { 赌坊道具Type.随机看品质4, new 语言Key(){ 简体中文="随机看四件藏品的品质", 繁体中文="隨機看四件藏品的品質", 英文="View the quality of 4 random collectibles", 日文="ランダムに4つの藏品の品質を見る", 韩文="무작위로 藏品 4개의 품질을 본다", 泰文="ดูคุณภาพของของสะสม 4 ชิ้นแบบสุ่ม" } },
+        { 赌坊道具Type.随机看品质5, new 语言Key(){ 简体中文="随机看五件藏品的品质", 繁体中文="隨機看五件藏品的品質", 英文="View the quality of 5 random collectibles", 日文="ランダムに5つの藏品の品質を見る", 韩文="무작위로 藏品 5개의 품질을 본다", 泰文="ดูคุณภาพของของสะสม 5 ชิ้นแบบสุ่ม" } },
+        { 赌坊道具Type.看仓库总格子数, new 语言Key(){ 简体中文="查看仓库总藏品数", 繁体中文="查看倉庫總藏品數", 英文="View total collectible count in storage", 日文="倉庫の藏品総数を見る", 韩文="창고의 藏品 총수를 본다", 泰文="ดูจำนวนของสะสมทั้งหมดในคลัง" } },
+        { 赌坊道具Type.白格子数量, new 语言Key(){ 简体中文="查看仓库白色藏品总格子数", 繁体中文="查看倉庫白色藏品總格子數", 英文="View total white collectible slots in storage", 日文="倉庫の白藏品の総マス数を見る", 韩文="창고의 백색 藏品 총 칸 수를 본다", 泰文="ดูจำนวนช่องของสะสมสีขาวทั้งหมดในคลัง" } },
+        { 赌坊道具Type.绿格子数量, new 语言Key(){ 简体中文="查看仓库绿色藏品总格子数", 繁体中文="查看倉庫綠色藏品總格子數", 英文="View total green collectible slots in storage", 日文="倉庫の緑藏品の総マス数を見る", 韩文="창고의 녹색 藏品 총 칸 수를 본다", 泰文="ดูจำนวนช่องของสะสมสีเขียวทั้งหมดในคลัง" } },
+        { 赌坊道具Type.蓝格子数量, new 语言Key(){ 简体中文="查看仓库蓝色藏品总格子数", 繁体中文="查看倉庫藍色藏品總格子數", 英文="View total blue collectible slots in storage", 日文="倉庫の青藏品の総マス数を見る", 韩文="창고의 청색 藏品 총 칸 수를 본다", 泰文="ดูจำนวนช่องของสะสมสีน้ำเงินทั้งหมดในคลัง" } },
+        { 赌坊道具Type.看最大藏品轮廓, new 语言Key(){ 简体中文="查看最大藏品轮廓", 繁体中文="查看最大藏品輪廓", 英文="View the outline of the largest collectible", 日文="最大藏品の輪郭を見る", 韩文="가장 큰 藏品의 윤곽을 본다", 泰文="ดูโครงร่างของของสะสมที่ใหญ่ที่สุด" } },
+        { 赌坊道具Type.藏品平均价值, new 语言Key(){ 简体中文="查看所有藏品的平均价值", 繁体中文="查看所有藏品的平均價值", 英文="View the average value of all collectibles", 日文="全ての藏品の平均価値を見る", 韩文="모든 藏品의 평균 가치를 본다", 泰文="ดูมูลค่าเฉลี่ยของของสะสมทั้งหมด" } },
+    };
+
+    public static string Get多语言道具名(赌坊道具Type 赌坊道具Type)
+    {
+        if (赌坊道具Type == 赌坊道具Type.None) return "";
+        if (PlayerData.S.当前语言 != 语言Type.简体中文
+            && 道具名多语言原文.TryGetValue(赌坊道具Type, out var key) && key != null)
+        {
+            string 名称 = 取多语言(key);
+            if (!string.IsNullOrEmpty(名称)) return 名称;
+        }
+        return 道具配置.TryGetValue(赌坊道具Type, out var 配置) ? 配置.名称 : "";
+    }
+
+    public static string Get多语言道具效果(赌坊道具Type 赌坊道具Type)
+    {
+        if (赌坊道具Type == 赌坊道具Type.None) return "";
+        if (PlayerData.S.当前语言 != 语言Type.简体中文
+            && 道具效果多语言原文.TryGetValue(赌坊道具Type, out var key) && key != null)
+        {
+            string 效果 = 取多语言(key);
+            if (!string.IsNullOrEmpty(效果)) return 效果;
+        }
+        return 道具配置.TryGetValue(赌坊道具Type, out var 配置) ? 配置.效果 : "";
+    }
     public static Dictionary<赌坊道具Type, 道具配置> 道具配置 = new Dictionary<赌坊道具Type, 道具配置>()
     {
         // ===== 随机看品质 =====

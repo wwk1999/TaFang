@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -21,7 +21,7 @@ public class 灵药grid : MonoBehaviour
         bg.sprite = ResourcesConfig.Get灵植背包格子(QualityType);
         icon.sprite = ResourcesConfig.Get灵药Icon(灵药Type,QualityType);
         艺术字.sprite = ResourcesConfig.Get艺术字(QualityType);
-        name.text = 丹药Config.灵药名Dic[灵药Type];
+        name.text = 丹药Config.多语言灵药名Dic[灵药Type];
         count.text = PlayerData.S.Get灵药数量(灵药Type, QualityType).ToString();
     }
 }

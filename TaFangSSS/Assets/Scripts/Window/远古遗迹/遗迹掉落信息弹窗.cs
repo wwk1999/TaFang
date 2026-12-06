@@ -33,7 +33,7 @@ public class 遗迹掉落信息弹窗 : MonoBehaviour
       bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType.宇品);
       if (神物Type == 神物Type.None)
       {
-         icon.sprite = PropConfig.Get道具信息Sprite(type);
+         icon.sprite = PropConfig.Get多语言道具信息Sprite(type);
          name.text = PropConfig.Get道具信息Name(type);
          desc.text = PropConfig.Get道具信息Info(type);
          HashSet<LevelDiaoLuo> list=神物Config.遗迹掉落Dic[HeroWindowController.S.当前遗迹关卡Type];

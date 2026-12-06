@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -1259,7 +1259,7 @@ public class StoreController : XSingleton<StoreController>
                             PlayerData.S.Set灵药数量(item.灵药.灵药Type,item.灵药.QualityType,count+item.count);
                         }
                         ObserverModuleManager.S.SendEvent("播放音效",音效Type.成功);
-                        ObserverModuleManager.S.SendEvent("SendUIToast","寻宝结束,已获得"+丹药Config.灵药名Dic[PlayerData.S.血海寻宝Dic[i].list[0].灵药.灵药Type]);
+                        ObserverModuleManager.S.SendEvent("SendUIToast","寻宝结束,已获得"+丹药Config.多语言灵药名Dic[PlayerData.S.血海寻宝Dic[i].list[0].灵药.灵药Type]);
 
                         PlayerData.S.血海寻宝Dic[i].list.Clear();
                         PlayerData.S.血海寻宝Dic[i].寻宝 = false;

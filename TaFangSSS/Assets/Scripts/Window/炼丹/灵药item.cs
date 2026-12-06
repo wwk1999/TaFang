@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -45,7 +45,7 @@ public class 灵药item : MonoBehaviour
             icon.gameObject.SetActive(true);
             icon.sprite = ResourcesConfig.Get灵药Icon(灵药Type, QualityType);
             bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
-            name.text = 丹药Config.灵药名Dic[灵药Type];
+            name.text = 丹药Config.多语言灵药名Dic[灵药Type];
             int 库存 = PlayerData.S.Get灵药数量(灵药Type, QualityType);
             Count.text = 显示数量 > 0 ? $"{库存}/{显示数量}" : 库存.ToString();
         }

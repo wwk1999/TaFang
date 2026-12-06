@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -549,7 +549,7 @@ public class 强化弹窗 : MonoBehaviour
          {
             case EquipType.头盔:
                材料image.sprite = ResourcesConfig.头盔锻造石;
-               材料Name.text = PropConfig.GetPropName(PropType.头盔锻造石);
+               材料Name.text = PropConfig.Get多语言PropName(PropType.头盔锻造石);
                
                var item = EquipConfig.Get强化材料(PlayerData.S.EquipLevelDic[equipType]);
                float cailiao = item.材料数量;
@@ -561,7 +561,7 @@ public class 强化弹窗 : MonoBehaviour
                break;
             case EquipType.鞋子:
                材料image.sprite = ResourcesConfig.鞋子锻造石;
-               材料Name.text = PropConfig.GetPropName(PropType.鞋子锻造石);
+               材料Name.text = PropConfig.Get多语言PropName(PropType.鞋子锻造石);
                var item1 = EquipConfig.Get强化材料(PlayerData.S.EquipLevelDic[equipType]);
                float cailiao1 = item1.材料数量;
                float lingqi1 = EquipConfig.Get洗练灵气(item1.灵气数量);
@@ -572,7 +572,7 @@ public class 强化弹窗 : MonoBehaviour
                break;
             case EquipType.护手:
                材料image.sprite = ResourcesConfig.护手锻造石;
-               材料Name.text = PropConfig.GetPropName(PropType.护手锻造石);
+               材料Name.text = PropConfig.Get多语言PropName(PropType.护手锻造石);
                var item2 = EquipConfig.Get强化材料(PlayerData.S.EquipLevelDic[equipType]);
                float cailiao2 = item2.材料数量;
                float lingqi2 = EquipConfig.Get洗练灵气(item2.灵气数量);
@@ -583,7 +583,7 @@ public class 强化弹窗 : MonoBehaviour
                break;
             case EquipType.衣服:
                材料image.sprite = ResourcesConfig.衣服锻造石;
-               材料Name.text = PropConfig.GetPropName(PropType.衣服锻造石);
+               材料Name.text = PropConfig.Get多语言PropName(PropType.衣服锻造石);
                var item3 = EquipConfig.Get强化材料(PlayerData.S.EquipLevelDic[equipType]);
                float cailiao3 = item3.材料数量;
                float lingqi3 = EquipConfig.Get洗练灵气(item3.灵气数量);
@@ -594,7 +594,7 @@ public class 强化弹窗 : MonoBehaviour
                break;
             case EquipType.戒指:
                材料image.sprite = ResourcesConfig.戒指锻造石;
-               材料Name.text = PropConfig.GetPropName(PropType.戒指锻造石);
+               材料Name.text = PropConfig.Get多语言PropName(PropType.戒指锻造石);
                var item4 = EquipConfig.Get强化材料(PlayerData.S.EquipLevelDic[equipType]);
                float cailiao4 = item4.材料数量;
                float lingqi4 = EquipConfig.Get洗练灵气(item4.灵气数量);
@@ -605,7 +605,7 @@ public class 强化弹窗 : MonoBehaviour
                break;
             case EquipType.项链:
                材料image.sprite = ResourcesConfig.项链锻造石;
-               材料Name.text = PropConfig.GetPropName(PropType.项链锻造石);
+               材料Name.text = PropConfig.Get多语言PropName(PropType.项链锻造石);
                var item5 = EquipConfig.Get强化材料(PlayerData.S.EquipLevelDic[equipType]);
                float cailiao5 = item5.材料数量;
                float lingqi5 = EquipConfig.Get洗练灵气(item5.灵气数量);
@@ -628,7 +628,7 @@ public class 强化弹窗 : MonoBehaviour
             }
          }
          概率Button.gameObject.SetActive(true);
-         材料Name.text = PropConfig.GetPropName(PropType.洗练石);
+         材料Name.text = PropConfig.Get多语言PropName(PropType.洗练石);
          材料强化Button.gameObject.SetActive(false);
          材料洗练Button.gameObject.SetActive(true);
          材料bg.sprite = ResourcesConfig.道具背景框橙;

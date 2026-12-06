@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -197,7 +197,7 @@ public class 土地item : MonoBehaviour
 
             if (已施肥)
             {
-               ObserverModuleManager.S.SendEvent("SendUIToast", "这块土地已经施过" + 灵植园Config.肥料名[当前选择肥料] + "了");
+               ObserverModuleManager.S.SendEvent("SendUIToast", "这块土地已经施过" + 灵植园Config.多语言肥料名[当前选择肥料] + "了");
                return;
             }
 

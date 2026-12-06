@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -26,7 +26,7 @@ public class 矿工装备背包item : MonoBehaviour
             矿工.gameObject.SetActive(true);
             矿工名.text = 矿工装备.矿工.name;
         }
-        name.text = 灵矿场Config.Get装备名称(矿工装备.矿工装备Type, 矿工装备.阶数);
+        name.text = 灵矿场Config.Get多语言装备名称(矿工装备.矿工装备Type, 矿工装备.阶数);
         bg.image.sprite = ResourcesConfig.Get灵植背包格子(矿工装备.QualityType);
         icon.sprite = ResourcesConfig.Get矿工装备Sprite(矿工装备.矿工装备Type, 矿工装备.阶数);
         阶数.text = PlayerData.S.Get阶数string(矿工装备.阶数);

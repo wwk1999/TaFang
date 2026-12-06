@@ -758,6 +758,60 @@ public class 灵矿场Config
         基础价格*=灵矿品质倍率[qualityType];
         return 基础价格;
     }
+
+    private static readonly Dictionary<int, 语言Key> 灵矿名多语言原文 = new Dictionary<int, 语言Key>()
+    {
+        { 1, new 语言Key(){ 简体中文="黑土灵石", 繁体中文="黑土靈石", 英文="Black Soil Stone", 日文="黒土霊石", 韩文="흑토영석", 泰文="หินวิญญาณดินดำ" } },
+        { 2, new 语言Key(){ 简体中文="岩石灵髓", 繁体中文="岩石靈髓", 英文="Rock Spirit Marrow", 日文="岩石霊髄", 韩文="암석영수", 泰文="แก่นวิญญาณหิน" } },
+        { 3, new 语言Key(){ 简体中文="赤铜灵砂", 繁体中文="赤銅靈砂", 英文="Copper Spirit Sand", 日文="赤銅霊砂", 韩文="적동영사", 泰文="ทรายวิญญาณทองแดง" } },
+        { 4, new 语言Key(){ 简体中文="玄铁灵矿", 繁体中文="玄鐵靈礦", 英文="Mystic Iron Ore", 日文="玄鉄霊鉱", 韩文="현철영광", 泰文="แร่เหล็กวิเศษ" } },
+        { 5, new 语言Key(){ 简体中文="金玉灵精", 繁体中文="金玉靈精", 英文="Gold-Jade Essence", 日文="金玉霊精", 韩文="금옥영정", 泰文="แก่นวิญญาณทองหยก" } },
+        { 6, new 语言Key(){ 简体中文="紫晶幻髓", 繁体中文="紫晶幻髓", 英文="Amethyst Illusion Marrow", 日文="紫晶幻髄", 韩文="자정환수", 泰文="แก่นภาพลวงผลึกม่วง" } },
+        { 7, new 语言Key(){ 简体中文="地火熔晶", 繁体中文="地火熔晶", 英文="Earthfire Crystal", 日文="地火熔晶", 韩文="지화용정", 泰文="ผลึกไฟใต้ดิน" } },
+        { 8, new 语言Key(){ 简体中文="深渊暗金", 繁体中文="深淵暗金", 英文="Abyssal Dark Gold", 日文="深淵暗金", 韩文="심연암금", 泰文="ทองมืดเหวลึก" } },
+        { 9, new 语言Key(){ 简体中文="归墟混元石", 繁体中文="歸墟混元石", 英文="Guixu Primordial Stone", 日文="帰墟混元石", 韩文="귀허혼원석", 泰文="หินเกยซู" } },
+        { 10, new 语言Key(){ 简体中文="太初本源晶", 繁体中文="太初本源晶", 英文="Primordial Origin Crystal", 日文="太初本源晶", 韩文="태초본원정", 泰文="ผลึกต้นกำเนิดไท่ชู" } },
+    };
+
+    private static readonly Dictionary<int, 语言Key> 灵矿介绍多语言原文 = new Dictionary<int, 语言Key>()
+    {
+        { 1, new 语言Key(){ 简体中文="黑土浅层中凝结的粗浅灵石，杂质颇多。", 繁体中文="黑土淺層中凝結的粗淺靈石，雜質頗多。", 英文="Crude spirit stones condensed in the shallow black soil, full of impurities.", 日文="黒土浅層に凝結した粗末な霊石、不純物が多い。", 韩文="흑토 얕은 층에서 응결된 조잡한 영석으로 불순물이 많다.", 泰文="หินวิญญาณหยาบที่ก่อตัวในชั้นดินดำตื้น มีสิ่งเจือปนมาก" } },
+        { 2, new 语言Key(){ 简体中文="岩石矿层深处孕育的灵髓，质地坚硬，是寻常矿工赖以糊口的矿料。", 繁体中文="岩石礦層深處孕育的靈髓，質地堅硬，是尋常礦工賴以糊口的礦料。", 英文="Spirit marrow bred deep in the rock layer. Hard and sturdy, it is the ore common miners live on.", 日文="岩石鉱層の深部に育つ霊髄。硬く、一般の鉱夫が生計を立てる鉱料だ。", 韩文="암석 광층 깊은 곳에서 자란 영수. 단단하여 평범한 광부의 생계를 잇는 광물이다.", 泰文="แก่นวิญญาณที่เกิดในชั้นหินลึก แข็งและเหนียว เป็นแร่ที่คนขุดแร่ทั่วไปใช้เลี้ยงชีพ" } },
+        { 3, new 语言Key(){ 简体中文="赤铜矿层伴生的灵砂，色泽赤红如火，磨碎后可炼器，矿市之中颇为抢手。", 繁体中文="赤銅礦層伴生的靈砂，色澤赤紅如火，磨碎後可煉器，礦市之中頗為搶手。", 英文="Spirit sand from copper veins. Red as fire; when ground it can forge artifacts, and sells well in the ore market.", 日文="赤銅鉱層に伴う霊砂。火のような赤色で、砕けば法器を鍛えられ、鉱市で人気が高い。", 韩文="적동 광층에서 나는 영사. 불처럼 붉고 갈면 법기를 단조할 수 있어 광물 시장에서 인기가 높다.", 泰文="ทรายวิญญาณเกิดร่วมชั้นทองแดงแดง สีแดงดั่งไฟ บดแล้วใช้หลอม法器ได้ เป็นที่ต้องการในตลาดแร่" } },
+        { 4, new 语言Key(){ 简体中文="玄铁深层所出的灵矿，沉重异常，是打造中品法器的上佳材料。", 繁体中文="玄鐵深層所出的靈礦，沉重異常，是打造中品法器的上佳材料。", 英文="Ore from the deep mystic iron layer. Exceptionally heavy, it is excellent material for mid-grade artifacts.", 日文="玄鉄深層から出る霊鉱。非常に重く、中品法器を作る上質な材料だ。", 韩文="현철 심층에서 나오는 영광. 매우 무거워 중품 법기를 만드는 좋은 재료다.", 泰文="แร่วิญญาณจากชั้นเหล็กวิเศษลึก หนักมาก เป็นวัสดุดีเยี่ยมสำหรับหลอม法器ชั้นกลาง" } },
+        { 5, new 语言Key(){ 简体中文="金玉灵层中灵气凝聚而成的精华，温润生辉，多为世家争相囤积之物。", 繁体中文="金玉靈層中靈氣凝聚而成的精華，溫潤生輝，多為世家爭相囤積之物。", 英文="Essence of condensed spirit qi from the gold-jade layer. Warm and radiant, hoarded by noble clans.", 日文="金玉霊層で霊気が凝り固まった精華。温潤に輝き、世家が争って蓄える品だ。", 韩文="금옥 영층에서 영기가 응결된 정화. 따뜻하게 빛나 명문가들이 앞다퉈 비축한다.", 泰文="แก่นที่เกิดจากพลังวิญญาณรวมตัวในชั้นทองหยก อบอุ่นเป็นประกาย ตระกูลใหญ่ต่างกักตุน" } },
+        { 6, new 语言Key(){ 简体中文="紫晶幻层独有的幻髓，流光变幻不定，是炼制幻术法宝与高阶阵盘的珍材。", 繁体中文="紫晶幻層獨有的幻髓，流光變幻不定，是煉製幻術法寶與高階陣盤的珍材。", 英文="Illusion marrow unique to the amethyst layer. Shifting light; a rare material for illusion artifacts and high-tier arrays.", 日文="紫晶幻層だけの幻髄。流光が揺れ動き、幻術法宝や高階陣盤を錬る貴重材だ。", 韩文="자정 환층에만 있는 환수. 유광이 변하며, 환술 법기와 고급 진반을 만드는 진귀한 재료다.", 泰文="แก่นภาพลวงเฉพาะชั้นผลึกม่วง แสงเปลี่ยนตลอด เป็นวัสดุล้ำค่าสำหรับหลอม法器ภาพลวงและแผงค่ายชั้นสูง" } },
+        { 7, new 语言Key(){ 简体中文="地火熔层经万年地火淬炼而成的熔晶，内蕴地火之力，唯有大能方能开采。", 繁体中文="地火熔層經萬年地火淬煉而成的熔晶，內蘊地火之力，唯有大能方能開採。", 英文="Crystal forged by ten thousand years of earthfire in the molten layer, holding earthfire power; only great cultivators can mine it.", 日文="地火熔層で万年の地火に鍛えられた熔晶。地火の力を秘め、大能のみ採掘できる。", 韩文="지화 용층에서 만년의 지화로 단련된 용정. 지화의 힘을 담아 대능만이 채굴할 수 있다.", 泰文="ผลึกหลอมที่ผ่านไฟใต้ดินหมื่นปีในชั้นหลอมไฟ มีพลังไฟใต้ดิน มีแต่ผู้ยิ่งใหญ่จึงขุดได้" } },
+        { 8, new 语言Key(){ 简体中文="深渊暗层独有的暗金，不反光、不显灵，却沉重如岳，矿工称之为\"哑金\"。", 繁体中文="深淵暗層獨有的暗金，不反光、不顯靈，卻沉重如岳，礦工稱之為「啞金」。", 英文="Dark gold unique to the abyss layer. It reflects no light nor shows spirit, yet weighs like a mountain; miners call it \"dumb gold\".", 日文="深淵暗層だけの暗金。光も霊も放たず、山のように重い。鉱夫は「唖金」と呼ぶ。", 韩文="심연 암층에만 있는 암금. 빛도 영기도 없지만 산처럼 무거워 광부들은 \"벙어리 금\"이라 부른다.", 泰文="ทองมืดเฉพาะชั้นเหวลึก ไม่สะท้อนแสงไม่สำแดงวิญญาณ แต่หนักดั่งภูเขา คนขุดแร่เรียก \"ทองใบ้\"" } },
+        { 9, new 语言Key(){ 简体中文="归墟混元层中混元之气凝结而成的奇石，纵是仙门大宗也视之为镇派之宝。", 繁体中文="歸墟混元層中混元之氣凝結而成的奇石，縱是仙門大宗也視之為鎮派之寶。", 英文="Strange stone condensed from primordial qi in the Guixu layer; even great immortal sects treasure it as a guardian relic.", 日文="帰墟混元層で混元の気が凝った奇石。仙門の大宗でも鎮派の宝とする。", 韩文="귀허 혼원층에서 혼원의 기가 응결된 기석. 선문 대종도 진파의 보물로 여긴다.", 泰文="หินประหลาดที่พลัง혼원รวมตัวในชั้นเกยซู แม้แต่สำนักเซียนใหญ่ยังถือเป็นสมบัติประจำสำนัก" } },
+        { 10, new 语言Key(){ 简体中文="太初本源层的最深处，天地未开时的一缕本源之力凝成此晶，得之可窥大道。", 繁体中文="太初本源層的最深處，天地未開時的一縷本源之力凝成此晶，得之可窺大道。", 英文="Deepest part of the Taichu origin layer, where a thread of origin power from before heaven and earth formed this crystal; obtaining it grants a glimpse of the Dao.", 日文="太初本源層の最深部、天地未開の頃の本源の力が凝った晶。得れば大道を窺える。", 韩文="태초 본원층 가장 깊은 곳, 천지가 열리기 전 본원의 힘이 응결된 정. 얻으면 대도를 엿볼 수 있다.", 泰文="ส่วนลึกสุดของชั้นต้นกำเนิดไท่ชู พลังต้นกำเนิดก่อนฟ้าแผ่นดินเกิดรวมเป็นผลึกนี้ ผู้ได้มาสามารถเห็นเต๋า" } },
+    };
+
+    public static string Get多语言灵矿名称(int 层数)
+    {
+        if (PlayerData.S.当前语言 == 语言Type.简体中文)
+            return 灵矿配置表.TryGetValue(层数, out var 配置) ? 配置.名称 : "";
+
+        if (灵矿名多语言原文.TryGetValue(层数, out var key) && key != null)
+        {
+            string 名称 = 取多语言(key);
+            if (!string.IsNullOrEmpty(名称)) return 名称;
+        }
+        return 灵矿配置表.TryGetValue(层数, out var 回退) ? 回退.名称 : "";
+    }
+
+    public static string Get多语言灵矿介绍(int 层数)
+    {
+        if (PlayerData.S.当前语言 == 语言Type.简体中文)
+            return 灵矿配置表.TryGetValue(层数, out var 配置) ? 配置.介绍 : "";
+
+        if (灵矿介绍多语言原文.TryGetValue(层数, out var key) && key != null)
+        {
+            string 介绍 = 取多语言(key);
+            if (!string.IsNullOrEmpty(介绍)) return 介绍;
+        }
+        return 灵矿配置表.TryGetValue(层数, out var 回退) ? 回退.介绍 : "";
+    }
     public static Dictionary<int, 灵矿配置> 灵矿配置表 = new Dictionary<int, 灵矿配置>()
     {
         {
@@ -1401,6 +1455,94 @@ public static 矿工 生成招募矿工(矿工类型 矿工类型, int 阶数, Q
     public static List<float> 装备挖宝速度品质倍率 = new List<float>() { 1, 1.1f, 1.3f, 1.5f, 2f };
 
   
+    private static 语言Key 装备K(string 简, string 繁, string 英, string 日, string 韩, string 泰)
+    {
+        return new 语言Key() { 简体中文 = 简, 繁体中文 = 繁, 英文 = 英, 日文 = 日, 韩文 = 韩, 泰文 = 泰 };
+    }
+
+    private static readonly Dictionary<矿工装备Type, 语言Key[]> 装备名称多语言原文 = new Dictionary<矿工装备Type, 语言Key[]>()
+    {
+        { 矿工装备Type.稿子, new 语言Key[]
+            {
+                null,
+                装备K("锈铁镐", "鏽鐵鎬", "Rusty Iron Pick", "錆鉄鎬", "녹슨 철 곡괭이", "อีเต้อเหล็กขึ้นสนิม"),
+                装备K("粗钢镐", "粗鋼鎬", "Rough Steel Pick", "粗鋼鎬", "조강 곡괭이", "อีเต้อเหล็กกล้าหยาบ"),
+                装备K("玄铁镐", "玄鐵鎬", "Mystic Iron Pick", "玄鉄鎬", "현철 곡괭이", "อีเต้อเหล็กวิเศษ"),
+                装备K("寒晶镐", "寒晶鎬", "Frost Crystal Pick", "寒晶鎬", "한정 곡괭이", "อีเต้อผลึกหนาว"),
+                装备K("灵银镐", "靈銀鎬", "Spirit Silver Pick", "霊銀鎬", "영은 곡괭이", "อีเต้อเงินวิญญาณ"),
+                装备K("赤炎镐", "赤炎鎬", "Crimson Flame Pick", "赤炎鎬", "적염 곡괭이", "อีเต้อเปลวแดง"),
+                装备K("星陨镐", "星隕鎬", "Starfall Pick", "星隕鎬", "성운 곡괭이", "อีเต้อดาวตก"),
+                装备K("紫霄破岳镐", "紫霄破岳鎬", "Purple Sky Mountain-Breaker Pick", "紫霄破岳鎬", "자소 파악 곡괭이", "อีเต้อทลายเขาพุราหิม"),
+                装备K("太虚开天镐", "太虛開天鎬", "Taixu Sky-Opening Pick", "太虚開天鎬", "태허 개천 곡괭이", "อีเต้อเปิดฟ้าไท่ซู"),
+                装备K("混沌辟地镐", "混沌辟地鎬", "Chaos Earth-Splitting Pick", "混沌辟地鎬", "혼돈 벽지 곡괭이", "อีเต้อแยกปฐพีเหวินตุ้น"),
+            }
+        },
+        { 矿工装备Type.衣服, new 语言Key[]
+            {
+                null,
+                装备K("粗布矿衣", "粗布礦衣", "Rough Cloth Mining Garb", "粗布鉱衣", "조포 광의", "ชุดเหมืองผ้าหยาบ"),
+                装备K("牛皮矿袍", "牛皮礦袍", "Cowhide Mining Robe", "牛皮鉱袍", "우피 광포", "เสื้อเหมืองหนังวัว"),
+                装备K("玄铁矿甲", "玄鐵礦甲", "Mystic Iron Ore Armor", "玄鉄鉱甲", "현철 광갑", "เกราะแร่เหล็กวิเศษ"),
+                装备K("寒晶矿袍", "寒晶礦袍", "Frost Crystal Mining Robe", "寒晶鉱袍", "한정 광포", "เสื้อเหมืองผลึกหนาว"),
+                装备K("灵银法袍", "靈銀法袍", "Spirit Silver Robe", "霊銀法袍", "영은 법포", "ชุด法师เงินวิญญาณ"),
+                装备K("赤炎矿衣", "赤炎礦衣", "Crimson Flame Mining Garb", "赤炎鉱衣", "적염 광의", "ชุดเหมืองเปลวแดง"),
+                装备K("星陨战袍", "星隕戰袍", "Starfall Battle Robe", "星隕戦袍", "성운 전포", "ชุดรบดาวตก"),
+                装备K("紫霄灵甲", "紫霄靈甲", "Purple Sky Spirit Armor", "紫霄霊甲", "자소 영갑", "เกราะวิญญาณพุราหิม"),
+                装备K("太虚道袍", "太虛道袍", "Taixu Daoist Robe", "太虚道袍", "태허 도포", "ชุดเต๋าไท่ซู"),
+                装备K("混沌不灭衣", "混沌不滅衣", "Chaos Immortal Garb", "混沌不滅衣", "혼돈 불멸의", "ชุดอมตะเหวินตุ้น"),
+            }
+        },
+        { 矿工装备Type.护手, new 语言Key[]
+            {
+                null,
+                装备K("麻布护手", "麻布護手", "Hemp Gloves", "麻布護手", "마포 호수", "ถุงมือผ้าป่าน"),
+                装备K("皮革护手", "皮革護手", "Leather Gloves", "皮革護手", "피혁 호수", "ถุงมือหนัง"),
+                装备K("玄铁护手", "玄鐵護手", "Mystic Iron Gauntlets", "玄鉄護手", "현철 호수", "ถุงมือเหล็กวิเศษ"),
+                装备K("寒晶护手", "寒晶護手", "Frost Crystal Gauntlets", "寒晶護手", "한정 호수", "ถุงมือผลึกหนาว"),
+                装备K("灵银护手", "靈銀護手", "Spirit Silver Gauntlets", "霊銀護手", "영은 호수", "ถุงมือเงินวิญญาณ"),
+                装备K("赤炎护手", "赤炎護手", "Crimson Flame Gauntlets", "赤炎護手", "적염 호수", "ถุงมือเปลวแดง"),
+                装备K("星陨护手", "星隕護手", "Starfall Gauntlets", "星隕護手", "성운 호수", "ถุงมือดาวตก"),
+                装备K("紫霄灵纹护手", "紫霄靈紋護手", "Purple Sky Spirit-Vein Gauntlets", "紫霄霊紋護手", "자소 영문 호수", "ถุงมือลายวิญญาณพุราหิม"),
+                装备K("太虚缚龙护手", "太虛縛龍護手", "Taixu Dragon-Binding Gauntlets", "太虚縛龍護手", "태허 박룡 호수", "ถุงมือพันธมังกรไท่ซู"),
+                装备K("混沌擒天护手", "混沌擒天護手", "Chaos Sky-Seizing Gauntlets", "混沌擒天護手", "혼돈 금천 호수", "ถุงมือคว้าฟ้าเหวินตุ้น"),
+            }
+        },
+        { 矿工装备Type.罗盘, new 语言Key[]
+            {
+                null,
+                装备K("木制寻脉盘", "木製尋脈盤", "Wooden Vein-Finding Compass", "木製尋脈盤", "목제 심맥반", "เข็มทิศไม้หาเส้นแร่"),
+                装备K("铜制寻脉盘", "銅製尋脈盤", "Bronze Vein-Finding Compass", "銅製尋脈盤", "동제 심맥반", "เข็มทิศทองแดงหาเส้นแร่"),
+                装备K("玄铁定脉盘", "玄鐵定脈盤", "Mystic Iron Vein-Locating Compass", "玄鉄定脈盤", "현철 정맥반", "เข็มทิศเหล็กวิเศษระบุเส้นแร่"),
+                装备K("寒晶探脉盘", "寒晶探脈盤", "Frost Crystal Vein-Probing Compass", "寒晶探脈盤", "한정 탐맥반", "เข็มทิศผลึกหนาวสำรวจเส้นแร่"),
+                装备K("灵银寻龙盘", "靈銀尋龍盤", "Spirit Silver Dragon-Seeking Compass", "霊銀尋龍盤", "영은 심룡반", "เข็มทิศเงินวิญญาณหามังกร"),
+                装备K("赤炎辨脉盘", "赤炎辨脈盤", "Crimson Flame Vein-Reading Compass", "赤炎辨脈盤", "적염 변맥반", "เข็มทิศเปลวแดงจำแนกเส้นแร่"),
+                装备K("星陨窥脉盘", "星隕窺脈盤", "Starfall Vein-Peering Compass", "星隕窺脈盤", "성운 규맥반", "เข็มทิศดาวตกส่องเส้นแร่"),
+                装备K("紫霄通天盘", "紫霄通天盤", "Purple Sky Heaven-Reaching Compass", "紫霄通天盤", "자소 통천반", "เข็มทิศทะลุฟ้าพุราหิม"),
+                装备K("太虚定乾坤盘", "太虛定乾坤盤", "Taixu Universe-Steadying Compass", "太虚定乾坤盤", "태허 정건곤반", "เข็มทิศกำหนดจักรวาลไท่ซู"),
+                装备K("混沌衍天盘", "混沌衍天盤", "Chaos Heaven-Deriving Compass", "混沌衍天盤", "혼돈 연천반", "เข็มทิศคลี่ฟ้าเหวินตุ้น"),
+            }
+        },
+    };
+
+    /// <summary>矿工装备名：按当前语言即时返回；超出阶数取最高阶，缺失回退中文。</summary>
+    public static string Get多语言装备名称(矿工装备Type type, int 阶数)
+    {
+        if (type == 矿工装备Type.None || 阶数 <= 0)
+            return string.Empty;
+        if (PlayerData.S.当前语言 == 语言Type.简体中文)
+            return Get装备名称(type, 阶数);
+
+        if (!装备名称多语言原文.TryGetValue(type, out var 表) || 表 == null || 表.Length == 0)
+            return Get装备名称(type, 阶数);
+
+        int 索引 = 阶数 >= 表.Length ? 表.Length - 1 : 阶数;
+        var key = 表[索引];
+        if (key == null)
+            return Get装备名称(type, 阶数);
+
+        string 名称 = 取多语言(key);
+        return string.IsNullOrEmpty(名称) ? Get装备名称(type, 阶数) : 名称;
+    }
 
     public static string Get装备名称(矿工装备Type type, int 阶数)
     {
@@ -1488,6 +1630,90 @@ public static 矿工 生成招募矿工(矿工类型 矿工类型, int 阶数, Q
 
         return 名称表[阶数];
     }
+    private static readonly Dictionary<矿工装备Type, 语言Key[]> 装备介绍多语言原文 = new Dictionary<矿工装备Type, 语言Key[]>()
+    {
+        { 矿工装备Type.稿子, new 语言Key[]
+            {
+                null,
+                装备K("一把锈迹斑斑的铁镐，勉强能敲开浅层矿脉，是每个矿工起步的伙伴。", "一把鏽跡斑斑的鐵鎬，勉強能敲開淺層礦脈，是每個礦工起步的夥伴。", "A rust-covered iron pick that barely cracks shallow veins, the partner of every rookie miner.", "錆びだらけの鉄の鎬。浅い鉱脈を辛うじて砕け、全ての鉱夫の最初の相棒だ。", "녹슨 철 곡괭이. 얕은 광맥을 겨우 캘 수 있으며 모든 광부의 첫 동료다.", "อีเต้อเหล็กขึ้นสนิม เลาะได้แค่เส้นแร่ตื้น เป็นเพื่อนคู่แรกของคนขุดแร่ทุกคน"),
+                装备K("粗钢锻造的矿镐，刃口结实耐用，足以应付常见的岩石与矿层。", "粗鋼鍛造的礦鎬，刃口結實耐用，足以應付常見的岩石與礦層。", "A pick forged from rough steel. Its sturdy edge handles common rock and ore layers with ease.", "粗鋼で鍛えた鉱鎬。刃は頑丈で、よくある岩石や鉱層なら十分に対応できる。", "조강으로 단조한 곡괭이. 날이 튼튼해 흔한 암석과 광층은 거뜬히 다룬다.", "อีเต้อหลอมจากเหล็กกล้าหยาบ คมแข็งทนทาน รับมือหินและชั้นแร่ทั่วไปได้สบาย"),
+                装备K("玄铁打造的矿镐，沉重而锋利，破岩如切豆腐，深井作业也不在话下。", "玄鐵打造的礦鎬，沉重而鋒利，破岩如切豆腐，深井作業也不在話下。", "Forged of mystic iron, heavy and sharp. It cuts rock like tofu and handles deep-shaft work with ease.", "玄鉄製の鉱鎬。重く鋭く、岩を豆腐のように割り、深井戸作業も容易い。", "현철로 만든 곡괭이. 무겁고 날카로워 바위를 두부 베듯 깨며 깊은 갱 작업도 문제없다.", "อีเต้อเหล็กวิเศษ หนักและคม แหวกหินดั่งตัดเต้าหู้ ทำงานเหมืองลึกได้สบาย"),
+                装备K("以寒晶为刃的矿镐，镐身透着寒气，敲击时能震裂坚硬矿脉。", "以寒晶為刃的礦鎬，鎬身透著寒氣，敲擊時能震裂堅硬礦脈。", "A pick bladed with frost crystal. Its body radiates cold, and each strike cracks hard veins.", "寒晶を刃とした鉱鎬。身から冷気が漂い、打撃で硬い鉱脈を震裂させる。", "한정을 날로 삼은 곡괭이. 몸에서 냉기가 풍기고, 내리치면 단단한 광맥이 갈라진다.", "อีเต้อใบมีดผลึกหนาว ตัวอีเต้อมีไอเย็น ฟันทีก็แตกร้าวเส้นแร่แข็ง"),
+                装备K("灵银铸成的矿镐，隐隐有灵光流转，能感应地下矿脉的走向。", "靈銀鑄成的礦鎬，隱隱有靈光流轉，能感應地下礦脈的走向。", "Cast from spirit silver, faint spirit light flows within, sensing the direction of underground veins.", "霊銀で鋳た鉱鎬。かすかな霊光が流れ、地下鉱脈の向きを感じ取る。", "영은으로 주조한 곡괭이. 은은한 영광이 흐르며 지하 광맥의 방향을 감지한다.", "อีเต้อหล่อจากเงินวิญญาณ มีแสงวิญญาณไหลวน สัมผัสทิศทางเส้นแร่ใต้ดินได้"),
+                装备K("赤炎矿镐，镐头炽热如焰，一击可熔开顽固矿层。", "赤炎礦鎬，鎬頭熾熱如焰，一擊可熔開頑固礦層。", "A crimson flame pick whose head burns like fire; one strike melts stubborn ore layers.", "赤炎の鉱鎬。頭部は炎のように熱く、一撃で頑固な鉱層を溶かす。", "적염 곡괭이. 머리가 불꽃처럼 뜨거워 한 방에 완고한 광층을 녹인다.", "อีเต้อเปลวแดง หัวร้อนดั่งเปลวไฟ ฟันครั้งเดียวก็หลอมชั้นแร่ดื้อได้"),
+                装备K("星陨矿镐，以天外陨铁锻造，挥动时有星辉洒落，开山裂石。", "星隕礦鎬，以天外隕鐵鍛造，揮動時有星輝灑落，開山裂石。", "Forged from meteor iron, a starfall pick scatters starlight when swung, splitting mountains and boulders.", "星隕の鉱鎬。天外の隕鉄で鍛え、振れば星輝が降り注ぎ、山を裂き岩を砕く。", "성운 곡괭이. 천외 운철로 단조해 휘두르면 성휘가 흩날리며 산을 가르고 바위를 깬다.", "อีเต้อดาวตก หลอมจากเหล็กอุกกาบาต เหวี่ยงแล้วแสงดาวโปรย แยกภูเขาทุบหิน"),
+                装备K("紫霄破岳镐，紫气缠绕，一镐落下可撼动山岳，是宗师级矿工的象征。", "紫霄破岳鎬，紫氣纏繞，一鎬落下可撼動山嶽，是宗師級礦工的象徵。", "Purple Sky Mountain-Breaker, wreathed in purple qi; one swing shakes mountains, the mark of a grandmaster miner.", "紫霄破岳鎬。紫気を纏い、一振りで山嶽を揺るがす、宗師級鉱夫の証。", "자소 파악 곡괭이. 자색 기운이 감돌고 한 번에 산악을 흔드니 종사급 광부의 상징이다.", "อีเต้อทลายเขาพุราหิม พันด้วยพลังม่วง ฟันครั้งเดียวสะเทือนภูเขา สัญลักษณ์คนขุดแร่ระดับปรมาจารย์"),
+                装备K("太虚开天镐，镐身似有虚空之力，一挥便可开辟天地，掘穿万丈岩层。", "太虛開天鎬，鎬身似有虛空之力，一揮便可開闢天地，掘穿萬丈岩層。", "Taixu Sky-Opening Pick holds void power; one swing parts heaven and earth and pierces ten thousand fathoms of rock.", "太虚開天鎬。身に虚空の力が宿り、一振りで天地を開き、万丈の岩層を掘り抜く。", "태허 개천 곡괭이. 허공의 힘이 깃들어 한 번에 천지를 열고 만장 암층을 뚫는다.", "อีเต้อเปิดฟ้าไท่ซู มีพลังสุญญากาศ เหวี่ยงครั้งเดียวแยกฟ้าแผ่นดิน เจาะชั้นหินหมื่นวา"),
+                装备K("混沌辟地镐，传说中开天辟地之器，握于手中，山河矿脉皆可一念而破。", "混沌辟地鎬，傳說中開天闢地之器，握於手中，山河礦脈皆可一念而破。", "Chaos Earth-Splitting Pick, a legendary tool of creation; held in hand, mountains, rivers and veins break at a thought.", "混沌辟地鎬。天地を開いた伝説の器で、握れば山河の鉱脈も一念で砕ける。", "혼돈 벽지 곡괭이. 천지를 연 전설의 도구로, 쥐면 산하의 광맥도 일념에 부서진다.", "อีเต้อแยกปฐพีเหวินตุ้น ตำนานเครื่องมือเปิดฟ้าแผ่นดิน ถือไว้แล้วภูเขาลำน้ำเส้นแร่แตกได้เพียงความคิด"),
+            }
+        },
+        { 矿工装备Type.衣服, new 语言Key[]
+            {
+                null,
+                装备K("粗布缝制的矿衣，能挡些尘土碎石，聊胜于无。", "粗布縫製的礦衣，能擋些塵土碎石，聊勝於無。", "A mining garb of rough cloth. It blocks some dust and gravel—better than nothing.", "粗布で縫った鉱衣。多少の塵や碎石を防げる、ないよりましだ。", "조포로 지은 광의. 먼지와 자갈을 조금 막아주니 없는 것보다 낫다.", "ชุดเหมืองผ้าหยาบ กันฝุ่นและหินกรวดได้บ้าง ดีกว่าไม่มี"),
+                装备K("牛皮矿袍，耐磨抗刮，适合在碎石堆里摸爬滚打。", "牛皮礦袍，耐磨抗刮，適合在碎石堆裡摸爬滾打。", "A cowhide mining robe, wear- and scratch-resistant, made for crawling through rubble.", "牛皮の鉱袍。耐磨耗・耐傷に優れ、碎石の山で這い回るのに向く。", "우피 광포. 마모와 긁힘에 강해 자갈더미에서 뒹굴기에 알맞다.", "เสื้อเหมืองหนังวัว ทนต่อการเสียดสีและรอยขีด เหมาะกับการคลานในกองหิน"),
+                装备K("玄铁矿甲，坚硬厚重，能抵御落石与矿洞中的意外冲击。", "玄鐵礦甲，堅硬厚重，能抵禦落石與礦洞中的意外衝擊。", "Mystic iron ore armor, hard and heavy, guards against falling rocks and sudden impacts in the mine.", "玄鉄鉱甲。硬く重く、落石や坑内の不意の衝撃を防ぐ。", "현철 광갑. 단단하고 무거워 낙석과 갱도 내 돌발 충격을 막는다.", "เกราะแร่เหล็กวิเศษ แข็งและหนัก กันหินถล่มและแรงกระแทกในเหมือง"),
+                装备K("寒晶矿袍，衣料沁凉，可隔绝地底酷热与矿火侵袭。", "寒晶礦袍，衣料沁涼，可隔絕地底酷熱與礦火侵襲。", "A frost crystal robe with cooling fabric that wards off underground heat and ore fire.", "寒晶鉱袍。生地が涼しく、地底の酷熱や鉱火の侵襲を遮る。", "한정 광포. 옷감이 서늘해 지하의 혹열과 광화 침습을 막는다.", "เสื้อเหมืองผลึกหนาว เนื้อผ้าเย็นสบาย กันความร้อนใต้ดินและไฟแร่"),
+                装备K("灵银法袍，银纹流转，能抵御矿脉中溢出的浊气。", "靈銀法袍，銀紋流轉，能抵禦礦脈中溢出的濁氣。", "A spirit silver robe with flowing silver patterns that resists turbid qi leaking from veins.", "霊銀法袍。銀の紋が流れ、鉱脈から溢れる濁気を防ぐ。", "영은 법포. 은빛 무늬가 흐르며 광맥에서 새는 탁기를 막는다.", "ชุด法师เงินวิญญาณ ลายเงินไหลวน กันพลังขุ่นที่ล้นจากเส้นแร่"),
+                装备K("赤炎矿衣，衣上隐有火纹，可抗高温与熔岩热浪。", "赤炎礦衣，衣上隱有火紋，可抗高溫與熔岩熱浪。", "A crimson flame garb with hidden fire patterns, resisting high heat and lava waves.", "赤炎鉱衣。衣に火紋が隠れ、高温と溶岩の熱波に耐える。", "적염 광의. 옷에 화문이 숨어 고온과 용암 열파를 견딘다.", "ชุดเหมืองเปลวแดง มีลายไฟซ่อนอยู่ ทนความร้อนสูงและคลื่นลาวา"),
+                装备K("星陨战袍，陨铁丝织成，坚韧异常，星辉护体。", "星隕戰袍，隕鐵絲織成，堅韌異常，星輝護體。", "A starfall battle robe woven from meteor iron threads, exceptionally tough, shielded by starlight.", "星隕戦袍。隕鉄糸で織られ、極めて強靱で星輝が身を守る。", "성운 전포. 운철사로 짜여 매우 질기고 성휘가 몸을 지킨다.", "ชุดรบดาวตก ทอจากเส้นเหล็กอุกกาบาต เหนียวเป็นพิเศษ แสงดาวคุ้มกาย"),
+                装备K("紫霄灵甲，紫气护身，能挡下深层矿洞中的灵气冲击。", "紫霄靈甲，紫氣護身，能擋下深層礦洞中的靈氣衝擊。", "Purple Sky spirit armor, guarded by purple qi, blocks spirit-qi impacts in deep mines.", "紫霄霊甲。紫気が身を守り、深層坑道の霊気衝撃を防ぐ。", "자소 영갑. 자색 기운이 몸을 지켜 심층 갱도의 영기 충격을 막는다.", "เกราะวิญญาณพุราหิม พลังม่วงคุ้มกาย กันแรงกระแทกพลังวิญญาณในเหมืองลึก"),
+                装备K("太虚道袍，衣袂飘飘却坚不可摧，虚空之力护住周身。", "太虛道袍，衣袂飄飄卻堅不可摧，虛空之力護住周身。", "A Taixu Daoist robe, flowing yet indestructible, void power shields the whole body.", "太虚道袍。裾はなびけども破れず、虚空の力が全身を守る。", "태허 도포. 옷자락은 나부끼나 부서지지 않고 허공의 힘이 온몸을 지킨다.", "ชุดเต๋าไท่ซู ชายผ้าพลิ้วแต่มิอาจทำลาย พลังสุญญากาศคุ้มทั้งกาย"),
+                装备K("混沌不灭衣，传说穿之可避万劫，矿洞崩塌亦难伤分毫。", "混沌不滅衣，傳說穿之可避萬劫，礦洞崩塌亦難傷分毫。", "The Chaos Immortal Garb is said to avert all calamities; even a mine collapse cannot scratch it.", "混沌不滅衣。着れば万劫を避け、坑道崩落でも傷ひとつ負わないという。", "혼돈 불멸의. 입으면 만겁을 피하고 갱도 붕괴에도 상처 하나 없다고 전한다.", "ชุดอมตะเหวินตุ้น ว่ากันว่าสวมแล้วพ้นภัยหมื่น劫 เหมืองถล่มก็ไม่อาจทำอันตราย"),
+            }
+        },
+        { 矿工装备Type.护手, new 语言Key[]
+            {
+                null,
+                装备K("麻布护手，简单裹住双手，防止磨破皮肉。", "麻布護手，簡單裹住雙手，防止磨破皮肉。", "Hemp gloves that simply wrap the hands, keeping skin from being rubbed raw.", "麻布護手。手を簡単に包み、皮が擦りむけるのを防ぐ。", "마포 호수. 손을 간단히 감싸 살갗이 벗겨지는 것을 막는다.", "ถุงมือผ้าป่าน ห่อมืออย่างง่าย กันผิวถลอก"),
+                装备K("皮革护手，柔韧贴合，握镐时更稳当。", "皮革護手，柔韌貼合，握鎬時更穩當。", "Leather gloves, supple and snug, for a steadier grip on the pick.", "皮革護手。柔軟で密着し、鎬を握るときより安定する。", "피혁 호수. 유연하게 밀착되어 곡괭이를 더 안정적으로 쥔다.", "ถุงมือหนัง นุ่มและกระชับ จับอีเต้อมั่นคงขึ้น"),
+                装备K("玄铁护手，铁甲护指，能挡住飞溅的碎石。", "玄鐵護手，鐵甲護指，能擋住飛濺的碎石。", "Mystic iron gauntlets with armored fingers that block flying gravel.", "玄鉄護手。鉄甲が指を守り、飛び散る碎石を防ぐ。", "현철 호수. 철갑이 손가락을 지켜 튀는 자갈을 막는다.", "ถุงมือเหล็กวิเศษ หุ้มนิ้วด้วยเหล็ก กันหินกรวดกระเด็น"),
+                装备K("寒晶护手，触手生凉，可缓解长时间挖矿的灼热。", "寒晶護手，觸手生涼，可緩解長時間挖礦的灼熱。", "Frost crystal gauntlets feel cool to the touch, easing the burn of long mining hours.", "寒晶護手。触れると涼しく、長時間の採掘の灼熱を和らげる。", "한정 호수. 만지면 서늘해 장시간 채굴의 열감을 덜어준다.", "ถุงมือผลึกหนาว สัมผัสเย็น ช่วยคลายความร้อนจากการขุดนาน"),
+                装备K("灵银护手，灵光附于指节，挥镐时更省力。", "靈銀護手，靈光附於指節，揮鎬時更省力。", "Spirit silver gauntlets with spirit light on the knuckles, making every swing easier.", "霊銀護手。指の関節に霊光が宿り、鎬を振るのが楽になる。", "영은 호수. 손가락 마디에 영광이 깃들어 곡괭이질이 한결 수월하다.", "ถุงมือเงินวิญญาณ มีแสงวิญญาณที่ข้อนิ้ว เหวี่ยงอีเต้อได้ง่ายขึ้น"),
+                装备K("赤炎护手，掌心隐有热力，握持炽热矿镐也不烫手。", "赤炎護手，掌心隱有熱力，握持熾熱礦鎬也不燙手。", "Crimson flame gauntlets with hidden heat in the palms; even a blazing pick does not burn.", "赤炎護手。掌に熱が隠れ、熱い鉱鎬を握っても火傷しない。", "적염 호수. 손바닥에 열이 숨어 뜨거운 곡괭이를 쥐어도 데지 않는다.", "ถุงมือเปลวแดง มีความร้อนซ่อนในฝ่ามือ จับอีเต้อร้อนก็ไม่ลวก"),
+                装备K("星陨护手，陨铁打造，坚固轻巧，挥动如风。", "星隕護手，隕鐵打造，堅固輕巧，揮動如風。", "Starfall gauntlets forged from meteor iron—sturdy yet light, swinging like the wind.", "星隕護手。隕鉄製で頑丈かつ軽く、風のように振れる。", "성운 호수. 운철로 만들어 단단하면서 가벼워 바람처럼 휘두른다.", "ถุงมือดาวตก หลอมจากเหล็กอุกกาบาต แข็งแรงเบา เหวี่ยงดั่งลม"),
+                装备K("紫霄灵纹护手，灵纹缠绕指间，可引导矿脉灵气。", "紫霄靈紋護手，靈紋纏繞指間，可引導礦脈靈氣。", "Purple Sky spirit-vein gauntlets, with spirit patterns winding between the fingers to guide vein qi.", "紫霄霊紋護手。指の間に霊紋が絡み、鉱脈の霊気を導く。", "자소 영문 호수. 손가락 사이로 영문이 감겨 광맥의 영기를 이끈다.", "ถุงมือลายวิญญาณพุราหิม ลายวิญญาณพันรอบนิ้ว นำพลังวิญญาณเส้นแร่"),
+                装备K("太虚缚龙护手，传说能缚住地底蛟龙之力，握力惊人。", "太虛縛龍護手，傳說能縛住地底蛟龍之力，握力驚人。", "Taixu dragon-binding gauntlets, said to bind the power of underground dragons, with astonishing grip.", "太虚縛龍護手。地底の蛟龍の力を縛るといわれ、握力は驚異的だ。", "태허 박룡 호수. 지하 교룡의 힘을 묶는다 전하며 악력이 놀랍다.", "ถุงมือพันธมังกรไท่ซู ว่ากันว่าพันพลังมังกรใต้ดินได้ แรงกำน่าทึ่ง"),
+                装备K("混沌擒天护手，一双手可擒天揽地，挖矿如探囊取物。", "混沌擒天護手，一雙手可擒天攬地，挖礦如探囊取物。", "Chaos sky-seizing gauntlets—hands that grasp heaven and earth, mining as easily as reaching into a bag.", "混沌擒天護手。天を掴み地を抱く手で、採掘は袋から物を取るが如し。", "혼돈 금천 호수. 하늘을 붙잡고 땅을 끌어안는 손으로 채굴은 주머니 속 물건 꺼내기 같다.", "ถุงมือคว้าฟ้าเหวินตุ้น สองมือคว้าฟ้าฉวยปฐพี ขุดแร่ดั่งล้วงของในถุง"),
+            }
+        },
+        { 矿工装备Type.罗盘, new 语言Key[]
+            {
+                null,
+                装备K("木制寻脉盘，指针简陋，只能大概感知附近的矿脉。", "木製尋脈盤，指針簡陋，只能大概感知附近的礦脈。", "A wooden vein-finding compass with a crude needle that only roughly senses nearby veins.", "木製尋脈盤。指針は粗末で、近くの鉱脈を漠然と感じるだけだ。", "목제 심맥반. 바늘이 조잡해 근처 광맥을 대략적으로만 감지한다.", "เข็มทิศไม้หาเส้นแร่ เข็มหยาบ สัมผัสเส้นแร่ใกล้เคียงได้เพียงคร่าว ๆ"),
+                装备K("铜制寻脉盘，刻度清晰，能较准确地指出矿脉方向。", "銅製尋脈盤，刻度清晰，能較準確地指出礦脈方向。", "A bronze vein-finding compass with clear markings that points out vein directions fairly accurately.", "銅製尋脈盤。目盛りが明瞭で、鉱脈の方角をかなり正確に指す。", "동제 심맥반. 눈금이 선명해 광맥 방향을 비교적 정확히 가리킨다.", "เข็มทิศทองแดงหาเส้นแร่ ขีดบอกชัด ชี้ทิศเส้นแร่ได้ค่อนข้างแม่น"),
+                装备K("玄铁定脉盘，盘身沉稳，可锁定地下矿脉的位置。", "玄鐵定脈盤，盤身沉穩，可鎖定地下礦脈的位置。", "A mystic iron vein-locating compass, steady and heavy, able to lock onto underground veins.", "玄鉄定脈盤。盤は重厚で、地下鉱脈の位置を捉えられる。", "현철 정맥반. 몸체가 묵직해 지하 광맥 위치를 고정할 수 있다.", "เข็มทิศเหล็กวิเศษระบุเส้นแร่ ตัวหนักมั่นคง ล็อกตำแหน่งเส้นแร่ใต้ดินได้"),
+                装备K("寒晶探脉盘，晶针灵敏，能探知深层矿脉的寒意。", "寒晶探脈盤，晶針靈敏，能探知深層礦脈的寒意。", "A frost crystal vein-probing compass with a sensitive crystal needle that detects the chill of deep veins.", "寒晶探脈盤。晶針が敏感で、深層鉱脈の冷気を探り当てる。", "한정 탐맥반. 수정 바늘이 예민해 심층 광맥의 냉기를 감지한다.", "เข็มทิศผลึกหนาวสำรวจเส้นแร่ เข็มผลึกไว สัมผัสไอเย็นเส้นแร่ลึกได้"),
+                装备K("灵银寻龙盘，银针游走如龙，善寻大矿脉。", "靈銀尋龍盤，銀針游走如龍，善尋大礦脈。", "A spirit silver dragon-seeking compass whose silver needle roams like a dragon, adept at finding large veins.", "霊銀尋龍盤。銀針が龍のように巡り、大鉱脈を見つけるのが得意だ。", "영은 심룡반. 은침이 용처럼 누비며 큰 광맥을 잘 찾는다.", "เข็มทิศเงินวิญญาณหามังกร เข็มเงินแล่นดั่งมังกร เก่งในการหาเส้นแร่ใหญ่"),
+                装备K("赤炎辨脉盘，以热辨矿，能区分不同矿种的脉络。", "赤炎辨脈盤，以熱辨礦，能區分不同礦種的脈絡。", "A crimson flame vein-reading compass that identifies ore by heat, distinguishing the veins of different ores.", "赤炎辨脈盤。熱で鉱を判じ、鉱種ごとの脈を区別する。", "적염 변맥반. 열로 광물을 판별해 광종별 맥을 구분한다.", "เข็มทิศเปลวแดงจำแนกเส้นแร่ ใช้ความร้อนจำแนกแร่ แยกเส้นแร่ต่างชนิดได้"),
+                装备K("星陨窥脉盘，借星辉窥探地脉，矿藏分布一目了然。", "星隕窺脈盤，借星輝窺探地脈，礦藏分布一目了然。", "A starfall vein-peering compass that reads earth veins by starlight, showing ore distribution at a glance.", "星隕窺脈盤。星輝で地脈を覗き、鉱蔵の分布が一目で分かる。", "성운 규맥반. 성휘로 지맥을 살펴 광맥 분포가 한눈에 들어온다.", "เข็มทิศดาวตกส่องเส้นแร่ ใช้แสงดาวส่องดูเส้นแร่ใต้ดิน เห็นการกระจายแร่ในพริบตา"),
+                装备K("紫霄通天盘，紫气通天，可感应方圆百里的矿脉走向。", "紫霄通天盤，紫氣通天，可感應方圓百里的礦脈走向。", "A purple sky heaven-reaching compass; its purple qi reaches the sky and senses veins within a hundred li.", "紫霄通天盤。紫気が天に通り、百里四方の鉱脈の向きを感じ取る。", "자소 통천반. 자색 기운이 하늘에 통하여 백 리 안 광맥의 방향을 감지한다.", "เข็มทิศทะลุฟ้าพุราหิม พลังม่วงทะลุฟ้า สัมผัสทิศทางเส้นแร่ในรัศมีร้อยลี้"),
+                装备K("太虚定乾坤盘，盘转乾坤，能定地下矿脉之根本。", "太虛定乾坤盤，盤轉乾坤，能定地下礦脈之根本。", "A Taixu universe-steadying compass; as the plate turns, it fixes the very root of underground veins.", "太虚定乾坤盤。盤が乾坤を巡り、地下鉱脈の根本を定める。", "태허 정건곤반. 판이 건곤을 돌려 지하 광맥의 근본을 정한다.", "เข็มทิศกำหนดจักรวาลไท่ซู หมุนจานกำหนดจักรวาล วางรากเส้นแร่ใต้ดินได้"),
+                装备K("混沌衍天盘，传说可衍算天地矿藏，一盘的指引胜过千军万马。", "混沌衍天盤，傳說可衍算天地礦藏，一盤的指引勝過千軍萬馬。", "A chaos heaven-deriving compass said to calculate all ore in heaven and earth; its guidance beats a thousand armies.", "混沌衍天盤。天地の鉱蔵を演算するといわれ、一盘の導きは千軍万馬に勝る。", "혼돈 연천반. 천지의 광물을 계산한다 전하며, 한 판의 안내가 천군만마를 이긴다.", "เข็มทิศคลี่ฟ้าเหวินตุ้น ว่ากันว่าคำนวณแร่ทั้งฟ้าแผ่นดินได้ แนะนำแผ่นเดียวชนะกองทัพมหึมา"),
+            }
+        },
+    };
+
+    /// <summary>矿工装备介绍：按当前语言即时返回；超出阶数取最高阶，缺失回退中文。</summary>
+    public static string Get多语言装备介绍(矿工装备Type type, int 阶数)
+    {
+        if (type == 矿工装备Type.None || 阶数 <= 0)
+            return string.Empty;
+        if (PlayerData.S.当前语言 == 语言Type.简体中文)
+            return Get装备介绍(type, 阶数);
+
+        if (!装备介绍多语言原文.TryGetValue(type, out var 表) || 表 == null || 表.Length == 0)
+            return Get装备介绍(type, 阶数);
+
+        int 索引 = 阶数 >= 表.Length ? 表.Length - 1 : 阶数;
+        var key = 表[索引];
+        if (key == null)
+            return Get装备介绍(type, 阶数);
+
+        string 介绍 = 取多语言(key);
+        return string.IsNullOrEmpty(介绍) ? Get装备介绍(type, 阶数) : 介绍;
+    }
+
 public static string Get装备介绍(矿工装备Type type, int 阶数)
 {
     if (type == 矿工装备Type.None || 阶数 <= 0)
@@ -2350,7 +2576,7 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
             case 宝箱物品Type.装备:
                 var 装备 = 生成矿工装备(阶数, 物品品质);
                 PlayerData.S.矿工装备列表.Add(装备);
-                名称 = Get装备名称(装备.矿工装备Type, 阶数);
+                名称 = Get多语言装备名称(装备.矿工装备Type, 阶数);
                 break;
             case 宝箱物品Type.宝物:
                 var 随机宝物Type = (宝物Type)Random.Range(1, (int)宝物Type.升星效果 + 1);

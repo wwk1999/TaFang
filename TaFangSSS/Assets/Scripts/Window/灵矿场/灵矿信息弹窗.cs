@@ -19,9 +19,8 @@ public class 灵矿信息弹窗 : MonoBehaviour
     public void SetItem()
     {
         bg.sprite = ResourcesConfig.Get灵植背包格子(品质Type);
-        var 灵矿配置 = 灵矿场Config.灵矿配置表[Mathf.Clamp(阶数, 1, 10)];
         图片.sprite = ResourcesConfig.Get灵矿Sprite(阶数, 品质Type);
-        name.text = 灵矿配置.名称;
+        name.text = 灵矿场Config.Get多语言灵矿名称(阶数);
         switch (品质Type)
         {
             case QualityType.黄品:
@@ -40,7 +39,7 @@ public class 灵矿信息弹窗 : MonoBehaviour
                 品质.text = "永恒";
                 break;
         }
-        info.text = 灵矿配置.介绍;
+        info.text = 灵矿场Config.Get多语言灵矿介绍(阶数);
         灵石.text = "灵石"+PlayerData.S.格式化数字(灵矿场Config.Get灵矿价格(阶数, 品质Type));
     }
     

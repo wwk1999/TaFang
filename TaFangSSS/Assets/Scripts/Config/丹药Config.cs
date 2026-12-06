@@ -412,7 +412,41 @@ public class 丹药Config
     {91,400000000}, {92,500000000}, {93,600000000}, {94,700000000}, {95,800000000}, {96,900000000}, {97,1000000000}, {98,1100000000}, {99,1200000000}, {100,1300000000},{101,1800000000},
     
 };
-    
+    private static readonly Dictionary<灵药Type, 语言Key> 灵药名多语言原文 = new Dictionary<灵药Type, 语言Key>()
+    {
+        { 灵药Type.金银花蕊, new 语言Key(){ 简体中文="金银花蕊", 繁体中文="金銀花蕊", 英文="Honeysuckle Bud", 日文="金銀花蕊", 韩文="금은화술", 泰文="ดอกสายน้ำผึ้ง" } },
+        { 灵药Type.马兜铃果, new 语言Key(){ 简体中文="马兜铃果", 繁体中文="馬兜鈴果", 英文="Birthwort Fruit", 日文="馬兜鈴果", 韩文="마두령과", 泰文="ผลสมุนไพรมาดู่หลิง" } },
+        { 灵药Type.四叶参根, new 语言Key(){ 简体中文="四叶参根", 繁体中文="四葉參根", 英文="Four-Leaf Ginseng Root", 日文="四葉参根", 韩文="사엽삼근", 泰文="รากโสมสี่ใบ" } },
+        { 灵药Type.千年雪莲, new 语言Key(){ 简体中文="千年雪莲", 繁体中文="千年雪蓮", 英文="Millennium Snow Lotus", 日文="千年雪蓮", 韩文="천년설련", 泰文="บัวหิมะพันปี" } },
+        { 灵药Type.回春草, new 语言Key(){ 简体中文="回春草", 繁体中文="回春草", 英文="Rejuvenation Grass", 日文="回春草", 韩文="회춘초", 泰文="หญ้าฟื้นชีวิต" } },
+        { 灵药Type.补血花, new 语言Key(){ 简体中文="补血花", 繁体中文="補血花", 英文="Blood-Nourishing Flower", 日文="補血花", 韩文="보혈화", 泰文="ดอกบำรุงเลือด" } },
+        { 灵药Type.龙纹草, new 语言Key(){ 简体中文="龙纹草", 繁体中文="龍紋草", 英文="Dragon-Vein Grass", 日文="龍紋草", 韩文="용문초", 泰文="หญ้าลายมังกร" } },
+        { 灵药Type.九曲黄泉草, new 语言Key(){ 简体中文="九曲黄泉草", 繁体中文="九曲黃泉草", 英文="Nine-Bend Underworld Grass", 日文="九曲黄泉草", 韩文="구곡황천초", 泰文="หญ้าดินแดนมรณะเก้าคด" } },
+        { 灵药Type.千幻蝶恋花, new 语言Key(){ 简体中文="千幻蝶恋花", 繁体中文="千幻蝶戀花", 英文="Thousand-Illusion Butterfly Flower", 日文="千幻蝶恋花", 韩文="천환접련화", 泰文="ดอกผีเสื้อพันลวง" } },
+        { 灵药Type.聚灵凝神叶, new 语言Key(){ 简体中文="聚灵凝神叶", 繁体中文="聚靈凝神葉", 英文="Spirit-Gathering Leaf", 日文="聚霊凝神葉", 韩文="취령응신엽", 泰文="ใบรวมวิญญาณ" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<灵药Type, string>> 多语言灵药名缓存
+        = new Dictionary<语言Type, Dictionary<灵药Type, string>>();
+
+    /// <summary>灵药名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<灵药Type, string> 多语言灵药名Dic
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 灵药名Dic;
+            if (!多语言灵药名缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<灵药Type, string>();
+                foreach (var kv in 灵药名Dic)
+                    dict[kv.Key] = 灵药名多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言灵药名缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
+
     public static Dictionary<灵药Type, string> 灵药名Dic = new Dictionary<灵药Type, string>()
     {
         { 灵药Type.金银花蕊, "金银花蕊" },

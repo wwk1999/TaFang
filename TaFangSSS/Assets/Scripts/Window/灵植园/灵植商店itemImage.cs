@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using Config;
 using UnityEngine;
@@ -160,7 +160,7 @@ public class 灵植商店itemImage : MonoBehaviour,IPointerClickHandler, IPointe
         {
             var 肥料数量 = PlayerData.S.Get肥料数量(灵植商店item.肥料Type, 灵植商店item.quality);
             PlayerData.S.Set肥料数量(灵植商店item.肥料Type, 灵植商店item.quality, 肥料数量 + 数量);
-            物品名 = PropConfig.QualityNameDic[灵植商店item.quality] + 灵植园Config.肥料名[灵植商店item.肥料Type];
+            物品名 = PropConfig.QualityNameDic[灵植商店item.quality] + 灵植园Config.多语言肥料名[灵植商店item.肥料Type];
         }
 
         string 数量后缀 = 数量 > 1 ? $" X{数量}" : "";

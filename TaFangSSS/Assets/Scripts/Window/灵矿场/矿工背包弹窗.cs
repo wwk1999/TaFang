@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Config;
@@ -532,18 +532,17 @@ public class 矿工背包弹窗 : MonoBehaviour
         switch (当前选中.类型)
         {
             case 背包类型.灵矿:
-                var 灵矿配置 = 灵矿场Config.灵矿配置表[当前选中.阶数];
                 icon.sprite = ResourcesConfig.Get灵矿Sprite(当前选中.阶数, 当前选中.品质);
-                name.text = 灵矿配置.名称;
+                name.text = 灵矿场Config.Get多语言灵矿名称(当前选中.阶数);
                 标签.text = "灵矿·" + PlayerData.S.Get阶数string(当前选中.阶数);
-                描述.text = 灵矿配置.介绍;
+                描述.text = 灵矿场Config.Get多语言灵矿介绍(当前选中.阶数);
                 品质.text = PropConfig.QualityNameDic[当前选中.品质];
                 break;
             case 背包类型.装备:
                 icon.sprite = ResourcesConfig.Get矿工装备Sprite(当前选中.装备.矿工装备Type, 当前选中.装备.阶数);
-                name.text = 灵矿场Config.Get装备名称(当前选中.装备.矿工装备Type, 当前选中.装备.阶数);
+                name.text = 灵矿场Config.Get多语言装备名称(当前选中.装备.矿工装备Type, 当前选中.装备.阶数);
                 标签.text = "装备·" + PlayerData.S.Get阶数string(当前选中.装备.阶数);
-                描述.text = 灵矿场Config.Get装备介绍(当前选中.装备.矿工装备Type, 当前选中.装备.阶数);
+                描述.text = 灵矿场Config.Get多语言装备介绍(当前选中.装备.矿工装备Type, 当前选中.装备.阶数);
                 品质.text = PropConfig.QualityNameDic[当前选中.装备.QualityType];
                 break;
             case 背包类型.宝箱:

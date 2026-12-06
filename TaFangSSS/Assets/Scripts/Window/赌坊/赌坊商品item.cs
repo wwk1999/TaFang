@@ -21,7 +21,7 @@ public class 赌坊商品item : MonoBehaviour, IPointerClickHandler
 
         道具配置 config = 赌坊Config.道具配置[道具Type];
         bg.sprite = ResourcesConfig.Get灵植背包格子(config.QualityType);
-        name.text = config.名称;
+        name.text = 赌坊Config.Get多语言道具名(道具Type);
         if (icon != null && 赌坊Config.道具图标索引.TryGetValue(道具Type, out int 图标索引))
         {
             icon.sprite = ResourcesConfig.Get赌坊道具Sprite(图标索引);

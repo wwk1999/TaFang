@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -34,7 +34,7 @@ public class 灵植商店item : MonoBehaviour
         {
             mask.gameObject.SetActive(false);
             bg.image.sprite = ResourcesConfig.Get灵植背包格子(quality);
-            name.text = 灵植园Config.肥料名[肥料Type];
+            name.text = 灵植园Config.多语言肥料名[肥料Type];
             count.text = 灵植园Config.Get肥料价格(肥料Type,quality).ToString();
             icon.sprite = ResourcesConfig.Get肥料Icon(肥料Type,quality);
             icon.transform.localScale = new Vector3(1f, 1f, 1f);

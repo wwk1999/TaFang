@@ -150,6 +150,34 @@ public class 灵植园Config
         { 土地Type.金土地, new 土地数值() { 速度 = 100, 增产 = 40, 异化 = 0, 青石加成 = 30, 经验加成 = 30 } },
         { 土地Type.红土地, new 土地数值() { 速度 = 200, 增产 = 60, 异化 = 100, 青石加成 = 50, 经验加成 = 50 } },
     };
+    private static readonly Dictionary<肥料Type, 语言Key> 肥料名多语言原文 = new Dictionary<肥料Type, 语言Key>()
+    {
+        { 肥料Type.提速, new 语言Key(){ 简体中文="催生肥", 繁体中文="催生肥", 英文="Growth Fertilizer", 日文="催生肥", 韩文="촉성비", 泰文="ปุ๋ยเร่งโต" } },
+        { 肥料Type.增产, new 语言Key(){ 简体中文="增产肥", 繁体中文="增產肥", 英文="Yield Fertilizer", 日文="増産肥", 韩文="증산비", 泰文="ปุ๋ยเพิ่มผลผลิต" } },
+        { 肥料Type.异化, new 语言Key(){ 简体中文="异化肥", 繁体中文="異化肥", 英文="Mutation Fertilizer", 日文="異化肥", 韩文="이화비", 泰文="ปุ๋ยกลายพันธุ์" } },
+        { 肥料Type.延时, new 语言Key(){ 简体中文="延时肥", 繁体中文="延時肥", 英文="Duration Fertilizer", 日文="延時肥", 韩文="연시비", 泰文="ปุ๋ยยืดเวลา" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<肥料Type, string>> 多语言肥料名缓存
+        = new Dictionary<语言Type, Dictionary<肥料Type, string>>();
+
+    /// <summary>肥料名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<肥料Type, string> 多语言肥料名
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 肥料名;
+            if (!多语言肥料名缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<肥料Type, string>();
+                foreach (var kv in 肥料名)
+                    dict[kv.Key] = 肥料名多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言肥料名缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
 
     public static Dictionary<肥料Type, string> 肥料名 = new Dictionary<肥料Type, string>()
     {

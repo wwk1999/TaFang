@@ -19,7 +19,7 @@ public class 灵药信息弹窗 : MonoBehaviour
     {
         bg.sprite=ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
         icon.sprite=ResourcesConfig.Get灵药Icon(灵药Type,QualityType);
-        name.text=丹药Config.灵药名Dic[灵药Type];
-        品质.text=PropConfig.QualityNameDic[QualityType];
+        name.text=丹药Config.多语言灵药名Dic[灵药Type];
+        品质.text = 多语言Config.Get多语言品质(QualityType);
     }
 }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -31,7 +31,7 @@ public class 肥料item : MonoBehaviour
     {
         bg.image.sprite = ResourcesConfig.Get灵植背包格子(QualityType);
         icon.sprite = ResourcesConfig.Get肥料Icon(肥料Tyep, QualityType);
-        name.text = 灵植园Config.肥料名[肥料Tyep];
+        name.text = 灵植园Config.多语言肥料名[肥料Tyep];
         count.text = PlayerData.S.Get肥料数量(肥料Tyep, QualityType).ToString();
     }
 }

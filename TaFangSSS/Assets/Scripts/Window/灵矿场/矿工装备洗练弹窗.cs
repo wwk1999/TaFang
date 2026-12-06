@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -190,9 +190,9 @@ public class 矿工装备洗练弹窗 : MonoBehaviour
         阶数.text = PlayerData.S.Get阶数string(矿工装备.阶数);
         bg.sprite = ResourcesConfig.Get灵植背包格子(矿工装备.QualityType);
         icon.sprite = ResourcesConfig.Get矿工装备Sprite(矿工装备.矿工装备Type, 矿工装备.阶数);
-        name.text = 灵矿场Config.Get装备名称(矿工装备.矿工装备Type, 矿工装备.阶数);
+        name.text = 灵矿场Config.Get多语言装备名称(矿工装备.矿工装备Type, 矿工装备.阶数);
         类型count.text = 矿工装备.矿工装备Type.ToString();
-        info.text = 灵矿场Config.Get装备介绍(矿工装备.矿工装备Type, 矿工装备.阶数);
+        info.text = 灵矿场Config.Get多语言装备介绍(矿工装备.矿工装备Type, 矿工装备.阶数);
         Set属性();
     }
 

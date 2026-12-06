@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -16,7 +16,7 @@ public class DiaoLuoItem : MonoBehaviour
 
     public void SetItem()
     {
-        name.text=PropConfig.PropNameDic[propType];
+        name.text=PropConfig.Get多语言PropName(propType);
         image.sprite=ResourcesConfig.GetPropSprite(propType);
         bg.sprite = ResourcesConfig.Get道具背景框Sprite(propType);
     }

@@ -2010,7 +2010,7 @@ public QualityType 当前轮回造化丹药QualityType = QualityType.None;
         }
         foreach (var item in list)
         {
-            ObserverModuleManager.S.SendEvent("SendUIToast",丹药Config.灵药名Dic[item.Key.灵药Type],item.Key.QualityType,item.Value);
+            ObserverModuleManager.S.SendEvent("SendUIToast",丹药Config.多语言灵药名Dic[item.Key.灵药Type],item.Key.QualityType,item.Value);
             ObserverModuleManager.S.SendEvent("播放音效",音效Type.成功);
             yield return new  WaitForSeconds(0.1f);
         }

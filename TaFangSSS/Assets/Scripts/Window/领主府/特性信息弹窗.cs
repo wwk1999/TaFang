@@ -12,6 +12,6 @@ public class 特性信息弹窗 : MonoBehaviour
 
     public void SetItem()
     {
-        text.text = 道场Config.Get供奉特性Info(供奉特性Type, 供奉品质type);
+        text.text = 道场Config.Get多语言供奉特性Info(供奉特性Type, 供奉品质type);
     }
 }
