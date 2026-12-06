@@ -11,7 +11,6 @@ public class 作物信息弹窗 : MonoBehaviour
 {
     public Image 图标;
     public TextMeshProUGUI 名称;
-    public TextMeshProUGUI 类型;
 
     public TextMeshProUGUI 好感度;
     public TextMeshProUGUI 服用次数;
@@ -50,10 +49,9 @@ public class 作物信息弹窗 : MonoBehaviour
             : ResourcesConfig.Get灵植收获Sprite(灵植Tyep);
 
         // 名称 + 品质色
-        名称.text = (是否变异 ? "变异·" : "") + 灵植园Config.灵植名[灵植Tyep];
+        名称.text = (是否变异 ? 多语言Config.Get多语言(148)+"·" : "") + 灵植园Config.多语言灵植名[灵植Tyep];
         名称.colorGradientPreset = ResourcesConfig.Get品质TMP(品质);
 
-        类型.text = "灵植作物";
 
         // 好感度（赠送仙女用）
         好感度.text = 灵植园Config.灵植赠送好感度Dic.TryGetValue(灵植Tyep, out float 好感)
@@ -66,6 +64,6 @@ public class 作物信息弹窗 : MonoBehaviour
         服用次数.text = 已服用.ToString();
 
         // 服用效果：复用种子信息弹窗的效果文本构建
-        服用效果.text = 种子信息弹窗.获取服用效果文本(灵植Tyep);
+        服用效果.text = 种子信息弹窗.获取服用多语言效果文本(灵植Tyep);
     }
 }

@@ -27,7 +27,7 @@ public class 灵药item : MonoBehaviour
             icon.gameObject.SetActive(true);
             icon.sprite = ResourcesConfig.Get灵植收获Sprite(灵植Type);
             bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
-            name.text = 灵植园Config.灵植名[灵植Type];
+            name.text = 灵植园Config.多语言灵植名[灵植Type];
             float 普通库存 = PlayerData.S.普通收获Dic.TryGetValue(灵植Type, out var 普通数) ? 普通数 : 0;
             float 变异库存 = PlayerData.S.变异收获Dic.TryGetValue(灵植Type, out var 变异数) ? 变异数 : 0;
             int 总库存 = (int)(普通库存 + 变异库存);

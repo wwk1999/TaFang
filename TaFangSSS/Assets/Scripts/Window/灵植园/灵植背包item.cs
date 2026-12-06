@@ -46,7 +46,7 @@ public class 灵植背包item : MonoBehaviour
     {
         bg.sprite = ResourcesConfig.Get灵植背包格子(灵植园Config.灵植品质Dic[灵植Tyep]);
         icon.sprite = ResourcesConfig.Get灵植种子Sprite(灵植Tyep);
-        name.text = 灵植园Config.灵植名[灵植Tyep];
+        name.text = 灵植园Config.多语言灵植名[灵植Tyep];
         count.text = PlayerData.S.格式化数字(PlayerData.S.种子Dic[灵植Tyep]);
         icon.transform.localScale = new Vector3(1f, 1f, 1f);
     }
@@ -67,8 +67,8 @@ public class 灵植背包item : MonoBehaviour
             ? ResourcesConfig.Get灵植变异收获Sprite(灵植Tyep)
             : ResourcesConfig.Get灵植收获Sprite(灵植Tyep);
         name.text = 是否变异
-            ? "变异·" + 灵植园Config.灵植名[灵植Tyep]
-            : 灵植园Config.灵植名[灵植Tyep];
+            ? "变异·" + 灵植园Config.多语言灵植名[灵植Tyep]
+            : 灵植园Config.多语言灵植名[灵植Tyep];
         float 数量 = 是否变异
             ? PlayerData.S.变异收获Dic[灵植Tyep]
             : PlayerData.S.普通收获Dic[灵植Tyep];

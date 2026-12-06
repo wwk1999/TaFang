@@ -153,7 +153,7 @@ public class 灵植赠送窗口 : MonoBehaviour
 
     private void 发送赠送Toast(灵植Type 灵植Type, bool 是否变异, int 份数, long 好感)
     {
-        string 名称 = (是否变异 ? "变异·" : "") + 灵植园Config.灵植名[灵植Type];
+        string 名称 = (是否变异 ? "变异·" : "") + 灵植园Config.多语言灵植名[灵植Type];
         ObserverModuleManager.S.SendEvent("SendUIToast",
             $"赠送 {名称}×{PlayerData.S.格式化数字(份数)}，好感+{PlayerData.S.格式化数字((double)好感)}");
     }

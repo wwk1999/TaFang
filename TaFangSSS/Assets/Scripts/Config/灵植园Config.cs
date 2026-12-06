@@ -214,6 +214,76 @@ public class 灵植园Config
         { QualityType.洪品, 15 },
         { QualityType.荒品, 30 },
     };
+    private static string 取多语言(语言Key key)
+    {
+        if (key == null) return "";
+        switch (PlayerData.S.当前语言)
+        {
+            case 语言Type.繁体中文: return key.繁体中文;
+            case 语言Type.英文: return key.英文;
+            case 语言Type.日文: return key.日文;
+            case 语言Type.韩文: return key.韩文;
+            case 语言Type.泰文: return key.泰文;
+            default: return key.简体中文;
+        }
+    }
+
+    private static readonly Dictionary<灵植Type, 语言Key> 灵植名多语言原文 = new Dictionary<灵植Type, 语言Key>()
+    {
+        { 灵植Type.紫云英, new 语言Key(){ 简体中文="紫云英", 繁体中文="紫雲英", 英文="Purple Cloud Herb", 日文="紫雲英", 韩文="자운영", 泰文="ถั่วม่วงเมฆ" } },
+        { 灵植Type.曜日葵, new 语言Key(){ 简体中文="曜日葵", 繁体中文="曜日葵", 英文="Sunflare Bloom", 日文="曜日葵", 韩文="요일규", 泰文="ดอกตะวันส่อง" } },
+        { 灵植Type.幻音铃, new 语言Key(){ 简体中文="幻音铃", 繁体中文="幻音鈴", 英文="Phantom Chime", 日文="幻音鈴", 韩文="환음령", 泰文="กระดิ่งภาพลวง" } },
+        { 灵植Type.幻紫玫, new 语言Key(){ 简体中文="幻紫玫", 繁体中文="幻紫玫", 英文="Violet Phantom Rose", 日文="幻紫薔薇", 韩文="환자매", 泰文="กุหลาบม่วงลวง" } },
+        { 灵植Type.九幽紫, new 语言Key(){ 简体中文="九幽紫", 繁体中文="九幽紫", 英文="Abyss Violet", 日文="九幽紫", 韩文="구유자", 泰文="ม่วงเหวนรก" } },
+        { 灵植Type.赤焰百合, new 语言Key(){ 简体中文="赤焰百合", 繁体中文="赤焰百合", 英文="Crimson Flame Lily", 日文="赤焔百合", 韩文="적염백합", 泰文="ลิลลี่เปลวแดง" } },
+        { 灵植Type.碧海螺, new 语言Key(){ 简体中文="碧海螺", 繁体中文="碧海螺", 英文="Jade Sea Conch", 日文="碧海螺", 韩文="벽해라", 泰文="หอยทะเลหยก" } },
+        { 灵植Type.粉面佛莲, new 语言Key(){ 简体中文="粉面佛莲", 繁体中文="粉面佛蓮", 英文="Pink Buddha Lotus", 日文="粉面仏蓮", 韩文="분면불련", 泰文="บัวพุทธชมพู" } },
+        { 灵植Type.紫幽草, new 语言Key(){ 简体中文="紫幽草", 繁体中文="紫幽草", 英文="Violet Shade Grass", 日文="紫幽草", 韩文="자유초", 泰文="หญ้าเงาม่วง" } },
+        { 灵植Type.三生花, new 语言Key(){ 简体中文="三生花", 繁体中文="三生花", 英文="Flower of Three Lives", 日文="三生花", 韩文="삼생화", 泰文="ดอกสามชาติ" } },
+        { 灵植Type.向阳花, new 语言Key(){ 简体中文="向阳花", 繁体中文="向陽花", 英文="Sunward Bloom", 日文="向陽花", 韩文="향양화", 泰文="ดอกตะวัน" } },
+        { 灵植Type.白玉玲, new 语言Key(){ 简体中文="白玉玲", 繁体中文="白玉玲", 英文="White Jade Chime", 日文="白玉鈴", 韩文="백옥령", 泰文="กระดิ่งหยกขาว" } },
+        { 灵植Type.赤阳花, new 语言Key(){ 简体中文="赤阳花", 繁体中文="赤陽花", 英文="Crimson Sun Bloom", 日文="赤陽花", 韩文="적양화", 泰文="ดอกตะวันแดง" } },
+        { 灵植Type.寒星兰, new 语言Key(){ 简体中文="寒星兰", 繁体中文="寒星蘭", 英文="Cold Star Orchid", 日文="寒星蘭", 韩文="한성란", 泰文="กล้วยไม้ดาวหนาว" } },
+        { 灵植Type.赤霞花, new 语言Key(){ 简体中文="赤霞花", 繁体中文="赤霞花", 英文="Crimson Cloud Bloom", 日文="赤霞花", 韩文="적하화", 泰文="ดอกเมฆแดง" } },
+        { 灵植Type.惊雷子, new 语言Key(){ 简体中文="惊雷子", 繁体中文="驚雷子", 英文="Thunder Seed", 日文="驚雷子", 韩文="경뢰자", 泰文="เมล็ดฟ้าผ่า" } },
+        { 灵植Type.幽兰铃, new 语言Key(){ 简体中文="幽兰铃", 繁体中文="幽蘭鈴", 英文="Secluded Orchid Bell", 日文="幽蘭鈴", 韩文="유란령", 泰文="กระดิ่งกล้วยไม้เงียบ" } },
+        { 灵植Type.空谷幽兰, new 语言Key(){ 简体中文="空谷幽兰", 繁体中文="空谷幽蘭", 英文="Lone Valley Orchid", 日文="空谷幽蘭", 韩文="공곡유란", 泰文="กล้วยไม้หุบเขา" } },
+        { 灵植Type.醉仙球, new 语言Key(){ 简体中文="醉仙球", 繁体中文="醉仙球", 英文="Drunken Immortal Orb", 日文="酔仙球", 韩文="취선구", 泰文="ลูกเซียนเมา" } },
+        { 灵植Type.醉仙菌, new 语言Key(){ 简体中文="醉仙菌", 繁体中文="醉仙菌", 英文="Drunken Immortal Fungus", 日文="酔仙菌", 韩文="취선균", 泰文="เห็ดเซียนเมา" } },
+        { 灵植Type.太素花, new 语言Key(){ 简体中文="太素花", 繁体中文="太素花", 英文="Primordial Bloom", 日文="太素花", 韩文="태소화", 泰文="ดอกไท่ซู่" } },
+        { 灵植Type.灵犀铃, new 语言Key(){ 简体中文="灵犀铃", 繁体中文="靈犀鈴", 英文="Spirit Resonance Bell", 日文="霊犀鈴", 韩文="영서령", 泰文="กระดิ่งวิญญาณ" } },
+        { 灵植Type.血菩提, new 语言Key(){ 简体中文="血菩提", 繁体中文="血菩提", 英文="Blood Bodhi", 日文="血菩提", 韩文="혈보리", 泰文="โพธิ์เลือด" } },
+        { 灵植Type.紫晶铃, new 语言Key(){ 简体中文="紫晶铃", 繁体中文="紫晶鈴", 英文="Amethyst Bell", 日文="紫晶鈴", 韩文="자정령", 泰文="กระดิ่งม่วงคริสตัล" } },
+        { 灵植Type.招财草, new 语言Key(){ 简体中文="招财草", 繁体中文="招財草", 英文="Fortune Grass", 日文="招財草", 韩文="초재초", 泰文="หญ้าเรียกทรัพย์" } },
+        { 灵植Type.粉霞仙, new 语言Key(){ 简体中文="粉霞仙", 繁体中文="粉霞仙", 英文="Pink Cloud Fairy", 日文="粉霞仙", 韩文="분하선", 泰文="นางเมฆชมพู" } },
+        { 灵植Type.黄龙掌, new 语言Key(){ 简体中文="黄龙掌", 繁体中文="黃龍掌", 英文="Yellow Dragon Palm", 日文="黄龍掌", 韩文="황룡장", 泰文="ตะบองมังกรเหลือง" } },
+        { 灵植Type.玄冰魄, new 语言Key(){ 简体中文="玄冰魄", 繁体中文="玄冰魄", 英文="Mystic Ice Soul", 日文="玄氷魄", 韩文="현빙백", 泰文="วิญญาณน้ำแข็งลี้ลับ" } },
+        { 灵植Type.修罗花, new 语言Key(){ 简体中文="修罗花", 繁体中文="修羅花", 英文="Asura Flower", 日文="修羅花", 韩文="수라화", 泰文="ดอกอสูร" } },
+        { 灵植Type.金乌葵, new 语言Key(){ 简体中文="金乌葵", 繁体中文="金烏葵", 英文="Golden Crow Bloom", 日文="金烏葵", 韩文="금오규", 泰文="ดอกอีกาทอง" } },
+        { 灵植Type.幻樱木, new 语言Key(){ 简体中文="幻樱木", 繁体中文="幻櫻木", 英文="Phantom Cherry", 日文="幻桜木", 韩文="환앵목", 泰文="ซากุระลวง" } },
+        { 灵植Type.白玉莲, new 语言Key(){ 简体中文="白玉莲", 繁体中文="白玉蓮", 英文="White Jade Lotus", 日文="白玉蓮", 韩文="백옥련", 泰文="บัวหยกขาว" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<灵植Type, string>> 多语言灵植名缓存
+        = new Dictionary<语言Type, Dictionary<灵植Type, string>>();
+
+    /// <summary>灵植名称：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<灵植Type, string> 多语言灵植名
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 灵植名;
+            if (!多语言灵植名缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<灵植Type, string>();
+                foreach (var kv in 灵植名)
+                    dict[kv.Key] = 灵植名多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言灵植名缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
     public static Dictionary<灵植Type, string> 灵植名 = new Dictionary<灵植Type, string>()
     {
         { 灵植Type.紫云英, "紫云英" },

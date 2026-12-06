@@ -589,7 +589,7 @@ public class 法器Config
         { 法器Type.法师衣服, new 语言Key(){ 简体中文 = "万象袍", 繁体中文 = "萬象袍", 英文 = "Myriad Robe", 日文 = "万象袍", 韩文 = "만상포", 泰文 = "เสื้อคลุมหมื่นลักษณ์" } },
         { 法器Type.法师鞋子, new 语言Key(){ 简体中文 = "凌波履", 繁体中文 = "凌波履", 英文 = "Wave Boots", 日文 = "凌波履", 韩文 = "능파리", 泰文 = "รองเท้าคลื่น" } },
     };
-    /// <summary>法器显示名称：按阶数取专属名（1~16阶各自不同），超出范围回退为基础名+阶数</summary>
+
     public static string Get法器Name(法器Type type, int 阶数)
     {
         if (法器阶数名Dic.TryGetValue(type, out var names) && names != null)
@@ -863,6 +863,49 @@ public class 法器Config
     };
 
     // ==================== 附加属性描述 ====================
+    private static readonly Dictionary<法器附加属性Type, 语言Key> 法器附加属性多语言原文 = new Dictionary<法器附加属性Type, 语言Key>()
+    {
+        { 法器附加属性Type.None, new 语言Key(){ 简体中文 = "无属性", 繁体中文 = "無屬性", 英文 = "No Attribute", 日文 = "属性なし", 韩文 = "속성 없음", 泰文 = "ไม่มีคุณสมบัติ" } },
+        { 法器附加属性Type.暴击率, new 语言Key(){ 简体中文 = "暴击率", 繁体中文 = "暴擊率", 英文 = "Crit Rate", 日文 = "会心率", 韩文 = "치명타율", 泰文 = "อัตราคริติคอล" } },
+        { 法器附加属性Type.暴击伤害, new 语言Key(){ 简体中文 = "暴击伤害", 繁体中文 = "暴擊傷害", 英文 = "Crit DMG", 日文 = "会心ダメージ", 韩文 = "치명타 피해", 泰文 = "ความเสียหายคริติคอล" } },
+        { 法器附加属性Type.火焰伤害, new 语言Key(){ 简体中文 = "火焰伤害", 繁体中文 = "火焰傷害", 英文 = "Fire DMG", 日文 = "火炎ダメージ", 韩文 = "화염 피해", 泰文 = "ความเสียหายไฟ" } },
+        { 法器附加属性Type.雷电伤害, new 语言Key(){ 简体中文 = "雷电伤害", 繁体中文 = "雷電傷害", 英文 = "Lightning DMG", 日文 = "雷ダメージ", 韩文 = "번개 피해", 泰文 = "ความเสียหายสายฟ้า" } },
+        { 法器附加属性Type.黑暗伤害, new 语言Key(){ 简体中文 = "黑暗伤害", 繁体中文 = "黑暗傷害", 英文 = "Dark DMG", 日文 = "闇ダメージ", 韩文 = "암흑 피해", 泰文 = "ความเสียหายมืด" } },
+        { 法器附加属性Type.冰霜伤害, new 语言Key(){ 简体中文 = "冰霜伤害", 繁体中文 = "冰霜傷害", 英文 = "Frost DMG", 日文 = "氷霜ダメージ", 韩文 = "빙상 피해", 泰文 = "ความเสียหายน้ำแข็ง" } },
+        { 法器附加属性Type.物理伤害, new 语言Key(){ 简体中文 = "物理伤害", 繁体中文 = "物理傷害", 英文 = "Physical DMG", 日文 = "物理ダメージ", 韩文 = "물리 피해", 泰文 = "ความเสียหายกาย" } },
+        { 法器附加属性Type.最终伤害, new 语言Key(){ 简体中文 = "最终伤害", 繁体中文 = "最終傷害", 英文 = "Final DMG", 日文 = "最終ダメージ", 韩文 = "최종 피해", 泰文 = "ความเสียหายสุดท้าย" } },
+        { 法器附加属性Type.普通怪增伤, new 语言Key(){ 简体中文 = "普通怪增伤", 繁体中文 = "普通怪增傷", 英文 = "vs. Normal DMG", 日文 = "通常敵ダメージ増加", 韩文 = "일반 몬스터 피해 증가", 泰文 = "เพิ่มความเสียหายต่อมอนทั่วไป" } },
+        { 法器附加属性Type.精英怪增伤, new 语言Key(){ 简体中文 = "精英怪增伤", 繁体中文 = "精英怪增傷", 英文 = "vs. Elite DMG", 日文 = "精鋭ダメージ増加", 韩文 = "정예 피해 증가", 泰文 = "เพิ่มความเสียหายต่อมอนชั้นสูง" } },
+        { 法器附加属性Type.首领怪增伤, new 语言Key(){ 简体中文 = "首领怪增伤", 繁体中文 = "首領怪增傷", 英文 = "vs. Boss DMG", 日文 = "ボスダメージ増加", 韩文 = "보스 피해 증가", 泰文 = "เพิ่มความเสียหายต่อบอส" } },
+        { 法器附加属性Type.火焰穿透, new 语言Key(){ 简体中文 = "火焰穿透", 繁体中文 = "火焰穿透", 英文 = "Fire PEN", 日文 = "火炎貫通", 韩文 = "화염 관통", 泰文 = "เจาะเกราะไฟ" } },
+        { 法器附加属性Type.雷电穿透, new 语言Key(){ 简体中文 = "雷电穿透", 繁体中文 = "雷電穿透", 英文 = "Lightning PEN", 日文 = "雷貫通", 韩文 = "번개 관통", 泰文 = "เจาะเกราะสายฟ้า" } },
+        { 法器附加属性Type.物理穿透, new 语言Key(){ 简体中文 = "物理穿透", 繁体中文 = "物理穿透", 英文 = "Physical PEN", 日文 = "物理貫通", 韩文 = "물리 관통", 泰文 = "เจาะเกราะกาย" } },
+        { 法器附加属性Type.冰霜穿透, new 语言Key(){ 简体中文 = "冰霜穿透", 繁体中文 = "冰霜穿透", 英文 = "Frost PEN", 日文 = "氷霜貫通", 韩文 = "빙상 관통", 泰文 = "เจาะเกราะน้ำแข็ง" } },
+        { 法器附加属性Type.黑暗穿透, new 语言Key(){ 简体中文 = "黑暗穿透", 繁体中文 = "黑暗穿透", 英文 = "Dark PEN", 日文 = "闇貫通", 韩文 = "암흑 관통", 泰文 = "เจาะเกราะมืด" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<法器附加属性Type, string>> 法器附加属性多语言缓存
+        = new Dictionary<语言Type, Dictionary<法器附加属性Type, string>>();
+
+    /// <summary>法器附加属性名称：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<法器附加属性Type, string> 法器附加属性多语言Desc
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 法器附加属性Desc;
+            if (!法器附加属性多语言缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<法器附加属性Type, string>();
+                foreach (var kv in 法器附加属性Desc)
+                {
+                    dict[kv.Key] = 法器附加属性多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                }
+                法器附加属性多语言缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
 
     public static Dictionary<法器附加属性Type, string> 法器附加属性Desc = new Dictionary<法器附加属性Type, string>()
     {
@@ -1057,6 +1100,50 @@ public class 法器Config
     };
 
     // ==================== 法器描述（基础描述，不含品质） ====================
+    private static readonly Dictionary<法器Type, 语言Key> 法器desc多语言原文 = new Dictionary<法器Type, 语言Key>()
+    {
+        { 法器Type.战士武器, new 语言Key(){ 简体中文="战士所用之巨剑，挥落时势可崩山裂岳。", 繁体中文="戰士所用之巨劍，揮落時勢可崩山裂嶽。", 英文="The greatsword of a warrior; its fall can shatter mountains and split peaks.", 日文="戦士が用いる巨剣。振り下ろせば山を崩し嶽を裂く勢い。", 韩文="전사가 쓰는 대검. 휘두르면 산을 무너뜨리고 봉우리를 가른다.", 泰文="ดาบใหญ่ของนักรบ ฟันลงสามารถทลายภูเขาผาเขา" } },
+        { 法器Type.战士头盔, new 语言Key(){ 简体中文="战士所戴之重盔，镇首如岳，致命之击亦难伤分毫。", 繁体中文="戰士所戴之重盔，鎮首如嶽，致命之擊亦難傷分毫。", 英文="The heavy helm of a warrior; steady as a mountain, even lethal blows barely scratch it.", 日文="戦士がかぶる重兜。山のように頭を鎮め、致命の一撃も傷つけられない。", 韩文="전사가 쓰는 중투구. 산처럼 머리를 눌러 치명타도 상처 내기 어렵다.", 泰文="หมวกหนักของนักรบ หนักแน่นดั่งภูเขา แม้การโจมตีถึงตายก็ยากทำร้าย" } },
+        { 法器Type.战士衣服, new 语言Key(){ 简体中文="战士所披之重铠，如玄武负山，刀枪不入。", 繁体中文="戰士所披之重鎧，如玄武負山，刀槍不入。", 英文="The heavy armor of a warrior, like Xuanwu bearing a mountain, impervious to blade and spear.", 日文="戦士がまとう重鎧。玄武が山を負うがごとく、刃も矛も通さない。", 韩文="전사가 두르는 중갑. 현무가 산을 지듯 칼과 창이 통하지 않는다.", 泰文="เกราะหนักของนักรบ ดั่งเสินอู่แบกภูเขา อาวุธไม่อาจทะลวง" } },
+        { 法器Type.战士鞋子, new 语言Key(){ 简体中文="战士所踏之战靴，落地声若惊雷，冲锋无人能挡。", 繁体中文="戰士所踏之戰靴，落地聲若驚雷，衝鋒無人能擋。", 英文="The war boots of a warrior; each step booms like thunder, and no one can stop the charge.", 日文="戦士が履く戦靴。地を踏む音は驚雷のごとく、突撃を止める者はいない。", 韩文="전사가 신는 전화. 발을 디디면 뇌성 같아 돌격을 막을 자 없다.", 泰文="รองเท้าศึกของนักรบ ย่างก้าวดั่งฟ้าผ่า ไม่มีผู้หยุดการพุ่งชนได้" } },
+        { 法器Type.控制武器, new 语言Key(){ 简体中文="控制系修士所持法宝，铃音定魂镇魄，封敌于无形。", 繁体中文="控制系修士所持法寶，鈴音定魂鎮魄，封敵於無形。", 英文="A control cultivator's artifact; its bell chime stills the soul and seals foes unseen.", 日文="制御系修士が持つ法宝。鈴の音は魂を定め魄を鎮め、敵を無形に封ずる。", 韩文="제어계 수사가 지닌 법보. 종소리가 혼을 정하고 백을 진압해 적을 무형에 봉한다.", 泰文="อาวุธวิเศษของนักพรตสายควบคุม เสียงกระดิ่งกำหนดวิญญาณ ผนึกศัตรูอย่างไร้รูป" } },
+        { 法器Type.控制头盔, new 语言Key(){ 简体中文="控制系修士所戴兜帽，玄机暗藏，敌情洞察秋毫。", 繁体中文="控制系修士所戴兜帽，玄機暗藏，敵情洞察秋毫。", 英文="The hood of a control cultivator; hidden mysteries within, perceiving enemy movements to the finest detail.", 日文="制御系修士がかぶる兜。玄機を秘め、敵情を秋毫まで見通す。", 韩文="제어계 수사가 쓰는 두건. 현기를 감추고 적정을 추호까지 꿰뚫는다.", 泰文="ฮู้ดของนักพรตสายควบคุม ซ่อนกลไก หยั่งรู้ข้าศึกถึงเส้นยาแดง" } },
+        { 法器Type.控制衣服, new 语言Key(){ 简体中文="控制系修士所着法袍，符文如星河缠绕，咒法威力倍增。", 繁体中文="控制系修士所著法袍，符文如星河纏繞，咒法威力倍增。", 英文="The robe of a control cultivator; runes coil like a galaxy, and curse power doubles.", 日文="制御系修士がまとう法袍。符文は星河のごとく絡み、呪法の威力は倍増する。", 韩文="제어계 수사가 입는 법포. 문양이 은하수처럼 감겨 주법 위력이 배가.", 泰文="ชุดคลุมของนักพรตสายควบคุม รูนพันดั่งทางช้างเผือก พลังคาถาทวีคูณ" } },
+        { 法器Type.控制鞋子, new 语言Key(){ 简体中文="控制系修士所穿布靴，踏云乘风，来去无踪。", 繁体中文="控制系修士所穿布靴，踏雲乘風，來去無蹤。", 英文="The cloth boots of a control cultivator; riding clouds and wind, coming and going without trace.", 日文="制御系修士が履く布靴。雲を踏み風に乗り、行き来は跡を残さない。", 韩文="제어계 수사가 신는 포화. 구름을 밟고 바람을 타 이동하며 흔적이 없다.", 泰文="รองเท้าผ้าของนักพรตสายควบคุม เหยียบเมฆขี่ลม ไปมาไร้ร่องรอย" } },
+        { 法器Type.辅助武器, new 语言Key(){ 简体中文="辅助系修士所持法杖，轻挥间天地灵气汇聚，枯木亦能回春。", 繁体中文="輔助系修士所持法杖，輕揮間天地靈氣匯聚，枯木亦能回春。", 英文="The staff of a support cultivator; a light wave gathers heaven-and-earth qi, and even dead wood blooms again.", 日文="補助系修士が持つ法杖。軽く振れば天地の霊気が集い、枯れ木も春を取り戻す。", 韩文="지원계 수사가 지닌 법장. 가볍게 휘두르면 천지 영기가 모여 마른 나무도 봄을 되찾는다.", 泰文="คทาของนักพรตสายสนับสนุน แกว่งเบาๆ วิญญาณฟ้าดินรวมตัว ไม้แห้งก็ผลิบาน" } },
+        { 法器Type.辅助头盔, new 语言Key(){ 简体中文="辅助系修士所戴头冠，灵韵温润，福泽汇聚于身。", 繁体中文="輔助系修士所戴頭冠，靈韻溫潤，福澤匯聚於身。", 英文="The crown of a support cultivator; gentle spirit resonance gathers blessings upon the wearer.", 日文="補助系修士がかぶる頭冠。霊韻は温潤、福沢が身に集う。", 韩文="지원계 수사가 쓰는 관. 영운이 온윤해 복이 몸에 모인다.", 泰文="มงกุฎของนักพรตสายสนับสนุน วิญญาณอบอุ่น พรหลั่งรวมที่กาย" } },
+        { 法器Type.辅助衣服, new 语言Key(){ 简体中文="辅助系修士所穿法衣，灵力流转，所到之处伤势尽愈。", 繁体中文="輔助系修士所穿法衣，靈力流轉，所到之處傷勢盡癒。", 英文="The robe of a support cultivator; spirit power flows, healing all wounds wherever it goes.", 日文="補助系修士がまとう法衣。霊力が巡り、至る所で傷が癒える。", 韩文="지원계 수사가 입는 법의. 영력이 흘러 가는 곳마다 상처가 낫는다.", 泰文="ชุดธรรมของนักพรตสายสนับสนุน พลังวิญญาณหมุนเวียน รักษาบาดแผลทุกที่ที่ไป" } },
+        { 法器Type.辅助鞋子, new 语言Key(){ 简体中文="辅助系修士所着云履，飘然若仙，日行千里不疲。", 繁体中文="輔助系修士所著雲履，飄然若仙，日行千里不疲。", 英文="The cloud shoes of a support cultivator; drifting like an immortal, a thousand miles a day without fatigue.", 日文="補助系修士が履く雲履。仙人のごとく漂い、千里を行けども疲れない。", 韩文="지원계 수사가 신는 운리. 신선처럼 떠다니며 하루 천 리를 가도 지치지 않는다.", 泰文="รองเท้าเมฆของนักพรตสายสนับสนุน ลอยดั่งเซียน เดินพันลี้ต่อวันไม่เหนื่อย" } },
+        { 法器Type.射手武器, new 语言Key(){ 简体中文="射手所用之猎弓，满月一箭，百步之外穿云裂石。", 繁体中文="射手所用之獵弓，滿月一箭，百步之外穿雲裂石。", 英文="The hunting bow of an archer; a full-moon draw pierces clouds and splits stone a hundred paces away.", 日文="射手が用いる狩猟弓。満月に引けば百歩の外の雲を貫き石を裂く。", 韩文="사수가 쓰는 사냥궁. 만월로 당기면 백 보 밖 구름을 꿰뚫고 돌을 가른다.", 泰文="ธนูล่าสัตว์ของนักธนู ง้างเต็มวง ร้อยก้าวทะลวงเมฆแตกหิน" } },
+        { 法器Type.射手头盔, new 语言Key(){ 简体中文="射手所戴之轻盔，目若鹰隼，远敌无所遁形。", 繁体中文="射手所戴之輕盔，目若鷹隼，遠敵無所遁形。", 英文="The light helm of an archer; eyes like a falcon, no distant foe can hide.", 日文="射手がかぶる軽兜。目は鷹のごとく、遠き敵も逃れられない。", 韩文="사수가 쓰는 경투구. 눈이 매 같아 먼 적도 숨을 수 없다.", 泰文="หมวกเบาของนักธนู สายตาดั่งเหยี่ยว ศัตรูไกลไร้ที่ซ่อน" } },
+        { 法器Type.射手衣服, new 语言Key(){ 简体中文="射手所穿之轻甲，疾风附体，进退自如。", 繁体中文="射手所穿之輕甲，疾風附體，進退自如。", 英文="The light armor of an archer; gale clings to the body, advancing and retreating freely.", 日文="射手がまとう軽甲。疾風が身に宿り、進退自在。", 韩文="사수가 입는 경갑. 질풍이 몸에 깃들어 진퇴가 자유롭다.", 泰文="เกราะเบาของนักธนู ลมกรรโชกสิงร่าง ถอยรุกได้อิสระ" } },
+        { 法器Type.射手鞋子, new 语言Key(){ 简体中文="射手所着之劲靴，追风逐电，瞬息而至。", 繁体中文="射手所著之勁靴，追風逐電，瞬息而至。", 英文="The sturdy boots of an archer; chasing wind and lightning, arriving in an instant.", 日文="射手が履く勁靴。風を追い電を逐い、瞬時に至る。", 韩文="사수가 신는 경화. 바람을 쫓고 번개를 다퉈 순식간에 이른다.", 泰文="รองเท้าแข็งแรงของนักธนู ไล่ลมไล่ฟ้า ถึงในพริบตา" } },
+        { 法器Type.法师武器, new 语言Key(){ 简体中文="法师所执之法杖，引动九霄神雷，法术所至万物成灰。", 繁体中文="法師所執之法杖，引動九霄神雷，法術所至萬物成灰。", 英文="The staff of a mage; it summons the divine thunder of the ninth heaven, reducing all to ash where spells fall.", 日文="法師が執る法杖。九霄の神雷を引き、術の至る所万物は灰となる。", 韩文="법사가 쥔 법장. 구소의 신뢰를 끌어 술법이 미치는 곳 모든 것이 재가 된다.", 泰文="คทาของจอมเวท ดึงสายฟ้าเทวะเก้าชั้น ทุกที่ที่เวทถึงสรรพสิ่งกลายเป็นเถ้า" } },
+        { 法器Type.法师头盔, new 语言Key(){ 简体中文="法师所戴之法冠，凝神聚识，法威更盛三分。", 繁体中文="法師所戴之法冠，凝神聚識，法威更盛三分。", 英文="The crown of a mage; focusing mind and gathering awareness, its spell might grows threefold.", 日文="法師がかぶる法冠。神を凝らし識を集め、法威は三分増す。", 韩文="법사가 쓰는 법관. 정신을 모으고 인식을 모아 법위가 삼분 더 강해진다.", 泰文="มงกุฎเวทของจอมเวท รวมจิตและสติ อานุภาพเวทเพิ่มขึ้นสามส่วน" } },
+        { 法器Type.法师衣服, new 语言Key(){ 简体中文="法师所穿之灵袍，符文万千，引灵助法，法术不绝。", 繁体中文="法師所穿之靈袍，符文萬千，引靈助法，法術不絕。", 英文="The spirit robe of a mage; thousands of runes draw spirits to aid its spells, endless casting.", 日文="法師がまとう霊袍。符文は万を数え、霊を引き法を助け術は絶えない。", 韩文="법사가 입는 영포. 문양이 수천, 영을 끌어 법을 도와 술법이 끊이지 않는다.", 泰文="ชุดวิญญาณของจอมเวท รูนนับพัน ดึงวิญญาณช่วยเวท ร่ายไม่ขาดสาย" } },
+        { 法器Type.法师鞋子, new 语言Key(){ 简体中文="法师所着之法履，凌波踏空，灵气托身，飘然世外。", 繁体中文="法師所著之法履，凌波踏空，靈氣托身，飄然世外。", 英文="The mystic shoes of a mage; treading waves and void, borne by qi, drifting beyond the world.", 日文="法師が履く法履。波を凌ぎ空を踏み、霊気が身を支え世外に漂う。", 韩文="법사가 신는 법리. 물결을 넘고 허공을 밟아 영기가 몸을 받쳐 세외에 떠 있다.", 泰文="รองเท้าธรรมของจอมเวท เหยียบคลื่นย่างเวหา วิญญาณค้ำกายลอยพ้นโลก" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<法器Type, string>> 多语言法器descDic缓存
+        = new Dictionary<语言Type, Dictionary<法器Type, string>>();
+
+    /// <summary>法器描述：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<法器Type, string> 多语言法器descDic
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 法器descDic;
+            if (!多语言法器descDic缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<法器Type, string>();
+                foreach (var kv in 法器descDic)
+                    dict[kv.Key] = 法器desc多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言法器descDic缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
 
     public static Dictionary<法器Type, string> 法器descDic = new Dictionary<法器Type, string>()
     {

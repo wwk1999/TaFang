@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -114,14 +114,14 @@ public class 符文熔炼panel : MonoBehaviour
             icon.gameObject.SetActive(true);
             符文Content.SetActive(true);
             艺术字.sprite = ResourcesConfig.Get艺术字(HeroWindowController.S.熔炼后符文.quality);
-            name.text = 符文Config.符文名Dic[HeroWindowController.S.熔炼后符文.type];
+            name.text = 符文Config.多语言符文名Dic[HeroWindowController.S.熔炼后符文.type];
             name.colorGradientPreset = ResourcesConfig.Get品质TMP(HeroWindowController.S.熔炼后符文.quality);
             icon.sprite = ResourcesConfig.Get符文Sprite(HeroWindowController.S.熔炼后符文.type,
                 HeroWindowController.S.熔炼后符文.quality);
             
-            符文名.text = 符文Config.符文名Dic[HeroWindowController.S.熔炼后符文.type];
+            符文名.text = 符文Config.多语言符文名Dic[HeroWindowController.S.熔炼后符文.type];
             符文名.colorGradientPreset = ResourcesConfig.Get品质TMP(HeroWindowController.S.熔炼后符文.quality);
-            符文效果.text = 符文Config.Get符文描述(HeroWindowController.S.熔炼后符文.type);
+            符文效果.text = 符文Config.Get多语言符文描述(HeroWindowController.S.熔炼后符文.type);
             if (HeroWindowController.S.熔炼后符文.type == 符文Type.击杀怪物获得神通能量)
             {
                 符文数值.text = HeroWindowController.S.熔炼后符文.count.ToString("F2");

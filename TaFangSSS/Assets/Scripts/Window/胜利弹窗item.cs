@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -42,7 +42,7 @@ public class 胜利弹窗item : MonoBehaviour
         }
         if (符文Type != 符文Type.None)
         {
-            Name.text = 符文Config.符文名Dic[符文Type];
+            Name.text = 符文Config.多语言符文名Dic[符文Type];
             Name.colorGradientPreset = ResourcesConfig.Get品质TMP(符文QualityType);
             CountText.text = "";
             image.sprite=ResourcesConfig.Get符文Sprite(符文Type,符文QualityType);

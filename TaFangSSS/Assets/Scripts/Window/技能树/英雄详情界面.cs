@@ -352,7 +352,7 @@ public class 英雄详情界面 : MonoBehaviour
         name.text = 功法Config.功法名Dic[功法Type];
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(功法Config.功法TypeQualityDic[功法Type]);
         职业.text = HeroConfig.Get职业Name(功法Config.功法职业Dic[功法Type]);
-        info.text = 功法Config.功法介绍Dic[功法Type];
+        info.text = 功法Config.多语言功法介绍Dic[功法Type];
         Set功法星级();
         当前值.text = PlayerData.S.HeroDataDic[当前heroType].功法经验.ToString();
         最大值.text = 功法Config.Get功法升级经验(PlayerData.S.HeroDataDic[当前heroType].功法等级).ToString();

@@ -28,7 +28,7 @@ public class 灵植赠送item : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         icon.sprite = 是否变异
             ? ResourcesConfig.Get灵植变异收获Sprite(灵植Tyep)
             : ResourcesConfig.Get灵植收获Sprite(灵植Tyep);
-        name.text = (是否变异 ? "变异·" : "") + 灵植园Config.灵植名[灵植Tyep];
+        name.text = (是否变异 ? "变异·" : "") + 灵植园Config.多语言灵植名[灵植Tyep];
         count.text = PlayerData.S.格式化数字(Get数量());
     }
 

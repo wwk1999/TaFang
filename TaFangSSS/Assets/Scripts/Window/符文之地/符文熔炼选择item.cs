@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -61,7 +61,7 @@ public class 符文熔炼选择item : MonoBehaviour
     {
         bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(符文.quality);
         icon.sprite=ResourcesConfig.Get符文Sprite(符文.type,符文.quality);
-        name.text = 符文Config.符文名Dic[符文.type];
+        name.text = 符文Config.多语言符文名Dic[符文.type];
         gou.SetActive(符文==HeroWindowController.S.符文熔炼选择1||符文==HeroWindowController.S.符文熔炼选择2||符文==HeroWindowController.S.符文熔炼选择3||符文==HeroWindowController.S.符文熔炼选择4);
     }
 }

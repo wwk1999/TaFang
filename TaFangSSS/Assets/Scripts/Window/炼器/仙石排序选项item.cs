@@ -19,7 +19,7 @@ public class 仙石排序选项item : MonoBehaviour
         }
         else
         {
-            text.text = "按" + 法器Config.法器附加属性Desc[法器附加属性Type] + "排序";
+            text.text = "按" + 法器Config.法器附加属性多语言Desc[法器附加属性Type] + "排序";
         }
     }
 

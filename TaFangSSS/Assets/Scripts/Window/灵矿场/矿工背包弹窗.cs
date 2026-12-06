@@ -555,7 +555,7 @@ public class 矿工背包弹窗 : MonoBehaviour
                 break;
             case 背包类型.宝物:
                 icon.sprite = ResourcesConfig.Get宝物Sprite(当前选中.宝物.宝物Type);
-                name.text = 灵矿场Config.宝物名[当前选中.宝物.宝物Type];
+                name.text = 灵矿场Config.多语言宝物名[当前选中.宝物.宝物Type];
                 标签.text = "宝物";
                 描述.text = 灵矿场Config.宝物描述[当前选中.宝物.宝物Type];
                 品质.text = PropConfig.QualityNameDic[当前选中.宝物.QualityType];

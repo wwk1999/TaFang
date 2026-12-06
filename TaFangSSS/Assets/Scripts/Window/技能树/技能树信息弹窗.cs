@@ -18,9 +18,9 @@ public class 技能树信息弹窗 : MonoBehaviour
 
     public void SetItem()
     {
-        name.text = 英雄技能树Config.技能名Dic[技能Type];
+        name.text = 英雄技能树Config.多语言技能名Dic[技能Type];
         当前等级Text.text=当前等级.ToString();
         最大等级Text.text=最大等级.ToString();
-        info.text = 英雄技能树Config.Get技能info(HeroType, 技能Type);
+        info.text = 英雄技能树Config.Get多语言技能info(HeroType, 技能Type);
     }
 }

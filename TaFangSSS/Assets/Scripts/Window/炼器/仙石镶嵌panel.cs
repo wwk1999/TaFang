@@ -202,7 +202,7 @@ public class 仙石镶嵌panel : MonoBehaviour
             筛选item.仙石Type=item.Key;
             筛选item.SetItem();
         }
-        foreach (var item in 法器Config.法器附加属性Desc)
+        foreach (var item in 法器Config.法器附加属性多语言Desc)
         {
             var 筛选item = Instantiate(Resources.Load("Prefabs/Window/炼器/仙石排序选项item"),排序区域Content.transform).GetComponent<仙石排序选项item>();
             筛选item.法器附加属性Type=item.Key;

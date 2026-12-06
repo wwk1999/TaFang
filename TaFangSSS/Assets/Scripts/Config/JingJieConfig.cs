@@ -249,4 +249,46 @@ public class JingJieConfig : MonoBehaviour
             { JingJieType.混元圣人, "混元圣人" },
             { JingJieType.鸿蒙, "鸿蒙" }
         };
+
+    public static string Get多语言JingJieName(JingJieType type)
+    {
+        if (多语言境界名Dic.TryGetValue(type, out var key)) return 取多语言(key);
+        return JingJieNameDic.TryGetValue(type, out var name) ? name : "";
+    }
+
+    private static string 取多语言(语言Key key)
+    {
+        if (key == null) return "";
+        switch (PlayerData.S.当前语言)
+        {
+            case 语言Type.繁体中文: return key.繁体中文;
+            case 语言Type.英文: return key.英文;
+            case 语言Type.日文: return key.日文;
+            case 语言Type.韩文: return key.韩文;
+            case 语言Type.泰文: return key.泰文;
+            default: return key.简体中文;
+        }
+    }
+
+    public static Dictionary<JingJieType, 语言Key> 多语言境界名Dic = new Dictionary<JingJieType, 语言Key>()
+    {
+        { JingJieType.练气, new 语言Key(){ 简体中文 = "练气", 繁体中文 = "練氣", 英文 = "Qi Refining", 日文 = "錬気", 韩文 = "연기", 泰文 = "ฝึกปราณ" } },
+        { JingJieType.筑基, new 语言Key(){ 简体中文 = "筑基", 繁体中文 = "築基", 英文 = "Foundation", 日文 = "築基", 韩文 = "축기", 泰文 = "สร้างรากฐาน" } },
+        { JingJieType.金丹, new 语言Key(){ 简体中文 = "金丹", 繁体中文 = "金丹", 英文 = "Golden Core", 日文 = "金丹", 韩文 = "금단", 泰文 = "แกนทอง" } },
+        { JingJieType.元婴, new 语言Key(){ 简体中文 = "元婴", 繁体中文 = "元嬰", 英文 = "Nascent Soul", 日文 = "元嬰", 韩文 = "원영", 泰文 = "วิญญาณอ่อน" } },
+        { JingJieType.化神, new 语言Key(){ 简体中文 = "化神", 繁体中文 = "化神", 英文 = "Soul Transformation", 日文 = "化神", 韩文 = "화신", 泰文 = "แปรวิญญาณ" } },
+        { JingJieType.合体, new 语言Key(){ 简体中文 = "合体", 繁体中文 = "合體", 英文 = "Fusion", 日文 = "合体", 韩文 = "합체", 泰文 = "หลอมรวม" } },
+        { JingJieType.大乘, new 语言Key(){ 简体中文 = "大乘", 繁体中文 = "大乘", 英文 = "Great Vehicle", 日文 = "大乗", 韩文 = "대승", 泰文 = "มหายาน" } },
+        { JingJieType.天仙, new 语言Key(){ 简体中文 = "天仙", 繁体中文 = "天仙", 英文 = "Heavenly Immortal", 日文 = "天仙", 韩文 = "천선", 泰文 = "เซียนสวรรค์" } },
+        { JingJieType.玄仙, new 语言Key(){ 简体中文 = "玄仙", 繁体中文 = "玄仙", 英文 = "Mystic Immortal", 日文 = "玄仙", 韩文 = "현선", 泰文 = "เซียนลี้ลับ" } },
+        { JingJieType.金仙, new 语言Key(){ 简体中文 = "金仙", 繁体中文 = "金仙", 英文 = "Golden Immortal", 日文 = "金仙", 韩文 = "금선", 泰文 = "เซียนทอง" } },
+        { JingJieType.太乙金仙, new 语言Key(){ 简体中文 = "太乙金仙", 繁体中文 = "太乙金仙", 英文 = "Taiyi Golden Immortal", 日文 = "太乙金仙", 韩文 = "태을금선", 泰文 = "ไท่อี่จินเซียน" } },
+        { JingJieType.大罗金仙, new 语言Key(){ 简体中文 = "大罗金仙", 繁体中文 = "大羅金仙", 英文 = "Great Luo Golden Immortal", 日文 = "大羅金仙", 韩文 = "대라금선", 泰文 = "ต้าหลัวจินเซียน" } },
+        { JingJieType.准圣, new 语言Key(){ 简体中文 = "准圣", 繁体中文 = "準聖", 英文 = "Quasi-Saint", 日文 = "準聖", 韩文 = "준성", 泰文 = "กึ่งนักบุญ" } },
+        { JingJieType.圣人, new 语言Key(){ 简体中文 = "圣人", 繁体中文 = "聖人", 英文 = "Saint", 日文 = "聖人", 韩文 = "성인", 泰文 = "นักบุญ" } },
+        { JingJieType.天道圣人, new 语言Key(){ 简体中文 = "天道圣人", 繁体中文 = "天道聖人", 英文 = "Heavenly Dao Saint", 日文 = "天道聖人", 韩文 = "천도성인", 泰文 = "นักบุญเต๋าสวรรค์" } },
+        { JingJieType.大道圣人, new 语言Key(){ 简体中文 = "大道圣人", 繁体中文 = "大道聖人", 英文 = "Great Dao Saint", 日文 = "大道聖人", 韩文 = "대도성인", 泰文 = "นักบุญมหาเต๋า" } },
+        { JingJieType.混元圣人, new 语言Key(){ 简体中文 = "混元圣人", 繁体中文 = "混元聖人", 英文 = "Primordial Saint", 日文 = "混元聖人", 韩文 = "혼원성인", 泰文 = "นักบุญหุนหยวน" } },
+        { JingJieType.鸿蒙, new 语言Key(){ 简体中文 = "鸿蒙", 繁体中文 = "鴻蒙", 英文 = "Hongmeng", 日文 = "鴻蒙", 韩文 = "홍몽", 泰文 = "หงเหมิง" } },
+    };
 }

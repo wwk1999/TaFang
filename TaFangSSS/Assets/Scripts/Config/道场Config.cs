@@ -274,6 +274,52 @@ public class 道场Config
         { 供奉特性Type.获得玉髓概率获得矿石, "获得玉髓时额外获得矿石概率" },
         { 供奉特性Type.增加孵化速度, "灵兽坊孵化速度" },
     };
+    private static string 取多语言(语言Key key)
+    {
+        if (key == null) return "";
+        switch (PlayerData.S.当前语言)
+        {
+            case 语言Type.繁体中文: return key.繁体中文;
+            case 语言Type.英文: return key.英文;
+            case 语言Type.日文: return key.日文;
+            case 语言Type.韩文: return key.韩文;
+            case 语言Type.泰文: return key.泰文;
+            default: return key.简体中文;
+        }
+    }
+
+    private static readonly Dictionary<建筑Type, 语言Key> 供奉数值Info多语言原文 = new Dictionary<建筑Type, 语言Key>()
+    {
+        { 建筑Type.矿场, new 语言Key(){ 简体中文="每点矿石开采速度+1%", 繁体中文="每點礦石開採速度+1%", 英文="+1% ore mining speed per point", 日文="1ポイントごとに鉱石採掘速度+1%", 韩文="1포인트당 광석 채굴 속도 +1%", 泰文="ความเร็วขุดแร่ +1% ต่อ 1 แต้ม" } },
+        { 建筑Type.地脉, new 语言Key(){ 简体中文="每点玉髓生成速度+1%", 繁体中文="每點玉髓生成速度+1%", 英文="+1% jade marrow generation speed per point", 日文="1ポイントごとに玉髄生成速度+1%", 韩文="1포인트당 옥수 생성 속도 +1%", 泰文="ความเร็วเกิดไขหยก +1% ต่อ 1 แต้ม" } },
+        { 建筑Type.玄铁洞, new 语言Key(){ 简体中文="每点玄铁开采速度+1%", 繁体中文="每點玄鐵開採速度+1%", 英文="+1% mystic iron mining speed per point", 日文="1ポイントごとに玄鉄採掘速度+1%", 韩文="1포인트당 현철 채굴 속도 +1%", 泰文="ความเร็วขุดเหล็กลี้ลับ +1% ต่อ 1 แต้ม" } },
+        { 建筑Type.功德碑, new 语言Key(){ 简体中文="每点功德生成速度+1%", 繁体中文="每點功德生成速度+1%", 英文="+1% merit generation speed per point", 日文="1ポイントごとに功徳生成速度+1%", 韩文="1포인트당 공덕 생성 속도 +1%", 泰文="ความเร็วเกิดบุญบารมี +1% ต่อ 1 แต้ม" } },
+        { 建筑Type.聚贤阁, new 语言Key(){ 简体中文="每点高级招募卷掉率+1%", 繁体中文="每點高級招募卷掉率+1%", 英文="+1% advanced scroll drop rate per point", 日文="1ポイントごとに高級招集券ドロップ率+1%", 韩文="1포인트당 고급 모집권 드롭률 +1%", 泰文="อัตราดรอปคูปองเรียกขั้นสูง +1% ต่อ 1 แต้ม" } },
+        { 建筑Type.炼丹室, new 语言Key(){ 简体中文="每点炼丹速度+1%", 繁体中文="每點煉丹速度+1%", 英文="+1% alchemy speed per point", 日文="1ポイントごとに錬丹速度+1%", 韩文="1포인트당 연단 속도 +1%", 泰文="ความเร็วปรุงยา +1% ต่อ 1 แต้ม" } },
+        { 建筑Type.炼器室, new 语言Key(){ 简体中文="每点炼器速度+1%", 繁体中文="每點煉器速度+1%", 英文="+1% forging speed per point", 日文="1ポイントごとに錬器速度+1%", 韩文="1포인트당 연기 속도 +1%", 泰文="ความเร็วหลอมอาวุธ +1% ต่อ 1 แต้ม" } },
+        { 建筑Type.灵兽坊, new 语言Key(){ 简体中文="每点灵兽蛋生成速度+1%", 繁体中文="每點靈獸蛋生成速度+1%", 英文="+1% spirit beast egg generation speed per point", 日文="1ポイントごとに霊獣の卵生成速度+1%", 韩文="1포인트당 영수 알 생성 속도 +1%", 泰文="ความเร็วเกิดไข่สัตว์วิญญาณ +1% ต่อ 1 แต้ม" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<建筑Type, string>> 多语言供奉数值Info缓存
+        = new Dictionary<语言Type, Dictionary<建筑Type, string>>();
+
+    /// <summary>供奉数值说明：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<建筑Type, string> 多语言供奉数值Info
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 供奉数值Info;
+            if (!多语言供奉数值Info缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<建筑Type, string>();
+                foreach (var kv in 供奉数值Info)
+                    dict[kv.Key] = 供奉数值Info多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言供奉数值Info缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
 
     public static Dictionary<建筑Type, string> 供奉数值Info = new Dictionary<建筑Type, string>
     {

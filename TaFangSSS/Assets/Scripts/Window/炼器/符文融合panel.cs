@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -119,7 +119,7 @@ public class 符文融合panel : MonoBehaviour
             .GetComponent<符文融合筛选选项item>();
         item0.符文Type = 符文Type.None;
         item0.SetItem();
-        foreach (var kv in 符文Config.符文名Dic)
+        foreach (var kv in 符文Config.多语言符文名Dic)
         {
             if (kv.Key != 符文Type.None)
             {
@@ -251,7 +251,7 @@ public class 符文融合panel : MonoBehaviour
         if (!有符文) return;
 
         icon.sprite = ResourcesConfig.Get符文Sprite(符文.type, 符文.quality);
-        效果.text = "效果：" + 符文Config.Get符文描述(符文.type);
+        效果.text = "效果：" + 符文Config.Get多语言符文描述(符文.type);
         数值.text = 数值文本(符文);
         无暇.text = 符文.无暇 ? "无暇" : "";
     }

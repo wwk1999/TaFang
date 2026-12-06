@@ -21,8 +21,8 @@ public class 法器信息符文item : MonoBehaviour
         无暇Text.gameObject.SetActive(无暇);
         无暇Text.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
         icon.sprite = ResourcesConfig.Get符文Sprite(符文Type, QualityType);
-        name.text = 符文Config.符文名Dic[符文Type];
+        name.text = 符文Config.多语言符文名Dic[符文Type];
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
-        desc.text = 符文Config.Get符文效果(符文Type,count);
+        desc.text = 符文Config.Get多语言符文效果(符文Type,count);
     }
 }

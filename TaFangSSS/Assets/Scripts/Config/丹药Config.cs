@@ -317,6 +317,38 @@ public class 丹药Config
         }
         return 丹药属性*(1f+体质Config.当前体质总属性.丹药效果/100f);
     }
+    private static readonly Dictionary<丹药类型, 语言Key> 丹药类型多语言原文 = new Dictionary<丹药类型, 语言Key>()
+    {
+        { 丹药类型.None, new 语言Key(){ 简体中文 = "无", 繁体中文 = "無", 英文 = "None", 日文 = "なし", 韩文 = "없음", 泰文 = "ไม่มี" } },
+        { 丹药类型.战斗丹药, new 语言Key(){ 简体中文 = "战斗丹药", 繁体中文 = "戰鬥丹藥", 英文 = "Combat Pill", 日文 = "戦闘丹薬", 韩文 = "전투 단약", 泰文 = "ยาต่อสู้" } },
+        { 丹药类型.辅助丹药, new 语言Key(){ 简体中文 = "辅助丹药", 繁体中文 = "輔助丹藥", 英文 = "Support Pill", 日文 = "補助丹薬", 韩文 = "지원 단약", 泰文 = "ยาสนับสนุน" } },
+        { 丹药类型.根基丹药, new 语言Key(){ 简体中文 = "根基丹药", 繁体中文 = "根基丹藥", 英文 = "Foundation Pill", 日文 = "根基丹薬", 韩文 = "근기 단약", 泰文 = "ยารากฐาน" } },
+        { 丹药类型.造化丹药, new 语言Key(){ 简体中文 = "造化丹药", 繁体中文 = "造化丹藥", 英文 = "Creation Pill", 日文 = "造化丹薬", 韩文 = "조화 단약", 泰文 = "ยาสรรค์สร้าง" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<丹药类型, string>> 多语言丹药类型缓存
+        = new Dictionary<语言Type, Dictionary<丹药类型, string>>();
+
+    /// <summary>丹药类型名：按当前语言即时返回；简中返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<丹药类型, string> 多语言丹药类型String
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 丹药类型String;
+            if (!多语言丹药类型缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<丹药类型, string>();
+                foreach (var kv in 丹药类型String)
+                {
+                    dict[kv.Key] = 丹药类型多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                }
+                多语言丹药类型缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
+
     public static Dictionary<丹药类型, string> 丹药类型String = new Dictionary<丹药类型, string>()
     {
         { 丹药类型.战斗丹药, "战斗丹药" },
@@ -714,6 +746,115 @@ public class 丹药Config
 
         return count*(1f+体质Config.当前体质总属性.丹药效果/100f);
     }
+    private static readonly Dictionary<丹药Type, 语言Key> 多语言丹药属性名 = new Dictionary<丹药Type, 语言Key>()
+    {
+        { 丹药Type.火焰伤害, new 语言Key(){ 简体中文 = "火焰伤害", 繁体中文 = "火焰傷害", 英文 = "Fire DMG", 日文 = "火炎ダメージ", 韩文 = "화염 피해", 泰文 = "ความเสียหายไฟ" } },
+        { 丹药Type.黑暗伤害, new 语言Key(){ 简体中文 = "黑暗伤害", 繁体中文 = "黑暗傷害", 英文 = "Dark DMG", 日文 = "闇ダメージ", 韩文 = "암흑 피해", 泰文 = "ความเสียหายมืด" } },
+        { 丹药Type.冰霜伤害, new 语言Key(){ 简体中文 = "冰霜伤害", 繁体中文 = "冰霜傷害", 英文 = "Frost DMG", 日文 = "氷霜ダメージ", 韩文 = "빙상 피해", 泰文 = "ความเสียหายน้ำแข็ง" } },
+        { 丹药Type.雷电伤害, new 语言Key(){ 简体中文 = "雷电伤害", 繁体中文 = "雷電傷害", 英文 = "Lightning DMG", 日文 = "雷ダメージ", 韩文 = "번개 피해", 泰文 = "ความเสียหายสายฟ้า" } },
+        { 丹药Type.物理伤害, new 语言Key(){ 简体中文 = "物理伤害", 繁体中文 = "物理傷害", 英文 = "Physical DMG", 日文 = "物理ダメージ", 韩文 = "물리 피해", 泰文 = "ความเสียหายกาย" } },
+        { 丹药Type.战士伤害, new 语言Key(){ 简体中文 = "战士伤害", 繁体中文 = "戰士傷害", 英文 = "Warrior DMG", 日文 = "戦士ダメージ", 韩文 = "전사 피해", 泰文 = "ความเสียหายนักรบ" } },
+        { 丹药Type.射手伤害, new 语言Key(){ 简体中文 = "射手伤害", 繁体中文 = "射手傷害", 英文 = "Archer DMG", 日文 = "射手ダメージ", 韩文 = "사수 피해", 泰文 = "ความเสียหายนักธนู" } },
+        { 丹药Type.法师伤害, new 语言Key(){ 简体中文 = "法师伤害", 繁体中文 = "法師傷害", 英文 = "Mage DMG", 日文 = "法師ダメージ", 韩文 = "법사 피해", 泰文 = "ความเสียหายจอมเวทย์" } },
+        { 丹药Type.控制伤害, new 语言Key(){ 简体中文 = "控制伤害", 繁体中文 = "控制傷害", 英文 = "Control DMG", 日文 = "制御ダメージ", 韩文 = "제어 피해", 泰文 = "ความเสียหายควบคุม" } },
+        { 丹药Type.最终伤害, new 语言Key(){ 简体中文 = "最终伤害", 繁体中文 = "最終傷害", 英文 = "Final DMG", 日文 = "最終ダメージ", 韩文 = "최종 피해", 泰文 = "ความเสียหายสุดท้าย" } },
+        { 丹药Type.英雄火焰伤害, new 语言Key(){ 简体中文 = "火焰伤害", 繁体中文 = "火焰傷害", 英文 = "Fire DMG", 日文 = "火炎ダメージ", 韩文 = "화염 피해", 泰文 = "ความเสียหายไฟ" } },
+        { 丹药Type.英雄黑暗伤害, new 语言Key(){ 简体中文 = "黑暗伤害", 繁体中文 = "黑暗傷害", 英文 = "Dark DMG", 日文 = "闇ダメージ", 韩文 = "암흑 피해", 泰文 = "ความเสียหายมืด" } },
+        { 丹药Type.英雄冰霜伤害, new 语言Key(){ 简体中文 = "冰霜伤害", 繁体中文 = "冰霜傷害", 英文 = "Frost DMG", 日文 = "氷霜ダメージ", 韩文 = "빙상 피해", 泰文 = "ความเสียหายน้ำแข็ง" } },
+        { 丹药Type.英雄雷电伤害, new 语言Key(){ 简体中文 = "雷电伤害", 繁体中文 = "雷電傷害", 英文 = "Lightning DMG", 日文 = "雷ダメージ", 韩文 = "번개 피해", 泰文 = "ความเสียหายสายฟ้า" } },
+        { 丹药Type.英雄物理伤害, new 语言Key(){ 简体中文 = "物理伤害", 繁体中文 = "物理傷害", 英文 = "Physical DMG", 日文 = "物理ダメージ", 韩文 = "물리 피해", 泰文 = "ความเสียหายกาย" } },
+        { 丹药Type.英雄最终伤害, new 语言Key(){ 简体中文 = "最终伤害", 繁体中文 = "最終傷害", 英文 = "Final DMG", 日文 = "最終ダメージ", 韩文 = "최종 피해", 泰文 = "ความเสียหายสุดท้าย" } },
+        { 丹药Type.英雄暴击伤害, new 语言Key(){ 简体中文 = "暴击伤害", 繁体中文 = "暴擊傷害", 英文 = "Crit DMG", 日文 = "会心ダメージ", 韩文 = "치명타 피해", 泰文 = "ความเสียหายคริติคอล" } },
+    };
+
+    private static readonly 语言Key 战斗Desc格式 = new 语言Key()
+    {
+        简体中文 = "战斗时服用,增加{0}%的{1}",
+        繁体中文 = "戰鬥時服用，增加{0}%的{1}",
+        英文 = "Take in battle: +{0}% {1}.",
+        日文 = "戦闘時に服用すると{1}が{0}%増加。",
+        韩文 = "전투 중 복용 시 {1} {0}% 증가.",
+        泰文 = "กินตอนต่อสู้ เพิ่ม{1} {0}%",
+    };
+
+    private static readonly 语言Key 英雄Desc格式 = new 语言Key()
+    {
+        简体中文 = "服用后增加英雄{0}%的{1},每个英雄每品质丹药最多可服用5次",
+        繁体中文 = "服用後增加英雄{0}%的{1}，每個英雄每品質丹藥最多可服用5次",
+        英文 = "After use, increases hero's {1} by {0}%. Each hero can take up to 5 pills of each quality.",
+        日文 = "服用すると英雄の{1}が{0}%増加。英雄ごと、品質ごとに最大5回まで服用可能。",
+        韩文 = "복용 시 영웅의 {1} {0}% 증가. 영웅당 품질별 최대 5회 복용 가능.",
+        泰文 = "กินแล้วเพิ่ม{1}ของฮีโร่ {0}% ฮีโร่แต่ละตัวกินยาแต่ละคุณภาพได้สูงสุด 5 ครั้ง",
+    };
+
+    private static readonly 语言Key 掉宝率Desc格式 = new 语言Key()
+    {
+        简体中文 = "服用后增加{0}%的掉宝率,持续一道年",
+        繁体中文 = "服用後增加{0}%的掉寶率，持續一道年",
+        英文 = "After use, +{0}% loot rate for one Dao-year.",
+        日文 = "服用するとドロップ率が{0}%増加。1道年の間持続。",
+        韩文 = "복용 시 드롭률 {0}% 증가, 1도년 지속.",
+        泰文 = "กินแล้วเพิ่มอัตราดรอป {0}% นาน 1 ปีเต๋า",
+    };
+
+    private static readonly 语言Key 修炼速度Desc格式 = new 语言Key()
+    {
+        简体中文 = "服用后增加{0}%的修炼速度,持续一道年",
+        繁体中文 = "服用後增加{0}%的修煉速度，持續一道年",
+        英文 = "After use, +{0}% cultivation speed for one Dao-year.",
+        日文 = "服用すると修練速度が{0}%増加。1道年の間持続。",
+        韩文 = "복용 시 수련 속도 {0}% 증가, 1도년 지속.",
+        泰文 = "กินแล้วเพิ่มความเร็วฝึก {0}% นาน 1 ปีเต๋า",
+    };
+
+    private static readonly 语言Key 跟脚Desc格式 = new 语言Key()
+    {
+        简体中文 = "服用后永久增加{0}%的跟脚,轮回保留",
+        繁体中文 = "服用後永久增加{0}%的跟腳，輪迴保留",
+        英文 = "After use, permanently +{0}% Root; kept through reincarnation.",
+        日文 = "服用すると跟脚が永続的に{0}%増加。輪廻後も保持。",
+        韩文 = "복용 시 근각 {0}% 영구 증가, 윤회 후에도 유지.",
+        泰文 = "กินแล้วเพิ่มก่งเจี่ยว {0}% อย่างถาวร คงอยู่แม้เวียนว่าย",
+    };
+
+    private static string 取丹药属性名(丹药Type t)
+        => 多语言丹药属性名.TryGetValue(t, out var k) ? 取多语言(k) : "";
+
+    public static string Get多语言丹药Desc(丹药Type 丹药Type, QualityType qualityType, int 阶段 = 1)
+    {
+        string 丹药值 = Get丹药值(丹药Type, qualityType, 阶段).ToString();
+        switch (丹药Type)
+        {
+            case 丹药Type.火焰伤害:
+            case 丹药Type.黑暗伤害:
+            case 丹药Type.冰霜伤害:
+            case 丹药Type.雷电伤害:
+            case 丹药Type.物理伤害:
+            case 丹药Type.战士伤害:
+            case 丹药Type.射手伤害:
+            case 丹药Type.法师伤害:
+            case 丹药Type.控制伤害:
+            case 丹药Type.最终伤害:
+                return string.Format(取多语言(战斗Desc格式), 丹药值, 取丹药属性名(丹药Type));
+
+            case 丹药Type.英雄火焰伤害:
+            case 丹药Type.英雄黑暗伤害:
+            case 丹药Type.英雄冰霜伤害:
+            case 丹药Type.英雄雷电伤害:
+            case 丹药Type.英雄物理伤害:
+            case 丹药Type.英雄最终伤害:
+            case 丹药Type.英雄暴击伤害:
+                return string.Format(取多语言(英雄Desc格式), 丹药值, 取丹药属性名(丹药Type));
+
+            case 丹药Type.掉宝率:
+                return string.Format(取多语言(掉宝率Desc格式), 丹药值);
+            case 丹药Type.修炼速度:
+                return string.Format(取多语言(修炼速度Desc格式), 丹药值);
+            case 丹药Type.加跟脚:
+                return string.Format(取多语言(跟脚Desc格式), 丹药值);
+        }
+        return null;
+    }
 
     public static string Get丹药Desc(丹药Type 丹药Type, QualityType qualityType, int 阶段 = 1)
     {
@@ -836,7 +977,50 @@ public class 丹药Config
 
         { 丹药Type.英雄最终伤害, "混元丹" },
     };
-    
+    private static readonly Dictionary<语言Type, Dictionary<丹药Type, string>> 多语言丹方Desc缓存
+        = new Dictionary<语言Type, Dictionary<丹药Type, string>>();
+
+    /// <summary>
+    /// 丹方说明：按当前语言即时返回。简体中文直接返回原表；
+    /// 其他语言用「本地化模板 + 本地化丹药名」生成并缓存，切换语言后自动生效。
+    /// </summary>
+    public static Dictionary<丹药Type, string> 多语言丹方DescDic
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 丹方DescDic;
+            if (!多语言丹方Desc缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<丹药Type, string>();
+                foreach (var kv in 丹方DescDic)
+                {
+                    if (kv.Key == 丹药Type.None)
+                    {
+                        dict[kv.Key] = lang == 语言Type.泰文 ? "ไม่มี" : lang == 语言Type.英文 ? "None" : lang == 语言Type.日文 ? "なし" : lang == 语言Type.韩文 ? "없음" : "無";
+                        continue;
+                    }
+                    dict[kv.Key] = string.Format(取丹方Desc格式(lang), Get多语言丹药名(kv.Key));
+                }
+                多语言丹方Desc缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
+
+    private static string 取丹方Desc格式(语言Type lang)
+    {
+        switch (lang)
+        {
+            case 语言Type.繁体中文: return "使用後可煉製{0}";
+            case 语言Type.英文: return "Can refine {0} after use.";
+            case 语言Type.日文: return "使用すると{0}を錬成できる。";
+            case 语言Type.韩文: return "사용하면 {0} 제련 가능.";
+            case 语言Type.泰文: return "ใช้แล้วปรุง{0}ได้";
+            default: return "使用后可炼制{0}";
+        }
+    }
+
     public static Dictionary<丹药Type, string> 丹方DescDic = new Dictionary<丹药Type, string>()
     {
         { 丹药Type.None, "无" },

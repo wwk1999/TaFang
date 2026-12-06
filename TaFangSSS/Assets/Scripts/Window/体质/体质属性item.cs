@@ -13,7 +13,7 @@ public class 体质属性item : MonoBehaviour
     [NonSerialized] public float count;
     public void SetItem()
     {
-        nameText.text = name;
+        nameText.text = 体质Config.Get多语言体质属性名(name);
         countText.text = count+"%";
     }
 }

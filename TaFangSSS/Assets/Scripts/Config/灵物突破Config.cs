@@ -381,6 +381,25 @@ public class 灵物突破Config
         return 突破灵物名Dic.TryGetValue(JingJieType, out var name) ? name : "";
     }
 
+    /// <summary>突破灵物说明：突破到下一境界的核心材料提示（{0} 为境界名）。</summary>
+    public static string Get多语言灵物描述(JingJieType JingJieType)
+    {
+        var next = JingJieType + 1;
+        string 境界名 = JingJieConfig.Get多语言JingJieName(next);
+        if (string.IsNullOrEmpty(境界名)) 境界名 = JingJieConfig.JingJieNameDic.TryGetValue(next, out var n) ? n : "";
+        return string.Format(取多语言(突破灵物描述格式), 境界名);
+    }
+
+    public static readonly 语言Key 突破灵物描述格式 = new 语言Key()
+    {
+        简体中文 = "突破{0}境界的核心材料,建议三十三重天200层后再去追求荒品突破，否则掉宝不够",
+        繁体中文 = "突破{0}境界的核心材料，建議三十三重天200層後再去追求荒品突破，否則掉寶不夠",
+        英文 = "Core material for breaking through to the {0} realm. It is recommended to reach floor 200 of the Thirty-Three Heavens before pursuing Desolate-grade breakthroughs, or your loot drops won't be enough.",
+        日文 = "{0}境界突破の核心素材。荒品突破は三十三重天200層以降に狙うことを推奨。それ以前ではドロップが足りない。",
+        韩文 = "{0} 경지 돌파의 핵심 재료. 황급 돌파는 삼십삼중천 200층 이후에 노리는 것을 권장한다. 그 전에는 드롭이 부족하다.",
+        泰文 = "วัสดุหลักสำหรับฝ่าก้าวสู่ระดับ {0} แนะนำให้ผ่านชั้น 200 ของสวรรค์สามสิบสามก่อนแล้วค่อยไล่ล่าการฝ่าก้าวระดับฮวง ไม่งั้นของดรอปจะไม่พอ",
+    };
+
     private static string 取多语言(语言Key key)
     {
         if (key == null) return "";

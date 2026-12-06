@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -19,7 +19,7 @@ public class 符文洗练筛选选项item : MonoBehaviour
         }
         else
         {
-            text.text = 符文Config.符文名Dic[符文Type];
+            text.text = 符文Config.多语言符文名Dic[符文Type];
         }
     }
 

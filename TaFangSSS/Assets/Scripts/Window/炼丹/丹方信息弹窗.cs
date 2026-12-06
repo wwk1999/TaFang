@@ -20,8 +20,8 @@ public class 丹方信息弹窗 : MonoBehaviour
         bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(丹方品质);
         // 丹方icon：按阶数取
         icon.sprite = ResourcesConfig.Get丹方icon(丹药Type, 阶数);
-        name.text = $"{丹药Config.丹方名Dic[丹药Type]}·{阶数}阶";
-        品质.text = $"炼丹等级Lv{丹药Config.Get炼丹等级要求(丹药Type, 阶数)}";
-        desc.text = 丹药Config.丹方DescDic[丹药Type];
+        name.text = $"{丹药Config.Get多语言丹方名(丹药Type)}·{多语言Config.Get多语言阶数(阶数)}";
+        品质.text = $"{多语言Config.Get多语言(128)}Lv{丹药Config.Get炼丹等级要求(丹药Type, 阶数)}";
+        desc.text = 丹药Config.多语言丹方DescDic[丹药Type];
     }
 }

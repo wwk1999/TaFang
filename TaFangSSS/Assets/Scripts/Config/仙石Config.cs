@@ -33,7 +33,76 @@ public class 仙石Config
         { 仙石Type.玄灵晶, "玄灵晶" },
         { 仙石Type.天罡石, "天罡石" },
     };
-    
+    private static readonly Dictionary<仙石Type, 语言Key> 仙石Desc多语言原文 = new Dictionary<仙石Type, 语言Key>()
+    {
+        { 仙石Type.None, new 语言Key(){ 简体中文 = "无", 繁体中文 = "無", 英文 = "None", 日文 = "なし", 韩文 = "없음", 泰文 = "ไม่มี" } },
+        { 仙石Type.赤阳石, new 语言Key(){
+            简体中文 = "上古金乌离火之精凝结，焰光灼灼，内蕴焚天煮海的毁灭之力。",
+            繁体中文 = "上古金烏離火之精凝結，焰光灼灼，內蘊焚天煮海的毀滅之力。",
+            英文 = "Condensed from the essence of the ancient Golden Crow's Li Fire. Blazing bright, it holds the destructive power to burn the heavens and boil the seas.",
+            日文 = "上古の金烏の離火の精が凝結したもの。炎光は灼熱で、天を焼き海を煮る破壊の力を秘める。",
+            韩文 = "상고 금오의 이화 정기가 응결된 것. 타오르는 불꽃 속에 하늘을 태우고 바다를 끓이는 파괴의 힘을 지녔다.",
+            泰文 = "เกิดจากจิตวิญญาณไฟหลีของอีกาทองโบราณ แสงเพลิงร้อนแรง แฝงพลังทำลายล้างที่เผาฟ้าและต้มทะเล" } },
+        { 仙石Type.太虚石, new 语言Key(){
+            简体中文 = "域外破碎星辰坠落的星辉结晶，内含微缩宇宙，能洞察寰宇。",
+            繁体中文 = "域外破碎星辰墜落的星輝結晶，內含微縮宇宙，能洞察寰宇。",
+            英文 = "A starlight crystal from a shattered star beyond the realm. It contains a miniature cosmos that reveals the universe.",
+            日文 = "域外の砕けた星辰が墜ちた星輝の結晶。内部に縮小宇宙を宿し、寰宇を見通す。",
+            韩文 = "역외에서 부서진 성진이 떨어진 성휘 결정. 내부에 축소 우주를 품어 온 세상을 꿰뚫어 본다.",
+            泰文 = "ผลึกแสงดาวที่ตกจากดวงดาวแตกสลายนอกแดน ภายในบรรจุจักรวาลย่อ หยั่งรู้ทั่วหล้าได้" } },
+        { 仙石Type.清心玉, new 语言Key(){
+            简体中文 = "西方极乐净土伴生之玉，纯净无瑕，可辟万邪护灵台清明。",
+            繁体中文 = "西方極樂淨土伴生之玉，純淨無瑕，可辟萬邪護靈台清明。",
+            英文 = "Jade born in the Western Pure Land. Flawless and pure, it wards off all evil and keeps the spirit clear.",
+            日文 = "西方極楽浄土に伴う玉。純浄無瑕で、万邪を払い霊台を清明に保つ。",
+            韩文 = "서방 극락정토에서 함께 생성된 옥. 순수하고 흠이 없어 만 가지 사악함을 물리치고 영대를 맑게 지킨다.",
+            泰文 = "หยกที่เกิดเคียงคู่ในแดนบริสุทธิ์ตะวันตก บริสุทธิ์ไร้ตำหนิ ขับไล่สิ่งชั่วร้ายทั้งปวงและรักษาจิตใจให้แจ่มใส" } },
+        { 仙石Type.玄冥石, new 语言Key(){
+            简体中文 = "北海极渊万载玄冰髓晶，触之刺骨，蕴藏冰封万物的极寒本源。",
+            繁体中文 = "北海極淵萬載玄冰髓晶，觸之刺骨，蘊藏冰封萬物的極寒本源。",
+            英文 = "Marrow crystal of ten-thousand-year mystic ice from the deepest Northern Sea. Biting cold to the touch, it holds the extreme cold that freezes all things.",
+            日文 = "北海の極淵にある万年玄氷の髄晶。触れれば骨まで凍え、万物を凍らす極寒の本源を秘める。",
+            韩文 = "북해 극연의 만 년 현빙 수정. 만지면 뼛속까지 시리고, 만물을 얼리는 극한의 근원을 품는다.",
+            泰文 = "ผลึกไขกระดูกน้ำแข็งลี้ลับหมื่นปีจากห้วงลึกทะเลเหนือ สัมผัสแล้วหนาวจับใจ แฝงต้นกำเนิดความหนาวสุดขั้วที่แช่แข็งสรรพสิ่ง" } },
+        { 仙石Type.玄灵晶, new 语言Key(){
+            简体中文 = "瑶池仙境万载花魂凝结，散发着玄奥灵光，可治愈万物。",
+            繁体中文 = "瑤池仙境萬載花魂凝結，散發著玄奧靈光，可治癒萬物。",
+            英文 = "Condensed from ten-thousand-year flower souls of the Yaochi paradise. It emits mystic radiance that heals all things.",
+            日文 = "瑶池仙境の万年花魂が凝結したもの。玄妙な霊光を放ち、万物を癒す。",
+            韩文 = "요지 선경의 만 년 꽃 영혼이 응결된 것. 오묘한 영광을 발하며 만물을 치유한다.",
+            泰文 = "เกิดจากจิตวิญญาณดอกไม้หมื่นปีแห่งแดนสวรรค์เหยาเฉือ แผ่แสงวิญญาณลี้ลับ รักษาสรรพสิ่งได้" } },
+        { 仙石Type.天罡石, new 语言Key(){
+            简体中文 = "雷云深处历经千载孕育的紫核，引动九天雷霆，势不可挡。",
+            繁体中文 = "雷雲深處歷經千載孕育的紫核，引動九天雷霆，勢不可擋。",
+            英文 = "A purple core nurtured for a thousand years deep in thunderclouds. It summons the thunder of the nine heavens, unstoppable.",
+            日文 = "雷雲の深部で千年かけて育まれた紫核。九天の雷霆を呼び、その勢いは止められない。",
+            韩文 = "뇌운 깊은 곳에서 천 년간 잉태된 보라 핵. 구천의 번개를 불러일으켜 막을 수 없다.",
+            泰文 = "แกนสีม่วงที่บ่มเพาะกว่าพันปีในห้วงเมฆสายฟ้า เรียกสายฟ้าแห่งสวรรค์เก้าชั้น ไม่อาจต้านทาน" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<仙石Type, string>> 仙石Desc多语言缓存
+        = new Dictionary<语言Type, Dictionary<仙石Type, string>>();
+
+    /// <summary>仙石说明：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<仙石Type, string> 仙石多语言DescDic
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 仙石DescDic;
+            if (!仙石Desc多语言缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<仙石Type, string>();
+                foreach (var kv in 仙石DescDic)
+                {
+                    dict[kv.Key] = 仙石Desc多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                }
+                仙石Desc多语言缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
+
     public static Dictionary<仙石Type, string> 仙石DescDic = new Dictionary<仙石Type, string>()
     {
         { 仙石Type.None, "无" },

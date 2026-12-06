@@ -87,7 +87,7 @@ public class 灵植背包itemImage : MonoBehaviour, IPointerEnterHandler, IPoint
         }
         if (成功数量 <= 0) return;
 
-        string 物品名 = (item.是否变异 ? "变异·" : "") + 灵植园Config.灵植名[item.灵植Tyep];
+        string 物品名 = (item.是否变异 ? "变异·" : "") + 灵植园Config.多语言灵植名[item.灵植Tyep];
         string 数量后缀 = 成功数量 > 1 ? $" X{成功数量}" : "";
         ObserverModuleManager.S.SendEvent("SendUIToast", $"服用成功：{物品名}{数量后缀}");
 

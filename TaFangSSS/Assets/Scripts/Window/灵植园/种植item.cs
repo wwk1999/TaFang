@@ -78,7 +78,7 @@ public class 种植item : MonoBehaviour
          {
             PlayerData.S.任务完成字典[任务Type.种植一个灵植] = true;
             ObserverModuleManager.S.SendEvent("刷新任务栏");
-            ObserverModuleManager.S.SendEvent("SendUIToast", $"播种成功·{灵植园Config.灵植名[灵植Tyep]}×{种植数量}");
+            ObserverModuleManager.S.SendEvent("SendUIToast", $"播种成功·{灵植园Config.多语言灵植名[灵植Tyep]}×{种植数量}");
             GetComponentInParent<灵植园界面>()?.刷新土地();
          }
 
@@ -92,7 +92,7 @@ public class 种植item : MonoBehaviour
     {
         bg.image.sprite = ResourcesConfig.Get灵植背包格子(灵植园Config.灵植品质Dic[灵植Tyep]);
         icon.sprite = ResourcesConfig.Get灵植种子Sprite(灵植Tyep);
-        name.text = 灵植园Config.灵植名[灵植Tyep];
+        name.text = 灵植园Config.多语言灵植名[灵植Tyep];
         count.text = PlayerData.S.种子Dic[灵植Tyep].ToString();
     }
 }

@@ -35,8 +35,8 @@ public class 道具信息弹窗 : MonoBehaviour
 //      分解tip.gameObject.SetActive(PropConfig.Prop是否为法器材料(PropConfig.道具信息ToPropType[type]));
       bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(PropConfig.Get道具信息品质(type));
       icon.sprite = PropConfig.Get道具信息Sprite(type);
-      name.text = PropConfig.Get道具信息Name(type);
-      desc.text = PropConfig.Get道具信息Info(type);
+      name.text = PropConfig.Get多语言道具信息Name(type);
+      desc.text = PropConfig.Get多语言道具信息Info(type);
       switch (type)
       {
          case 道具信息Type.功德:
@@ -82,7 +82,7 @@ public class 道具信息弹窗 : MonoBehaviour
          case 道具信息Type.灵药粉:
          case 道具信息Type.灵药红:
          case 道具信息Type.灵药彩:
-            数量.text = "品质:" + PropConfig.QualityNameDic[PropConfig.道具信息品质Dic[type]];
+            数量.text =多语言Config.Get多语言(90)+":"+多语言Config.Get多语言品质(PropConfig.道具信息品质Dic[type]);
             break;
       }
    }

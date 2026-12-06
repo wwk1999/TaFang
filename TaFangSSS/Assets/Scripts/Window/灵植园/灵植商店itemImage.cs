@@ -154,7 +154,7 @@ public class 灵植商店itemImage : MonoBehaviour,IPointerClickHandler, IPointe
         if (灵植商店item.灵植Type != 灵植Type.None)
         {
             PlayerData.S.种子Dic[灵植商店item.灵植Type] += 数量;
-            物品名 = 灵植园Config.灵植名[灵植商店item.灵植Type];
+            物品名 = 灵植园Config.多语言灵植名[灵植商店item.灵植Type];
         }
         else
         {

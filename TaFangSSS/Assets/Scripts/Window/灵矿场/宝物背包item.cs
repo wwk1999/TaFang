@@ -20,7 +20,7 @@ public class 宝物背包item : MonoBehaviour
    {
       选中.gameObject.SetActive(false);
       bg.image.sprite = ResourcesConfig.Get灵植背包格子(QualityType);
-      name.text = 灵矿场Config.宝物名[宝物Type];
+      name.text = 灵矿场Config.多语言宝物名[宝物Type];
       icon.sprite = ResourcesConfig.Get宝物Sprite(宝物Type);
       count.text = PlayerData.S.Get宝物数量(宝物Type, QualityType).ToString();
    }

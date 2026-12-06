@@ -39,9 +39,9 @@ public class 丹药信息 : MonoBehaviour
         // 丹药icon按阶数取新图集（1阶=子图0，16阶=子图15）
         icon.sprite = ResourcesConfig.Get丹药icon(丹药Type, 阶数);
 
-        类型.text = 丹药Config.丹药类型String[丹药类型];
+        类型.text = 丹药Config.多语言丹药类型String[丹药类型];
         品质.text = "随机"; // 炼制完成后品质才随机确定
-        功效.text = 丹药Config.Get丹药Desc(丹药Type, QualityType.黄品); // 默认按黄品显示功效说明
+        功效.text = 丹药Config.Get多语言丹药Desc(丹药Type, QualityType.黄品); // 默认按黄品显示功效说明
 
         // 炼制要求：按阶数查
         long 等级要求 = 丹药Config.Get炼丹等级要求(丹药Type, 阶数);
@@ -61,7 +61,7 @@ public class 丹药信息 : MonoBehaviour
                 {
                     var 文本引用 = i switch { 0 => 灵药1, 1 => 灵药2, 2 => 灵药3, _ => 灵药4 };
                     if (i < 灵植Types.Count)
-                        文本引用.text = $"{灵植园Config.灵植名[灵植Types[i]]} ×{丹药Config.Get单种材料数量(阶数)}";
+                        文本引用.text = $"{灵植园Config.多语言灵植名[灵植Types[i]]} ×{丹药Config.Get单种材料数量(阶数)}";
                     else
                         文本引用.text = "";
                 }

@@ -49,7 +49,7 @@ public class 法器洗练词条Item : MonoBehaviour
       {
           倍率 = 品质倍率;
       }
-      text.text = 法器Config.法器附加属性Desc[法器附加属性值.法器附加属性Type] + "+" +
+      text.text = 法器Config.法器附加属性多语言Desc[法器附加属性值.法器附加属性Type] + "+" +
                   $"<color=green>{(法器附加属性值.count * 倍率).ToString("F1")}%</color>";
    }
 

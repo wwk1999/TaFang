@@ -81,7 +81,7 @@ public class 储物袋界面 : MonoBehaviour
    public void Set境界()
    {
       Set头像框();
-      体质.text = 体质Config.体质名Dic[PlayerData.S.当前体质];
+      体质.text = 体质Config.多语言体质名Dic[PlayerData.S.当前体质];
       体质.colorGradientPreset = ResourcesConfig.Get品质TMP(体质Config.体质品质Dic[PlayerData.S.当前体质]);
       修炼速度count.text = 属性config.显示修炼速度 + "%";
       if (JingJieConfig.跟脚 > 10000)

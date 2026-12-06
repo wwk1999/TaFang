@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -119,7 +119,7 @@ public class 符文洗练panel : MonoBehaviour
             .GetComponent<符文洗练筛选选项item>();
         item0.符文Type = 符文Type.None;
         item0.SetItem();
-        foreach (var kv in 符文Config.符文名Dic)
+        foreach (var kv in 符文Config.多语言符文名Dic)
         {
             if (kv.Key != 符文Type.None)
             {
@@ -248,9 +248,9 @@ public class 符文洗练panel : MonoBehaviour
             无暇Text.gameObject.SetActive(true);
 
             艺术字.sprite = ResourcesConfig.Get艺术字(符文.quality);
-            nameText.text = 符文Config.符文名Dic[符文.type];
+            nameText.text = 符文Config.多语言符文名Dic[符文.type];
             icon.sprite = ResourcesConfig.Get符文Sprite(符文.type, 符文.quality);
-            符文效果.text = 符文Config.Get符文描述(符文.type);
+            符文效果.text = 符文Config.Get多语言符文描述(符文.type);
             if (符文.type == 符文Type.击杀怪物获得神通能量)
             {
                 符文数值.text = 符文.count.ToString("F2");

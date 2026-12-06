@@ -49,7 +49,7 @@ public class 当前佩戴宝物Item : MonoBehaviour
             icon.gameObject.SetActive(true);
             宝物Type 宝物Type = PlayerData.S.当前宝物[index].宝物Type;
             QualityType qualityType = PlayerData.S.当前宝物[index].QualityType;
-            name.text = 灵矿场Config.宝物名[宝物Type];
+            name.text = 灵矿场Config.多语言宝物名[宝物Type];
             bg.image.sprite=ResourcesConfig.Get灵植背包格子(qualityType);
             icon.sprite = ResourcesConfig.Get宝物Sprite(宝物Type);
          }

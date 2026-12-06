@@ -218,6 +218,78 @@ public class 灵矿场Config
         new minmax() { min = 0, max = 0 },
         new minmax() { min = 0, max = 0 },
     };
+
+    private static string 取多语言(语言Key key)
+    {
+        if (key == null) return "";
+        switch (PlayerData.S.当前语言)
+        {
+            case 语言Type.繁体中文: return key.繁体中文;
+            case 语言Type.英文: return key.英文;
+            case 语言Type.日文: return key.日文;
+            case 语言Type.韩文: return key.韩文;
+            case 语言Type.泰文: return key.泰文;
+            default: return key.简体中文;
+        }
+    }
+
+    private static readonly 语言Key 宝箱品质名_普通 = new 语言Key(){ 简体中文="普通", 繁体中文="普通", 英文="Common", 日文="普通", 韩文="일반", 泰文="ธรรมดา" };
+    private static readonly 语言Key 宝箱品质名_卓越 = new 语言Key(){ 简体中文="卓越", 繁体中文="卓越", 英文="Superior", 日文="卓越", 韩文="탁월", 泰文="เลิศ" };
+    private static readonly 语言Key 宝箱品质名_至尊 = new 语言Key(){ 简体中文="至尊", 繁体中文="至尊", 英文="Supreme", 日文="至尊", 韩文="지존", 泰文="สูงสุด" };
+
+    public static string Get多语言宝箱品质名称(宝箱品质 宝箱品质)
+    {
+        switch (宝箱品质)
+        {
+            case 宝箱品质.普通: return 取多语言(宝箱品质名_普通);
+            case 宝箱品质.卓越: return 取多语言(宝箱品质名_卓越);
+            case 宝箱品质.至尊: return 取多语言(宝箱品质名_至尊);
+            default: return 宝箱品质.ToString();
+        }
+    }
+
+    private static readonly Dictionary<宝物Type, 语言Key> 宝物名多语言原文 = new Dictionary<宝物Type, 语言Key>()
+    {
+        { 宝物Type.None, new 语言Key(){ 简体中文="无", 繁体中文="無", 英文="None", 日文="なし", 韩文="없음", 泰文="ไม่มี" } },
+        { 宝物Type.加挖掘速度, new 语言Key(){ 简体中文="穿山印", 繁体中文="穿山印", 英文="Mountain-Piercing Seal", 日文="穿山印", 韩文="천산인", 泰文="ตราทะลุภูเขา" } },
+        { 宝物Type.加固定收益, new 语言Key(){ 简体中文="聚宝盆", 繁体中文="聚寶盆", 英文="Treasure Basin", 日文="聚宝盆", 韩文="취보분", 泰文="อ่างรวมสมบัติ" } },
+        { 宝物Type.加挖宝速度, new 语言Key(){ 简体中文="寻龙镜", 繁体中文="尋龍鏡", 英文="Dragon-Seeking Mirror", 日文="尋龍鏡", 韩文="심룡경", 泰文="กระจกเสาะมังกร" } },
+        { 宝物Type.加成长速度, new 语言Key(){ 简体中文="悟道珠", 繁体中文="悟道珠", 英文="Enlightenment Pearl", 日文="悟道珠", 韩文="오도주", 泰文="ลูกปัดหยั่งเต๋า" } },
+        { 宝物Type.加秀灵矿工成长速度, new 语言Key(){ 简体中文="秀灵露", 繁体中文="秀靈露", 英文="Elegant Spirit Dew", 日文="秀霊露", 韩文="수령로", 泰文="น้ำค้างวิญญาณงาม" } },
+        { 宝物Type.加多宝矿工挖宝时间, new 语言Key(){ 简体中文="多宝塔", 繁体中文="多寶塔", 英文="Treasure Tower", 日文="多宝塔", 韩文="다보탑", 泰文="เจดีย์สมบัติ" } },
+        { 宝物Type.加守脉矿工固定收益, new 语言Key(){ 简体中文="守脉符", 繁体中文="守脈符", 英文="Vein-Guarding Talisman", 日文="守脈符", 韩文="수맥부", 泰文="ยันต์พิทักษ์เส้นแร่" } },
+        { 宝物Type.加疾行矿工挖掘速度, new 语言Key(){ 简体中文="疾行靴", 繁体中文="疾行靴", 英文="Swift Boots", 日文="疾行靴", 韩文="질행화", 泰文="รองเท้าเร็ว" } },
+        { 宝物Type.挖宝概率两个白, new 语言Key(){ 简体中文="双宝璧", 繁体中文="雙寶璧", 英文="Twin Treasure Jade", 日文="双宝璧", 韩文="쌍보벽", 泰文="หยกสมบัติคู่" } },
+        { 宝物Type.灵矿价格上涨, new 语言Key(){ 简体中文="点金石", 繁体中文="點金石", 英文="Philosopher's Stone", 日文="点金石", 韩文="점금석", 泰文="หินทองคำ" } },
+        { 宝物Type.装备效果, new 语言Key(){ 简体中文="铸灵鼎", 繁体中文="鑄靈鼎", 英文="Spirit-Forging Cauldron", 日文="鋳霊鼎", 韩文="주령정", 泰文="กระทะหล่อวิญญาณ" } },
+        { 宝物Type.刷新价格降低, new 语言Key(){ 简体中文="省元符", 繁体中文="省元符", 英文="Yuan-Saving Talisman", 日文="省元符", 韩文="성원부", 泰文="ยันต์ประหยัดหยวน" } },
+        { 宝物Type.装备分解增多, new 语言Key(){ 简体中文="归元炉", 繁体中文="歸元爐", 英文="Origin-Returning Furnace", 日文="帰元炉", 韩文="귀원로", 泰文="เตาหลอมคืนต้นกำเนิด" } },
+        { 宝物Type.解雇增多, new 语言Key(){ 简体中文="散灵符", 繁体中文="散靈符", 英文="Spirit-Dispersing Talisman", 日文="散霊符", 韩文="산령부", 泰文="ยันต์สลายวิญญาณ" } },
+        { 宝物Type.招募价格, new 语言Key(){ 简体中文="聚贤令", 繁体中文="聚賢令", 英文="Talent-Gathering Token", 日文="聚賢令", 韩文="취현령", 泰文="ป้ายรวมผู้ทรงคุณ" } },
+        { 宝物Type.等级效果, new 语言Key(){ 简体中文="登天阶", 繁体中文="登天階", 英文="Heaven-Climbing Steps", 日文="登天階", 韩文="등천계", 泰文="บันไดขึ้นฟ้า" } },
+        { 宝物Type.升星效果, new 语言Key(){ 简体中文="星辰砂", 繁体中文="星辰砂", 英文="Star Sand", 日文="星辰砂", 韩文="성신사", 泰文="ทรายดวงดาว" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<宝物Type, string>> 多语言宝物名缓存
+        = new Dictionary<语言Type, Dictionary<宝物Type, string>>();
+
+    /// <summary>宝物名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<宝物Type, string> 多语言宝物名
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 宝物名;
+            if (!多语言宝物名缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<宝物Type, string>();
+                foreach (var kv in 宝物名)
+                    dict[kv.Key] = 宝物名多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言宝物名缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
     public static Dictionary<宝物Type, string> 宝物名 = new Dictionary<宝物Type, string>()
     {
         { 宝物Type.None, "无" },
@@ -428,6 +500,24 @@ public class 灵矿场Config
         }
         return 0;
     }
+    private static readonly 语言Key 品质名_普通 = new 语言Key(){ 简体中文="普通", 繁体中文="普通", 英文="Common", 日文="普通", 韩文="일반", 泰文="ธรรมดา" };
+    private static readonly 语言Key 品质名_稀有 = new 语言Key(){ 简体中文="稀有", 繁体中文="稀有", 英文="Rare", 日文="レア", 韩文="희귀", 泰文="หายาก" };
+    private static readonly 语言Key 品质名_罕见 = new 语言Key(){ 简体中文="罕见", 繁体中文="罕見", 英文="Epic", 日文="エピック", 韩文="에픽", 泰文="พิเศษ" };
+    private static readonly 语言Key 品质名_神话 = new 语言Key(){ 简体中文="神话", 繁体中文="神話", 英文="Mythic", 日文="ミシック", 韩文="신화", 泰文="ตำนาน" };
+    private static readonly 语言Key 品质名_永恒 = new 语言Key(){ 简体中文="永恒", 繁体中文="永恆", 英文="Eternal", 日文="エターナル", 韩文="영원", 泰文="นิรันดร์" };
+
+    public static string Get多语言品质显示名(QualityType qualityType)
+    {
+        switch (qualityType)
+        {
+            case QualityType.黄品: return 取多语言(品质名_普通);
+            case QualityType.地品: return 取多语言(品质名_稀有);
+            case QualityType.宇品: return 取多语言(品质名_罕见);
+            case QualityType.洪品: return 取多语言(品质名_神话);
+            case QualityType.荒品: return 取多语言(品质名_永恒);
+            default: return PropConfig.QualityNameDic[qualityType];
+        }
+    }
 
     // 灵矿场品质显示名：黄→普通、地→稀有、宇→罕见、洪→神话、荒→永恒
     public static string Get品质显示名(QualityType qualityType)
@@ -441,6 +531,35 @@ public class 灵矿场Config
             case QualityType.荒品: return "永恒";
             default: return PropConfig.QualityNameDic[qualityType];
         }
+    }
+    private static readonly Dictionary<宝物Type, 语言Key> 宝物效果模板 = new Dictionary<宝物Type, 语言Key>()
+    {
+        { 宝物Type.加挖掘速度, new 语言Key(){ 简体中文="所有矿工挖掘速度+{0}%", 繁体中文="所有礦工挖掘速度+{0}%", 英文="All miners' mining speed +{0}%", 日文="全鉱夫の採掘速度+{0}%", 韩文="모든 광부 채굴 속도 +{0}%", 泰文="ความเร็วขุดของคนงานทั้งหมด +{0}%" } },
+        { 宝物Type.加固定收益, new 语言Key(){ 简体中文="所有矿工固定收益+{0}%", 繁体中文="所有礦工固定收益+{0}%", 英文="All miners' fixed income +{0}%", 日文="全鉱夫の固定収益+{0}%", 韩文="모든 광부 고정 수익 +{0}%", 泰文="รายได้คงที่ของคนงานทั้งหมด +{0}%" } },
+        { 宝物Type.加挖宝速度, new 语言Key(){ 简体中文="所有矿工挖宝速度+{0}%", 繁体中文="所有礦工挖寶速度+{0}%", 英文="All miners' treasure-digging speed +{0}%", 日文="全鉱夫の宝探し速度+{0}%", 韩文="모든 광부 보물 탐색 속도 +{0}%", 泰文="ความเร็วขุดสมบัติของคนงานทั้งหมด +{0}%" } },
+        { 宝物Type.加成长速度, new 语言Key(){ 简体中文="所有矿工成长速度+{0}%", 繁体中文="所有礦工成長速度+{0}%", 英文="All miners' growth speed +{0}%", 日文="全鉱夫の成長速度+{0}%", 韩文="모든 광부 성장 속도 +{0}%", 泰文="ความเร็วเติบโตของคนงานทั้งหมด +{0}%" } },
+        { 宝物Type.加秀灵矿工成长速度, new 语言Key(){ 简体中文="秀灵矿工成长速度+{0}%", 繁体中文="秀靈礦工成長速度+{0}%", 英文="Elegant miner growth speed +{0}%", 日文="秀霊鉱夫の成長速度+{0}%", 韩文="수령 광부 성장 속도 +{0}%", 泰文="ความเร็วเติบโตของคนงานซิ่วหลิง +{0}%" } },
+        { 宝物Type.加多宝矿工挖宝时间, new 语言Key(){ 简体中文="多宝矿工挖宝时间+{0}%", 繁体中文="多寶礦工挖寶時間+{0}%", 英文="Treasure miner digging time +{0}%", 日文="多宝鉱夫の宝探し時間+{0}%", 韩文="다보 광부 보물 탐색 시간 +{0}%", 泰文="เวลาขุดสมบัติของคนงานต้าป่าว +{0}%" } },
+        { 宝物Type.加守脉矿工固定收益, new 语言Key(){ 简体中文="守脉矿工固定收益+{0}%", 繁体中文="守脈礦工固定收益+{0}%", 英文="Vein-guard miner fixed income +{0}%", 日文="守脈鉱夫の固定収益+{0}%", 韩文="수맥 광부 고정 수익 +{0}%", 泰文="รายได้คงที่ของคนงานโซ่วม่าย +{0}%" } },
+        { 宝物Type.加疾行矿工挖掘速度, new 语言Key(){ 简体中文="疾行矿工挖掘速度+{0}%", 繁体中文="疾行礦工挖掘速度+{0}%", 英文="Swift miner mining speed +{0}%", 日文="疾行鉱夫の採掘速度+{0}%", 韩文="질행 광부 채굴 속도 +{0}%", 泰文="ความเร็วขุดของคนงานจี๋สิง +{0}%" } },
+        { 宝物Type.挖宝概率两个白, new 语言Key(){ 简体中文="挖宝时{0}%概率一次挖出两个宝箱", 繁体中文="挖寶時{0}%機率一次挖出兩個寶箱", 英文="{0}% chance to dig out two chests at once", 日文="宝探し時{0}%の確率で一度に宝箱2つ", 韩文="보물 탐색 시 {0}% 확률로 상자 2개 동시 획득", 泰文="โอกาส {0}% ที่จะขุดได้หีบสมบัติสองใบพร้อมกัน" } },
+        { 宝物Type.灵矿价格上涨, new 语言Key(){ 简体中文="灵矿出售价格+{0}%", 繁体中文="靈礦出售價格+{0}%", 英文="Spirit ore sale price +{0}%", 日文="霊鉱の売却価格+{0}%", 韩文="영광 판매 가격 +{0}%", 泰文="ราคาขายแร่วิญญาณ +{0}%" } },
+        { 宝物Type.装备效果, new 语言Key(){ 简体中文="矿工装备效果+{0}%", 繁体中文="礦工裝備效果+{0}%", 英文="Miner equipment effect +{0}%", 日文="鉱夫装備効果+{0}%", 韩文="광부 장비 효과 +{0}%", 泰文="เอฟเฟกต์อุปกรณ์ของคนงาน +{0}%" } },
+        { 宝物Type.刷新价格降低, new 语言Key(){ 简体中文="招募刷新价格-{0}%", 繁体中文="招募刷新價格-{0}%", 英文="Recruitment refresh cost -{0}%", 日文="招集リフレッシュ価格-{0}%", 韩文="모집 새로고침 가격 -{0}%", 泰文="ราคารีเฟรชการเรียก -{0}%" } },
+        { 宝物Type.装备分解增多, new 语言Key(){ 简体中文="装备分解收益+{0}%", 繁体中文="裝備分解收益+{0}%", 英文="Equipment dismantle gain +{0}%", 日文="装備分解収益+{0}%", 韩文="장비 분해 수익 +{0}%", 泰文="รายได้จากการแยกอุปกรณ์ +{0}%" } },
+        { 宝物Type.解雇增多, new 语言Key(){ 简体中文="解雇矿工返还+{0}%", 繁体中文="解僱礦工返還+{0}%", 英文="Miner dismissal refund +{0}%", 日文="解雇返還+{0}%", 韩文="해고 광부 반환 +{0}%", 泰文="เงินคืนจากการไล่คนงาน +{0}%" } },
+        { 宝物Type.招募价格, new 语言Key(){ 简体中文="招募矿工价格-{0}%", 繁体中文="招募礦工價格-{0}%", 英文="Miner recruitment cost -{0}%", 日文="鉱夫招集価格-{0}%", 韩文="광부 모집 가격 -{0}%", 泰文="ราคาจ้างคนงาน -{0}%" } },
+        { 宝物Type.等级效果, new 语言Key(){ 简体中文="矿工等级效果+{0}%", 繁体中文="礦工等級效果+{0}%", 英文="Miner level effect +{0}%", 日文="鉱夫レベル効果+{0}%", 韩文="광부 레벨 효과 +{0}%", 泰文="เอฟเฟกต์ระดับคนงาน +{0}%" } },
+        { 宝物Type.升星效果, new 语言Key(){ 简体中文="矿工升星效果+{0}%", 繁体中文="礦工升星效果+{0}%", 英文="Miner star-up effect +{0}%", 日文="鉱夫昇星効果+{0}%", 韩文="광부 성급 효과 +{0}%", 泰文="เอฟเฟกต์เพิ่มดาวคนงาน +{0}%" } },
+    };
+
+    public static string Get多语言宝物效果(宝物Type 宝物Type, QualityType qualityType)
+    {
+        if (宝物Type == 宝物Type.None) return string.Empty;
+        if (!宝物效果模板.TryGetValue(宝物Type, out var 模板)) return string.Empty;
+
+        string 数值 = Get宝物属性(宝物Type, qualityType).ToString("0");
+        return string.Format(取多语言(模板), 数值);
     }
 
     public static string Get宝物效果(宝物Type 宝物Type, QualityType qualityType)
@@ -491,6 +610,49 @@ public class 灵矿场Config
 
         return string.Empty;
     }
+    private static readonly Dictionary<宝物Type, 语言Key> 宝物描述多语言原文 = new Dictionary<宝物Type, 语言Key>()
+    {
+        { 宝物Type.None, new 语言Key(){ 简体中文="无", 繁体中文="無", 英文="None", 日文="なし", 韩文="없음", 泰文="ไม่มี" } },
+        { 宝物Type.加挖掘速度, new 语言Key(){ 简体中文="古印蕴有穿山之能，佩戴后挖掘速度提升，破岩如穿纸。", 繁体中文="古印蘊有穿山之能，佩戴後挖掘速度提升，破岩如穿紙。", 英文="This ancient seal holds the power to pierce mountains; wearing it boosts mining speed, breaking rock like paper.", 日文="古印には山を貫く力が宿る。装備すると採掘速度が上がり、岩を紙のように破る。", 韩文="고대 인장에는 산을 꿰뚫는 힘이 깃들어 있다. 착용하면 채굴 속도가 올라 바위를 종이처럼 뚫는다.", 泰文="ตราโบราณมีพลังทะลุภูเขา สวมใส่แล้วความเร็วขุดเพิ่มขึ้น ทลายหินราวกระดาษ" } },
+        { 宝物Type.加固定收益, new 语言Key(){ 简体中文="盆底聚气生财，矿工固定收益提升，日进斗金。", 繁体中文="盆底聚氣生財，礦工固定收益提升，日進斗金。", 英文="Qi gathers at the basin's base to draw wealth; miners' fixed income rises, earning gold daily.", 日文="盆の底に気が集まり財を生む。鉱夫の固定収益が上がり、日々金を稼ぐ。", 韩文="분 바닥에 기가 모여 재물을 낳는다. 광부 고정 수익이 올라 날마다 금을 번다.", 泰文="พลังรวมที่ก้นอ่างเกิดทรัพย์ รายได้คงที่ของคนงานเพิ่มขึ้น หาทองได้ทุกวัน" } },
+        { 宝物Type.加挖宝速度, new 语言Key(){ 简体中文="镜照地脉，寻龙点穴，挖宝速度大幅提升。", 繁体中文="鏡照地脈，尋龍點穴，挖寶速度大幅提升。", 英文="The mirror reflects the earth veins, seeking dragons and pinpointing spots; treasure-digging speed rises greatly.", 日文="鏡が地脈を映し、龍を尋ね穴を点ずる。宝探し速度が大幅に上がる。", 韩文="거울이 지맥을 비추어 용을 찾고 혈을 짚는다. 보물 탐색 속도가 크게 오른다.", 泰文="กระจกส่องเส้นแผ่นดิน เสาะมังกรชี้จุด ความเร็วขุดสมบัติเพิ่มขึ้นมาก" } },
+        { 宝物Type.加成长速度, new 语言Key(){ 简体中文="珠中藏道，矿工悟性大增，成长速度提升。", 繁体中文="珠中藏道，礦工悟性大增，成長速度提升。", 英文="The Dao hides within the pearl; miners' insight surges and growth speed rises.", 日文="珠に道が宿り、鉱夫の悟性が大いに増し成長速度が上がる。", 韩文="구슬 속에 도가 깃들어 광부의 오성이 크게 늘고 성장 속도가 오른다.", 泰文="เต๋าซ่อนในลูกปัด ปัญญาคนงานเพิ่มพูน ความเร็วเติบโตสูงขึ้น" } },
+        { 宝物Type.加秀灵矿工成长速度, new 语言Key(){ 简体中文="灵露滋养，秀灵矿工成长速度提升，灵秀更胜往昔。", 繁体中文="靈露滋養，秀靈礦工成長速度提升，靈秀更勝往昔。", 英文="Nourished by spirit dew, elegant miners grow faster and shine more than before.", 日文="霊露に育まれ、秀霊鉱夫の成長速度が上がり往日以上に秀でる。", 韩文="영로의 자양으로 수령 광부의 성장 속도가 올라 예전보다 빼어나다.", 泰文="หล่อเลี้ยงด้วยน้ำค้างวิญญาณ คนงานซิ่วหลิงเติบโตเร็วขึ้น งดงามกว่าเดิม" } },
+        { 宝物Type.加多宝矿工挖宝时间, new 语言Key(){ 简体中文="塔镇多宝，多宝矿工挖宝时间延长，财源滚滚。", 繁体中文="塔鎮多寶，多寶礦工挖寶時間延長，財源滾滾。", 英文="The tower guards many treasures; treasure miners dig longer, and wealth rolls in.", 日文="塔が多宝を鎮め、多宝鉱夫の宝探し時間が延び財が滾る。", 韩文="탑이 많은 보물을 지켜 다보 광부의 보물 탐색 시간이 늘고 재물이 굴러든다.", 泰文="เจดีย์รักษาสมบัติมากมาย เวลาขุดสมบัติของคนงานต้าป่าวยาวขึ้น ทรัพย์หลั่งไหล" } },
+        { 宝物Type.加守脉矿工固定收益, new 语言Key(){ 简体中文="符守地脉，守脉矿工固定收益提升，稳如磐石。", 繁体中文="符守地脈，守脈礦工固定收益提升，穩如磐石。", 英文="The talisman guards the earth veins; vein-guard miners' fixed income rises, steady as rock.", 日文="符が地脈を守り、守脈鉱夫の固定収益が上がり磐石のごとく安定。", 韩文="부적이 지맥을 지켜 수맥 광부의 고정 수익이 올라 반석처럼 안정.", 泰文="ยันต์พิทักษ์เส้นแผ่นดิน รายได้คงที่ของคนงานโซ่วม่ายเพิ่มขึ้น มั่นคงดั่งหินผา" } },
+        { 宝物Type.加疾行矿工挖掘速度, new 语言Key(){ 简体中文="靴踏疾风，疾行矿工挖掘速度提升，快若奔雷。", 繁体中文="靴踏疾風，疾行礦工挖掘速度提升，快若奔雷。", 英文="Boots tread the gale; swift miners mine faster, quick as thunder.", 日文="靴が疾風を踏み、疾行鉱夫の採掘速度が上がり奔雷のごとく速い。", 韩文="장화가 질풍을 밟아 질행 광부의 채굴 속도가 올라 달리는 천둥처럼 빠르다.", 泰文="รองเท้าเหยียบลมกรรโชก ความเร็วขุดของคนงานจี๋สิงเพิ่มขึ้น เร็วดั่งฟ้าผ่า" } },
+        { 宝物Type.挖宝概率两个白, new 语言Key(){ 简体中文="双璧合一，挖宝时更易一次得双白，好事成双。", 繁体中文="雙璧合一，挖寶時更易一次得雙白，好事成雙。", 英文="Twin jades unite; treasure digs more often yield two at once—good things come in pairs.", 日文="双璧が合一し、宝探しで一度に二つ得やすくなる。好事は重なる。", 韩文="쌍벽이 하나 되어 보물 탐색 시 한 번에 둘을 얻기 쉽다. 좋은 일은 겹친다.", 泰文="หยกคู่รวมเป็นหนึ่ง ขุดสมบัติได้สองพร้อมกันง่ายขึ้น เรื่องดีมาคู่" } },
+        { 宝物Type.灵矿价格上涨, new 语言Key(){ 简体中文="金石点化，灵矿出售价格上涨，点石成金。", 繁体中文="金石點化，靈礦出售價格上漲，點石成金。", 英文="The golden stone transmutes; spirit ore sells higher—turning stone into gold.", 日文="金石が点化し、霊鉱の売却価格が上がる。石を点じて金と成す。", 韩文="금석이 변화시켜 영광 판매 가격이 오른다. 돌을 금으로 만든다.", 泰文="หินทองแปรสภาพ ราคาขายแร่วิญญาณสูงขึ้น เสกหินเป็นทอง" } },
+        { 宝物Type.装备效果, new 语言Key(){ 简体中文="鼎炼灵装，装备效果提升，器灵共鸣。", 繁体中文="鼎煉靈裝，裝備效果提升，器靈共鳴。", 英文="The cauldron forges spirit gear; equipment effects rise as item spirits resonate.", 日文="鼎が霊装を錬り、装備効果が上がり器霊が共鳴する。", 韩文="정이 영장을 단련해 장비 효과가 오르고 기령이 공명한다.", 泰文="กระทะหลอมอุปกรณ์วิญญาณ เอฟเฟกต์อุปกรณ์เพิ่มขึ้น วิญญาณอุปกรณ์ก้องกังวาน" } },
+        { 宝物Type.刷新价格降低, new 语言Key(){ 简体中文="符省元宝，刷新价格降低，开源节流。", 繁体中文="符省元寶，刷新價格降低，開源節流。", 英文="The talisman saves yuanbao; refresh costs drop—opening sources and cutting costs.", 日文="符が元宝を省き、リフレッシュ価格が下がる。源を開き流れを節す。", 韩文="부적이 원보를 아껴 새로고침 가격이 내린다. 재원을 열고 지출을 줄인다.", 泰文="ยันต์ประหยัดหยวนเป่า ราคารีเฟรชลดลง เปิดทางรายรับประหยัดรายจ่าย" } },
+        { 宝物Type.装备分解增多, new 语言Key(){ 简体中文="炉归元材，装备分解所得增多，化零为整。", 繁体中文="爐歸元材，裝備分解所得增多，化零為整。", 英文="The furnace returns primal materials; dismantling yields more—pieces become whole.", 日文="炉が元材に帰し、装備分解の収益が増える。零を化して整と成す。", 韩文="노가 원재로 돌려 장비 분해 수익이 늘어난다. 조각을 모아 온전하게.", 泰文="เตาหลอมคืนวัสดุต้นกำเนิด แยกอุปกรณ์ได้มากขึ้น รวมเศษเป็นองค์รวม" } },
+        { 宝物Type.解雇增多, new 语言Key(){ 简体中文="符散灵契，解雇返还增多，好聚好散。", 繁体中文="符散靈契，解僱返還增多，好聚好散。", 英文="The talisman dissolves spirit pacts; dismissal refunds increase—parting on good terms.", 日文="符が霊契を散らし、解雇返還が増える。良く集い良く散る。", 韩文="부적이 영계를 풀어 해고 반환이 늘어난다. 좋게 모이고 좋게 헤어진다.", 泰文="ยันต์สลายสัญญาวิญญาณ เงินคืนจากการไล่ออกเพิ่มขึ้น พรากจากกันด้วยดี" } },
+        { 宝物Type.招募价格, new 语言Key(){ 简体中文="令牌聚贤，招募价格降低，广纳良才。", 繁体中文="令牌聚賢，招募價格降低，廣納良才。", 英文="The token gathers talent; recruitment costs drop—welcoming many fine minds.", 日文="令牌が賢を集め、招集価格が下がる。広く良才を納れる。", 韩文="영패가 현인을 모아 모집 가격이 내린다. 널리 인재를 받아들인다.", 泰文="ป้ายรวมผู้ทรงคุณ ราคาจ้างลดลง รับผู้มีความสามารถมากมาย" } },
+        { 宝物Type.等级效果, new 语言Key(){ 简体中文="阶登天梯，等级效果提升，步步登高。", 繁体中文="階登天梯，等級效果提升，步步登高。", 英文="Steps climb the heavenly ladder; level effects rise—ascending step by step.", 日文="階は天梯を登り、レベル効果が上がる。一歩一歩高みへ。", 韩文="계단이 하늘 사다리를 올라 레벨 효과가 오른다. 한 걸음씩 높이.", 泰文="ขั้นบันไดขึ้นฟ้า เอฟเฟกต์ระดับเพิ่มขึ้น ก้าวขึ้นสูงทีละขั้น" } },
+        { 宝物Type.升星效果, new 语言Key(){ 简体中文="砂聚星辰，升星效果提升，星光璀璨。", 繁体中文="砂聚星辰，升星效果提升，星光璀璨。", 英文="Sand gathers the stars; star-up effects rise, starlight dazzling.", 日文="砂が星辰を集め、昇星効果が上がり星光燦爛。", 韩文="모래가 성신을 모아 성급 효과가 오르고 별빛이 찬란하다.", 泰文="ทรายรวมดวงดาว เอฟเฟกต์เพิ่มดาวสูงขึ้น แสงดาวเจิดจ้า" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<宝物Type, string>> 多语言宝物描述缓存
+        = new Dictionary<语言Type, Dictionary<宝物Type, string>>();
+
+    /// <summary>宝物描述：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<宝物Type, string> 多语言宝物描述
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 宝物描述;
+            if (!多语言宝物描述缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<宝物Type, string>();
+                foreach (var kv in 宝物描述)
+                    dict[kv.Key] = 宝物描述多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言宝物描述缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
+
     public static Dictionary<宝物Type, string> 宝物描述 = new Dictionary<宝物Type, string>()
     {
         { 宝物Type.None, "无" },

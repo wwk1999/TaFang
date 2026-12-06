@@ -132,7 +132,7 @@ public class 坊市item : MonoBehaviour
             icon.sprite = ResourcesConfig.Get法器Sprite(法器Type, 阶数);
             bg.sprite = ResourcesConfig.Get传道背景框(QualityType);
             iconBg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
-            desc.text = 法器Config.法器descDic[法器Type];
+            desc.text = 法器Config.多语言法器descDic[法器Type];
             价格.text = PlayerData.S.格式化数字(坊市Config.Get法器价格(阶数) );
         }
 
@@ -143,7 +143,7 @@ public class 坊市item : MonoBehaviour
             icon.sprite = ResourcesConfig.Get仙石Sprite(仙石Type, 阶数);
             bg.sprite = ResourcesConfig.Get传道背景框(QualityType);
             iconBg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
-            desc.text = 仙石Config.仙石DescDic[仙石Type];
+            desc.text = 仙石Config.仙石多语言DescDic[仙石Type];
             价格.text = PlayerData.S.格式化数字(坊市Config.Get仙石价格(阶数, QualityType) );
         }
 
@@ -154,7 +154,7 @@ public class 坊市item : MonoBehaviour
             icon.sprite = ResourcesConfig.Get丹药icon(丹药Type, 阶数);
             bg.sprite = ResourcesConfig.Get传道背景框(QualityType);
             iconBg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
-            desc.text = 丹药Config.Get丹药Desc(丹药Type, QualityType);
+            desc.text = 丹药Config.Get多语言丹药Desc(丹药Type, QualityType);
             价格.text = PlayerData.S.格式化数字(坊市Config.Get丹药阶数价格(丹药Type, 阶数, QualityType) );
         }
 
@@ -171,7 +171,7 @@ public class 坊市item : MonoBehaviour
             icon.sprite = ResourcesConfig.Get丹方icon(丹方Type, 阶数); // 丹方icon按阶数取
             bg.sprite = ResourcesConfig.Get传道背景框(丹方品质);
             iconBg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(丹方品质);
-            desc.text = 丹药Config.丹方DescDic[丹方Type];
+            desc.text = 丹药Config.多语言丹方DescDic[丹方Type];
             价格.text = PlayerData.S.格式化数字(坊市Config.Get丹方阶数价格(丹方Type, 阶数) );
         }
     }

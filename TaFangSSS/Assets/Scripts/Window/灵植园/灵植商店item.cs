@@ -25,7 +25,7 @@ public class 灵植商店item : MonoBehaviour
             mask.gameObject.SetActive(灵植园Config.灵植解锁等级Dic[灵植Type]>PlayerData.S.灵植园等级);
             解锁等级.text = 灵植园Config.灵植解锁等级Dic[灵植Type] + "级解锁";
             bg.image.sprite = ResourcesConfig.Get灵植背包格子(灵植园Config.灵植品质Dic[灵植Type]);
-            name.text = 灵植园Config.灵植名[灵植Type];
+            name.text = 灵植园Config.多语言灵植名[灵植Type];
             count.text = 灵植园Config.灵植价格Dic[灵植Type].ToString();
             icon.sprite = ResourcesConfig.Get灵植种子Sprite(灵植Type);
             icon.transform.localScale = new Vector3(1.5f, 1.5f, 1f);

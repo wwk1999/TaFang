@@ -61,22 +61,22 @@ public class 法器信息仙石 : MonoBehaviour
                     switch ((仙石Type)i)
                     {
                         case 仙石Type.赤阳石:
-                            红1.text = "赤阳石(8)";
+                            红1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.赤阳石]}(8)";
                             break;
                         case 仙石Type.太虚石:
-                            灰1.text = "太虚石(8)";
+                            灰1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.太虚石]}(8)";
                             break;
                         case 仙石Type.清心玉:
-                            绿1.text = "清心玉(8)";
+                            绿1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.清心玉]}(8)";
                             break;
                         case 仙石Type.玄冥石:
-                            紫1.text = "玄冥石(8)";
+                            紫1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄冥石]}(8)";
                             break;
                         case 仙石Type.玄灵晶:
-                            蓝1.text = "玄灵晶(8)";
+                            蓝1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄灵晶]}(8)";
                             break;
                         case 仙石Type.天罡石:
-                            黄1.text = "天罡石(8)";
+                            黄1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.天罡石]}(8)";
                             break;
                     }
                 }
@@ -85,22 +85,22 @@ public class 法器信息仙石 : MonoBehaviour
                     switch ((仙石Type)i)
                     {
                         case 仙石Type.赤阳石:
-                            红2.text = "赤阳石(8)";
+                            红2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.赤阳石]}(8)";
                             break;
                         case 仙石Type.太虚石:
-                            灰2.text = "太虚石(8)";
+                            灰2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.太虚石]}(8)";
                             break;
                         case 仙石Type.清心玉:
-                            绿2.text = "清心玉(8)";
+                            绿2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.清心玉]}(8)";
                             break;
                         case 仙石Type.玄冥石:
-                            紫2.text = "玄冥石(8)";
+                            紫2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄冥石]}(8)";
                             break;
                         case 仙石Type.玄灵晶:
-                            蓝2.text = "玄灵晶(8)";
+                            蓝2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄灵晶]}(8)";
                             break;
                         case 仙石Type.天罡石:
-                            黄2.text = "天罡石(8)";
+                            黄2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.天罡石]}(8)";
                             break;
                     }
                 }
@@ -113,22 +113,22 @@ public class 法器信息仙石 : MonoBehaviour
                     switch ((仙石Type)i)
                     {
                         case 仙石Type.赤阳石:
-                            红1.text = "赤阳石(6)";
+                            红1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.赤阳石]}(6)";
                             break;
                         case 仙石Type.太虚石:
-                            灰1.text = "太虚石(6)";
+                            灰1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.太虚石]}(6)";
                             break;
                         case 仙石Type.清心玉:
-                            绿1.text = "清心玉(6)";
+                            绿1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.清心玉]}(6)";
                             break;
                         case 仙石Type.玄冥石:
-                            紫1.text = "玄冥石(6)";
+                            紫1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄冥石]}(6)";
                             break;
                         case 仙石Type.玄灵晶:
-                            蓝1.text = "玄灵晶(6)";
+                            蓝1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄灵晶]}(6)";
                             break;
                         case 仙石Type.天罡石:
-                            黄1.text = "天罡石(6)";
+                            黄1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.天罡石]}(6)";
                             break;
                     }
                 }
@@ -137,22 +137,22 @@ public class 法器信息仙石 : MonoBehaviour
                     switch ((仙石Type)i)
                     {
                         case 仙石Type.赤阳石:
-                            红2.text = "赤阳石(6)";
+                            红2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.赤阳石]}(6)";
                             break;
                         case 仙石Type.太虚石:
-                            灰2.text = "太虚石(6)";
+                            灰2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.太虚石]}(6)";
                             break;
                         case 仙石Type.清心玉:
-                            绿2.text = "清心玉(6)";
+                            绿2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.清心玉]}(6)";
                             break;
                         case 仙石Type.玄冥石:
-                            紫2.text = "玄冥石(6)";
+                            紫2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄冥石]}(6)";
                             break;
                         case 仙石Type.玄灵晶:
-                            蓝2.text = "玄灵晶(6)";
+                            蓝2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄灵晶]}(6)";
                             break;
                         case 仙石Type.天罡石:
-                            黄2.text = "天罡石(6)";
+                            黄2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.天罡石]}(6)";
                             break;
                     }
                 }
@@ -165,22 +165,22 @@ public class 法器信息仙石 : MonoBehaviour
                     switch ((仙石Type)i)
                     {
                         case 仙石Type.赤阳石:
-                            红1.text = "赤阳石(4)";
+                            红1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.赤阳石]}(4)";
                             break;
                         case 仙石Type.太虚石:
-                            灰1.text = "太虚石(4)";
+                            灰1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.太虚石]}(4)";
                             break;
                         case 仙石Type.清心玉:
-                            绿1.text = "清心玉(4)";
+                            绿1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.清心玉]}(4)";
                             break;
                         case 仙石Type.玄冥石:
-                            紫1.text = "玄冥石(4)";
+                            紫1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄冥石]}(4)";
                             break;
                         case 仙石Type.玄灵晶:
-                            蓝1.text = "玄灵晶(4)";
+                            蓝1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄灵晶]}(4)";
                             break;
                         case 仙石Type.天罡石:
-                            黄1.text = "天罡石(4)";
+                            黄1.text = $"{仙石Config.多语言仙石名Dic[仙石Type.天罡石]}(4)";
                             break;
                     }
                 }
@@ -189,22 +189,22 @@ public class 法器信息仙石 : MonoBehaviour
                     switch ((仙石Type)i)
                     {
                         case 仙石Type.赤阳石:
-                            红2.text = "赤阳石(4)";
+                            红2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.赤阳石]}(4)";
                             break;
                         case 仙石Type.太虚石:
-                            灰2.text = "太虚石(4)";
+                            灰2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.太虚石]}(4)";
                             break;
                         case 仙石Type.清心玉:
-                            绿2.text = "清心玉(4)";
+                            绿2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.清心玉]}(4)";
                             break;
                         case 仙石Type.玄冥石:
-                            紫2.text = "玄冥石(4)";
+                            紫2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄冥石]}(4)";
                             break;
                         case 仙石Type.玄灵晶:
-                            蓝2.text = "玄灵晶(4)";
+                            蓝2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.玄灵晶]}(4)";
                             break;
                         case 仙石Type.天罡石:
-                            黄2.text = "天罡石(4)";
+                            黄2.text = $"{仙石Config.多语言仙石名Dic[仙石Type.天罡石]}(4)";
                             break;
                     }
                 }
