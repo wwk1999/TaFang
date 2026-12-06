@@ -18,7 +18,7 @@ public class 丹方使用弹窗 : MonoBehaviour
     private void OnEnable()
     {
         QualityType 丹方品质 = 丹药Config.Get丹方品质(阶数);
-        name.text = $"{丹药Config.丹方名Dic[丹药Type]}·{阶数}阶";
+        name.text = $"{丹药Config.Get多语言丹方名(丹药Type)}·{多语言Config.Get多语言阶数(阶数)}";
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(丹方品质);
     }
 

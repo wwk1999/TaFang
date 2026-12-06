@@ -64,7 +64,7 @@ public class 新手引导对话 : MonoBehaviour
                 高阶对话框.gameObject.SetActive(false);
                 道祖对话框.gameObject.SetActive(false);
                 主角名.text = PlayerData.S.Name;
-                主角文本.text=对话.text;
+                主角文本.text=新手引导剧情Config.Get多语言对话(index);
             }
             else if(对话.人物Type == 人物Type.仙子)
             {
@@ -75,7 +75,7 @@ public class 新手引导对话 : MonoBehaviour
                 中阶对话框.gameObject.SetActive(false);
                 高阶对话框.gameObject.SetActive(false);
                 道祖对话框.gameObject.SetActive(false);
-                仙子文本.text=对话.text;
+                仙子文本.text=新手引导剧情Config.Get多语言对话(index);
             }
             else if(对话.人物Type == 人物Type.旁白)
             {
@@ -86,7 +86,7 @@ public class 新手引导对话 : MonoBehaviour
                 中阶对话框.gameObject.SetActive(false);
                 高阶对话框.gameObject.SetActive(false);
                 道祖对话框.gameObject.SetActive(false);
-                旁白文本.text=对话.text;
+                旁白文本.text=新手引导剧情Config.Get多语言对话(index);
             }else if (对话.人物Type == 人物Type.低阶)
             {
                 仙子对话框.gameObject.SetActive(false);
@@ -97,7 +97,7 @@ public class 新手引导对话 : MonoBehaviour
                 高阶对话框.gameObject.SetActive(false);
                 道祖对话框.gameObject.SetActive(false);
                 低阶主角名.text = PlayerData.S.Name;
-                低阶主角文本.text=对话.text;
+                低阶主角文本.text=新手引导剧情Config.Get多语言对话(index);
             }
             else if (对话.人物Type == 人物Type.中阶)
             {
@@ -109,7 +109,7 @@ public class 新手引导对话 : MonoBehaviour
                 高阶对话框.gameObject.SetActive(false);
                 道祖对话框.gameObject.SetActive(false);
                 中阶主角名.text = PlayerData.S.Name;
-                中阶主角文本.text=对话.text;
+                中阶主角文本.text=新手引导剧情Config.Get多语言对话(index);
             }
             else if (对话.人物Type == 人物Type.高阶)
             {
@@ -121,7 +121,7 @@ public class 新手引导对话 : MonoBehaviour
                 高阶对话框.gameObject.SetActive(true);
                 道祖对话框.gameObject.SetActive(false);
                 高阶主角名.text = PlayerData.S.Name;
-                高阶主角文本.text=对话.text;
+                高阶主角文本.text=新手引导剧情Config.Get多语言对话(index);
             }
             else if (对话.人物Type == 人物Type.道祖)
             {
@@ -133,7 +133,7 @@ public class 新手引导对话 : MonoBehaviour
                 高阶对话框.gameObject.SetActive(false);
                 道祖对话框.gameObject.SetActive(true);
                 道祖主角名.text = PlayerData.S.Name;
-                道祖主角文本.text=对话.text;
+                道祖主角文本.text=新手引导剧情Config.Get多语言对话(index);
             }
         }
     }

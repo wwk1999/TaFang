@@ -31,8 +31,8 @@ public class 灵物信息弹窗 : MonoBehaviour
             数量.gameObject.SetActive(false);
             bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
             icon.sprite = ResourcesConfig.Get突破灵物(JingJieType, QualityType);
-            name.text = 灵物突破Config.突破灵物名Dic[JingJieType];
-            品质.text = PropConfig.QualityNameDic[QualityType];
+            name.text = 灵物突破Config.Get多语言灵物(JingJieType);
+            品质.text = 多语言Config.Get多语言品质(QualityType);
             品质.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
             desc.text = "突破" + JingJieConfig.JingJieNameDic[JingJieType+1] + "境界的核心材料,建议三十三重天200层后再去追求荒品突破，否则掉宝不够";
         }

@@ -274,6 +274,51 @@ public class 仙石Config
         return list;
     }
 
+    public static string Get多语言仙石Name(仙石Type type, int 阶数)
+    {
+        if (多语言仙石名Dic.TryGetValue(type, out var key)) return 取多语言(key) + "·" + 取阶数后缀(阶数);
+        return Get仙石Name(type, 阶数);
+    }
+
+    private static string 取多语言(语言Key key)
+    {
+        if (key == null) return "";
+        switch (PlayerData.S.当前语言)
+        {
+            case 语言Type.繁体中文: return key.繁体中文;
+            case 语言Type.英文: return key.英文;
+            case 语言Type.日文: return key.日文;
+            case 语言Type.韩文: return key.韩文;
+            case 语言Type.泰文: return key.泰文;
+            default: return key.简体中文;
+        }
+    }
+
+    /// <summary>阶数后缀（含数字），简体中文与 Get仙石Name 的「N阶」完全一致。</summary>
+    private static string 取阶数后缀(int 阶数)
+    {
+        int n = Mathf.Clamp(阶数, 1, 16);
+        switch (PlayerData.S.当前语言)
+        {
+            case 语言Type.繁体中文: return n + "階";
+            case 语言Type.英文: return "Tier " + n;
+            case 语言Type.日文: return n + "段";
+            case 语言Type.韩文: return n + "단계";
+            case 语言Type.泰文: return "ขั้นที่ " + n;
+            default: return n + "阶";
+        }
+    }
+
+    public static Dictionary<仙石Type, 语言Key> 多语言仙石名Dic = new Dictionary<仙石Type, 语言Key>()
+    {
+        { 仙石Type.赤阳石, new 语言Key(){ 简体中文 = "赤阳石", 繁体中文 = "赤陽石", 英文 = "Red Sun Stone", 日文 = "赤陽石", 韩文 = "적양석", 泰文 = "หินตะวันแดง" } },
+        { 仙石Type.太虚石, new 语言Key(){ 简体中文 = "太虚石", 繁体中文 = "太虛石", 英文 = "Void Stone", 日文 = "太虚石", 韩文 = "태허석", 泰文 = "หินสุญญะ" } },
+        { 仙石Type.清心玉, new 语言Key(){ 简体中文 = "清心玉", 繁体中文 = "清心玉", 英文 = "Clear Heart Jade", 日文 = "清心玉", 韩文 = "청심옥", 泰文 = "หยกใจสงบ" } },
+        { 仙石Type.玄冥石, new 语言Key(){ 简体中文 = "玄冥石", 繁体中文 = "玄冥石", 英文 = "Nether Stone", 日文 = "玄冥石", 韩文 = "현명석", 泰文 = "หินนรก" } },
+        { 仙石Type.玄灵晶, new 语言Key(){ 简体中文 = "玄灵晶", 繁体中文 = "玄靈晶", 英文 = "Spirit Crystal", 日文 = "玄霊晶", 韩文 = "현령정", 泰文 = "ผลึกวิญญาณ" } },
+        { 仙石Type.天罡石, new 语言Key(){ 简体中文 = "天罡石", 繁体中文 = "天罡石", 英文 = "Tiangang Stone", 日文 = "天罡石", 韩文 = "천강석", 泰文 = "หินเทียนกัง" } },
+    };
+
     /// <summary>仙石显示名：赤阳石·3阶</summary>
     public static string Get仙石Name(仙石Type type, int 阶数)
     {

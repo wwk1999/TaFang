@@ -375,6 +375,47 @@ public class 灵物突破Config
         { QualityType.荒品, 3000000 },
     };
 
+    public static string Get多语言灵物(JingJieType JingJieType)
+    {
+        if (多语言突破灵物Dic.TryGetValue(JingJieType, out var key)) return 取多语言(key);
+        return 突破灵物名Dic.TryGetValue(JingJieType, out var name) ? name : "";
+    }
+
+    private static string 取多语言(语言Key key)
+    {
+        if (key == null) return "";
+        switch (PlayerData.S.当前语言)
+        {
+            case 语言Type.繁体中文: return key.繁体中文;
+            case 语言Type.英文: return key.英文;
+            case 语言Type.日文: return key.日文;
+            case 语言Type.韩文: return key.韩文;
+            case 语言Type.泰文: return key.泰文;
+            default: return key.简体中文;
+        }
+    }
+
+    public static Dictionary<JingJieType, 语言Key> 多语言突破灵物Dic = new Dictionary<JingJieType, 语言Key>()
+    {
+        { JingJieType.练气, new 语言Key(){ 简体中文 = "筑基果", 繁体中文 = "築基果", 英文 = "Foundation Fruit", 日文 = "築基果", 韩文 = "기초과", 泰文 = "ผลก่อฐาน" } },
+        { JingJieType.筑基, new 语言Key(){ 简体中文 = "凝气草", 繁体中文 = "凝氣草", 英文 = "Condensing Grass", 日文 = "凝気草", 韩文 = "응기초", 泰文 = "หญ้าเก็บวิญญาณ" } },
+        { JingJieType.金丹, new 语言Key(){ 简体中文 = "空冥石", 繁体中文 = "空冥石", 英文 = "Void Stone", 日文 = "空冥石", 韩文 = "공명석", 泰文 = "หินสุญญะ" } },
+        { JingJieType.元婴, new 语言Key(){ 简体中文 = "虚空尘", 繁体中文 = "虛空塵", 英文 = "Void Dust", 日文 = "虚空塵", 韩文 = "허공진", 泰文 = "ฝุ่นสุญญะ" } },
+        { JingJieType.化神, new 语言Key(){ 简体中文 = "月华晶", 繁体中文 = "月華晶", 英文 = "Moonlight Crystal", 日文 = "月華晶", 韩文 = "월화정", 泰文 = "ผลึกแสงจันทร์" } },
+        { JingJieType.合体, new 语言Key(){ 简体中文 = "琉璃珠", 繁体中文 = "琉璃珠", 英文 = "Glaze Bead", 日文 = "瑠璃珠", 韩文 = "유리주", 泰文 = "ลูกปัดคริสตัล" } },
+        { JingJieType.大乘, new 语言Key(){ 简体中文 = "天一水", 繁体中文 = "天一水", 英文 = "Heaven Water", 日文 = "天一水", 韩文 = "천일수", 泰文 = "น้ำสวรรค์" } },
+        { JingJieType.天仙, new 语言Key(){ 简体中文 = "神府液", 繁体中文 = "神府液", 英文 = "Spirit Nectar", 日文 = "神府液", 韩文 = "신부액", 泰文 = "น้ำวิญญาณ" } },
+        { JingJieType.玄仙, new 语言Key(){ 简体中文 = "天青石", 繁体中文 = "天青石", 英文 = "Celestine", 日文 = "天青石", 韩文 = "천청석", 泰文 = "หินสวรรค์" } },
+        { JingJieType.金仙, new 语言Key(){ 简体中文 = "造化果", 繁体中文 = "造化果", 英文 = "Creation Fruit", 日文 = "造化果", 韩文 = "조화과", 泰文 = "ผลสร้างสรรค์" } },
+        { JingJieType.太乙金仙, new 语言Key(){ 简体中文 = "玄黄母气", 繁体中文 = "玄黃母氣", 英文 = "Primordial Qi", 日文 = "玄黄母気", 韩文 = "현황모기", 泰文 = "ก๊าซบรรพกาล" } },
+        { JingJieType.大罗金仙, new 语言Key(){ 简体中文 = "宇宙尘", 繁体中文 = "宇宙塵", 英文 = "Cosmic Dust", 日文 = "宇宙塵", 韩文 = "우주진", 泰文 = "ฝุ่นจักรวาล" } },
+        { JingJieType.准圣, new 语言Key(){ 简体中文 = "鸿蒙紫气", 繁体中文 = "鴻蒙紫氣", 英文 = "Hongmeng Purple Qi", 日文 = "鸿蒙紫気", 韩文 = "홍몽자기", 泰文 = "พลังสีม่วง" } },
+        { JingJieType.圣人, new 语言Key(){ 简体中文 = "轮回沙", 繁体中文 = "輪迴沙", 英文 = "Samsara Sand", 日文 = "輪廻沙", 韩文 = "윤회사", 泰文 = "ทรายเวียนว่าย" } },
+        { JingJieType.天道圣人, new 语言Key(){ 简体中文 = "太初本源", 繁体中文 = "太初本源", 英文 = "Primordial Origin", 日文 = "太初本源", 韩文 = "태초본원", 泰文 = "ต้นกำเนิดแรก" } },
+        { JingJieType.大道圣人, new 语言Key(){ 简体中文 = "永恒莲心", 繁体中文 = "永恆蓮心", 英文 = "Eternal Lotus Heart", 日文 = "永遠蓮心", 韩文 = "영원련심", 泰文 = "หัวใจบัวนิรันดร์" } },
+        { JingJieType.混元圣人, new 语言Key(){ 简体中文 = "混沌石", 繁体中文 = "混沌石", 英文 = "Chaos Stone", 日文 = "混沌石", 韩文 = "혼돈석", 泰文 = "หินความโกลาหล" } },
+    };
+
     public static Dictionary<JingJieType, string> 突破灵物名Dic = new Dictionary<JingJieType, string>()
     {
         { JingJieType.练气, "筑基果" },

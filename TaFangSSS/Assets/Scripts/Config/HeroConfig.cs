@@ -113,6 +113,34 @@ namespace Config
     
     public class HeroConfig
     {
+        public static string Get多语言职业(ZhiYeType zhiye)
+        {
+            if (多语言职业名Dic.TryGetValue(zhiye, out var key)) return 取多语言(key);
+            return Get职业Name(zhiye) ?? "";
+        }
+
+        private static string 取多语言(语言Key key)
+        {
+            if (key == null) return "";
+            switch (PlayerData.S.当前语言)
+            {
+                case 语言Type.繁体中文: return key.繁体中文;
+                case 语言Type.英文: return key.英文;
+                case 语言Type.日文: return key.日文;
+                case 语言Type.韩文: return key.韩文;
+                case 语言Type.泰文: return key.泰文;
+                default: return key.简体中文;
+            }
+        }
+
+        public static Dictionary<ZhiYeType, 语言Key> 多语言职业名Dic = new Dictionary<ZhiYeType, 语言Key>()
+        {
+            { ZhiYeType.战士, new 语言Key(){ 简体中文 = "战士", 繁体中文 = "戰士", 英文 = "Warrior", 日文 = "戦士", 韩文 = "전사", 泰文 = "นักรบ" } },
+            { ZhiYeType.射手, new 语言Key(){ 简体中文 = "射手", 繁体中文 = "射手", 英文 = "Archer", 日文 = "射手", 韩文 = "궁수", 泰文 = "นักธนู" } },
+            { ZhiYeType.辅助, new 语言Key(){ 简体中文 = "辅助", 繁体中文 = "輔助", 英文 = "Support", 日文 = "補助", 韩文 = "보조", 泰文 = "สนับสนุน" } },
+            { ZhiYeType.控制, new 语言Key(){ 简体中文 = "控制", 繁体中文 = "控制", 英文 = "Control", 日文 = "制御", 韩文 = "제어", 泰文 = "ควบคุม" } },
+            { ZhiYeType.法师, new 语言Key(){ 简体中文 = "法师", 繁体中文 = "法師", 英文 = "Mage", 日文 = "法師", 韩文 = "법사", 泰文 = "นายมายา" } },
+        };
 
         public static Dictionary<QualityType, int> 英雄基础真灵 = new Dictionary<QualityType, int>()
         {
