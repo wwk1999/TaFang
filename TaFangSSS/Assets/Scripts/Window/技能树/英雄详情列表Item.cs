@@ -31,24 +31,24 @@ public class 英雄详情列表Item : MonoBehaviour
         bg.image.sprite=ResourcesConfig.Get英雄背景框(HeroConfig.HeroQualityDic[HeroType]);
         image.sprite=ResourcesConfig.GetHeroSprite(HeroType);
         name.text = HeroConfig.多语言HeroNameDic[HeroType];
-        职业.text = HeroConfig.Get职业Name(HeroConfig.HeroZhiYeDic[HeroType].zhiYeType);
-        境界.text = 英雄技能树Config.Get英雄境界String(英雄技能树Config.Get英雄境界Type(PlayerData.S.HeroDataDic[HeroType].境界));
+        职业.text = HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[HeroType].zhiYeType);
+        境界.text = 英雄技能树Config.Get多语言英雄境界String(英雄技能树Config.Get英雄境界Type(PlayerData.S.HeroDataDic[HeroType].境界));
         switch (HeroConfig.HeroZhiYeDic[HeroType].yuanSuType)
         {
             case YuanSuType.冰:
-                元素.text = "冰霜";
+                元素.text = 多语言Config.Get多语言(304);
                 break;
             case YuanSuType.黑暗:
-                元素.text = "黑暗";
+                元素.text = 多语言Config.Get多语言(305);
                 break;
             case YuanSuType.火:
-                元素.text = "火焰";
+                元素.text = 多语言Config.Get多语言(308);
                 break;
             case YuanSuType.物理:
-                元素.text = "物理";
+                元素.text = 多语言Config.Get多语言(306);
                 break;
             case YuanSuType.电:
-                元素.text = "雷电";
+                元素.text = 多语言Config.Get多语言(307);
                 break;
         }
     }

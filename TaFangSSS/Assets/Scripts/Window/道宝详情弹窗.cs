@@ -42,14 +42,14 @@ public class 道宝详情弹窗 : MonoBehaviour
 
     public void Show()
     {
-        name.text = 道宝Config.道宝NameDic[道宝Type];
-        info.text = 道宝Config.道宝InfoDic[道宝Type];
+        name.text = 道宝Config.多语言道宝NameDic[道宝Type];
+        info.text = 道宝Config.多语言道宝InfoDic[道宝Type];
         image.sprite = ResourcesConfig.Get道宝Sprite(道宝Type);
         QualityType qualityType = 道宝Config.道宝QualityToQuality[道宝Config.道宝品质Dic[道宝Type]];
         艺术字.sprite = ResourcesConfig.Get艺术字(qualityType);
         当前效果.text = 道宝Config.单件升级奖励Dic[(int)qualityType - 4] * PlayerData.S.道宝LevelDic[道宝Type] + "%";
-        升级奖励.text = "升级奖励：" + 道宝Config.单件升级奖励Dic[(int)qualityType - 4] + "%修炼速度";
+        升级奖励.text = 多语言Config.Get多语言(325) + 道宝Config.单件升级奖励Dic[(int)qualityType - 4] + "%"+多语言Config.Get多语言(140);
         bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(qualityType);
-        品质.text=PropConfig.QualityNameDic[qualityType];
+        品质.text=多语言Config.Get多语言品质(qualityType);
     }
 }

@@ -417,9 +417,9 @@ public class StoreController : XSingleton<StoreController>
                 continue;
             }
 
-            // 申请人必须包含全部已选招募词条；未选择词条时不做限制
-            if (!PlayerData.S.供奉招募词条List.All(词条 =>
-                    item.特性list.Any(特性 => 特性.供奉特性Type == 词条)))
+            // 按类型和数量匹配全部已选词条；供奉可拥有额外词条，未选择时不做限制
+            if (!PlayerData.S.供奉招募词条List.GroupBy(词条 => 词条).All(组 =>
+                    item.特性list.Count(特性 => 特性.供奉特性Type == 组.Key) >= 组.Count()))
             {
                 continue;
             }
@@ -1113,7 +1113,7 @@ public class StoreController : XSingleton<StoreController>
                             PlayerData.S.城墙道具等级Dic[item.城墙道具Type]+=item.count;
                         }
                         ObserverModuleManager.S.SendEvent("播放音效",音效Type.成功);
-                        ObserverModuleManager.S.SendEvent("SendUIToast","寻宝结束,已获得"+城墙Config.城墙道具名Dic[PlayerData.S.通天塔寻宝Dic[i].list[0].城墙道具Type]);
+                        ObserverModuleManager.S.SendEvent("SendUIToast","寻宝结束,已获得"+城墙Config.多语言城墙道具名Dic[PlayerData.S.通天塔寻宝Dic[i].list[0].城墙道具Type]);
                         PlayerData.S.通天塔寻宝Dic[i].list.Clear();
                         PlayerData.S.通天塔寻宝Dic[i].寻宝 = false;
 
@@ -1183,7 +1183,7 @@ public class StoreController : XSingleton<StoreController>
                             PlayerData.S.道宝LevelDic[item.道宝Type]+=item.count;
                         }
                         ObserverModuleManager.S.SendEvent("播放音效",音效Type.成功);
-                        ObserverModuleManager.S.SendEvent("SendUIToast","寻宝结束,已获得"+道宝Config.道宝NameDic[PlayerData.S.世界树寻宝Dic[i].list[0].道宝Type]);
+                        ObserverModuleManager.S.SendEvent("SendUIToast","寻宝结束,已获得"+道宝Config.多语言道宝NameDic[PlayerData.S.世界树寻宝Dic[i].list[0].道宝Type]);
 
                         PlayerData.S.世界树寻宝Dic[i].list.Clear();
                         PlayerData.S.世界树寻宝Dic[i].寻宝 = false;

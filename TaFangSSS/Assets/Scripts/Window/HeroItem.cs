@@ -59,7 +59,7 @@ public class HeroItem : MonoBehaviour
       else
       {
          tip.gameObject.SetActive(true);
-         tip.text = HeroConfig.SuoTipDic[Index];
+         tip.text = HeroConfig.多语言SuoTipDic[Index];
       }
    }
 

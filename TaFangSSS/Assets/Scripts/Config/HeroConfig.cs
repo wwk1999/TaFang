@@ -1887,6 +1887,34 @@ namespace Config
             { ZhiYeType.控制, 12 },
             { ZhiYeType.射手, 14 },
         };
+        private static readonly Dictionary<int, 语言Key> SuoTip多语言原文 = new Dictionary<int, 语言Key>()
+        {
+            { 2, new 语言Key(){ 简体中文="筑基解锁", 繁体中文="築基解鎖", 英文="Unlock at Foundation", 日文="築基で解放", 韩文="축기에서 해금", 泰文="ปลดล็อกที่สร้างรากฐาน" } },
+            { 3, new 语言Key(){ 简体中文="金丹解锁", 繁体中文="金丹解鎖", 英文="Unlock at Golden Core", 日文="金丹で解放", 韩文="금단에서 해금", 泰文="ปลดล็อกที่แกนทอง" } },
+            { 4, new 语言Key(){ 简体中文="元婴解锁", 繁体中文="元嬰解鎖", 英文="Unlock at Nascent Soul", 日文="元嬰で解放", 韩文="원영에서 해금", 泰文="ปลดล็อกที่วิญญาณอ่อน" } },
+            { 5, new 语言Key(){ 简体中文="化神解锁", 繁体中文="化神解鎖", 英文="Unlock at Soul Transformation", 日文="化神で解放", 韩文="화신에서 해금", 泰文="ปลดล็อกที่แปรวิญญาณ" } },
+        };
+
+        private static readonly Dictionary<语言Type, Dictionary<int, string>> 多语言SuoTip缓存
+            = new Dictionary<语言Type, Dictionary<int, string>>();
+
+        /// <summary>英雄解锁提示：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+        public static Dictionary<int, string> 多语言SuoTipDic
+        {
+            get
+            {
+                var lang = PlayerData.S.当前语言;
+                if (lang == 语言Type.简体中文) return SuoTipDic;
+                if (!多语言SuoTip缓存.TryGetValue(lang, out var dict))
+                {
+                    dict = new Dictionary<int, string>();
+                    foreach (var kv in SuoTipDic)
+                        dict[kv.Key] = SuoTip多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                    多语言SuoTip缓存[lang] = dict;
+                }
+                return dict;
+            }
+        }
 
         public static Dictionary<int, string> SuoTipDic = new Dictionary<int, string>()
         {

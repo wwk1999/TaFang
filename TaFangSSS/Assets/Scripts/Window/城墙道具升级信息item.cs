@@ -22,19 +22,19 @@ public class 城墙道具升级信息item : MonoBehaviour
       switch (解锁level)
       {
          case 3:
-            info.text=城墙Config.城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]][0];
+            info.text=城墙Config.多语言城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]][0];
             break;
          case 6:
-            info.text=城墙Config.城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]][1];
+            info.text=城墙Config.多语言城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]][1];
             break;
          case 10:
-            info.text=城墙Config.城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]][2];
+            info.text=城墙Config.多语言城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]][2];
             break;
          case 15:
-            info.text=城墙Config.城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]][3];
+            info.text=城墙Config.多语言城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]][3];
             break;
          case 25:
-            info.text=城墙Config.城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]][4];
+            info.text=城墙Config.多语言城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]][4];
             break;
       }
       if (解锁)

@@ -42,7 +42,7 @@ public class 城墙列表item : MonoBehaviour
             Destroy(item.gameObject);
         }
         bg.sprite=ResourcesConfig.Get道宝标签Sprite(quality);
-        title.text=道宝Config.道宝QualityNameDic[quality];
+        title.text=道宝Config.多语言道宝QualityNameDic[quality];
         List<城墙道具Type> list =城墙Config.城墙道具列表Dic[quality];
         foreach (var item in list)
         {

@@ -27,7 +27,7 @@ public class 城墙装备item : MonoBehaviour
          bg.sprite=ResourcesConfig.Get城墙装备背景框(QualityType.黄品);
          content.gameObject.SetActive(false);
          suo.gameObject.SetActive(true);
-         SuoText.text = "LV." + 解锁等级 + "解锁";
+         SuoText.text = "LV." + 解锁等级 + 多语言Config.Get多语言(319);
       }
       else
       {
@@ -44,7 +44,7 @@ public class 城墙装备item : MonoBehaviour
             bg.sprite=ResourcesConfig.Get城墙装备背景框(quality);
             icon.sprite = ResourcesConfig.Get城墙Sprite(城墙道具Type);
             艺术字.sprite=ResourcesConfig.Get艺术字(quality);
-            Name.text = 城墙Config.城墙道具名Dic[城墙道具Type];
+            Name.text = 城墙Config.多语言城墙道具名Dic[城墙道具Type];
             level.text = "LV." + PlayerData.S.城墙道具等级Dic[城墙道具Type];
          }
       }

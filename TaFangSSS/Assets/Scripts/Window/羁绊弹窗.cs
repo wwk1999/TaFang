@@ -67,11 +67,11 @@ public class 羁绊弹窗 : MonoBehaviour
     public void Show羁绊info(羁绊Type type)
     {
         icon.sprite=ResourcesConfig.Get羁绊Sprite(type);
-        name.text = 道宝Config.羁绊配置[type].名称;
+        name.text = 道宝Config.Get多语言羁绊名(type);
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(道宝Config.道宝QualityToQuality[道宝Config.羁绊配置[type].品质]);
-        info.text = 道宝Config.羁绊配置[type].描述;
+        info.text = 道宝Config.Get多语言羁绊介绍(type);
         level.text="LV."+道宝Config.Get羁绊Level(type);
-        效果.text=道宝Config.羁绊配置[type].效果描述;
+        效果.text=道宝Config.Get多语言羁绊效果描述(type);
         foreach (Transform item in 成员Content.transform)
         {
             Destroy(item.gameObject);

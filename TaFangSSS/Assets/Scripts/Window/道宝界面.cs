@@ -46,7 +46,7 @@ public class 道宝界面 : MonoBehaviour
             Destroy(item.gameObject);
         }
 
-        foreach (var item in 道宝Config.道宝QualityNameDic)
+        foreach (var item in 道宝Config.多语言道宝QualityNameDic)
         {
             var 道宝种类item = Instantiate(Resources.Load("Prefabs/Window/道宝种类item"), content.transform)
                 .GetComponent<道宝种类item>();

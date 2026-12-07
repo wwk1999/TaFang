@@ -43,7 +43,7 @@ public class 世界树主页收获弹窗 : MonoBehaviour
                 秘境item.quality = 道宝Config.道宝QualityToQuality[道宝Config.道宝品质Dic[item.Key]];
                 秘境item.sprite = ResourcesConfig.Get道宝Sprite(item.Key);
                 秘境item.count=item.Value;
-                秘境item.name=道宝Config.道宝NameDic[item.Key];
+                秘境item.name=道宝Config.多语言道宝NameDic[item.Key];
                 秘境item.SetItem();
                 秘境item.gameObject.SetActive(true);
             }

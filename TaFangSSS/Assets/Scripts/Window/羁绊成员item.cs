@@ -22,7 +22,7 @@ public class 羁绊成员item : MonoBehaviour
         levelText.text = "LV." + PlayerData.S.道宝LevelDic[道宝Type];
         levelText.gameObject.SetActive(level>0);
         mask.gameObject.SetActive(level==0);
-        nameText.text = 道宝Config.道宝NameDic[道宝Type];
+        nameText.text = 道宝Config.多语言道宝NameDic[道宝Type];
         nameText.colorGradientPreset = ResourcesConfig.Get品质TMP(道宝Config.道宝QualityToQuality[道宝Config.道宝品质Dic[道宝Type]]);
     }
 }

@@ -40,6 +40,6 @@ public class 城墙法宝item : MonoBehaviour
       QualityType quality=城墙Config.城墙道具QualityDic[type];
       bg.sprite=ResourcesConfig.Get道具背景框SpriteByQuality(quality);
       img.image.sprite = ResourcesConfig.Get城墙Sprite(type);
-      name.text = 城墙Config.城墙道具名Dic[type];
+      name.text = 城墙Config.多语言城墙道具名Dic[type];
    }
 }

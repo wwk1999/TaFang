@@ -20,7 +20,7 @@ public class 世界树当前收获item : MonoBehaviour
         QualityType qualityType = 道宝Config.道宝QualityToQuality[道宝Config.道宝品质Dic[道宝Type]];
         bg.sprite=ResourcesConfig.Get道具背景框SpriteByQuality(qualityType);
         image.sprite = ResourcesConfig.Get道宝Sprite(道宝Type);
-        Name.text = 道宝Config.道宝NameDic[道宝Type];
+        Name.text = 道宝Config.多语言道宝NameDic[道宝Type];
         Count.text = count.ToString();
     }
 }

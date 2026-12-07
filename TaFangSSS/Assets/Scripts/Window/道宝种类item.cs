@@ -15,7 +15,7 @@ public class 道宝种类item : MonoBehaviour
 
     public void SetItem()
     {
-        title.text = 道宝Config.道宝QualityNameDic[道宝Quality];
+        title.text = 道宝Config.多语言道宝QualityNameDic[道宝Quality];
         foreach (Transform item in content.transform)
         {
             Destroy(item.gameObject);

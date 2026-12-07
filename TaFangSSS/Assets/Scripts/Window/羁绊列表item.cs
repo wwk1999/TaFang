@@ -18,7 +18,7 @@ public class 羁绊列表item : MonoBehaviour
         当前icon.gameObject.SetActive(false);
         icon.sprite = ResourcesConfig.Get羁绊Sprite(羁绊Type);
         bg.image.sprite = ResourcesConfig.Get羁绊背景框(道宝Config.道宝QualityToQuality[道宝Config.羁绊配置[羁绊Type].品质]);
-        nameText.text = 道宝Config.羁绊配置[羁绊Type].名称;
+        nameText.text = 道宝Config.Get多语言羁绊名(羁绊Type);
         nameText.colorGradientPreset = ResourcesConfig.Get品质TMP(道宝Config.道宝QualityToQuality[道宝Config.羁绊配置[羁绊Type].品质]);
     }
 

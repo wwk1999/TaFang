@@ -2666,7 +2666,49 @@ public class 英雄技能树Config
             }
         },
     };
+    private static readonly Dictionary<英雄境界Type, 语言Key> 英雄境界名多语言原文 = new Dictionary<英雄境界Type, 语言Key>()
+    {
+        { 英雄境界Type.None, new 语言Key(){ 简体中文="无", 繁体中文="無", 英文="None", 日文="なし", 韩文="없음", 泰文="ไม่มี" } },
+        { 英雄境界Type.寻道, new 语言Key(){ 简体中文="寻道", 繁体中文="尋道", 英文="Seeking Dao", 日文="求道", 韩文="도 탐구", 泰文="แสวงหาเต๋า" } },
+        { 英雄境界Type.悟道, new 语言Key(){ 简体中文="悟道", 繁体中文="悟道", 英文="Enlightened", 日文="悟道", 韩文="오도", 泰文="ตรัสรู้เต๋า" } },
+        { 英雄境界Type.入道, new 语言Key(){ 简体中文="入道", 繁体中文="入道", 英文="Entering Dao", 日文="入道", 韩文="입도", 泰文="ก้าวสู่เต๋า" } },
+        { 英雄境界Type.证道, new 语言Key(){ 简体中文="证道", 繁体中文="證道", 英文="Proving Dao", 日文="証道", 韩文="증도", 泰文="ยืนยันเต๋า" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<英雄境界Type, string>> 多语言英雄境界名缓存
+        = new Dictionary<语言Type, Dictionary<英雄境界Type, string>>();
+
+    /// <summary>英雄境界名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<英雄境界Type, string> 多语言英雄境界名Dic
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 英雄境界名Dic;
+            if (!多语言英雄境界名缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<英雄境界Type, string>();
+                foreach (var kv in 英雄境界名Dic)
+                    dict[kv.Key] = 英雄境界名多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言技能(key) : kv.Value;
+                多语言英雄境界名缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
+
+    public static Dictionary<英雄境界Type, string> 英雄境界名Dic = new Dictionary<英雄境界Type, string>()
+    {
+        { 英雄境界Type.None, "" },
+        { 英雄境界Type.寻道, "寻道" },
+        { 英雄境界Type.悟道, "悟道" },
+        { 英雄境界Type.入道, "入道" },
+        { 英雄境界Type.证道, "证道" },
+    };
+
     public static string Get多语言英雄境界String(英雄境界Type type)
+    {
+        return 多语言英雄境界名Dic.TryGetValue(type, out var name) ? name : "";
+    }
 
     public static string Get英雄境界String(英雄境界Type type)
     {

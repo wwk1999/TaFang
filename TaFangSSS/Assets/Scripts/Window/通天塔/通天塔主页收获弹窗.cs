@@ -41,7 +41,7 @@ public class 通天塔主页收获弹窗 : MonoBehaviour
             秘境item.quality = 城墙Config.城墙道具QualityDic[item.Key];
             秘境item.sprite = ResourcesConfig.Get城墙Sprite(item.Key);
             秘境item.count=item.Value;
-            秘境item.name=城墙Config.城墙道具名Dic[item.Key];
+            秘境item.name=城墙Config.多语言城墙道具名Dic[item.Key];
             秘境item.SetItem();
             秘境item.gameObject.SetActive(true);
         }
