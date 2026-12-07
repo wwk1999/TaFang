@@ -56,7 +56,7 @@ public class 血海英雄派遣item : MonoBehaviour
             content.SetActive(true);
             元素icon.sprite=ResourcesConfig.Get元素Sprite(HeroConfig.HeroZhiYeDic[HeroType].yuanSuType);
             职业icon.sprite = ResourcesConfig.Get职业icon(HeroConfig.HeroZhiYeDic[HeroType].zhiYeType);
-            name.text=HeroConfig.HeroNameDic[HeroType];
+            name.text=HeroConfig.多语言HeroNameDic[HeroType];
             int level=PlayerData.S.HeroDataDic[HeroType].Level;
             xx1.gameObject.SetActive(level>=2);
             xx2.gameObject.SetActive(level>=3);

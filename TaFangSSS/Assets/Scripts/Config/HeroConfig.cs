@@ -119,6 +119,26 @@ namespace Config
             return Get职业Name(zhiye) ?? "";
         }
 
+        public static string Get多语言元素(YuanSuType yuanSuType)
+        {
+            switch (yuanSuType)
+            {
+                case YuanSuType.火: return "<color=red>" + 取多语言(元素名_火) + "</color>";
+                case YuanSuType.冰: return "<color=blue>" + 取多语言(元素名_冰) + "</color>";
+                case YuanSuType.黑暗: return "<color=purple>" + 取多语言(元素名_黑暗) + "</color>";
+                case YuanSuType.物理: return "<color=grey>" + 取多语言(元素名_物理) + "</color>";
+                case YuanSuType.电: return "<color=yellow>" + 取多语言(元素名_电) + "</color>";
+            }
+
+            return null;
+        }
+
+        private static readonly 语言Key 元素名_火 = new 语言Key(){ 简体中文="火焰", 繁体中文="火焰", 英文="Fire", 日文="火炎", 韩文="화염", 泰文="เพลิง" };
+        private static readonly 语言Key 元素名_冰 = new 语言Key(){ 简体中文="冰霜", 繁体中文="冰霜", 英文="Frost", 日文="氷霜", 韩文="빙상", 泰文="น้ำแข็ง" };
+        private static readonly 语言Key 元素名_黑暗 = new 语言Key(){ 简体中文="黑暗", 繁体中文="黑暗", 英文="Darkness", 日文="闇", 韩文="암흑", 泰文="ความมืด" };
+        private static readonly 语言Key 元素名_物理 = new 语言Key(){ 简体中文="物理", 繁体中文="物理", 英文="Physical", 日文="物理", 韩文="물리", 泰文="กายภาพ" };
+        private static readonly 语言Key 元素名_电 = new 语言Key(){ 简体中文="雷电", 繁体中文="雷電", 英文="Lightning", 日文="雷電", 韩文="뇌전", 泰文="สายฟ้า" };
+
         private static string 取多语言(语言Key key)
         {
             if (key == null) return "";
@@ -869,7 +889,62 @@ namespace Config
                 }
             },
         };
-        
+        private static readonly Dictionary<HeroType, 语言Key> SkillName多语言原文 = new Dictionary<HeroType, 语言Key>
+        {
+            { HeroType.None, new 语言Key(){ 简体中文="无", 繁体中文="無", 英文="None", 日文="なし", 韩文="없음", 泰文="ไม่มี" } },
+            { HeroType.丹童, new 语言Key(){ 简体中文="丹火流星", 繁体中文="丹火流星", 英文="Dan Fire Meteor", 日文="丹火流星", 韩文="단화유성", 泰文="ดาวตกเพลิงยา" } },
+            { HeroType.土地, new 语言Key(){ 简体中文="暗影弹", 繁体中文="暗影彈", 英文="Shadow Bolt", 日文="暗影弾", 韩文="암영탄", 泰文="ลูกธนูเงา" } },
+            { HeroType.河伯, new 语言Key(){ 简体中文="冰锥刺", 繁体中文="冰錐刺", 英文="Ice Spike", 日文="氷錐刺", 韩文="빙추자", 泰文="แทงน้ำแข็ง" } },
+            { HeroType.瑶池仙女, new 语言Key(){ 简体中文="瑶池冰露", 繁体中文="瑤池冰露", 英文="Jade Pool Dew", 日文="瑤池氷露", 韩文="요지빙로", 泰文="น้ำค้างหยก" } },
+            { HeroType.石敢当, new 语言Key(){ 简体中文="石破天惊", 繁体中文="石破天驚", 英文="Stone Shatter", 日文="石破天驚", 韩文="석파천경", 泰文="ศิลาแตกฟ้า" } },
+            { HeroType.玄女, new 语言Key(){ 简体中文="七星连珠", 繁体中文="七星連珠", 英文="Seven Stars", 日文="七星連珠", 韩文="칠성연주", 泰文="ดาวเจ็ดดวง" } },
+            { HeroType.龟丞相, new 语言Key(){ 简体中文="碎冰", 繁体中文="碎冰", 英文="Shatter Ice", 日文="砕氷", 韩文="쇄빙", 泰文="น้ำแข็งแตก" } },
+            { HeroType.太白金星, new 语言Key(){ 简体中文="金星电闪", 繁体中文="金星電閃", 英文="Venus Flash", 日文="金星電閃", 韩文="금성전섬", 泰文="ประกายศุกร์" } },
+            { HeroType.多闻天王, new 语言Key(){ 简体中文="暗夜星矢", 繁体中文="暗夜星矢", 英文="Night Star Arrow", 日文="暗夜星矢", 韩文="암야성시", 泰文="ลูกศรดาวรัตติกาล" } },
+            { HeroType.广目天王, new 语言Key(){ 简体中文="暗影爪", 繁体中文="暗影爪", 英文="Shadow Claw", 日文="暗影爪", 韩文="암영조", 泰文="กรงเล็บเงา" } },
+            { HeroType.雷震子, new 语言Key(){ 简体中文="雷霆万钧", 繁体中文="雷霆萬鈞", 英文="Thunder Quake", 日文="雷霆万鈞", 韩文="뇌정만균", 泰文="สายฟ้าสะท้าน" } },
+            { HeroType.月老, new 语言Key(){ 简体中文="红莲箭", 繁体中文="紅蓮箭", 英文="Red Lotus Arrow", 日文="紅蓮箭", 韩文="홍련전", 泰文="ลูกศรบัวแดง" } },
+            { HeroType.嫦娥, new 语言Key(){ 简体中文="月华雷殛", 繁体中文="月華雷殛", 英文="Moon Thunder", 日文="月華雷殛", 韩文="월화뇌극", 泰文="จันทราเพลิงฟ้า" } },
+            { HeroType.杨戬, new 语言Key(){ 简体中文="天眼电破", 繁体中文="天眼電破", 英文="Sky Eye Break", 日文="天眼電破", 韩文="천안전파", 泰文="ตาที่สามผ่าสายฟ้า" } },
+            { HeroType.妲己, new 语言Key(){ 简体中文="惑心魅惑", 繁体中文="惑心魅惑", 英文="Heart Charm", 日文="惑心魅惑", 韩文="혹심미혹", 泰文="เสน่ห์ล่อใจ" } },
+            { HeroType.牛魔王, new 语言Key(){ 简体中文="蛮牛破", 繁体中文="蠻牛破", 英文="Bull Charge", 日文="蛮牛破", 韩文="만우파", 泰文="กระทิงพังทลาย" } },
+            { HeroType.哪吒, new 语言Key(){ 简体中文="三昧真火", 繁体中文="三昧真火", 英文="Samadhi Flame", 日文="三昧真火", 韩文="삼매진화", 泰文="ไฟสัจจะ" } },
+            { HeroType.孙悟空, new 语言Key(){ 简体中文="如意金箍棒", 繁体中文="如意金箍棒", 英文="Ruyi Staff", 日文="如意金箍棒", 韩文="여의금고봉", 泰文="กระบองทอง" } },
+            { HeroType.碧霄, new 语言Key(){ 简体中文="冰龙啸天", 繁体中文="冰龍嘯天", 英文="Ice Dragon Roar", 日文="氷龍嘯天", 韩文="빙룡소천", 泰文="มังกรน้ำแข็งคำราม" } },
+            { HeroType.琼霄, new 语言Key(){ 简体中文="暗影定身符", 繁体中文="暗影定身符", 英文="Shadow Bind", 日文="暗影定身符", 韩文="암영정신부", 泰文="ยันต์ตรึงเงา" } },
+            { HeroType.羲和, new 语言Key(){ 简体中文="烈日灼心阵", 繁体中文="烈日灼心陣", 英文="Blazing Sun Array", 日文="烈日灼心陣", 韩文="열일작심진", 泰文="ค่ายตะวันเพลิงเผาใจ" } },
+            { HeroType.常羲, new 语言Key(){ 简体中文="月华冰封阵", 繁体中文="月華冰封陣", 英文="Moon Ice Seal", 日文="月華氷封陣", 韩文="월화빙봉진", 泰文="ค่ายน้ำแข็งจันทรา" } },
+            { HeroType.后羿, new 语言Key(){ 简体中文="射日神箭", 繁体中文="射日神箭", 英文="Sun-Shooting Arrow", 日文="射日神箭", 韩文="사일신전", 泰文="ลูกศรยิงตะวัน" } },
+            { HeroType.云霄, new 语言Key(){ 简体中文="冰矢破空", 繁体中文="冰矢破空", 英文="Ice Arrow", 日文="冰矢破空", 韩文="빙시파공", 泰文="ลูกศรน้ำแข็งผ่าฟ้า" } },
+            { HeroType.女娲, new 语言Key(){ 简体中文="补天净化咒", 繁体中文="補天淨化咒", 英文="Sky-Mending Charm", 日文="補天浄化呪", 韩文="보천정화주", 泰文="คาถาซ่อมฟ้าบริสุทธิ์" } },
+            { HeroType.老子, new 语言Key(){ 简体中文="太清玄冰风", 繁体中文="太清玄冰風", 英文="Taiqing Ice Wind", 日文="太清玄氷風", 韩文="태청현빙풍", 泰文="ลมน้ำแข็งไท่ชิง" } },
+            { HeroType.元始, new 语言Key(){ 简体中文="鸿蒙火种", 繁体中文="鴻蒙火種", 英文="Primal Fire Seed", 日文="鴻蒙火種", 韩文="홍몽화종", 泰文="เมล็ดไฟบรรพกาล" } },
+            { HeroType.通天, new 语言Key(){ 简体中文="戮仙暗矢", 繁体中文="戮仙暗矢", 英文="Immortal-Slaying Bolt", 日文="戮仙暗矢", 韩文="육선암시", 泰文="ลูกธนูสังหารเซียน" } },
+            { HeroType.鸿钧, new 语言Key(){ 简体中文="无极天火", 繁体中文="無極天火", 英文="Limitless Heaven Fire", 日文="無極天火", 韩文="무극천화", 泰文="ไฟสวรรค์ไร้ขีด" } },
+            { HeroType.盘古, new 语言Key(){ 简体中文="混沌开天拳", 繁体中文="混沌開天拳", 英文="Chaos Sky-Splitting Fist", 日文="混沌開天拳", 韩文="혼돈개천권", 泰文="หมัดแยกฟ้าบรรพกาล" } },
+        };
+
+        private static readonly Dictionary<语言Type, Dictionary<HeroType, string>> 多语言SkillName缓存
+            = new Dictionary<语言Type, Dictionary<HeroType, string>>();
+
+        /// <summary>英雄技能名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+        public static Dictionary<HeroType, string> 多语言SkillNameDic
+        {
+            get
+            {
+                var lang = PlayerData.S.当前语言;
+                if (lang == 语言Type.简体中文) return SkillNameDic;
+                if (!多语言SkillName缓存.TryGetValue(lang, out var dict))
+                {
+                    dict = new Dictionary<HeroType, string>();
+                    foreach (var kv in SkillNameDic)
+                        dict[kv.Key] = SkillName多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                    多语言SkillName缓存[lang] = dict;
+                }
+                return dict;
+            }
+        }
+
         public static readonly Dictionary<HeroType, string> SkillNameDic = new Dictionary<HeroType, string>
         {
             { HeroType.None, "无" },
@@ -961,6 +1036,94 @@ namespace Config
             { HeroType.盘古, new List<float>() { 20000 } },
 
         };
+        private static readonly Dictionary<HeroType, 语言Key> HeroSkillInfo多语言模板 = new Dictionary<HeroType, 语言Key>()
+        {
+            { HeroType.丹童, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物發出火焰彈，造成{0}的火焰傷害", 英文="Fires a fire bolt at monsters, dealing {0} Fire damage", 日文="怪物に火炎弾を放ち、{0}の火炎ダメージを与える", 韩文="몬스터에게 화염탄을 발사해 {0}의 화염 피해를 준다", 泰文="ยิงลูกไฟใส่ศัตรู สร้างความเสียหายเพลิง {0}" } },
+            { HeroType.土地, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物發出暗影彈，造成{0}的黑暗傷害，並擊退敵人{1}", 英文="Fires a shadow bolt, dealing {0} Darkness damage and knocking enemies back {1}", 日文="怪物に暗影弾を放ち、{0}の暗黒ダメージを与え、敵を{1}ノックバック", 韩文="몬스터에게 암영탄을 발사해 {0}의 암흑 피해를 주고 적을 {1} 밀어낸다", 泰文="ยิงลูกเงาใส่ศัตรู สร้างความเสียหายความมืด {0} และผลักศัตรู {1}" } },
+            { HeroType.河伯, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物發出冰刺衝擊，造成2段傷害，每段{0}的冰霜傷害", 英文="Fires an ice spike, dealing 2 hits of {0} Frost damage each", 日文="怪物に氷刺衝撃を放ち、2段の{0}氷霜ダメージを与える", 韩文="몬스터에게 빙추 충격을 보내 2회에 걸쳐 각각 {0}의 빙상 피해를 준다", 泰文="ยิงหนามน้ำแข็งใส่ศัตรู สร้างความเสียหายน้ำแข็ง 2 ครั้ง ครั้งละ {0}" } },
+            { HeroType.瑶池仙女, new 语言Key(){ 简体中文="{0}", 繁体中文="給隨機一位英雄添加持續{0}的冰霜印記，攜帶印記的英雄攻擊造成{1}的減速效果，持續{2}", 英文="Grants a random hero a Frost Mark for {0}; marked heroes slow enemies by {1} for {2}", 日文="ランダムな英雄1人に{0}持続の氷霜印を付与し、印を持つ英雄の攻撃は{1}の減速効果を与え、{2}持続", 韩文="무작위 영웅 1명에게 {0} 지속 빙상 표식을 부여, 표식 보유 영웅 공격 시 {1} 감속 효과, {2} 지속", 泰文="มอบตราน้ำแข็งนาน {0} ให้ฮีโร่สุ่ม 1 คน ฮีโร่ที่มีตราจะชะลอศัตรู {1} นาน {2}" } },
+            { HeroType.石敢当, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物投擲破天錘，對命中的敵人造成{0}的物理傷害", 英文="Hurls a sky-breaking hammer, dealing {0} Physical damage", 日文="破天鎚を投げ、命中した敵に{0}の物理ダメージ", 韩文="파천추를 던져 명중한 적에게 {0}의 물리 피해", 泰文="ขว้างค้อนทลายฟ้า สร้างความเสียหายกายภาพ {0}" } },
+            { HeroType.玄女, new 语言Key(){ 简体中文="{0}", 繁体中文="對怪物釋放七星陣，對命中的敵人造成{0}的雷電傷害", 英文="Casts the Seven-Star Array, dealing {0} Lightning damage", 日文="七星陣を放ち、命中した敵に{0}の雷電ダメージ", 韩文="칠성진을 펼쳐 명중한 적에게 {0}의 뇌전 피해", 泰文="ปล่อยค่ายดาวเจ็ดดวง สร้างความเสียหายสายฟ้า {0}" } },
+            { HeroType.龟丞相, new 语言Key(){ 简体中文="{0}", 繁体中文="對怪物釋放碎冰術，對命中的敵人造成{0}的冰霜傷害，並附加{1}的減速效果，持續{2}", 英文="Casts Shatter Ice, dealing {0} Frost damage and slowing enemies by {1} for {2}", 日文="砕氷術を放ち、命中した敵に{0}の氷霜ダメージと{1}の減速効果を付与、{2}持続", 韩文="쇄빙술을 펼쳐 명중한 적에게 {0}의 빙상 피해와 {1} 감속 효과를 부여, {2} 지속", 泰文="ปล่อยวิชาน้ำแข็งแตก สร้างความเสียหายน้ำแข็ง {0} และชะลอ {1} นาน {2}" } },
+            { HeroType.太白金星, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物發出雷霆彈，造成{0}的雷電傷害", 英文="Fires a thunder bolt, dealing {0} Lightning damage", 日文="雷霆弾を放ち、{0}の雷電ダメージ", 韩文="뇌정탄을 발사해 {0}의 뇌전 피해", 泰文="ยิงลูกสายฟ้า สร้างความเสียหายสายฟ้า {0}" } },
+            { HeroType.广目天王, new 语言Key(){ 简体中文="{0}", 繁体中文="下場靠近怪物，釋放暗影爪，造成2段傷害，每段{0}的黑暗傷害", 英文="Enters battle and casts Shadow Claw, dealing 2 hits of {0} Darkness damage each", 日文="出陣して怪物に近づき暗影爪を放ち、2段の{0}暗黒ダメージ", 韩文="출전해 몬스터에 접근, 암영조를 펼쳐 2회 각각 {0}의 암흑 피해", 泰文="ลงสนามใกล้ศัตรู ปล่อยกรงเล็บเงา สร้างความเสียหาย 2 ครั้ง ครั้งละ {0} ความมืด" } },
+            { HeroType.多闻天王, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物發出暗影彈，造成{0}的黑暗傷害", 英文="Fires a shadow bolt, dealing {0} Darkness damage", 日文="暗影弾を放ち、{0}の暗黒ダメージ", 韩文="암영탄을 발사해 {0}의 암흑 피해", 泰文="ยิงลูกเงา สร้างความเสียหายความมืด {0}" } },
+            { HeroType.雷震子, new 语言Key(){ 简体中文="{0}", 繁体中文="對怪物釋放天雷，對命中的敵人造成{0}的雷電傷害", 英文="Calls heavenly thunder, dealing {0} Lightning damage", 日文="天雷を放ち、命中した敵に{0}の雷電ダメージ", 韩文="천뢰를 내려 명중한 적에게 {0}의 뇌전 피해", 泰文="ปล่อยสายฟ้าสวรรค์ สร้างความเสียหายสายฟ้า {0}" } },
+            { HeroType.月老, new 语言Key(){ 简体中文="{0}", 繁体中文="對怪物釋放紅蓮箭，對命中的敵人造成{0}的火焰傷害", 英文="Fires a red lotus arrow, dealing {0} Fire damage", 日文="紅蓮箭を放ち、命中した敵に{0}の火炎ダメージ", 韩文="홍련전을 쏘아 명중한 적에게 {0}의 화염 피해", 泰文="ยิงลูกศรบัวแดง สร้างความเสียหายเพลิง {0}" } },
+            { HeroType.嫦娥, new 语言Key(){ 简体中文="{0}", 繁体中文="對怪物釋放月華雷，對命中的敵人造成{0}的雷電傷害", 英文="Casts Moon Thunder, dealing {0} Lightning damage", 日文="月華雷を放ち、命中した敵に{0}の雷電ダメージ", 韩文="월화뢰를 내려 명중한 적에게 {0}의 뇌전 피해", 泰文="ปล่อยจันทราเพลิงฟ้า สร้างความเสียหายสายฟ้า {0}" } },
+            { HeroType.杨戬, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放天眼破並穿透一個敵人，對命中的敵人造成{0}的雷電傷害", 英文="Casts Sky Eye Break, piercing one enemy and dealing {0} Lightning damage", 日文="天眼破を放ち敵1体を貫通、命中した敵に{0}の雷電ダメージ", 韩文="천안파를 쏘아 적 1명 관통, 명중한 적에게 {0}의 뇌전 피해", 泰文="ปล่อยตาที่สามผ่า ทะลุศัตรู 1 ตัว สร้างความเสียหายสายฟ้า {0}" } },
+            { HeroType.妲己, new 语言Key(){ 简体中文="{0}", 繁体中文="對隨機一名英雄施加魅惑，提升該英雄{0}的傷害，並持續{1}", 英文="Charms a random hero, raising their damage by {0} for {1}", 日文="ランダムな英雄1人を魅惑し、その英雄のダメージを{0}上昇、{1}持続", 韩文="무작위 영웅 1명을 매혹해 해당 영웅의 피해를 {0} 증가, {1} 지속", 泰文="เสน่ห์ฮีโร่สุ่ม 1 คน เพิ่มดาเมจฮีโร่นั้น {0} นาน {1}" } },
+            { HeroType.牛魔王, new 语言Key(){ 简体中文="{0}", 繁体中文="下場靠近怪物，釋放蠻牛爆，對命中敵人造成{0}的物理傷害", 英文="Enters battle and casts Bull Burst, dealing {0} Physical damage", 日文="出陣して怪物に近づき蛮牛爆を放ち、{0}の物理ダメージ", 韩文="출전해 몬스터에 접근, 만우폭을 펼쳐 {0}의 물리 피해", 泰文="ลงสนามใกล้ศัตรู ปล่อยกระทิงระเบิด สร้างความเสียหายกายภาพ {0}" } },
+            { HeroType.哪吒, new 语言Key(){ 简体中文="{0}", 繁体中文="下場靠近怪物，吐出三昧真火，對命中敵人造成4段{0}的火焰傷害", 英文="Enters battle and breathes Samadhi Flame, dealing 4 hits of {0} Fire damage", 日文="出陣して怪物に近づき三昧真火を吐き、4段の{0}火炎ダメージ", 韩文="출전해 몬스터에 접근, 삼매진화를 내뿜어 4회 {0}의 화염 피해", 泰文="ลงสนามใกล้ศัตรู พ่นไฟสัจจะ สร้างความเสียหาย 4 ครั้ง {0} เพลิง" } },
+            { HeroType.孙悟空, new 语言Key(){ 简体中文="{0}", 繁体中文="下場靠近怪物，揮動如意金箍棒，對命中敵人造成2段{0}的物理傷害", 英文="Enters battle and swings the Ruyi Staff, dealing 2 hits of {0} Physical damage", 日文="出陣して怪物に近づき如意金箍棒を振るい、2段の{0}物理ダメージ", 韩文="출전해 몬스터에 접근, 여의금고봉을 휘둘러 2회 {0}의 물리 피해", 泰文="ลงสนามใกล้ศัตรู ฟาดกระบองทอง สร้างความเสียหาย 2 ครั้ง {0} กายภาพ" } },
+            { HeroType.碧霄, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放冰龍嘯天，對命中的敵人造成{0}的冰霜傷害", 英文="Casts Ice Dragon Roar, dealing {0} Frost damage", 日文="氷龍嘯天を放ち、命中した敵に{0}の氷霜ダメージ", 韩文="빙룡소천을 펼쳐 명중한 적에게 {0}의 빙상 피해", 泰文="ปล่อยมังกรน้ำแข็งคำราม สร้างความเสียหายน้ำแข็ง {0}" } },
+            { HeroType.琼霄, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放暗影定身符，對命中的敵人造成{0}的黑暗傷害，並定身敵人{1}，對相同敵人的定身時間每次衰減10%", 英文="Casts Shadow Bind, dealing {0} Darkness damage and rooting enemies for {1}; root time decays 10% per repeat", 日文="暗影定身符を放ち、{0}の暗黒ダメージを与え敵を{1}定身、同一敵への定身時間は毎回10%減衰", 韩文="암영정신부를 펼쳐 {0}의 암흑 피해를 주고 적을 {1} 속박, 같은 적에게는 속박 시간이 매번 10% 감소", 泰文="ปล่อยยันต์ตรึงเงา สร้างความเสียหายความมืด {0} ตรึงศัตรู {1} เวลาตรึงซ้ำลดลงครั้งละ 10%" } },
+            { HeroType.羲和, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放烈日灼心陣，對命中的敵人造成{0}的火焰傷害，並施加灼燒效果，每秒對敵人造成{1}的火焰傷害，持續{2}", 英文="Casts Blazing Sun Array, dealing {0} Fire damage and burning enemies for {1} Fire damage per second for {2}", 日文="烈日灼心陣を放ち、{0}の火炎ダメージと灼焼効果を付与、毎秒{1}の火炎ダメージ、{2}持続", 韩文="열일작심진을 펼쳐 {0}의 화염 피해와 작열 효과를 부여, 매초 {1}의 화염 피해, {2} 지속", 泰文="ปล่อยค่ายตะวันเพลิงเผาใจ สร้างความเสียหายเพลิง {0} และเผาไหม้ทุกวินาที {1} นาน {2}" } },
+            { HeroType.常羲, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放月華冰封陣，對命中的敵人造成{0}的冰霜傷害，並施加{1}的減速效果，持續{2}", 英文="Casts Moon Ice Seal, dealing {0} Frost damage and slowing enemies by {1} for {2}", 日文="月華氷封陣を放ち、{0}の氷霜ダメージと{1}の減速効果、{2}持続", 韩文="월화빙봉진을 펼쳐 {0}의 빙상 피해와 {1} 감속 효과, {2} 지속", 泰文="ปล่อยค่ายน้ำแข็งจันทรา สร้างความเสียหายน้ำแข็ง {0} และชะลอ {1} นาน {2}" } },
+            { HeroType.后羿, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物發射2支射日箭並穿透一個敵人，對命中的敵人造成{0}的物理傷害", 英文="Fires 2 sun-shooting arrows that pierce one enemy, dealing {0} Physical damage", 日文="射日箭を2本放ち敵1体を貫通、命中した敵に{0}の物理ダメージ", 韩文="사일전 2발을 쏘아 적 1명 관통, 명중한 적에게 {0}의 물리 피해", 泰文="ยิงลูกศรยิงตะวัน 2 ดอก ทะลุศัตรู 1 ตัว สร้างความเสียหายกายภาพ {0}" } },
+            { HeroType.云霄, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物發射冰矢劍氣並穿透敵人，對命中的敵人造成{0}的冰霜傷害", 英文="Fires ice arrow qi, piercing enemies and dealing {0} Frost damage", 日文="氷矢剣気を放ち敵を貫通、命中した敵に{0}の氷霜ダメージ", 韩文="빙시 검기를 쏘아 적을 관통, 명중한 적에게 {0}의 빙상 피해", 泰文="ยิงลูกศรน้ำแข็งทะลุศัตรู สร้างความเสียหายน้ำแข็ง {0}" } },
+            { HeroType.女娲, new 语言Key(){ 简体中文="{0}", 繁体中文="對所有英雄施加補天淨化咒，提高所有英雄{0}的冷卻縮減，持續{1}", 英文="Casts Sky-Mending Charm on all heroes, granting {0} cooldown reduction for {1}", 日文="全英雄に補天浄化呪をかけ、全英雄のクールダウン短縮を{0}上昇、{1}持続", 韩文="모든 영웅에게 보천정화주를 걸어 모든 영웅의 재사용 대기시간 감소 {0} 증가, {1} 지속", 泰文="ร่ายคาถาซ่อมฟ้าบริสุทธิ์ให้ฮีโร่ทุกคน ลดคูลดาวน์ {0} นาน {1}" } },
+            { HeroType.老子, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放太清玄冰風，對命中的敵人造成{0}的冰霜傷害，並每秒體積增加{1}", 英文="Casts Taiqing Ice Wind, dealing {0} Frost damage and growing {1} per second", 日文="太清玄氷風を放ち、{0}の氷霜ダメージ、毎秒体積+{1}", 韩文="태청현빙풍을 펼쳐 {0}의 빙상 피해, 매초 크기 +{1}", 泰文="ปล่อยลมน้ำแข็งไท่ชิง สร้างความเสียหายน้ำแข็ง {0} ขนาดเพิ่ม {1} ต่อวินาที" } },
+            { HeroType.元始, new 语言Key(){ 简体中文="{0}", 繁体中文="下場靠近怪物，釋放鴻蒙火種圍繞自身，對命中敵人造成{0}的火焰傷害", 英文="Enters battle and summons Primal Fire Seeds around itself, dealing {0} Fire damage", 日文="出陣して怪物に近づき鴻蒙火種を自身の周囲に放ち、{0}の火炎ダメージ", 韩文="출전해 몬스터에 접근, 홍몽화종을 자신 주위에 펼쳐 {0}의 화염 피해", 泰文="ลงสนามใกล้ศัตรู ปล่อยเมล็ดไฟบรรพกาลรอบตัวเอง สร้างความเสียหายเพลิง {0}" } },
+            { HeroType.通天, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放2道戮仙暗矢並穿透2個敵人，對命中敵人造成{0}的黑暗傷害", 英文="Fires 2 immortal-slaying bolts that pierce 2 enemies, dealing {0} Darkness damage", 日文="戮仙暗矢を2道放ち敵2体を貫通、命中した敵に{0}の暗黒ダメージ", 韩文="육선암시 2발을 쏘아 적 2명 관통, 명중한 적에게 {0}의 암흑 피해", 泰文="ยิงลูกธนูสังหารเซียน 2 ดอก ทะลุศัตรู 2 ตัว สร้างความเสียหายความมืด {0}" } },
+            { HeroType.鸿钧, new 语言Key(){ 简体中文="{0}", 繁体中文="召喚3道無極天火，對命中敵人造成{0}的火焰傷害", 英文="Summons 3 Limitless Heaven Fires, dealing {0} Fire damage", 日文="無極天火を3道召喚し、命中した敵に{0}の火炎ダメージ", 韩文="무극천화 3개를 소환해 명중한 적에게 {0}의 화염 피해", 泰文="เรียกไฟสวรรค์ไร้ขีด 3 ดวง สร้างความเสียหายเพลิง {0}" } },
+            { HeroType.盘古, new 语言Key(){ 简体中文="{0}", 繁体中文="下場靠近怪物，施放2道混沌開天拳，對命中敵人造成{0}的物理傷害", 英文="Enters battle and unleashes 2 Chaos Sky-Splitting Fists, dealing {0} Physical damage", 日文="出陣して怪物に近づき混沌開天拳を2道放ち、{0}の物理ダメージ", 韩文="출전해 몬스터에 접근, 혼돈개천권 2발을 날려 {0}의 물리 피해", 泰文="ลงสนามใกล้ศัตรู ปล่อยหมัดแยกฟ้าบรรพกาล 2 ครั้ง สร้างความเสียหายกายภาพ {0}" } },
+        };
+
+        private static readonly Dictionary<语言Type, Dictionary<HeroType, string>> 多语言HeroSkillInfo缓存
+            = new Dictionary<语言Type, Dictionary<HeroType, string>>();
+
+        /// <summary>英雄技能介绍：按当前语言即时返回；简中直接返回原表，其他语言用模板+当前数值构建并缓存。</summary>
+        public static Dictionary<HeroType, string> 多语言HeroSkillInfoDic
+        {
+            get
+            {
+                var lang = PlayerData.S.当前语言;
+                if (lang == 语言Type.简体中文) return HeroSkillInfoDic;
+                if (多语言HeroSkillInfo缓存.TryGetValue(lang, out var dict)) return dict;
+
+                var D = HeroSkillDamageDic;
+                string 伤害(HeroType h, int i, int p = 0) => Get技能伤害string(D[h][i], p);
+                string 填(HeroType h, params string[] args) =>
+                    HeroSkillInfo多语言模板.TryGetValue(h, out var tpl) ? string.Format(取多语言(tpl), args) : HeroSkillInfoDic[h];
+
+                dict = new Dictionary<HeroType, string>
+                {
+                    { HeroType.丹童, 填(HeroType.丹童, 伤害(HeroType.丹童, 0, 1)) },
+                    { HeroType.土地, 填(HeroType.土地, 伤害(HeroType.土地, 0, 1), 伤害(HeroType.土地, 1)) },
+                    { HeroType.河伯, 填(HeroType.河伯, 伤害(HeroType.河伯, 0, 1)) },
+                    { HeroType.瑶池仙女, 填(HeroType.瑶池仙女, 伤害(HeroType.瑶池仙女, 1, 2), 伤害(HeroType.瑶池仙女, 0, 1), Get技能伤害string(2, 2)) },
+                    { HeroType.石敢当, 填(HeroType.石敢当, 伤害(HeroType.石敢当, 0, 1)) },
+                    { HeroType.玄女, 填(HeroType.玄女, 伤害(HeroType.玄女, 0, 1)) },
+                    { HeroType.龟丞相, 填(HeroType.龟丞相, 伤害(HeroType.龟丞相, 0, 1), 伤害(HeroType.龟丞相, 1, 1), Get技能伤害string(2, 2)) },
+                    { HeroType.太白金星, 填(HeroType.太白金星, 伤害(HeroType.太白金星, 0, 1)) },
+                    { HeroType.广目天王, 填(HeroType.广目天王, 伤害(HeroType.广目天王, 0, 1)) },
+                    { HeroType.多闻天王, 填(HeroType.多闻天王, 伤害(HeroType.多闻天王, 0, 1)) },
+                    { HeroType.雷震子, 填(HeroType.雷震子, 伤害(HeroType.雷震子, 0, 1)) },
+                    { HeroType.月老, 填(HeroType.月老, 伤害(HeroType.月老, 0, 1)) },
+                    { HeroType.嫦娥, 填(HeroType.嫦娥, 伤害(HeroType.嫦娥, 0, 1)) },
+                    { HeroType.杨戬, 填(HeroType.杨戬, 伤害(HeroType.杨戬, 0, 1)) },
+                    { HeroType.妲己, 填(HeroType.妲己, 伤害(HeroType.妲己, 0, 1), 伤害(HeroType.妲己, 1, 2)) },
+                    { HeroType.牛魔王, 填(HeroType.牛魔王, 伤害(HeroType.牛魔王, 0, 1)) },
+                    { HeroType.哪吒, 填(HeroType.哪吒, 伤害(HeroType.哪吒, 0, 1)) },
+                    { HeroType.孙悟空, 填(HeroType.孙悟空, 伤害(HeroType.孙悟空, 0, 1)) },
+                    { HeroType.碧霄, 填(HeroType.碧霄, 伤害(HeroType.碧霄, 0, 1)) },
+                    { HeroType.琼霄, 填(HeroType.琼霄, 伤害(HeroType.琼霄, 0, 1), 伤害(HeroType.琼霄, 1, 2)) },
+                    { HeroType.羲和, 填(HeroType.羲和, 伤害(HeroType.羲和, 0, 1), 伤害(HeroType.羲和, 1, 1), 伤害(HeroType.羲和, 2, 2)) },
+                    { HeroType.常羲, 填(HeroType.常羲, 伤害(HeroType.常羲, 0, 1), 伤害(HeroType.羲和, 1, 1), 伤害(HeroType.羲和, 2, 2)) },
+                    { HeroType.后羿, 填(HeroType.后羿, 伤害(HeroType.后羿, 0, 1)) },
+                    { HeroType.云霄, 填(HeroType.云霄, 伤害(HeroType.云霄, 0, 1)) },
+                    { HeroType.女娲, 填(HeroType.女娲, 伤害(HeroType.女娲, 0, 1), 伤害(HeroType.女娲, 1, 2)) },
+                    { HeroType.老子, 填(HeroType.老子, 伤害(HeroType.老子, 0, 1), 伤害(HeroType.老子, 1, 1)) },
+                    { HeroType.元始, 填(HeroType.元始, 伤害(HeroType.元始, 0, 1)) },
+                    { HeroType.通天, 填(HeroType.通天, 伤害(HeroType.通天, 0, 1)) },
+                    { HeroType.鸿钧, 填(HeroType.鸿钧, 伤害(HeroType.鸿钧, 0, 1)) },
+                    { HeroType.盘古, 填(HeroType.盘古, 伤害(HeroType.盘古, 0, 1)) },
+                };
+                多语言HeroSkillInfo缓存[lang] = dict;
+                return dict;
+            }
+        }
 
         public static Dictionary<HeroType, string> HeroSkillInfoDic = new Dictionary<HeroType, string>()
         {
@@ -1127,6 +1290,46 @@ namespace Config
                 Get元素string(YuanSuType.物理) + "伤害"
             },
         };
+
+        private static readonly Dictionary<HeroType, 语言Key> 神通名多语言原文 = new Dictionary<HeroType, 语言Key>()
+        {
+            { HeroType.丹童, new 语言Key(){ 简体中文="焚天狮吼", 繁体中文="焚天獅吼", 英文="Burning Sky Lion Roar", 日文="焚天獅吼", 韩文="분천사후", 泰文="คำรามสิงห์เผาฟ้า" } },
+            { HeroType.土地, new 语言Key(){ 简体中文="无相暗影杀", 繁体中文="無相暗影殺", 英文="Formless Shadow Kill", 日文="無相暗影殺", 韩文="무상암영살", 泰文="สังหารเงาไร้รูป" } },
+            { HeroType.河伯, new 语言Key(){ 简体中文="玄冥冰河落", 繁体中文="玄冥冰河落", 英文="Mystic Frozen River", 日文="玄冥氷河落", 韩文="현명빙하락", 泰文="ธารน้ำแข็งเวิ้งว้าง" } },
+            { HeroType.瑶池仙女, new 语言Key(){ 简体中文="九天霜华阵", 繁体中文="九天霜華陣", 英文="Ninth Heaven Frost Array", 日文="九天霜華陣", 韩文="구천상화진", 泰文="ค่ายน้ำค้างเก้าฟ้า" } },
+            { HeroType.石敢当, new 语言Key(){ 简体中文="石破惊天", 繁体中文="石破驚天", 英文="Stone Breaks Heaven", 日文="石破驚天", 韩文="석파경천", 泰文="ศิลาแตกสะท้านฟ้า" } },
+            { HeroType.玄女, new 语言Key(){ 简体中文="金雷灭世劫", 繁体中文="金雷滅世劫", 英文="Golden Thunder Calamity", 日文="金雷滅世劫", 韩文="금뢰멸세겁", 泰文="ภัยสายฟ้าทองล้างโลก" } },
+            { HeroType.龟丞相, new 语言Key(){ 简体中文="极冰坠落", 繁体中文="極冰墜落", 英文="Absolute Ice Fall", 日文="極氷墜落", 韩文="극빙추락", 泰文="น้ำแข็งนิรันดร์ถล่ม" } },
+            { HeroType.太白金星, new 语言Key(){ 简体中文="紫霄神雷矢", 繁体中文="紫霄神雷矢", 英文="Purple Heaven Thunder Arrow", 日文="紫霄神雷矢", 韩文="자소신뢰시", 泰文="ลูกศรสายฟ้าสวรรค์ม่วง" } },
+            { HeroType.多闻天王, new 语言Key(){ 简体中文="寂灭魔冲", 繁体中文="寂滅魔衝", 英文="Silent Demon Charge", 日文="寂滅魔衝", 韩文="적멸마충", 泰文="พุ่งสังหารมาร" } },
+            { HeroType.广目天王, new 语言Key(){ 简体中文="紫极魔斩", 繁体中文="紫極魔斬", 英文="Purple Pole Demon Slash", 日文="紫極魔斬", 韩文="자극마참", 泰文="ฟันมารขั้วม่วง" } },
+            { HeroType.雷震子, new 语言Key(){ 简体中文="九霄雷落", 繁体中文="九霄雷落", 英文="Thunder Falls from Heaven", 日文="九霄雷落", 韩文="구소뢰락", 泰文="สายฟ้าตกจากเก้าฟ้า" } },
+            { HeroType.月老, new 语言Key(){ 简体中文="天火燎原", 繁体中文="天火燎原", 英文="Heavenly Fire Spreads", 日文="天火燎原", 韩文="천화요원", 泰文="ไฟสวรรค์ลามทุ่ง" } },
+            { HeroType.嫦娥, new 语言Key(){ 简体中文="九天神雷引", 繁体中文="九天神雷引", 英文="Divine Thunder Call", 日文="九天神雷引", 韩文="구천신뢰인", 泰文="เรียกสายฟ้าสวรรค์" } },
+            { HeroType.杨戬, new 语言Key(){ 简体中文="九天雷引", 繁体中文="九天雷引", 英文="Heaven Thunder Call", 日文="九天雷引", 韩文="구천뢰인", 泰文="เรียกสายฟ้าเก้าฟ้า" } },
+            { HeroType.妲己, new 语言Key(){ 简体中文="幽冥护佑", 繁体中文="幽冥護佑", 英文="Nether Protection", 日文="幽冥護佑", 韩文="유명호우", 泰文="พิทักษ์ยมโลก" } },
+            { HeroType.牛魔王, new 语言Key(){ 简体中文="裂天震罡", 繁体中文="裂天震罡", 英文="Sky-Rending Quake", 日文="裂天震罡", 韩文="열천진강", 泰文="สะท้านฟ้าฉีก" } },
+            { HeroType.哪吒, new 语言Key(){ 简体中文="八荒炎灭", 繁体中文="八荒炎滅", 英文="Eight Realms Flame", 日文="八荒炎滅", 韩文="팔황염멸", 泰文="เพลิงเผาแปดทิศ" } },
+            { HeroType.孙悟空, new 语言Key(){ 简体中文="齐天憾地棍", 繁体中文="齊天憾地棍", 英文="Heaven-Shaking Staff", 日文="齊天憾地棍", 韩文="제천감지곤", 泰文="กระบองสะท้านฟ้าดิน" } },
+            { HeroType.碧霄, new 语言Key(){ 简体中文="太阴冰轮阵", 繁体中文="太陰冰輪陣", 英文="Lunar Ice Wheel Array", 日文="太陰氷輪陣", 韩文="태음빙륜진", 泰文="ค่ายวงน้ำแข็งจันทรา" } },
+            { HeroType.琼霄, new 语言Key(){ 简体中文="封天锁地", 繁体中文="封天鎖地", 英文="Seal Heaven and Earth", 日文="封天鎖地", 韩文="봉천쇄지", 泰文="ผนึกฟ้าล็อกดิน" } },
+            { HeroType.羲和, new 语言Key(){ 简体中文="九天炎符阵", 繁体中文="九天炎符陣", 英文="Ninth Heaven Flame Array", 日文="九天炎符陣", 韩文="구천염부진", 泰文="ค่ายยันต์เพลิงเก้าฟ้า" } },
+            { HeroType.常羲, new 语言Key(){ 简体中文="万里冰封", 繁体中文="萬里冰封", 英文="Ten Thousand Li Ice Seal", 日文="万里氷封", 韩文="만리빙봉", 泰文="น้ำแข็งผนึกหมื่นลี้" } },
+            { HeroType.后羿, new 语言Key(){ 简体中文="诛天神矢", 繁体中文="誅天神矢", 英文="God-Slaying Arrow", 日文="誅天神矢", 韩文="주천신시", 泰文="ลูกศรสังหารเทพ" } },
+            { HeroType.云霄, new 语言Key(){ 简体中文="太一寒光斩", 繁体中文="太一寒光斬", 英文="Taiyi Cold Light Slash", 日文="太一寒光斬", 韩文="태일한광참", 泰文="ฟันแสงหนาวไท่อี" } },
+            { HeroType.女娲, new 语言Key(){ 简体中文="诸天净世阵", 繁体中文="諸天淨世陣", 英文="World-Cleansing Array", 日文="諸天浄世陣", 韩文="제천정세진", 泰文="ค่ายชำระโลก" } },
+            { HeroType.老子, new 语言Key(){ 简体中文="太清玄冰域", 繁体中文="太清玄冰域", 英文="Taiqing Ice Domain", 日文="太清玄氷域", 韩文="태청현빙역", 泰文="แดนน้ำแข็งไท่ชิง" } },
+            { HeroType.通天, new 语言Key(){ 简体中文="诛仙剑阵", 繁体中文="誅仙劍陣", 英文="Immortal-Slaying Sword Array", 日文="誅仙剣陣", 韩文="주선검진", 泰文="ค่ายดาบสังหารเซียน" } },
+            { HeroType.元始, new 语言Key(){ 简体中文="焚天九曜光", 繁体中文="焚天九曜光", 英文="Burning Nine Luminaries", 日文="焚天九曜光", 韩文="분천구요광", 泰文="แสงเก้าดาราเผาฟ้า" } },
+            { HeroType.盘古, new 语言Key(){ 简体中文="开天辟地", 繁体中文="開天闢地", 英文="World Creation", 日文="開天闢地", 韩文="개천벽지", 泰文="แยกฟ้าเปิดดิน" } },
+            { HeroType.鸿钧, new 语言Key(){ 简体中文="混沌灭世炎", 繁体中文="混沌滅世炎", 英文="Chaos World-Ending Flame", 日文="混沌滅世炎", 韩文="혼돈멸세염", 泰文="เปลวบรรพกาลล้างโลก" } },
+        };
+
+        public static string Get多语言神通名(HeroType HeroType)
+        {
+            if (神通名多语言原文.TryGetValue(HeroType, out var key)) return 取多语言(key);
+            return 英雄神通配置Dic.TryGetValue(HeroType, out var 配置) ? 配置.name : "";
+        }
          public static Dictionary<HeroType, 英雄神通配置Item> 英雄神通配置Dic = new Dictionary<HeroType, 英雄神通配置Item>()
         {
             { HeroType.丹童, new 英雄神通配置Item(){cd = 10,能量 = 10,damage = 100,name="焚天狮吼"} },
@@ -1168,7 +1371,95 @@ namespace Config
             { HeroType.鸿钧, new 英雄神通配置Item(){cd = 25,能量 = 20,damage = 100000,name="混沌灭世炎"} },
 
         };
-        
+        private static readonly Dictionary<HeroType, 语言Key> Hero神通Info多语言模板 = new Dictionary<HeroType, 语言Key>()
+        {
+            { HeroType.丹童, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放焚天獅吼，造成{0}的火焰傷害", 英文="Casts Burning Sky Lion Roar, dealing {0} Fire damage", 日文="焚天獅吼を放ち、{0}の火炎ダメージ", 韩文="분천사후를 펼쳐 {0}의 화염 피해", 泰文="ปล่อยคำรามสิงห์เผาฟ้า สร้างความเสียหายเพลิง {0}" } },
+            { HeroType.土地, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物召喚數條暗影蛇王，每段造成{0}的黑暗傷害", 英文="Summons shadow snake kings, each hit dealing {0} Darkness damage", 日文="暗影蛇王を数体召喚し、每段{0}の暗黒ダメージ", 韩文="암영사왕을 여러 마리 소환해 매 타격 {0}의 암흑 피해", 泰文="เรียกงูเงาหลายตัว แต่ละครั้งสร้างความเสียหายความมืด {0}" } },
+            { HeroType.河伯, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物召喚數條冰晶冥蛇，每段造成{0}的冰霜傷害", 英文="Summons ice crystal snakes, each hit dealing {0} Frost damage", 日文="氷晶冥蛇を数体召喚し、每段{0}の氷霜ダメージ", 韩文="빙정명사를 여러 마리 소환해 매 타격 {0}의 빙상 피해", 泰文="เรียกงูน้ำแข็งหลายตัว แต่ละครั้งสร้างความเสียหายน้ำแข็ง {0}" } },
+            { HeroType.瑶池仙女, new 语言Key(){ 简体中文="{0}", 繁体中文="給隨機一位英雄釋放玄冰陣，該英雄造成傷害時有{0}機率凍結敵人", 英文="Grants a random hero the Ice Array; their hits have {0} chance to freeze enemies", 日文="ランダムな英雄1人に玄氷陣を付与、与ダメージ時に{0}の確率で敵を凍結", 韩文="무작위 영웅 1명에게 현빙진을 부여, 피해 시 {0} 확률로 적 빙결", 泰文="มอบค่ายน้ำแข็งให้ฮีโร่สุ่ม 1 คน มีโอกาส {0} แช่แข็งศัตรูเมื่อสร้างความเสียหาย" } },
+            { HeroType.石敢当, new 语言Key(){ 简体中文="{0}", 繁体中文="積攢力量衝向敵人，造成{0}的物理範圍傷害", 英文="Charges at enemies, dealing {0} Physical area damage", 日文="力を溜めて敵に突進し、{0}の物理範囲ダメージ", 韩文="힘을 모아 적에게 돌진해 {0}의 물리 범위 피해", 泰文="สะสมพลังพุ่งเข้าหาศัตรู สร้างความเสียหายกายภาพพื้นที่ {0}" } },
+            { HeroType.玄女, new 语言Key(){ 简体中文="{0}", 繁体中文="召喚數道滅世金雷，每道造成{0}的雷電傷害", 英文="Summons golden thunderbolts, each dealing {0} Lightning damage", 日文="滅世金雷を数道召喚し、每道{0}の雷電ダメージ", 韩文="멸세금뢰를 여러 개 소환해 매번 {0}의 뇌전 피해", 泰文="เรียกสายฟ้าทองล้างโลกหลายสาย แต่ละสายสร้างความเสียหายสายฟ้า {0}" } },
+            { HeroType.龟丞相, new 语言Key(){ 简体中文="{0}", 繁体中文="對怪物釋放冰刺陣，每段造成{0}的冰霜傷害", 英文="Casts the Ice Spike Array, each hit dealing {0} Frost damage", 日文="氷刺陣を放ち、每段{0}の氷霜ダメージ", 韩文="빙자진을 펼쳐 매 타격 {0}의 빙상 피해", 泰文="ปล่อยค่ายหนามน้ำแข็ง แต่ละครั้งสร้างความเสียหายน้ำแข็ง {0}" } },
+            { HeroType.太白金星, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物發射3道紫霄神雷矢，穿透敵人並造成{0}的雷電傷害", 英文="Fires 3 purple thunder arrows, piercing enemies for {0} Lightning damage", 日文="紫霄神雷矢を3道放ち敵を貫通、{0}の雷電ダメージ", 韩文="자소신뢰시 3발을 쏘아 적을 관통, {0}의 뇌전 피해", 泰文="ยิงลูกศรสายฟ้าสวรรค์ม่วง 3 ดอก ทะลุศัตรู สร้างความเสียหายสายฟ้า {0}" } },
+            { HeroType.广目天王, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放紫極魔斬，每段造成{0}的黑暗傷害", 英文="Casts Purple Pole Demon Slash, each hit dealing {0} Darkness damage", 日文="紫極魔斬を放ち、每段{0}の暗黒ダメージ", 韩文="자극마참을 펼쳐 매 타격 {0}의 암흑 피해", 泰文="ปล่อยฟันมารขั้วม่วง แต่ละครั้งสร้างความเสียหายความมืด {0}" } },
+            { HeroType.多闻天王, new 语言Key(){ 简体中文="{0}", 繁体中文="釋放寂滅魔衝，每段造成{0}的黑暗傷害", 英文="Casts Silent Demon Charge, each hit dealing {0} Darkness damage", 日文="寂滅魔衝を放ち、每段{0}の暗黒ダメージ", 韩文="적멸마충을 펼쳐 매 타격 {0}의 암흑 피해", 泰文="ปล่อยพุ่งสังหารมาร แต่ละครั้งสร้างความเสียหายความมืด {0}" } },
+            { HeroType.雷震子, new 语言Key(){ 简体中文="{0}", 繁体中文="召喚數道紫霄天雷，每道對命中的敵人造成{0}的雷電傷害", 英文="Summons purple heavenly thunder, each dealing {0} Lightning damage", 日文="紫霄天雷を数道召喚し、每道{0}の雷電ダメージ", 韩文="자소천뢰를 여러 개 소환해 매번 {0}의 뇌전 피해", 泰文="เรียกสายฟ้าสวรรค์ม่วงหลายสาย แต่ละสายสร้างความเสียหายสายฟ้า {0}" } },
+            { HeroType.月老, new 语言Key(){ 简体中文="{0}", 繁体中文="召喚數道天火，每道對命中的敵人造成{0}的火焰傷害", 英文="Summons heavenly fires, each dealing {0} Fire damage", 日文="天火を数道召喚し、每道{0}の火炎ダメージ", 韩文="천화를 여러 개 소환해 매번 {0}의 화염 피해", 泰文="เรียกไฟสวรรค์หลายดวง แต่ละดวงสร้างความเสียหายเพลิง {0}" } },
+            { HeroType.嫦娥, new 语言Key(){ 简体中文="{0}", 繁体中文="召喚數道九霄神雷劍斬擊4次，每次對命中的敵人造成{0}的雷電傷害", 英文="Summons thunder swords that strike 4 times, each dealing {0} Lightning damage", 日文="九霄神雷剣を召喚し4回斬撃、毎回{0}の雷電ダメージ", 韩文="구소신뢰검을 소환해 4회 베어 매번 {0}의 뇌전 피해", 泰文="เรียกดาบสายฟ้า 4 ครั้ง แต่ละครั้งสร้างความเสียหายสายฟ้า {0}" } },
+            { HeroType.杨戬, new 语言Key(){ 简体中文="{0}", 繁体中文="召喚九天雷引，造成多段傷害，每段對命中的敵人造成{0}的雷電傷害", 英文="Casts Heaven Thunder Call, each hit dealing {0} Lightning damage", 日文="九天雷引を召喚し多段ダメージ、每段{0}の雷電ダメージ", 韩文="구천뢰인을 소환해 다단 피해, 매 타격 {0}의 뇌전 피해", 泰文="เรียกสายฟ้าเก้าฟ้า สร้างความเสียหายหลายครั้ง ครั้งละ {0} สายฟ้า" } },
+            { HeroType.妲己, new 语言Key(){ 简体中文="{0}", 繁体中文="對隨機一名英雄施加幽冥護佑，提升該英雄{0}的暴擊率和暴擊傷害，持續{1}", 英文="Grants a random hero Nether Protection, raising crit rate and crit damage by {0} for {1}", 日文="ランダムな英雄1人に幽冥護佑を付与、その英雄の会心率と会心ダメージを{0}上昇、{1}持続", 韩文="무작위 영웅 1명에게 유명호우를 부여, 치명타율과 치명타 피해 {0} 증가, {1} 지속", 泰文="มอบพิทักษ์ยมโลกให้ฮีโร่สุ่ม 1 คน เพิ่มอัตราคริและดาเมจคริ {0} นาน {1}" } },
+            { HeroType.牛魔王, new 语言Key(){ 简体中文="{0}", 繁体中文="下場衝向怪物，釋放3次裂天震罡，對命中敵人造成{0}的物理傷害", 英文="Charges in and casts Sky-Rending Quake 3 times, dealing {0} Physical damage", 日文="出陣して敵に突進、裂天震罡を3回放ち{0}の物理ダメージ", 韩文="출전해 적에게 돌진, 열천진강을 3회 펼쳐 {0}의 물리 피해", 泰文="ลงสนามพุ่งเข้าหาศัตรู ปล่อยสะท้านฟ้าฉีก 3 ครั้ง สร้างความเสียหายกายภาพ {0}" } },
+            { HeroType.哪吒, new 语言Key(){ 简体中文="{0}", 繁体中文="召喚數道幽冥鬼火，對命中敵人造成{0}的火焰傷害", 英文="Summons nether ghost fires, dealing {0} Fire damage", 日文="幽冥鬼火を数道召喚し、{0}の火炎ダメージ", 韩文="유명귀화를 여러 개 소환해 {0}의 화염 피해", 泰文="เรียกไฟผีلودหลายดวง สร้างความเสียหายเพลิง {0}" } },
+            { HeroType.孙悟空, new 语言Key(){ 简体中文="{0}", 繁体中文="揮動如意金箍棒釋放全部力量，崩天裂地，造成{0}的物理傷害", 英文="Unleashes the Ruyi Staff's full power, shattering heaven and earth for {0} Physical damage", 日文="如意金箍棒を振るい全力を解放、天地を砕き{0}の物理ダメージ", 韩文="여의금고봉을 휘둘러 전력을 해방, 천지를 부수어 {0}의 물리 피해", 泰文="ฟาดกระบองทองปลดปล่อยพลังเต็ม สะท้านฟ้าดิน สร้างความเสียหายกายภาพ {0}" } },
+            { HeroType.碧霄, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放數道太陰冰，對命中的敵人造成{0}的冰霜傷害", 英文="Casts lunar ice, dealing {0} Frost damage", 日文="太陰氷を数道放ち、{0}の氷霜ダメージ", 韩文="태음빙을 여러 개 날려 {0}의 빙상 피해", 泰文="ปล่อยน้ำแข็งจันทรา สร้างความเสียหายน้ำแข็ง {0}" } },
+            { HeroType.琼霄, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放封天鎖地陣，對命中的敵人造成{0}的黑暗傷害，並定身敵人{1}", 英文="Casts Seal Heaven and Earth, dealing {0} Darkness damage and rooting enemies for {1}", 日文="封天鎖地陣を放ち、{0}の暗黒ダメージを与え敵を{1}定身", 韩文="봉천쇄지진을 펼쳐 {0}의 암흑 피해를 주고 적을 {1} 속박", 泰文="ปล่อยค่ายผนึกฟ้าล็อกดิน สร้างความเสียหายความมืด {0} ตรึงศัตรู {1}" } },
+            { HeroType.羲和, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放3道九天炎符陣，對命中的敵人造成{0}的火焰傷害", 英文="Casts 3 Ninth Heaven Flame Arrays, dealing {0} Fire damage", 日文="九天炎符陣を3道放ち、{0}の火炎ダメージ", 韩文="구천염부진 3개를 펼쳐 {0}의 화염 피해", 泰文="ปล่อยค่ายยันต์เพลิงเก้าฟ้า 3 ค่าย สร้างความเสียหายเพลิง {0}" } },
+            { HeroType.常羲, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放大範圍絕對冰封，對命中的敵人造成{0}的冰霜傷害", 英文="Casts a wide Absolute Ice Seal, dealing {0} Frost damage", 日文="大範囲の絶対氷封を放ち、{0}の氷霜ダメージ", 韩文="광범위 절대빙봉을 펼쳐 {0}의 빙상 피해", 泰文="ปล่อยน้ำแข็งผนึกสัมบูรณ์วงกว้าง สร้างความเสียหายน้ำแข็ง {0}" } },
+            { HeroType.后羿, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物急速發射大量射日箭並穿透敵人，對命中的敵人造成{0}的物理傷害", 英文="Rapidly fires many sun-shooting arrows that pierce enemies for {0} Physical damage", 日文="射日箭を大量に速射し敵を貫通、{0}の物理ダメージ", 韩文="사일전을 빠르게 다수 발사해 적을 관통, {0}의 물리 피해", 泰文="ยิงลูกศรยิงตะวันจำนวนมากทะลุศัตรู สร้างความเสียหายกายภาพ {0}" } },
+            { HeroType.云霄, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放3道太一劍斬擊4次，對命中的敵人造成{0}的冰霜傷害", 英文="Casts 3 Taiyi sword strikes 4 times, dealing {0} Frost damage", 日文="太一剣を3道放ち4回斬撃、{0}の氷霜ダメージ", 韩文="태일검 3개를 4회 베어 {0}의 빙상 피해", 泰文="ปล่อยดาบไท่อี 3 ดอก ฟัน 4 ครั้ง สร้างความเสียหายน้ำแข็ง {0}" } },
+            { HeroType.女娲, new 语言Key(){ 简体中文="{0}", 繁体中文="對所有英雄施加諸天淨世陣，提高所有英雄{0}的神通傷害，持續{1}", 英文="Grants all heroes World-Cleansing Array, raising their divine skill damage by {0} for {1}", 日文="全英雄に諸天浄世陣をかけ、全英雄の神通ダメージを{0}上昇、{1}持続", 韩文="모든 영웅에게 제천정세진을 걸어 모든 영웅의 신통 피해 {0} 증가, {1} 지속", 泰文="มอบค่ายชำระโลกให้ฮีโร่ทุกคน เพิ่มดาเมจวิชาสวรรค์ {0} นาน {1}" } },
+            { HeroType.老子, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放太清玄冰域，對命中的敵人持續造成{0}的冰霜傷害", 英文="Casts Taiqing Ice Domain, continuously dealing {0} Frost damage", 日文="太清玄氷域を放ち、{0}の氷霜ダメージを継続的に与える", 韩文="태청현빙역을 펼쳐 지속적으로 {0}의 빙상 피해", 泰文="ปล่อยแดนน้ำแข็งไท่ชิง สร้างความเสียหายน้ำแข็ง {0} ต่อเนื่อง" } },
+            { HeroType.元始, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放焚天九曜光，對命中的敵人持續造成{0}的火焰傷害", 英文="Casts Burning Nine Luminaries, continuously dealing {0} Fire damage", 日文="焚天九曜光を放ち、{0}の火炎ダメージを継続的に与える", 韩文="분천구요광을 펼쳐 지속적으로 {0}의 화염 피해", 泰文="ปล่อยแสงเก้าดาราเผาฟ้า สร้างความเสียหายเพลิง {0} ต่อเนื่อง" } },
+            { HeroType.通天, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放誅仙劍陣，對命中敵人造成{0}的黑暗傷害", 英文="Casts Immortal-Slaying Sword Array, dealing {0} Darkness damage", 日文="誅仙剣陣を放ち、{0}の暗黒ダメージ", 韩文="주선검진을 펼쳐 {0}의 암흑 피해", 泰文="ปล่อยค่ายดาบสังหารเซียน สร้างความเสียหายความมืด {0}" } },
+            { HeroType.鸿钧, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放混沌滅世炎，對命中敵人持續造成{0}的火焰傷害", 英文="Casts Chaos World-Ending Flame, continuously dealing {0} Fire damage", 日文="混沌滅世炎を放ち、{0}の火炎ダメージを継続的に与える", 韩文="혼돈멸세염을 펼쳐 지속적으로 {0}의 화염 피해", 泰文="ปล่อยเปลวบรรพกาลล้างโลก สร้างความเสียหายเพลิง {0} ต่อเนื่อง" } },
+            { HeroType.盘古, new 语言Key(){ 简体中文="{0}", 繁体中文="向怪物釋放開天闢地，對命中敵人持續造成{0}的物理傷害", 英文="Casts World Creation, continuously dealing {0} Physical damage", 日文="開天闢地を放ち、{0}の物理ダメージを継続的に与える", 韩文="개천벽지를 펼쳐 지속적으로 {0}의 물리 피해", 泰文="ปล่อยแยกฟ้าเปิดดิน สร้างความเสียหายกายภาพ {0} ต่อเนื่อง" } },
+        };
+
+        private static readonly Dictionary<语言Type, Dictionary<HeroType, string>> 多语言Hero神通Info缓存
+            = new Dictionary<语言Type, Dictionary<HeroType, string>>();
+
+        /// <summary>英雄神通介绍：按当前语言即时返回；简中直接返回原表，其他语言用模板+当前数值构建并缓存。</summary>
+        public static Dictionary<HeroType, string> 多语言Hero神通InfoDic
+        {
+            get
+            {
+                var lang = PlayerData.S.当前语言;
+                if (lang == 语言Type.简体中文) return Hero神通InfoDic;
+                if (多语言Hero神通Info缓存.TryGetValue(lang, out var dict)) return dict;
+
+                var D = 英雄神通配置Dic;
+                string 伤害(HeroType h) => Get技能伤害string(D[h].damage, 1);
+                string 填(HeroType h, params string[] args) =>
+                    Hero神通Info多语言模板.TryGetValue(h, out var tpl) ? string.Format(取多语言(tpl), args) : Hero神通InfoDic[h];
+
+                dict = new Dictionary<HeroType, string>
+                {
+                    { HeroType.丹童, 填(HeroType.丹童, 伤害(HeroType.丹童)) },
+                    { HeroType.土地, 填(HeroType.土地, 伤害(HeroType.土地)) },
+                    { HeroType.河伯, 填(HeroType.河伯, 伤害(HeroType.河伯)) },
+                    { HeroType.瑶池仙女, 填(HeroType.瑶池仙女, 伤害(HeroType.瑶池仙女)) },
+                    { HeroType.石敢当, 填(HeroType.石敢当, 伤害(HeroType.石敢当)) },
+                    { HeroType.玄女, 填(HeroType.玄女, 伤害(HeroType.玄女)) },
+                    { HeroType.龟丞相, 填(HeroType.龟丞相, 伤害(HeroType.龟丞相)) },
+                    { HeroType.太白金星, 填(HeroType.太白金星, 伤害(HeroType.太白金星)) },
+                    { HeroType.广目天王, 填(HeroType.广目天王, 伤害(HeroType.广目天王)) },
+                    { HeroType.多闻天王, 填(HeroType.多闻天王, 伤害(HeroType.多闻天王)) },
+                    { HeroType.雷震子, 填(HeroType.雷震子, 伤害(HeroType.雷震子)) },
+                    { HeroType.月老, 填(HeroType.月老, 伤害(HeroType.月老)) },
+                    { HeroType.嫦娥, 填(HeroType.嫦娥, 伤害(HeroType.嫦娥)) },
+                    { HeroType.杨戬, 填(HeroType.杨戬, 伤害(HeroType.杨戬)) },
+                    { HeroType.妲己, 填(HeroType.妲己, 伤害(HeroType.妲己), Get技能伤害string(5, 2)) },
+                    { HeroType.牛魔王, 填(HeroType.牛魔王, 伤害(HeroType.牛魔王)) },
+                    { HeroType.哪吒, 填(HeroType.哪吒, 伤害(HeroType.哪吒)) },
+                    { HeroType.孙悟空, 填(HeroType.孙悟空, 伤害(HeroType.孙悟空)) },
+                    { HeroType.碧霄, 填(HeroType.碧霄, 伤害(HeroType.碧霄)) },
+                    { HeroType.琼霄, 填(HeroType.琼霄, 伤害(HeroType.琼霄), Get技能伤害string(1, 2)) },
+                    { HeroType.羲和, 填(HeroType.羲和, 伤害(HeroType.羲和)) },
+                    { HeroType.常羲, 填(HeroType.常羲, 伤害(HeroType.羲和)) },
+                    { HeroType.后羿, 填(HeroType.后羿, 伤害(HeroType.后羿)) },
+                    { HeroType.云霄, 填(HeroType.云霄, 伤害(HeroType.云霄)) },
+                    { HeroType.女娲, 填(HeroType.女娲, 伤害(HeroType.女娲), Get技能伤害string(5, 2)) },
+                    { HeroType.老子, 填(HeroType.老子, 伤害(HeroType.老子)) },
+                    { HeroType.元始, 填(HeroType.元始, 伤害(HeroType.元始)) },
+                    { HeroType.通天, 填(HeroType.通天, 伤害(HeroType.通天)) },
+                    { HeroType.鸿钧, 填(HeroType.鸿钧, 伤害(HeroType.鸿钧)) },
+                    { HeroType.盘古, 填(HeroType.盘古, 伤害(HeroType.盘古)) },
+                };
+                多语言Hero神通Info缓存[lang] = dict;
+                return dict;
+            }
+        }
+
         public static Dictionary<HeroType, string> Hero神通InfoDic = new Dictionary<HeroType, string>()
         {
             {
@@ -1604,6 +1895,61 @@ namespace Config
             { 4, "元婴解锁" },
             { 5, "化神解锁" },
         };
+        private static readonly Dictionary<HeroType, 语言Key> HeroName多语言原文 = new Dictionary<HeroType, 语言Key>()
+        {
+            { HeroType.None, new 语言Key(){ 简体中文="无", 繁体中文="無", 英文="None", 日文="なし", 韩文="없음", 泰文="ไม่มี" } },
+            { HeroType.丹童, new 语言Key(){ 简体中文="丹童", 繁体中文="丹童", 英文="Alchemy Boy", 日文="丹童", 韩文="단동", 泰文="เด็กปรุงยา" } },
+            { HeroType.土地, new 语言Key(){ 简体中文="土地", 繁体中文="土地", 英文="Earth Lord", 日文="土地", 韩文="토지", 泰文="เทพดิน" } },
+            { HeroType.河伯, new 语言Key(){ 简体中文="河伯", 繁体中文="河伯", 英文="River Lord", 日文="河伯", 韩文="하백", 泰文="เทพแม่น้ำ" } },
+            { HeroType.瑶池仙女, new 语言Key(){ 简体中文="瑶池仙女", 繁体中文="瑤池仙女", 英文="Jade Pool Fairy", 日文="瑤池仙女", 韩文="요지선녀", 泰文="นางฟ้าสระหยก" } },
+            { HeroType.石敢当, new 语言Key(){ 简体中文="石敢当", 繁体中文="石敢當", 英文="Shi Gandang", 日文="石敢當", 韩文="석감당", 泰文="ศิลาค้ำฟ้า" } },
+            { HeroType.玄女, new 语言Key(){ 简体中文="玄女", 繁体中文="玄女", 英文="Mystic Maiden", 日文="玄女", 韩文="현녀", 泰文="เทพธิดาลึกลับ" } },
+            { HeroType.龟丞相, new 语言Key(){ 简体中文="龟丞相", 繁体中文="龜丞相", 英文="Turtle Chancellor", 日文="亀丞相", 韩文="귀승상", 泰文="อำมาตย์เต่า" } },
+            { HeroType.太白金星, new 语言Key(){ 简体中文="太白金星", 繁体中文="太白金星", 英文="Venus Star Lord", 日文="太白金星", 韩文="태백금성", 泰文="ดาวศุกร์" } },
+            { HeroType.多闻天王, new 语言Key(){ 简体中文="多闻天王", 繁体中文="多聞天王", 英文="Heavenly King Duowen", 日文="多聞天王", 韩文="다문천왕", 泰文="ท้าวสวรรค์ตั๋วเหวิน" } },
+            { HeroType.广目天王, new 语言Key(){ 简体中文="广目天王", 繁体中文="廣目天王", 英文="Heavenly King Guangmu", 日文="広目天王", 韩文="광목천왕", 泰文="ท้าวสวรรค์กวงมู่" } },
+            { HeroType.雷震子, new 语言Key(){ 简体中文="雷震子", 繁体中文="雷震子", 英文="Thunder Child", 日文="雷震子", 韩文="뇌진자", 泰文="เทพบุตรสายฟ้า" } },
+            { HeroType.月老, new 语言Key(){ 简体中文="月老", 繁体中文="月老", 英文="Moon Lord", 日文="月老", 韩文="월로", 泰文="เทพจันทรา" } },
+            { HeroType.嫦娥, new 语言Key(){ 简体中文="嫦娥", 繁体中文="嫦娥", 英文="Chang'e", 日文="嫦娥", 韩文="항아", 泰文="ฉางเอ๋อ" } },
+            { HeroType.杨戬, new 语言Key(){ 简体中文="杨戬", 繁体中文="楊戩", 英文="Yang Jian", 日文="楊戩", 韩文="양전", 泰文="หยางเจี่ยน" } },
+            { HeroType.妲己, new 语言Key(){ 简体中文="妲己", 繁体中文="妲己", 英文="Daji", 日文="妲己", 韩文="달기", 泰文="ต๋าจี" } },
+            { HeroType.牛魔王, new 语言Key(){ 简体中文="牛魔王", 繁体中文="牛魔王", 英文="Bull Demon King", 日文="牛魔王", 韩文="우마왕", 泰文="ราชามารกระทิง" } },
+            { HeroType.哪吒, new 语言Key(){ 简体中文="哪吒", 繁体中文="哪吒", 英文="Nezha", 日文="哪吒", 韩文="나타", 泰文="เนจา" } },
+            { HeroType.孙悟空, new 语言Key(){ 简体中文="孙悟空", 繁体中文="孫悟空", 英文="Sun Wukong", 日文="孫悟空", 韩文="손오공", 泰文="ซุนหงอคง" } },
+            { HeroType.碧霄, new 语言Key(){ 简体中文="碧霄", 繁体中文="碧霄", 英文="Bixiao", 日文="碧霄", 韩文="벽소", 泰文="ปี้เซียว" } },
+            { HeroType.琼霄, new 语言Key(){ 简体中文="琼霄", 繁体中文="瓊霄", 英文="Qiongxiao", 日文="瓊霄", 韩文="경소", 泰文="ฉงเซียว" } },
+            { HeroType.羲和, new 语言Key(){ 简体中文="羲和", 繁体中文="羲和", 英文="Xihe", 日文="羲和", 韩文="희화", 泰文="ซีเหอ" } },
+            { HeroType.常羲, new 语言Key(){ 简体中文="常羲", 繁体中文="常羲", 英文="Changxi", 日文="常羲", 韩文="상희", 泰文="ฉางซี" } },
+            { HeroType.后羿, new 语言Key(){ 简体中文="后羿", 繁体中文="后羿", 英文="Houyi", 日文="后羿", 韩文="후예", 泰文="โฮ่วอี้" } },
+            { HeroType.云霄, new 语言Key(){ 简体中文="云霄", 繁体中文="雲霄", 英文="Yunxiao", 日文="雲霄", 韩文="운소", 泰文="อวิ๋นเซียว" } },
+            { HeroType.女娲, new 语言Key(){ 简体中文="女娲", 繁体中文="女媧", 英文="Nuwa", 日文="女媧", 韩文="여와", 泰文="นฺหวี่วา" } },
+            { HeroType.老子, new 语言Key(){ 简体中文="老子", 繁体中文="老子", 英文="Laozi", 日文="老子", 韩文="노자", 泰文="เล่าจื๊อ" } },
+            { HeroType.通天, new 语言Key(){ 简体中文="通天", 繁体中文="通天", 英文="Tongtian", 日文="通天", 韩文="통천", 泰文="ทงเทียน" } },
+            { HeroType.元始, new 语言Key(){ 简体中文="元始", 繁体中文="元始", 英文="Yuanshi", 日文="元始", 韩文="원시", 泰文="หยวนสือ" } },
+            { HeroType.盘古, new 语言Key(){ 简体中文="盘古", 繁体中文="盤古", 英文="Pangu", 日文="盤古", 韩文="반고", 泰文="ผานกู่" } },
+            { HeroType.鸿钧, new 语言Key(){ 简体中文="鸿钧", 繁体中文="鴻鈞", 英文="Hongjun", 日文="鴻鈞", 韩文="홍균", 泰文="หงจวิน" } },
+        };
+
+        private static readonly Dictionary<语言Type, Dictionary<HeroType, string>> 多语言HeroName缓存
+            = new Dictionary<语言Type, Dictionary<HeroType, string>>();
+
+        /// <summary>英雄名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+        public static Dictionary<HeroType, string> 多语言HeroNameDic
+        {
+            get
+            {
+                var lang = PlayerData.S.当前语言;
+                if (lang == 语言Type.简体中文) return HeroNameDic;
+                if (!多语言HeroName缓存.TryGetValue(lang, out var dict))
+                {
+                    dict = new Dictionary<HeroType, string>();
+                    foreach (var kv in HeroNameDic)
+                        dict[kv.Key] = HeroName多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                    多语言HeroName缓存[lang] = dict;
+                }
+                return dict;
+            }
+        }
 
         public static Dictionary<HeroType, string> HeroNameDic = new Dictionary<HeroType, string>()
         {

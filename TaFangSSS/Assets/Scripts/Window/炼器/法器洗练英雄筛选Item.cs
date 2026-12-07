@@ -19,7 +19,7 @@ public class 法器洗练英雄筛选Item : MonoBehaviour
         }
         else
         {
-            text.text=HeroConfig.HeroNameDic[HeroType];
+            text.text=HeroConfig.多语言HeroNameDic[HeroType];
         }
     }
 

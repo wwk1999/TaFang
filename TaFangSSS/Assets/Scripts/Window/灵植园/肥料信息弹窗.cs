@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Config;
 using TMPro;
 using UnityEngine;
@@ -11,7 +11,6 @@ public class 肥料信息弹窗 : MonoBehaviour
 {
     public Image 图标;
     public TextMeshProUGUI 名称;
-    public TextMeshProUGUI 类型;
 
     public TextMeshProUGUI 效果;
     public TextMeshProUGUI 数值;
@@ -30,9 +29,8 @@ public class 肥料信息弹窗 : MonoBehaviour
     public void SetItem()
     {
         图标.sprite = ResourcesConfig.Get肥料Icon(肥料Tyep, QualityType);
-        名称.text = PropConfig.QualityNameDic[QualityType] + 灵植园Config.多语言肥料名[肥料Tyep];
+        名称.text = 多语言Config.Get多语言品质(QualityType) + 灵植园Config.多语言肥料名[肥料Tyep];
         名称.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
-        类型.text = "灵植肥料";
 
         获取多语言效果文本(肥料Tyep, QualityType, out string 效果描述, out string 数值文本);
         效果.text = 效果描述;
@@ -95,13 +93,6 @@ public class 肥料信息弹窗 : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 根据肥料类型与品级返回效果描述与数值
-    /// 提速：提升生长速度 / +X%
-    /// 增产：增加产量 / +X%
-    /// 异化：提高变异概率 / +X%
-    /// 延时：延长成熟时间并增加产量 / X(1+数值)倍
-    /// </summary>
     private static void 获取效果文本(肥料Type type, QualityType quality, out string 效果描述, out string 数值文本)
     {
         switch (type)

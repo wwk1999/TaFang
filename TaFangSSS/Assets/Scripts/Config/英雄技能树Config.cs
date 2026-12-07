@@ -2666,6 +2666,7 @@ public class 英雄技能树Config
             }
         },
     };
+    public static string Get多语言英雄境界String(英雄境界Type type)
 
     public static string Get英雄境界String(英雄境界Type type)
     {

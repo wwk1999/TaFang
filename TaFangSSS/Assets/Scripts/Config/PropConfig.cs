@@ -2170,7 +2170,7 @@ namespace Config
             if (道具信息InfoDic.TryGetValue(type, out var info) && !string.IsNullOrEmpty(info)) return info;
             if (道具信息ToPropType.TryGetValue(type, out var propType) && Prop是否为法器材料(propType))
             {
-                return 法器Config.Get法器材料描述(GetProp法器材料Type(propType), GetProp阶数(propType));
+                return 法器Config.Get多语言法器材料描述(GetProp法器材料Type(propType), GetProp阶数(propType));
             }
             return string.Empty;
         }
@@ -2399,7 +2399,7 @@ namespace Config
             if (道具信息InfoDic.TryGetValue(type, out var info) && !string.IsNullOrEmpty(info)) return info;
             if (道具信息ToPropType.TryGetValue(type, out var propType) && Prop是否为法器材料(propType))
             {
-                return 法器Config.Get法器材料描述(GetProp法器材料Type(propType), GetProp阶数(propType));
+                return 法器Config.Get多语言法器材料描述(GetProp法器材料Type(propType), GetProp阶数(propType));
             }
             return string.Empty;
         }

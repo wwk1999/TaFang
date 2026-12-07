@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Config;
 using TMPro;
 using UnityEngine;
@@ -26,7 +26,7 @@ public class 装备信息弹窗 : MonoBehaviour
             return;
         }
 
-        阶数.text = PlayerData.S.Get阶数string(矿工装备.阶数);
+        阶数.text = 多语言Config.Get多语言阶数(矿工装备.阶数);
         bg.sprite = ResourcesConfig.Get灵植背包格子(矿工装备.QualityType);
         icon.sprite = ResourcesConfig.Get矿工装备Sprite(矿工装备.矿工装备Type, 矿工装备.阶数);
         name.text = 灵矿场Config.Get多语言装备名称(矿工装备.矿工装备Type, 矿工装备.阶数);
@@ -34,7 +34,7 @@ public class 装备信息弹窗 : MonoBehaviour
         info.text = 灵矿场Config.Get多语言装备介绍(矿工装备.矿工装备Type, 矿工装备.阶数);
         Set属性();
         粉尘.text = PlayerData.S.格式化数字(
-            灵矿场Config.Get装备分解粉尘(矿工装备.阶数, 矿工装备.QualityType)) + "粉尘";
+            灵矿场Config.Get装备分解粉尘(矿工装备.阶数, 矿工装备.QualityType)) + 多语言Config.Get多语言(199);
     }
 
     private void Set属性()

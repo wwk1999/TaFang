@@ -21,7 +21,7 @@ public class 神通配置英雄item : MonoBehaviour
         if (HeroType == HeroType.None) return;
         bg.image.sprite=ResourcesConfig.Get道具背景框SpriteByQuality(HeroConfig.HeroQualityDic[HeroType]);
         icon.sprite=ResourcesConfig.GetHeroSprite(HeroType);
-        name.text=HeroConfig.HeroNameDic[HeroType];
+        name.text=HeroConfig.多语言HeroNameDic[HeroType];
         能量.text = HeroConfig.英雄神通配置Dic[HeroType].能量.ToString();
         cd.text = HeroConfig.英雄神通配置Dic[HeroType].能量.ToString();
         gou.SetActive(false);

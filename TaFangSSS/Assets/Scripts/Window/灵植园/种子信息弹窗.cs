@@ -67,11 +67,11 @@ public class 种子信息弹窗 : MonoBehaviour
         }
 
         // 名称 + 品质色
-        名称.text = (是否变异 ? "变异·" : "") + 灵植园Config.多语言灵植名[灵植Tyep];
+        名称.text = (是否变异 ? $"{多语言Config.Get多语言(148)}·" : "") + 灵植园Config.多语言灵植名[灵植Tyep];
         名称.colorGradientPreset = ResourcesConfig.Get品质TMP(品质);
 
         // 基础属性
-        生长时间.text = 灵植园Config.灵植成熟时间Dic[灵植Tyep].ToString("F0") + "道年";
+        生长时间.text = 灵植园Config.灵植成熟时间Dic[灵植Tyep].ToString("F0") + 多语言Config.Get多语言(187);
         预计产量.text = 灵植园Config.灵植产量Dic[灵植Tyep].ToString("F0");
         收获青石.text = 灵植园Config.灵植收获青石Dic[灵植Tyep].ToString("F0");
         收获经验.text = 灵植园Config.灵植收获经验Dic[灵植Tyep].ToString("F0");

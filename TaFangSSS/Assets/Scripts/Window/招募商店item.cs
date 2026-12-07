@@ -30,7 +30,7 @@ public class 招募商店item : MonoBehaviour
     {
         艺术字.sprite = ResourcesConfig.Get艺术字(HeroConfig.HeroQualityDic[PropConfig.PropToHeroDic[type]]);
         image.sprite=ResourcesConfig.GetHeroSprite(PropConfig.PropToHeroDic[type]);
-        name.text = HeroConfig.HeroNameDic[PropConfig.PropToHeroDic[type]];
+        name.text = HeroConfig.多语言HeroNameDic[PropConfig.PropToHeroDic[type]];
         count.text = ZhaoMuConfig.招募商店价格Dic[type].ToString();
         switch (HeroConfig.HeroQualityDic[PropConfig.PropToHeroDic[type]])
         {

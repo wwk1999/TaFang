@@ -14,7 +14,7 @@ public class 装备排序item : MonoBehaviour
     public void SetItem()
     {
         gou.SetActive(false);
-        text.text = EquipConfig.Get排序String(附加属性Type);
+        text.text = EquipConfig.Get多语言排序String(附加属性Type);
     }
 
     public void 装备排序点击(object[] obj)

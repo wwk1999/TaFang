@@ -29,7 +29,7 @@ public class 英雄详情功法item : MonoBehaviour
     {
         bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(功法Config.功法TypeQualityDic[功法Type]);
         image.sprite = ResourcesConfig.Get功法Sprite(功法Type);
-        name.text = 功法Config.功法名Dic[功法Type];
+        name.text = 功法Config.Get多语言功法名(功法Type);
         count.text=PlayerData.S.功法数量Dic[功法Type].ToString();
     }
 }

@@ -144,20 +144,20 @@ public class 英雄详情界面 : MonoBehaviour
     public void Show英雄详情()
     {
         英雄icon.sprite = ResourcesConfig.Get英雄平台Sprite(当前heroType);
-        英雄name.text = HeroConfig.HeroNameDic[当前heroType];
-        英雄职业.text = HeroConfig.Get职业Name(HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType);
-        英雄元素.text = HeroConfig.HeroZhiYeDic[当前heroType].yuanSuType.ToString();
+        英雄name.text = HeroConfig.多语言HeroNameDic[当前heroType];
+        英雄职业.text = HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType);
+        英雄元素.text = HeroConfig.Get多语言元素(HeroConfig.HeroZhiYeDic[当前heroType].yuanSuType);
         英雄最高境界.text = 英雄技能树Config.英雄最高境界Dic[HeroConfig.HeroQualityDic[当前heroType]].ToString();
         职业icon.sprite = ResourcesConfig.Get职业icon(HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType);
         元素icon.sprite = ResourcesConfig.Get元素Sprite(HeroConfig.HeroZhiYeDic[当前heroType].yuanSuType);
         技能icon.sprite = ResourcesConfig.Get技能icon(当前heroType);
-        技能名.text = HeroConfig.SkillNameDic[当前heroType];
+        技能名.text = HeroConfig.多语言SkillNameDic[当前heroType];
         技能冷却时间.text = HeroConfig.HeroAttackTimeDic[当前heroType] + "S";
-        技能介绍.text = HeroConfig.HeroSkillInfoDic[当前heroType];
-        神通名.text = HeroConfig.英雄神通配置Dic[当前heroType].name;
+        技能介绍.text = HeroConfig.多语言HeroSkillInfoDic[当前heroType];
+        神通名.text = HeroConfig.Get多语言神通名(当前heroType);
         神通冷却时间.text = HeroConfig.英雄神通配置Dic[当前heroType].cd+"S";
         神通能量.text = HeroConfig.英雄神通配置Dic[当前heroType].能量.ToString();
-        神通介绍.text = HeroConfig.Hero神通InfoDic[当前heroType];
+        神通介绍.text = HeroConfig.多语言Hero神通InfoDic[当前heroType];
         神通icon.sprite = ResourcesConfig.Get英雄神通icon(当前heroType);
     }
 
@@ -172,9 +172,9 @@ public class 英雄详情界面 : MonoBehaviour
     public void Show英雄属性()
     {
         属性英雄icon.sprite = ResourcesConfig.Get英雄平台Sprite(当前heroType);
-        属性英雄name.text = HeroConfig.HeroNameDic[当前heroType];
-        属性英雄职业.text = HeroConfig.Get职业Name(HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType);
-        属性英雄元素.text = HeroConfig.HeroZhiYeDic[当前heroType].yuanSuType.ToString();
+        属性英雄name.text = HeroConfig.多语言HeroNameDic[当前heroType];
+        属性英雄职业.text = HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType);
+        属性英雄元素.text = HeroConfig.Get多语言元素(HeroConfig.HeroZhiYeDic[当前heroType].yuanSuType);
         属性英雄最高境界.text = 英雄技能树Config.英雄最高境界Dic[HeroConfig.HeroQualityDic[当前heroType]].ToString();
         属性职业icon.sprite = ResourcesConfig.Get职业icon(HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType);
         属性元素icon.sprite = ResourcesConfig.Get元素Sprite(HeroConfig.HeroZhiYeDic[当前heroType].yuanSuType);
@@ -349,9 +349,9 @@ public class 英雄详情界面 : MonoBehaviour
         功法详情content.SetActive(true);
         bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(功法Config.功法TypeQualityDic[功法Type]);
         icon.sprite = ResourcesConfig.Get功法Sprite(功法Type);
-        name.text = 功法Config.功法名Dic[功法Type];
+        name.text = 功法Config.Get多语言功法名(功法Type);
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(功法Config.功法TypeQualityDic[功法Type]);
-        职业.text = HeroConfig.Get职业Name(功法Config.功法职业Dic[功法Type]);
+        职业.text = HeroConfig.Get多语言职业(功法Config.功法职业Dic[功法Type]);
         info.text = 功法Config.多语言功法介绍Dic[功法Type];
         Set功法星级();
         当前值.text = PlayerData.S.HeroDataDic[当前heroType].功法经验.ToString();
@@ -368,13 +368,13 @@ public class 英雄详情界面 : MonoBehaviour
         Color c = new Color(1/255f, 95/255f, 0f); // 橙色
         if (zhiYeType == ZhiYeType.辅助)
         {
-            当前加成.text=$"被辅助英雄伤害+{PlayerData.S.格式化数字(总辅助值)}%";
-            每重增幅.text = $"被辅助英雄伤害+{辅助值}%";
+            当前加成.text=$"{多语言Config.Get多语言(280)}+{PlayerData.S.格式化数字(总辅助值)}%";
+            每重增幅.text = $"{多语言Config.Get多语言(280)}+{辅助值}%";
         }
         else
         {
-            当前加成.text = $"英雄最终伤害+{PlayerData.S.格式化数字(总最终伤害)}%";
-            每重增幅.text = $"英雄最终伤害+{最终伤害}%";
+            当前加成.text = $"{多语言Config.Get多语言(281)}+{PlayerData.S.格式化数字(总最终伤害)}%";
+            每重增幅.text = $"{多语言Config.Get多语言(281)}+{最终伤害}%";
         }
 
         升星需要功法Icon.gameObject.SetActive(功法星级%5==0&&功法星级>0);
@@ -415,25 +415,25 @@ public class 英雄详情界面 : MonoBehaviour
         switch (HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType)
         {
             case ZhiYeType.射手:
-                经验值text.text = "射手经验值：";
+                经验值text.text = $"{多语言Config.Get多语言(283)}：";
                 经验值 = PlayerData.S.PropListDic[PropType.射手经验值];
                 break;
             case ZhiYeType.战士:
-                经验值text.text = "战士经验值：";
+                经验值text.text = $"{多语言Config.Get多语言(284)}：";
                 经验值 = PlayerData.S.PropListDic[PropType.战士经验值];
                 break;
             case ZhiYeType.法师:
-                经验值text.text = "法师经验值：";
+                经验值text.text = $"{多语言Config.Get多语言(285)}：";
 
                 经验值 = PlayerData.S.PropListDic[PropType.法师经验值];
                 break;
             case ZhiYeType.辅助:
-                经验值text.text = "辅助经验值：";
+                经验值text.text = $"{多语言Config.Get多语言(286)}：";
 
                 经验值 = PlayerData.S.PropListDic[PropType.辅助经验值];
                 break;
             case ZhiYeType.控制:
-                经验值text.text = "控制经验值：";
+                经验值text.text = $"{多语言Config.Get多语言(287)}：";
 
                 经验值 = PlayerData.S.PropListDic[PropType.控制经验值];
                 break;

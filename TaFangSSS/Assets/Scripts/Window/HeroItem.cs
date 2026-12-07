@@ -47,7 +47,7 @@ public class HeroItem : MonoBehaviour
       }
       else
       {
-         Name.text = HeroConfig.HeroNameDic[HeroType];
+         Name.text = HeroConfig.多语言HeroNameDic[HeroType];
          Name.gameObject.SetActive(true);
          image.color=new Color32(255, 255, 255, 255);
       }

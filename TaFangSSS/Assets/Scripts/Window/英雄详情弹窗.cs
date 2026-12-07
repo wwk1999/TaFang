@@ -223,9 +223,9 @@ public class 英雄详情弹窗 : MonoBehaviour
         能量text.gameObject.SetActive(false);
         Cdtext.gameObject.SetActive(true);
         技能name.text = "技能";
-        skillname.text = HeroConfig.SkillNameDic[HeroType];
+        skillname.text = HeroConfig.多语言SkillNameDic[HeroType];
         skillicon.sprite = ResourcesConfig.Get技能icon(HeroType);
-        skillinfo.text=HeroConfig.HeroSkillInfoDic[HeroType];
+        skillinfo.text=HeroConfig.多语言HeroSkillInfoDic[HeroType];
         if (显示类型==显示类型.法则)
         {
             Cdtext.gameObject.SetActive(false);
@@ -238,7 +238,7 @@ public class 英雄详情弹窗 : MonoBehaviour
         image.sprite=ResourcesConfig.GetHeroSprite(HeroType);
         艺术字.sprite = ResourcesConfig.Get艺术字(heroquality);
         bg.sprite=ResourcesConfig.Get道具背景框SpriteByQuality(heroquality);
-        name.text=HeroConfig.HeroNameDic[HeroType];
+        name.text=HeroConfig.多语言HeroNameDic[HeroType];
         职业icon.sprite = ResourcesConfig.Get职业icon(HeroConfig.HeroZhiYeDic[HeroType].zhiYeType);
         职业text.text = HeroConfig.Get职业Name(HeroConfig.HeroZhiYeDic[HeroType].zhiYeType);
         Cdtext.text = "CD:" + HeroConfig.HeroAttackTimeDic[HeroType]+"S";
@@ -275,7 +275,7 @@ public class 英雄详情弹窗 : MonoBehaviour
             技能name.text = "神通";
             skillname.text = HeroConfig.英雄神通配置Dic[HeroType].name;
             skillicon.sprite = ResourcesConfig.Get英雄神通icon(HeroType);
-            skillinfo.text = HeroConfig.Hero神通InfoDic[HeroType];
+            skillinfo.text = HeroConfig.多语言Hero神通InfoDic[HeroType];
         }
     }
     private void OnEnable()

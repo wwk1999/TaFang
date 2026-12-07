@@ -30,7 +30,7 @@ public class 英雄详情列表Item : MonoBehaviour
     {
         bg.image.sprite=ResourcesConfig.Get英雄背景框(HeroConfig.HeroQualityDic[HeroType]);
         image.sprite=ResourcesConfig.GetHeroSprite(HeroType);
-        name.text = HeroConfig.HeroNameDic[HeroType];
+        name.text = HeroConfig.多语言HeroNameDic[HeroType];
         职业.text = HeroConfig.Get职业Name(HeroConfig.HeroZhiYeDic[HeroType].zhiYeType);
         境界.text = 英雄技能树Config.Get英雄境界String(英雄技能树Config.Get英雄境界Type(PlayerData.S.HeroDataDic[HeroType].境界));
         switch (HeroConfig.HeroZhiYeDic[HeroType].yuanSuType)

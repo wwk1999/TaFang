@@ -532,6 +532,35 @@ public class 法器Config
         return 描述 + "打造" + 阶数 + "阶法器所需的材料。";
     }
 
+    /// <summary>法器材料描述的多语言版本：风味文字 + 用途，简中保持原输出。</summary>
+    public static string Get多语言法器材料描述(法器材料Type 法器材料Type, int 阶数)
+    {
+        if (PlayerData.S.当前语言 == 语言Type.简体中文)
+            return Get法器材料描述(法器材料Type, 阶数);
+
+        if (!材料风味多语言.TryGetValue(法器材料Type, out var 风味Key))
+            return Get法器材料描述(法器材料Type, 阶数);
+        string 风味 = 取多语言(风味Key);
+        string 阶 = 取阶数后缀(阶数);
+        switch (PlayerData.S.当前语言)
+        {
+            case 语言Type.繁体中文: return 风味 + "打造" + 阶 + "法器所需的材料。";
+            case 语言Type.英文: return 风味 + " Material required to forge a " + 阶 + " artifact.";
+            case 语言Type.日文: return 风味 + 阶 + "法器の鍛造に必要な材料。";
+            case 语言Type.韩文: return 风味 + " " + 阶 + " 법기 제작에 필요한 재료.";
+            case 语言Type.泰文: return 风味 + " วัสดุที่ใช้สร้างเครื่องราง" + 阶;
+            default: return Get法器材料描述(法器材料Type, 阶数);
+        }
+    }
+
+    private static readonly Dictionary<法器材料Type, 语言Key> 材料风味多语言 = new Dictionary<法器材料Type, 语言Key>()
+    {
+        { 法器材料Type.铁, new 语言Key(){ 简体中文="由地心玄铁淬炼而成。", 繁体中文="由地心玄鐵淬煉而成。", 英文="Refined from mystic iron of the earth's core.", 日文="地心の玄鉄を鍛え上げたもの。", 韩文="지심의 현철을 단련한 것.", 泰文="หลอมจากเหล็กวิเศษใจกลางโลก." } },
+        { 法器材料Type.石, new 语言Key(){ 简体中文="蕴藏地脉灵气的晶石。", 繁体中文="蘊藏地脈靈氣的晶石。", 英文="Crystal stone holding earth-vein spirit qi.", 日文="地脈の霊気を宿す晶石。", 韩文="지맥의 영기를 품은 결정석.", 泰文="หินผลึกที่กักพลังวิญญาณเส้นแผ่นดิน." } },
+        { 法器材料Type.羽, new 语言Key(){ 简体中文="灵禽脱落的翎羽，轻若浮云。", 繁体中文="靈禽脫落的翎羽，輕若浮雲。", 英文="A spirit bird's feather, light as a floating cloud.", 日文="霊禽の落とした羽根、浮雲のように軽い。", 韩文="영금이 떨군 깃털, 뜬구름처럼 가볍다.", 泰文="ขนนกวิญญาณ เบาดั่งเมฆลอย." } },
+        { 法器材料Type.砂, new 语言Key(){ 简体中文="大河之底沉淀的灵砂。", 繁体中文="大河之底沉澱的靈砂。", 英文="Spirit sand settled at the river's bed.", 日文="大河の底に沈む霊砂。", 韩文="대하 바닥에 가라앉은 영사.", 泰文="ทรายวิญญาณที่ทับถมใต้แม่น้ำ." } },
+    };
+
     /// <summary>阶数对应的品质档位：每2阶一个品质（1~2阶黄品、3~4阶玄品、5~6阶地品、…、15~16阶荒品）</summary>
     public static QualityType Get阶数对应品质(int 阶数)
     {

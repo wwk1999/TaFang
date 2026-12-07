@@ -35,8 +35,8 @@ public class 背包Grid信息弹窗 : MonoBehaviour
         bg.sprite=ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
         icon.sprite=ResourcesConfig.GetPropSprite(PropType);
         name.text = PropConfig.Get多语言PropName(PropType);
-        quality.text=PropConfig.QualityNameDic[QualityType];
+        quality.text=多语言Config.Get多语言品质(QualityType);
         quality.colorGradientPreset=ResourcesConfig.Get品质TMP(QualityType);
-        info.text = PropConfig.Get道具信息Info(PropConfig.PropTypeTo道具信息[PropType]);
+        info.text = PropConfig.Get多语言道具信息Info(PropConfig.PropTypeTo道具信息[PropType]);
     }
 }
