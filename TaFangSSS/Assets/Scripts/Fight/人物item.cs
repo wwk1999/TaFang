@@ -73,26 +73,26 @@ public class 人物item : MonoBehaviour
     public float Get神通间隔()
     {
         float value = HeroConfig.英雄神通配置Dic[heroType].cd;
-        value/=(1f-FightController.S.英雄技能树属性[heroType].神通冷却时间/100f);
+        value/=(1f-FightController.S.Get英雄技能树(heroType).神通冷却时间/100f);
         return value;
     }
     public float Get神通能量()
     {
         float value = HeroConfig.英雄神通配置Dic[heroType].能量;
-        value/=(1f-FightController.S.英雄技能树属性[heroType].神通能量/100f);
+        value/=(1f-FightController.S.Get英雄技能树(heroType).神通能量/100f);
 
         return value;
     }
     public float Get攻击间隔()
     {
         float value = 英雄星级属性.Get英雄Cd(heroType);
-        value /= (1f + FightController.S.英雄技能树属性[heroType].技能冷却缩减 / 100f);
+        value /= (1f + FightController.S.Get英雄技能树(heroType).技能冷却缩减 / 100f);
         value /= (1f + 体质Config.当前体质总属性.攻击速度 / 100f);
         value /= (1 + 属性config.总属性.英雄冷却缩减);
         if (女娲电辅助 > 0)
         {
             float 原始星级效果 = 英雄星级属性.女娲效果;
-            value /= (1f+原始星级效果*(1f+FightController.S.英雄技能树属性[HeroType.女娲].女娲效果/100f));
+            value /= (1f+原始星级效果*(1f+FightController.S.Get英雄技能树(HeroType.女娲).女娲效果/100f));
         }
 
         if (HeroConfig.HeroZhiYeDic[heroType].zhiYeType == ZhiYeType.射手 &&
@@ -231,7 +231,7 @@ public class 人物item : MonoBehaviour
         HeroType heroType1=(HeroType)obj[0];
         if (heroType1 == heroType)
         {
-            当前神通冷却时间 += 神通冷却时间 * (FightController.S.英雄符文属性[heroType].击杀怪物减少神通冷却 / 100f);
+            当前神通冷却时间 += 神通冷却时间 * (FightController.S.Get英雄符文(heroType).击杀怪物减少神通冷却 / 100f);
         }
     }
     private void Start()
@@ -267,7 +267,7 @@ public class 人物item : MonoBehaviour
         MonsterBase monsterBase = FightController.S.GetAttackMonster();
         if (PlayerData.S.神通配置List.Count>0&&!上场&&!FightController.S.战斗结束&&(PlayerData.S.神通配置List[FightController.S.当前神通index] == heroType||PlayerData.S.自动释放神通) &&
             FightController.S.当前英雄之间神通间隔时间 > FightController.S.英雄之间神通间隔时间 && 当前神通冷却时间 > 神通冷却时间 &&
-            FightController.S.当前神通能量 >= 神通能量&&攻击范围内怪物列表.Count>0&&FightController.S.英雄符文属性[heroType].技能伤害增加不能释放神通==0)
+            FightController.S.当前神通能量 >= 神通能量&&攻击范围内怪物列表.Count>0&&FightController.S.Get英雄符文(heroType).技能伤害增加不能释放神通==0)
         {
             FightController.S.当前神通index++;
             if (FightController.S.当前神通index >= PlayerData.S.神通配置List.Count)
@@ -320,16 +320,16 @@ public class 人物item : MonoBehaviour
                     上场技能(攻击特效Type.喷火, new Vector2(targetPos.x - 1f, targetPos.y), 1f, false,false);
                 }else if(heroType == HeroType.孙悟空)//上场
                 {
-                    int count = 英雄星级属性.孙悟空次数+(int)FightController.S.英雄技能树属性[HeroType.孙悟空].孙悟空挥棒次数;
+                    int count = 英雄星级属性.孙悟空次数+(int)FightController.S.Get英雄技能树(HeroType.孙悟空).孙悟空挥棒次数;
                     上场技能(攻击特效Type.孙悟空棒子, new Vector2(targetPos.x - 1f, targetPos.y), count*0.25f, false,false,count);
                 }
                 else if(heroType == HeroType.元始)//上场
                 {
-                    上场技能(攻击特效Type.火球, new Vector2(targetPos.x + 1f, targetPos.y), 英雄星级属性.元始持续时间*(1f+FightController.S.英雄技能树属性[HeroType.元始].元始下场时间/100f), true,false,FightController.S.元始数量);
+                    上场技能(攻击特效Type.火球, new Vector2(targetPos.x + 1f, targetPos.y), 英雄星级属性.元始持续时间*(1f+FightController.S.Get英雄技能树(HeroType.元始).元始下场时间/100f), true,false,FightController.S.元始数量);
                 }
                 else if(heroType == HeroType.盘古)//上场
                 {
-                    int count = 英雄星级属性.盘古攻击数量+(int)FightController.S.英雄技能树属性[HeroType.盘古].混沌开天拳出拳数量增加;
+                    int count = 英雄星级属性.盘古攻击数量+(int)FightController.S.Get英雄技能树(HeroType.盘古).混沌开天拳出拳数量增加;
                     StartCoroutine(盘古拳(  0.4f, count));
                 }
                 else
@@ -425,10 +425,10 @@ public class 人物item : MonoBehaviour
                     StartCoroutine(多次释放神通(攻击特效Type.玄女神通,5,0.15f));
                     break;
                 case HeroType.碧霄:
-                    StartCoroutine(多次释放神通(攻击特效Type.碧霄神通,13+(int)FightController.S.英雄技能树属性[heroType].碧霄神通数量,0.12f));
+                    StartCoroutine(多次释放神通(攻击特效Type.碧霄神通,13+(int)FightController.S.Get英雄技能树(heroType).碧霄神通数量,0.12f));
                     break;
                 case HeroType.羲和:
-                    StartCoroutine(多次释放神通(攻击特效Type.羲和神通,3+(int)FightController.S.英雄技能树属性[heroType].羲和神通数量,0.3f));
+                    StartCoroutine(多次释放神通(攻击特效Type.羲和神通,3+(int)FightController.S.Get英雄技能树(heroType).羲和神通数量,0.3f));
                     break;
                 case HeroType.琼霄:
                     StartCoroutine(多次释放神通(攻击特效Type.琼霄神通,1,0.12f));
@@ -440,7 +440,7 @@ public class 人物item : MonoBehaviour
                     StartCoroutine(多次释放神通(攻击特效Type.月老神通,5,0.15f));
                     break;
                 case HeroType.哪吒:
-                    StartCoroutine(多次释放神通(攻击特效Type.哪吒神通,6+(int)FightController.S.英雄技能树属性[heroType].哪吒神通数量,0.15f));
+                    StartCoroutine(多次释放神通(攻击特效Type.哪吒神通,6+(int)FightController.S.Get英雄技能树(heroType).哪吒神通数量,0.15f));
                     break;
                 case HeroType.丹童:
                     FightController.S.人物神通(heroType,transform.position,dir,targetPos,瑶池冰辅助,妲己黑暗辅助,女娲电辅助,瑶池神通time,妲己神通time,女娲神通time);
@@ -645,8 +645,8 @@ public class 人物item : MonoBehaviour
                     牛魔王脚本.是否神通 = false;
 
                     牛魔王技能Obj.gameObject.SetActive(true);
-                    牛魔王技能Obj.transform.localScale = new Vector3(1f + FightController.S.英雄技能树属性[heroType].效果范围 / 100f,
-                        1f + FightController.S.英雄技能树属性[heroType].效果范围 / 100f, 1);
+                    牛魔王技能Obj.transform.localScale = new Vector3(1f + FightController.S.Get英雄技能树(heroType).效果范围 / 100f,
+                        1f + FightController.S.Get英雄技能树(heroType).效果范围 / 100f, 1);
                     牛魔王技能Animator.Play("219牛魔王技能_Anim",0,0f);
                     break;
                 case 攻击特效Type.石敢当神通:

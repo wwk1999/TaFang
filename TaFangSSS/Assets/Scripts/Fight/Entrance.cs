@@ -5,6 +5,7 @@ using Config;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Entrance : MonoBehaviour
@@ -134,6 +135,13 @@ public class Entrance : MonoBehaviour
    }
    private void Start()
    {
+      // FightScene 激活后 Entrance.Start 会先于 LoadWindow 的 SetActiveScene 执行，
+      // 此时 new 出来的战斗对象（FightController 单例、怪物、伤害数字等）会落在
+      // LoadScene/UIScene 下，随场景卸载一起销毁，导致战斗数据丢失。这里先切到本场景。
+      if (SceneManager.GetActiveScene() != gameObject.scene)
+      {
+         SceneManager.SetActiveScene(gameObject.scene);
+      }
       // 30fps 节流在部分机器上受光标位置影响，叠加 3 倍速后造成移动速度不一致；统一 60
       Application.targetFrameRate = 60;
       ObserverModuleManager.S.RegisterEvent("显示FightWindow",显示FightWindow);
@@ -142,6 +150,14 @@ public class Entrance : MonoBehaviour
       ObserverModuleManager.S.RegisterEvent("刷新城墙血条",刷新城墙血条);
       地图Type type = Get地图Type();
       ObserverModuleManager.S.SendEvent("设置地图",type);
+      // 进战斗前特效/对象池预热时可能已经在 LoadScene 里创建过 FightController，
+      // LoadScene 卸载会把它连同 InitRenWu 写入的英雄数据一起销毁（对象池第二次进战斗
+      // 已预热、不会再提前创建，所以只有本局首次复现）。这里在写数据前把它挪进战斗场景。
+      var fightController = FightController.S;
+      if (fightController.gameObject.scene != gameObject.scene)
+      {
+         SceneManager.MoveGameObjectToScene(fightController.gameObject, gameObject.scene);
+      }
       InitRenWu();
       Set血条();
       Init伤害面板();

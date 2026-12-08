@@ -51,11 +51,17 @@ public class 冰符动画脚本: MonoBehaviour
         switch (Type)
         {
             case 攻击特效Type.嫦娥神通:
-                var 人物item = FightController.S.人物items[HeroType.嫦娥];
-                return 人物item.Get随机怪物位置();
+                if (FightController.S.人物items.TryGetValue(HeroType.嫦娥, out var 人物item))
+                {
+                    return 人物item.Get随机怪物位置();
+                }
+                break;
             case 攻击特效Type.云霄神通:
-                var 人物item1 = FightController.S.人物items[HeroType.云霄];
-                return 人物item1.Get随机怪物位置();
+                if (FightController.S.人物items.TryGetValue(HeroType.云霄, out var 人物item1))
+                {
+                    return 人物item1.Get随机怪物位置();
+                }
+                break;
         }
 
         return new Vector2(0, 0);

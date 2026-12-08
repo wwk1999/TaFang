@@ -644,7 +644,7 @@ public class MonsterBase : MonoBehaviour
          damage*=(1f+_ctx.符文.对怪物的第一次伤害增加/100f);
       }
       damage*=(1f+_ctx.符文.对怪物攻击次数越多越加伤害*英雄攻击次数[heroType]/100f);
-      damage*=(1f+FightController.S.献祭英雄增加伤害[FightController.S.出战英雄编号[heroType]]/100f);
+      damage*=(1f+FightController.S.Get献祭英雄增伤(heroType)/100f);
       if (FightController.S.英雄辅助印记数量.ContainsKey(heroType))
       {
          damage*=(1f+FightController.S.英雄辅助印记数量[heroType]*_ctx.符文.辅助印记增伤/100f);
@@ -1030,8 +1030,9 @@ public class MonsterBase : MonoBehaviour
          if (黑暗印记层数 >= 黑暗层数)
          {
             黑暗印记层数 = 0;
-            FightController.S.当前英雄伤害Dic[heroType].总伤害 += 黑暗印记伤害;
-            FightController.S.当前英雄伤害Dic[heroType].技能伤害 += 黑暗印记伤害;
+            var 黑暗伤害统计 = FightController.S.Get英雄伤害(heroType);
+            黑暗伤害统计.总伤害 += 黑暗印记伤害;
+            黑暗伤害统计.技能伤害 += 黑暗印记伤害;
             FightController.S.Show伤害数字(黑暗印记伤害,YuanSuType.黑暗,伤害trans.position,is暴击:false);
             受击扣血(黑暗印记伤害);
             if (CurrentHP <= 0)
@@ -1064,14 +1065,15 @@ public class MonsterBase : MonoBehaviour
       }
       
       英雄灼烧( 最终Damage,heroType);
-      FightController.S.当前英雄伤害Dic[heroType].总伤害 += 最终Damage;
+      var 伤害统计 = FightController.S.Get英雄伤害(heroType);
+      伤害统计.总伤害 += 最终Damage;
       if (FightController.S.攻击特效是否神通(攻击特效))
       {
-         FightController.S.当前英雄伤害Dic[heroType].神通伤害 += 最终Damage;
+         伤害统计.神通伤害 += 最终Damage;
       }
       else
       {
-         FightController.S.当前英雄伤害Dic[heroType].技能伤害 += 最终Damage;
+         伤害统计.技能伤害 += 最终Damage;
       }
       if (Time.time - _上次伤害数字时间 > 0.1f)
       {
@@ -1236,8 +1238,9 @@ public class MonsterBase : MonoBehaviour
          if (item.Value.灼烧伤害>0&&item.Value.灼烧当前时间 > 0 && item.Value.灼烧当前时间 > 灼烧间隔&&item.Value.灼烧Time>0)
          {
             item.Value.灼烧当前时间 = 0;
-            FightController.S.当前英雄伤害Dic[item.Key].总伤害 += item.Value.灼烧伤害;
-            FightController.S.当前英雄伤害Dic[item.Key].技能伤害 += item.Value.灼烧伤害;
+            var 灼烧伤害统计 = FightController.S.Get英雄伤害(item.Key);
+            灼烧伤害统计.总伤害 += item.Value.灼烧伤害;
+            灼烧伤害统计.技能伤害 += item.Value.灼烧伤害;
             FightController.S.Show伤害数字(item.Value.灼烧伤害,YuanSuType.火,伤害trans.position,is暴击:false);
             受击扣血(item.Value.灼烧伤害);
             if (CurrentHP <= 0)

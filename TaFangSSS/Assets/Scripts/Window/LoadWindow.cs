@@ -33,6 +33,22 @@ public class LoadWindow : MonoBehaviour
 
     private IEnumerator LoadAndPreload()
     {
+        // 0. 先清掉内存里残留的战斗场景：从后台/未卸载状态直接开新战斗时，场上会同时存在
+        //    两个同名 FightScene 和两个 FightController，InitRenWu 的数据会写进旧实例，
+        //    等旧场景卸载后新实例字典全空，战斗里查英雄加成就会 KeyNotFoundException。
+        for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
+        {
+            Scene 残留 = SceneManager.GetSceneAt(i);
+            if (残留.name == "FightScene" && 残留.isLoaded)
+            {
+                AsyncOperation 卸载 = SceneManager.UnloadSceneAsync(残留);
+                while (卸载 != null && !卸载.isDone)
+                {
+                    yield return null;
+                }
+            }
+        }
+
         // 1. 开始异步加载战斗场景
         AsyncOperation async = SceneManager.LoadSceneAsync("FightScene", LoadSceneMode.Additive);
         async.allowSceneActivation = false;

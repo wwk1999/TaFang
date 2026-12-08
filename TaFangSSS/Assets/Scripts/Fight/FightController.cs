@@ -86,6 +86,115 @@ public class FightController : XSingleton<FightController>
     
 
     [NonSerialized] public Dictionary<HeroType, 技能树属性> 英雄技能树属性 = new Dictionary<HeroType, 技能树属性>();
+
+    // 技能树/符文加成本来由 Entrance.InitRenWu 写入，一旦战斗中途单例被重建（字典变空），
+    // 英雄item 每帧查询就会抛 KeyNotFoundException。这里按最新存档数据惰性补齐。
+    public 技能树属性 Get英雄技能树(HeroType heroType)
+    {
+        if (!英雄技能树属性.TryGetValue(heroType, out var 属性))
+        {
+            属性 = 英雄技能树Config.Get英雄技能树属性(heroType);
+            英雄技能树属性[heroType] = 属性;
+        }
+        return 属性;
+    }
+
+    public 符文属性 Get英雄符文(HeroType heroType)
+    {
+        if (!英雄符文属性.TryGetValue(heroType, out var 属性))
+        {
+            属性 = 符文Config.Get英雄符文属性(heroType);
+            英雄符文属性[heroType] = 属性;
+        }
+        return 属性;
+    }
+
+    public 法器属性 Get英雄法器(HeroType heroType)
+    {
+        if (!英雄法器属性Dic.TryGetValue(heroType, out var 属性))
+        {
+            属性 = 法器Config.Get英雄法器属性(heroType);
+            英雄法器属性Dic[heroType] = 属性;
+        }
+        return 属性;
+    }
+
+    public 英雄根基丹药属性 Get英雄根基丹药(HeroType heroType)
+    {
+        if (!英雄根基丹药属性Dic.TryGetValue(heroType, out var 属性))
+        {
+            属性 = 丹药Config.Get英雄根基丹药属性(heroType);
+            英雄根基丹药属性Dic[heroType] = 属性;
+        }
+        return 属性;
+    }
+
+    // 伤害统计字典在伤害结算热路径上直接下标读写，实例被重建后为空会 KeyNotFoundException；
+    // 这里缺失时建一个空统计项，调用方每次受击仍只做一次查找。
+    public 英雄伤害item Get英雄伤害(HeroType heroType)
+    {
+        if (!当前英雄伤害Dic.TryGetValue(heroType, out var 伤害))
+        {
+            伤害 = new 英雄伤害item();
+            当前英雄伤害Dic[heroType] = 伤害;
+        }
+        return 伤害;
+    }
+
+    // 受击热路径用：献祭英雄按栏位号查增伤，任一环缺键都按 0 处理（等价于没有献祭加成）。
+    // TryGetValue 与原来的两层下标同为一次哈希查找，不增加每击开销，但绝不会抛异常。
+    public float Get献祭英雄增伤(HeroType heroType)
+    {
+        if (!出战英雄编号.TryGetValue(heroType, out int index)) return 0f;
+        return 献祭英雄增加伤害.TryGetValue(index, out float value) ? value : 0f;
+    }
+
+    // 单例可能在 Entrance.InitRenWu 之前就被预加载/池化特效创建，InitRenWu 写入的加成会随
+    // 那个旧实例一起销毁。战斗内（伤害结算、灼烧、辅助加成、各特效）全部是 heroType 直接下标
+    // 读这四个字典，字典一旦为空就 KeyNotFoundException。这里在 Awake 一次性补齐全英雄，
+    // 让热路径保持原来的下标访问，不增加每次受击/每帧的任何判断。
+    private static readonly HeroType[] 全部英雄Type = (HeroType[])System.Enum.GetValues(typeof(HeroType));
+
+    private void 补齐英雄战斗数据()
+    {
+        var (ok, pd) = PlayerData.TryGet();
+        if (!ok) return;
+        foreach (var hero in 全部英雄Type)
+        {
+            if (hero == HeroType.None) continue;
+            if (!英雄符文属性.ContainsKey(hero)) 英雄符文属性[hero] = 符文Config.Get英雄符文属性(hero);
+            if (!英雄技能树属性.ContainsKey(hero)) 英雄技能树属性[hero] = 英雄技能树Config.Get英雄技能树属性(hero);
+            if (!英雄法器属性Dic.ContainsKey(hero)) 英雄法器属性Dic[hero] = 法器Config.Get英雄法器属性(hero);
+            if (!英雄根基丹药属性Dic.ContainsKey(hero)) 英雄根基丹药属性Dic[hero] = 丹药Config.Get英雄根基丹药属性(hero);
+        }
+
+        // 献祭增伤表按位置 1~5 恒有值，不依赖存档，先无条件补齐
+        for (int i = 1; i <= 5; i++)
+        {
+            if (!献祭英雄增加伤害.ContainsKey(i)) 献祭英雄增加伤害[i] = 0;
+        }
+
+        // 出战编号/伤害统计同样是每帧受击时直接用下标读的，缺键会 KeyNotFoundException；
+        // 这里按当前出战编队补一次（只赋值，不做累加，InitRenWu/Init伤害面板 后续写入的值一致）。
+        int 编队 = pd.当前出战编队 - 1;
+        if (编队 < 0 || 编队 >= pd.出战英雄List.Count) return;
+        int index = 1;
+        foreach (var hero in pd.出战英雄List[编队])
+        {
+            if (hero != HeroType.None)
+            {
+                // 与 Init伤害面板 保持一致：出战栏位里的英雄都建一份统计，缺了面板就看不到该英雄伤害
+                if (!当前英雄伤害Dic.ContainsKey(hero)) 当前英雄伤害Dic[hero] = new 英雄伤害item();
+                // 献祭英雄不参与出战编号（与 InitRenWu 一致），其余按栏位号 1~5
+                if (英雄符文属性[hero].献祭自身加强相邻英雄 <= 0 && !出战英雄编号.ContainsKey(hero))
+                {
+                    出战英雄编号[hero] = index;
+                }
+            }
+            index++;
+        }
+    }
+
     [NonSerialized] public int 当前神通index = 0;
     [NonSerialized] public float 英雄之间神通间隔时间 = 1;
     [NonSerialized] public float 当前英雄之间神通间隔时间 = 1;
@@ -809,7 +918,8 @@ public class FightController : XSingleton<FightController>
     
     public void 瑶池冰神通()
     {
-        if (人物items.Count == 1)
+        // <= 1：没有可选目标（含单例被重建后 人物items 为空）时直接返回，避免 Random.Range(0,0) 后越界
+        if (人物items.Count <= 1)
         {
             return;
         }
@@ -838,7 +948,8 @@ public class FightController : XSingleton<FightController>
     }
     public void 瑶池冰辅助技能()
     {
-        if (人物items.Count == 1)
+        // <= 1：没有可选目标（含单例被重建后 人物items 为空）时直接返回，避免 Random.Range(0,0) 后越界
+        if (人物items.Count <= 1)
         {
             return;
         }
@@ -908,7 +1019,8 @@ public class FightController : XSingleton<FightController>
     }
     public void 妲己黑暗辅助技能()
     {
-        if (人物items.Count == 1)
+        // <= 1：没有可选目标（含单例被重建后 人物items 为空）时直接返回，避免 Random.Range(0,0) 后越界
+        if (人物items.Count <= 1)
         {
             return;
         }
@@ -936,7 +1048,8 @@ public class FightController : XSingleton<FightController>
     
     public void 妲己神通()
     {
-        if (人物items.Count == 1)
+        // <= 1：没有可选目标（含单例被重建后 人物items 为空）时直接返回，避免 Random.Range(0,0) 后越界
+        if (人物items.Count <= 1)
         {
             return;
         }
@@ -1647,10 +1760,10 @@ public class FightController : XSingleton<FightController>
             {
                 heroType = heroType,
                 职业 = HeroConfig.HeroZhiYeDic[heroType],
-                技能树 = 英雄技能树属性[heroType],
-                符文 = 英雄符文属性[heroType],
-                法器 = 英雄法器属性Dic[heroType],
-                根基丹药 = 英雄根基丹药属性Dic[heroType],
+                技能树 = Get英雄技能树(heroType),
+                符文 = Get英雄符文(heroType),
+                法器 = Get英雄法器(heroType),
+                根基丹药 = Get英雄根基丹药(heroType),
             };
             英雄战斗缓存Dic[heroType] = ctx;
         }
@@ -1966,11 +2079,24 @@ public class FightController : XSingleton<FightController>
         // XSingleton.S 在找不到实例时会自动 new GameObject，战斗对象的 DOTween 延迟回调等
         // 可能在回到 UIScene 后误访问 FightController.S，从而在 UIScene 里凭空创建一个
         // FightController（会刷怪、弹伤害数字，且下次进战斗变成双实例、残留旧怪）。
-        // 合法实例只可能存在于 FightScene，其余场景的一律立即自毁。
+        // 合法实例只可能存在于 FightScene。注意进场瞬间 FightScene 已加载但还没被设为
+        // active scene（LoadWindow 在场景激活后才 SetActiveScene），此时 new GameObject 会
+        // 落在 LoadScene/UIScene 下。若直接自毁，Entrance.InitRenWu 写进去的
+        // 英雄技能树属性/英雄符文属性等全部随该实例一起销毁，下一帧单例重建为空字典，
+        // 人物item.Update 就会 KeyNotFoundException（'盘古'等）。
+        // 因此：FightScene 已加载就把实例挪进去保留状态，只有对方场景已卸载才自毁。
         if (gameObject.scene.name != "FightScene")
         {
-            Destroy(gameObject);
-            return;
+            Scene fightScene = SceneManager.GetSceneByName("FightScene");
+            if (fightScene.IsValid() && fightScene.isLoaded)
+            {
+                SceneManager.MoveGameObjectToScene(gameObject, fightScene);
+            }
+            else
+            {
+                Destroy(gameObject);
+                return;
+            }
         }
 
         // 清理上一次退出战斗时漏网、残留在 UIScene/DontDestroyOnLoad 的 FightController
@@ -1983,6 +2109,7 @@ public class FightController : XSingleton<FightController>
         base.Awake();
         // 进战斗必然先切活跃场景，静态字段跨场景存活，这里兜底重置
         表现层激活 = true;
+        补齐英雄战斗数据();
         // 字段初始化器里不能调单例/Config(构造函数阶段禁止 FindObjectOfType),挪到 Awake
         当前神通能量 = 属性config.总属性.神通最大值;
         物理伤害 = 属性config.总属性.物理伤害增幅;
