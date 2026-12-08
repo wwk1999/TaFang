@@ -100,10 +100,10 @@ public class 设置界面 : MonoBehaviour
       switch (PlayerData.S.分辨率.x)
       {
          case 2560:
-            分辨率Dropdown.value = 1;
+            分辨率Dropdown.value = 0;
             break;
          case 1920:
-            分辨率Dropdown.value = 0;
+            分辨率Dropdown.value = 1;
             break;
          case 1366:
             分辨率Dropdown.value = 2;

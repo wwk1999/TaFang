@@ -310,7 +310,6 @@ public class 矿工背包弹窗 : MonoBehaviour
         灵矿分解Button.gameObject.SetActive(当前类型 == 背包类型.灵矿);
         装备分解Button.gameObject.SetActive(当前类型 == 背包类型.装备);
         装备洗练Button.gameObject.SetActive(当前类型 == 背包类型.装备);
-
         灵矿Button.image.sprite = 当前类型 == 背包类型.灵矿 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
         装备Button.image.sprite = 当前类型 == 背包类型.装备 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
         宝箱Button.image.sprite = 当前类型 == 背包类型.宝箱 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;

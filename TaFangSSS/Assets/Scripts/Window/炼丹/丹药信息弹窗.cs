@@ -52,7 +52,7 @@ public class 丹药信息弹窗 : MonoBehaviour
         }
         bg.sprite=ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
         icon.sprite=ResourcesConfig.Get丹药icon(丹药Type,阶段);
-        name.text=丹药Config.多语言丹药名Dic[丹药Type] + "·" + 多语言Config.Get多语言阶数(阶段);
+        name.text=丹药Config.Get多语言丹药名(丹药Type) + "·" + 多语言Config.Get多语言阶数(阶段);
         类型.text = 丹药Config.多语言丹药类型String[丹药Config.丹药类型Dic[丹药Type]];
         info.text = 丹药Config.Get多语言丹药Desc(丹药Type, QualityType, 阶段);
     }

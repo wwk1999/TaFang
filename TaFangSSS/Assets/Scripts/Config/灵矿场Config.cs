@@ -237,6 +237,22 @@ public class 灵矿场Config
     private static readonly 语言Key 宝箱品质名_卓越 = new 语言Key(){ 简体中文="卓越", 繁体中文="卓越", 英文="Superior", 日文="卓越", 韩文="탁월", 泰文="เลิศ" };
     private static readonly 语言Key 宝箱品质名_至尊 = new 语言Key(){ 简体中文="至尊", 繁体中文="至尊", 英文="Supreme", 日文="至尊", 韩文="지존", 泰文="สูงสุด" };
 
+    private static readonly Dictionary<矿工词条类型, 语言Key> 矿工词条效果模板 = new Dictionary<矿工词条类型, 语言Key>()
+    {
+        { 矿工词条类型.百分比加挖掘速度, new 语言Key(){ 简体中文="挖掘速度+{0}%", 繁体中文="挖掘速度+{0}%", 英文="Mining speed +{0}%", 日文="採掘速度+{0}%", 韩文="채굴 속도 +{0}%", 泰文="ความเร็วขุด +{0}%" } },
+        { 矿工词条类型.百分比加固定收益, new 语言Key(){ 简体中文="固定收益+{0}%", 繁体中文="固定收益+{0}%", 英文="Fixed income +{0}%", 日文="固定収益+{0}%", 韩文="고정 수익 +{0}%", 泰文="รายได้คงที่ +{0}%" } },
+        { 矿工词条类型.百分比加挖宝速度, new 语言Key(){ 简体中文="挖宝速度+{0}%", 繁体中文="挖寶速度+{0}%", 英文="Treasure-digging speed +{0}%", 日文="宝探し速度+{0}%", 韩文="보물 탐색 속도 +{0}%", 泰文="ความเร็วขุดสมบัติ +{0}%" } },
+        { 矿工词条类型.百分比加成长速度, new 语言Key(){ 简体中文="成长速度+{0}%", 繁体中文="成長速度+{0}%", 英文="Growth speed +{0}%", 日文="成長速度+{0}%", 韩文="성장 속도 +{0}%", 泰文="ความเร็วเติบโต +{0}%" } },
+    };
+
+    public static string Get矿工词条效果(矿工词条类型 矿工词条类型, QualityType qualityType)
+    {
+        if (矿工词条类型 == 矿工词条类型.None) return string.Empty;
+        if (!矿工词条效果模板.TryGetValue(矿工词条类型, out var 模板)) return string.Empty;
+
+        string 数值 = Get矿工词条属性(矿工词条类型, qualityType).ToString("0");
+        return string.Format(取多语言(模板), 数值);
+    }
     public static string Get多语言宝箱品质名称(宝箱品质 宝箱品质)
     {
         switch (宝箱品质)

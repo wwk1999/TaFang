@@ -186,6 +186,7 @@ public class ZhaoMuWindow : MonoBehaviour
             PlayerData.S.招募积分 += 5*(int)PlayerData.S.PropListDic[PropType.高级招募卷];
             PlayerData.S.PropListDic[PropType.高级招募卷] = 0;
             ResetCount();
+            PlayerData.S.任务完成字典[任务Type.招募] = true;
             return;
          }
          
@@ -257,6 +258,7 @@ public class ZhaoMuWindow : MonoBehaviour
             PlayerData.S.招募积分 += (int)PlayerData.S.PropListDic[PropType.招募卷];
             PlayerData.S.PropListDic[PropType.招募卷] = 0;
             ResetCount();
+            PlayerData.S.任务完成字典[任务Type.招募] = true;
             return;
          }
          if (PlayerData.S.PropListDic[PropType.招募卷] < 1)
