@@ -135,28 +135,7 @@ public class 仙石Config
         { 15 ,10000000000},
         { 16 ,300000000000},
     };
-    public static Dictionary<JingJieType, List<float>> 仙石掉落概率Dic = new Dictionary<JingJieType, List<float>>()
-    {
-        { JingJieType.练气 , new List<float>(){100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.筑基 , new List<float>(){80,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.金丹 , new List<float>(){50,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.元婴 , new List<float>(){10,70,20,0,0,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.化神 , new List<float>(){0,50,50,0,0,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.合体 , new List<float>(){0,20,70,10,0,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.大乘 , new List<float>(){0,0,80,20,0,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.天仙 , new List<float>(){0,0,60,40,0,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.玄仙 , new List<float>(){0,0,40,50,10,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.金仙 , new List<float>(){0,0,10,70,20,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.太乙金仙 , new List<float>(){0,00,00,70,30,0,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.大罗金仙 , new List<float>(){0,0,15,40,40,5,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.准圣 , new List<float>(){0,0,10,30,50,10,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.圣人 , new List<float>(){0,0,0,25,60,15,0,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.天道圣人 , new List<float>(){0,0,0,0,62,35,3,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.大道圣人 , new List<float>(){0,0,0,0,44,50,6,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.混元圣人 , new List<float>(){0,0,0,0,25,65,10,0,0,0,0,0,0,0,0,0}},
-        { JingJieType.鸿蒙 , new List<float>(){0,0,0,0,14,70,15,1,0,0,0,0,0,0,0,0}},
-    };
-
+   
     public static int Get法器仙石数量(法器 法器, 仙石Type type)
     {
         int count = 0;
@@ -394,20 +373,7 @@ public class 仙石Config
         string name = 仙石名Dic.TryGetValue(type, out var value) ? value : type.ToString();
         return name + "·" + Mathf.Clamp(阶数, 1, 16) + "阶";
     }
-
-    /// <summary>按阶数抽取品质（概率为万分比，索引0=黄品…7=荒品）</summary>
-    public static QualityType Random品质(int 阶数)
-    {
-        阶数 = Mathf.Clamp(阶数, 1, 16);
-        if (!仙石品质掉落概率.TryGetValue(阶数, out var 概率表) || 概率表 == null || 概率表.Count == 0)
-            return QualityType.黄品;
-        float random = Random.Range(0f, 10000f);
-        for (int i = 概率表.Count - 1; i >= 0; i--)
-        {
-            if (random < 概率表[i]) return (QualityType)(i + 1);
-        }
-        return QualityType.黄品;
-    }
+    
 
     /// <summary>仙石重铸消耗 = 阶数基础值 × 重铸品质倍数</summary>
     public static float Get仙石重铸消耗(仙石 仙石)

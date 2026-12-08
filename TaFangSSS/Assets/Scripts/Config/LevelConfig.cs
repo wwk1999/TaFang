@@ -1596,7 +1596,7 @@ public static Dictionary<洞天关卡Item, SmallLevelInfo> 洞天LevelInfos = ne
 
      return 0;
  }
- public static List<float> 仙石品质基础概率 = new List<float>() {4500,2500,1500,1000,400,89,10,1 };
+ public static List<float> 仙石品质基础概率 = new List<float>() {7688.89f,2000,250,50,10,1f,0.1f,0.01f};
 
  public static QualityType Get仙石品质()
  {
