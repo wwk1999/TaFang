@@ -159,6 +159,9 @@ public class Entrance : MonoBehaviour
          SceneManager.MoveGameObjectToScene(fightController.gameObject, gameObject.scene);
       }
       InitRenWu();
+      // 首次进游戏 FightController.Awake 可能早于属性总表就绪，最大生命值被缓存成 0，
+      // 这里在属性就绪后的战斗开场重新校准一次，避免血条显示 0/最大值
+      FightController.S.初始化城墙生命值();
       Set血条();
       Init伤害面板();
       Set倍速();

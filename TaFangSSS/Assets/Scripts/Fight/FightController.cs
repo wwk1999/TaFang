@@ -1942,6 +1942,20 @@ public class FightController : XSingleton<FightController>
         }
         gameObject.SetActive(false);
     }
+    /// <summary>
+    /// 战斗开场按当前配置重新校准城墙血量。
+    /// 首次进游戏时 FightController.Awake 可能早于属性总表/城墙道具数据就绪，
+    /// 缓存到的最大生命值是 0，血条就会显示 0/最大值，且之后属性就绪也不会回填。
+    /// </summary>
+    public void 初始化城墙生命值()
+    {
+        float 最大生命值 = 城墙Config.Get城墙最大生命值();
+        if (最大生命值 <= 0) return;
+        缓存城墙最大生命值 = 最大生命值;
+        城墙当前生命值 = 最大生命值;
+        城墙护盾值 = (float)(城墙Config.开局护盾值 / 100f * 最大生命值);
+    }
+
     public void 重置场景()
     {
         英雄辅助印记数量.Clear();
