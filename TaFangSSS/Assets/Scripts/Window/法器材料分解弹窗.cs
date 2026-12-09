@@ -78,7 +78,7 @@ public class 法器材料分解弹窗 : MonoBehaviour
         数量Slider.value=newCount;
         数量.text=newCount.ToString();
         count=newCount;
-        获得粉尘.text=(newCount*法器Config.Get法器材料分解粉尘(PropConfig.GetProp阶数(PropType))*(1f+道场Config.供奉总属性.增加法器分解粉尘/100f)).ToString();
+        获得粉尘.text=PlayerData.S.格式化数字(newCount*法器Config.Get法器材料分解粉尘(PropConfig.GetProp阶数(PropType))*(1f+道场Config.供奉总属性.增加法器分解粉尘/100f));
     }
     public void SetItem()
     {

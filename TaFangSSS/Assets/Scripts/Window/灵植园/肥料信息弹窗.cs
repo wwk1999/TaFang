@@ -32,7 +32,7 @@ public class 肥料信息弹窗 : MonoBehaviour
         名称.text = 多语言Config.Get多语言品质(QualityType) + 灵植园Config.多语言肥料名[肥料Tyep];
         名称.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
 
-        获取多语言效果文本(肥料Tyep, QualityType, out string 效果描述, out string 数值文本);
+        获取效果文本(肥料Tyep, QualityType, out string 效果描述, out string 数值文本);
         效果.text = 效果描述;
         数值.text = 数值文本;
     }

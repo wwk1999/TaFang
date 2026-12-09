@@ -68,7 +68,7 @@ public class 城墙界面 : MonoBehaviour
 
     public void Show()
     {
-        灵气count.text = $"{PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂])}/{PlayerData.S.格式化数字(城墙Config.Get城墙升级灵气())}";
+        灵气count.text = $"{PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵石])}/{PlayerData.S.格式化数字(城墙Config.Get城墙升级灵气())}";
         Icon.sprite = ResourcesConfig.Get城墙Icon();
         name.text = 城墙Config.Get城墙名();
         level.text = PlayerData.S.城墙等级.ToString();
@@ -157,7 +157,7 @@ public class 城墙界面 : MonoBehaviour
         });
         升级button.onClick.AddListener(() =>
         {
-            if (PlayerData.S.PropListDic[PropType.灵魂] < 城墙Config.Get城墙升级灵气())
+            if (PlayerData.S.PropListDic[PropType.灵石] < 城墙Config.Get城墙升级灵气())
             {
                 ObserverModuleManager.S.SendEvent("播放音效",音效Type.错误);
 
@@ -165,7 +165,7 @@ public class 城墙界面 : MonoBehaviour
                 return;
             }
 
-            PlayerData.S.PropListDic[PropType.灵魂] -= 城墙Config.Get城墙升级灵气();
+            PlayerData.S.PropListDic[PropType.灵石] -= 城墙Config.Get城墙升级灵气();
             PlayerData.S.城墙等级++;
             Show();
         });

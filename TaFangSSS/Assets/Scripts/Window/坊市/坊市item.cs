@@ -42,13 +42,13 @@ public class 坊市item : MonoBehaviour
             if (法器Type != 法器Type.None)
             {
                 var 价格value = 坊市Config.Get法器价格(阶数) ;
-                if (PlayerData.S.PropListDic[PropType.灵魂] < 价格value)
+                if (PlayerData.S.PropListDic[PropType.灵石] < 价格value)
                 {
                     ObserverModuleManager.S.SendEvent("SendUIToast", "灵气不足");
                     return;
                 }
 
-                PlayerData.S.PropListDic[PropType.灵魂] -= 价格value;
+                PlayerData.S.PropListDic[PropType.灵石] -= 价格value;
                 法器 法器 = 法器Config.Get坊市法器(法器Type, QualityType, 阶数);
                 PlayerData.S.法器列表.Add(法器);
                 ObserverModuleManager.S.SendEvent("SendUIToast", "购买成功");
@@ -62,13 +62,13 @@ public class 坊市item : MonoBehaviour
             if (仙石Type != 仙石Type.None)
             {
                 var 价格value = 坊市Config.Get仙石价格(阶数, QualityType) ;
-                if (PlayerData.S.PropListDic[PropType.灵魂] < 价格value)
+                if (PlayerData.S.PropListDic[PropType.灵石] < 价格value)
                 {
                     ObserverModuleManager.S.SendEvent("SendUIToast", "灵石不足");
                     return;
                 }
 
-                PlayerData.S.PropListDic[PropType.灵魂] -= 价格value;
+                PlayerData.S.PropListDic[PropType.灵石] -= 价格value;
                 仙石 仙石 = 仙石Config.Get坊市仙石(仙石Type, QualityType, 阶数);
                 PlayerData.S.仙石列表.Add(仙石);
                 ObserverModuleManager.S.SendEvent("SendUIToast", "购买成功");
@@ -83,13 +83,13 @@ public class 坊市item : MonoBehaviour
             if (丹药Type != 丹药Type.None)
             {
                 float 价格value = 坊市Config.Get丹药阶数价格(丹药Type, 阶数, QualityType) ;
-                if (PlayerData.S.PropListDic[PropType.灵魂] < 价格value)
+                if (PlayerData.S.PropListDic[PropType.灵石] < 价格value)
                 {
                     ObserverModuleManager.S.SendEvent("SendUIToast", "灵石不足");
                     return;
                 }
 
-                PlayerData.S.PropListDic[PropType.灵魂] -= 价格value;
+                PlayerData.S.PropListDic[PropType.灵石] -= 价格value;
                 PlayerData.S.Set丹药数量(丹药Type, QualityType, PlayerData.S.Get丹药数量(丹药Type, QualityType, 阶数) + 1, 阶数);
                 ObserverModuleManager.S.SendEvent("SendUIToast", "购买成功");
 
@@ -103,13 +103,13 @@ public class 坊市item : MonoBehaviour
             if (丹方Type != 丹药Type.None)
             {
                 float 价格value = 坊市Config.Get丹方阶数价格(丹方Type, 阶数) ;
-                if (PlayerData.S.PropListDic[PropType.灵魂] < 价格value)
+                if (PlayerData.S.PropListDic[PropType.灵石] < 价格value)
                 {
                     ObserverModuleManager.S.SendEvent("SendUIToast", "灵石不足");
                     return;
                 }
 
-                PlayerData.S.PropListDic[PropType.灵魂] -= 价格value;
+                PlayerData.S.PropListDic[PropType.灵石] -= 价格value;
                 PlayerData.S.Set丹方数量(丹方Type, 阶数, PlayerData.S.Get丹方数量(丹方Type, 阶数) + 1);
                 ObserverModuleManager.S.SendEvent("SendUIToast", "购买成功");
 

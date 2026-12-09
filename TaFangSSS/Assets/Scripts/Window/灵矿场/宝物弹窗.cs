@@ -175,11 +175,11 @@ public class 宝物弹窗 : MonoBehaviour
                     Show当前佩戴宝物();
                     Show宝物背包();
                     Show全局效果();
+                    PlayerData.S.任务完成字典[任务Type.佩戴宝物] = true;
+                    ObserverModuleManager.S.SendEvent("刷新任务栏");
                     return;
                 }
             }
-            PlayerData.S.任务完成字典[任务Type.佩戴宝物] = true;
-            ObserverModuleManager.S.SendEvent("刷新任务栏");
             ObserverModuleManager.S.SendEvent("SendUIToast","宝物佩戴已满");
         });
     }

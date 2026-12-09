@@ -123,6 +123,8 @@ public class 道场 : MonoBehaviour
                 ObserverModuleManager.S.SendEvent("SendUIToast","玄仙境界解锁");
                 return;
             }
+            ObserverModuleManager.S.SendEvent("SendUIToast","正式版本解锁");
+            return;
             WindowController.S.打开窗口(WindowController.S.悟道崖Window);
         });
         

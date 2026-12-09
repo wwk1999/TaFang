@@ -202,7 +202,7 @@ public class 坊市Config
                     float value =Get仙石价格(PlayerData.S.坊市物品列表[i].阶数, PlayerData.S.坊市物品列表[i].QualityType);
                     if (PlayerData.S.PropListDic[PropType.灵石] < value)
                     {
-                        ObserverModuleManager.S.SendEvent("SendUIToat","灵气不足,自动购买失败");
+                        ObserverModuleManager.S.SendEvent("SendUIToat","灵石不足,自动购买失败");
                         return;
                     }
 
@@ -222,7 +222,7 @@ public class 坊市Config
                     float 价格 = Get丹药阶数价格(PlayerData.S.坊市物品列表[i].丹药Type, PlayerData.S.坊市物品列表[i].阶数, PlayerData.S.坊市物品列表[i].QualityType) ;
                     if (PlayerData.S.PropListDic[PropType.灵石] < 价格)
                     {
-                        ObserverModuleManager.S.SendEvent("SendUIToat","灵气不足,自动购买失败");
+                        ObserverModuleManager.S.SendEvent("SendUIToat","灵石不足,自动购买失败");
                         return;
                     }
 
@@ -243,7 +243,7 @@ public class 坊市Config
                     float 价格 = Get丹方阶数价格(PlayerData.S.坊市物品列表[i].丹方Type, PlayerData.S.坊市物品列表[i].阶数) ;
                     if (PlayerData.S.PropListDic[PropType.灵石] < 价格)
                     {
-                        ObserverModuleManager.S.SendEvent("SendUIToat","灵气不足,自动购买失败");
+                        ObserverModuleManager.S.SendEvent("SendUIToat","灵石不足,自动购买失败");
                         return;
                     }
 

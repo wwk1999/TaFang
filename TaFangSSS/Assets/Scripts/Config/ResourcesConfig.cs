@@ -11127,6 +11127,7 @@ public static Sprite 缚霞流光绫藏品;
 		Buff掉宝率红 = Resources.Load<Sprite>("Sprite/BuffIcon/掉宝率红");
 		Buff掉宝率彩 = Resources.Load<Sprite>("Sprite/BuffIcon/掉宝率彩");
 		加号背景框1 = Resources.Load<Sprite>("Sprite/按钮/加号背景框");
+		金银花蕊白 = Resources.LoadAll<Sprite>("Sprite/灵药icon/金银花蕊")[0];
 		金银花蕊绿 = Resources.LoadAll<Sprite>("Sprite/灵药icon/金银花蕊")[1];
 		金银花蕊蓝 = Resources.LoadAll<Sprite>("Sprite/灵药icon/金银花蕊")[2];
 		金银花蕊紫 = Resources.LoadAll<Sprite>("Sprite/灵药icon/金银花蕊")[3];

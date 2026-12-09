@@ -57,6 +57,9 @@ public class 储物袋界面 : MonoBehaviour
    public Button 灵药Btn;
    public Button 丹药Btn;
    public Button 符文Btn;
+   
+   public Button  改名Button;
+   public GameObject  改名弹窗;
 
    public TextMeshProUGUI  Name;
    public TextMeshProUGUI  跟脚;
@@ -316,6 +319,10 @@ public class 储物袋界面 : MonoBehaviour
       ObserverModuleManager.S.RegisterEvent("刷新装备", 刷新装备);
       ObserverModuleManager.S.RegisterEvent("刷新背包", 刷新背包);
       ObserverModuleManager.S.RegisterEvent("突破成功", 突破成功);
+      改名Button.onClick.AddListener(() =>
+      {
+         改名弹窗.SetActive(true);
+      });
       if (PlayerData.S.是否首次进入储物袋)
       {
          ObserverModuleManager.S.SendEvent("剧情对话",100,新手对话Type.储物袋);
@@ -337,7 +344,8 @@ public class 储物袋界面 : MonoBehaviour
             ObserverModuleManager.S.SendEvent("SendUIToast","任一境界荒品突破解锁破限");
             return;
          }
-
+         ObserverModuleManager.S.SendEvent("SendUIToast","正式版解锁");
+         return;
          破限弹窗.gameObject.SetActive(true);
       });
       详情Button.onClick.AddListener(() =>
@@ -457,6 +465,11 @@ public class 储物袋界面 : MonoBehaviour
          }
          if (PlayerData.S.当前轮回境界 >= JingJieType.金仙)
          {
+            if (PlayerData.S.混沌虚空最大层数 < 1000)
+            {
+               ObserverModuleManager.S.SendEvent("SendUIToast","三十三重天1000层解锁");
+               return;
+            }
             ObserverModuleManager.S.SendEvent("SendUIToast","感谢您的试玩,敬请期待正式版,欢迎反馈问题,别忘了加愿望单哦");
             return;
          }
@@ -537,6 +550,7 @@ public class 储物袋界面 : MonoBehaviour
 
    private void OnEnable()
    {
+      Name.text = PlayerData.S.Name;
       显示类型 = 1;
       ShowProp();
       ShowEquip();
@@ -645,6 +659,7 @@ public class 储物袋界面 : MonoBehaviour
    public void 刷新背包()
    {
       页数.text = 页数Num.ToString();
+      Name.text = PlayerData.S.Name;
       switch (显示类型)
       {
          case 1:
