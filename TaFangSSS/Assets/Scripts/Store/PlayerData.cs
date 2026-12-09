@@ -81,6 +81,12 @@ public class PlayerData : XSingleton<PlayerData>
     {
         { 1, 0 }, { 2, 0 }, { 3, 0 }, { 4, 0 }, { 5, 0 }, { 6, 0 }, { 7, 0 }, { 8, 0 }, { 9, 0 }, { 10, 0 },
     };
+    public bool 自动解雇白;
+    public bool 自动解雇蓝;
+    public bool 自动解雇橙;
+    public bool 自动解雇红;
+    public bool 自动解雇彩;
+
     public bool 自动招募白;
     public bool 自动招募蓝;
     public bool 自动招募橙;

@@ -399,7 +399,7 @@ public class MainWindow : MonoBehaviour
     public 主页地图Type 最大主页地图Type()
     {
         // 通关混沌虚空1000层后解锁天外天（通关一层后最大层数+1）
-        if (PlayerData.S.混沌虚空最大层数 >= 1001)
+        if (PlayerData.S.混沌虚空最大层数 >= 100001)
         {
             return 主页地图Type.天外天;
         }
@@ -429,7 +429,14 @@ public class MainWindow : MonoBehaviour
         {
             if (主页地图Type == 主页地图Type.天外天)
             {
-                ObserverModuleManager.S.SendEvent("SendUIToast","三十三重天一千层后解锁");
+                if (PlayerData.S.混沌虚空最大层数 < 1001)
+                {
+                    ObserverModuleManager.S.SendEvent("SendUIToast", "三十三重天一千层后解锁");
+                }
+                else
+                {
+                    ObserverModuleManager.S.SendEvent("SendUIToast", "感谢您的试玩,正式版将会全部解锁！");
+                }
             }
             else
             {

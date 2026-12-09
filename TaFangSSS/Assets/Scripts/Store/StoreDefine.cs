@@ -72,6 +72,11 @@ public class StoreDefine : XSingleton<StoreController>
         public bool[] 装备分解品质筛选 = new bool[5];
         public bool[] 装备分解阶数筛选 = new bool[10];
 
+        public bool 自动解雇白;
+        public bool 自动解雇蓝;
+        public bool 自动解雇橙;
+        public bool 自动解雇红;
+        public bool 自动解雇彩;
         public bool 自动招募白;
         public bool 自动招募蓝;
         public bool 自动招募橙;
@@ -2716,6 +2721,11 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             自动招募橙 = runtime.自动招募橙;
             自动招募红 = runtime.自动招募红;
             自动招募彩 = runtime.自动招募彩;
+            自动解雇白 = runtime.自动解雇白;
+            自动解雇蓝 = runtime.自动解雇蓝;
+            自动解雇橙 = runtime.自动解雇橙;
+            自动解雇红 = runtime.自动解雇红;
+            自动解雇彩 = runtime.自动解雇彩;
             自动招募疾行 = runtime.自动招募疾行;
             自动招募多宝 = runtime.自动招募多宝;
             自动招募守脉 = runtime.自动招募守脉;
@@ -2966,6 +2976,13 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             runtime.自动招募橙 = 自动招募橙;
             runtime.自动招募红 = 自动招募红;
             runtime.自动招募彩 = 自动招募彩;
+            
+            runtime.自动解雇白 = 自动解雇白;
+            runtime.自动解雇蓝 = 自动解雇蓝;
+            runtime.自动解雇橙 = 自动解雇橙;
+            runtime.自动解雇红 = 自动解雇红;
+            runtime.自动解雇彩 = 自动解雇彩;
+            
             runtime.自动招募疾行 = 自动招募疾行;
             runtime.自动招募多宝 = 自动招募多宝;
             runtime.自动招募守脉 = 自动招募守脉;

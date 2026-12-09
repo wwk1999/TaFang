@@ -48,6 +48,9 @@ public class 储物袋界面 : MonoBehaviour
    public Button 法器Btn;
    public Button 仙石Btn;
    public Button 分解Btn;
+   public Button 法器整理Btn;
+   public Button 仙石整理Btn;
+
    public Button 合成Btn;
    public Button 熔炼Btn;
    public 符文熔炼所有弹窗 符文熔炼所有弹窗;
@@ -360,6 +363,14 @@ public class 储物袋界面 : MonoBehaviour
       {
          符文熔炼所有弹窗.gameObject.SetActive(true);
       });
+      法器整理Btn.onClick.AddListener(() =>
+      {
+         整理法器();
+      });
+      仙石整理Btn.onClick.AddListener(() =>
+      {
+         整理仙石();
+      });
       分解Btn.onClick.AddListener(() =>
       {
          if (显示类型 == 5)
@@ -571,8 +582,32 @@ public class 储物袋界面 : MonoBehaviour
       刷新背包();
    }
 
+   //按照品质从高到底排序，同品质的阶数高的在前面
+   public void 整理法器()
+   {
+      PlayerData.S.法器列表.Sort((a, b) =>
+      {
+         int 品质比较 = ((int)b.品质).CompareTo((int)a.品质);
+         if (品质比较 != 0) return 品质比较;
+         return b.阶数.CompareTo(a.阶数);
+      });
+      Show法器();
+   }
+   public void 整理仙石()
+   {
+      PlayerData.S.仙石列表.Sort((a, b) =>
+      {
+         int 品质比较 = ((int)b.quality).CompareTo((int)a.quality);
+         if (品质比较 != 0) return 品质比较;
+         return b.阶数.CompareTo(a.阶数);
+      });
+      Show仙石();
+   }
+
    public void Show丹药()
    {
+      法器整理Btn.gameObject.SetActive(false);
+      仙石整理Btn.gameObject.SetActive(false);
       分解Btn.gameObject.SetActive(true);
       合成Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
@@ -620,7 +655,8 @@ public class 储物袋界面 : MonoBehaviour
       分解Btn.gameObject.SetActive(false);
       合成Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
-
+      法器整理Btn.gameObject.SetActive(false);
+      仙石整理Btn.gameObject.SetActive(false);
       功法Btn.image.sprite = ResourcesConfig.按钮暗;
       灵物Btn.image.sprite = ResourcesConfig.按钮暗;
       材料Btn.image.sprite = ResourcesConfig.按钮暗;
@@ -771,7 +807,8 @@ public class 储物袋界面 : MonoBehaviour
       分解Btn.gameObject.SetActive(false);
       合成Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
-
+      法器整理Btn.gameObject.SetActive(false);
+      仙石整理Btn.gameObject.SetActive(false);
       材料Btn.image.sprite = ResourcesConfig.按钮暗;
       功法Btn.image.sprite = ResourcesConfig.按钮亮;
       灵物Btn.image.sprite = ResourcesConfig.按钮暗;
@@ -807,7 +844,8 @@ public class 储物袋界面 : MonoBehaviour
       分解Btn.gameObject.SetActive(false);
       合成Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
-
+      法器整理Btn.gameObject.SetActive(false);
+      仙石整理Btn.gameObject.SetActive(false);
       材料Btn.image.sprite = ResourcesConfig.按钮亮;
       功法Btn.image.sprite = ResourcesConfig.按钮暗;
       灵物Btn.image.sprite = ResourcesConfig.按钮暗;
@@ -891,7 +929,8 @@ public class 储物袋界面 : MonoBehaviour
       分解Btn.gameObject.SetActive(false);
       合成Btn.gameObject.SetActive(true);
       熔炼Btn.gameObject.SetActive(false);
-
+      法器整理Btn.gameObject.SetActive(false);
+      仙石整理Btn.gameObject.SetActive(false);
       材料Btn.image.sprite = ResourcesConfig.按钮暗;
       功法Btn.image.sprite = ResourcesConfig.按钮暗;
       灵物Btn.image.sprite = ResourcesConfig.按钮亮;
@@ -941,7 +980,8 @@ public class 储物袋界面 : MonoBehaviour
       分解Btn.gameObject.SetActive(true);
       合成Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(true);
-
+      法器整理Btn.gameObject.SetActive(false);
+      仙石整理Btn.gameObject.SetActive(false);
       材料Btn.image.sprite = ResourcesConfig.按钮暗;
       功法Btn.image.sprite = ResourcesConfig.按钮暗;
       灵物Btn.image.sprite = ResourcesConfig.按钮暗;
@@ -1002,7 +1042,8 @@ public class 储物袋界面 : MonoBehaviour
       分解Btn.gameObject.SetActive(true);
       合成Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
-
+      法器整理Btn.gameObject.SetActive(false);
+      仙石整理Btn.gameObject.SetActive(true);
       材料Btn.image.sprite = ResourcesConfig.按钮暗;
       功法Btn.image.sprite = ResourcesConfig.按钮暗;
       灵物Btn.image.sprite = ResourcesConfig.按钮暗;
@@ -1031,7 +1072,8 @@ public class 储物袋界面 : MonoBehaviour
       分解Btn.gameObject.SetActive(true);
       合成Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
-
+      法器整理Btn.gameObject.SetActive(true);
+      仙石整理Btn.gameObject.SetActive(false);
       材料Btn.image.sprite = ResourcesConfig.按钮暗;
       功法Btn.image.sprite = ResourcesConfig.按钮暗;
       灵物Btn.image.sprite = ResourcesConfig.按钮暗;
@@ -1061,7 +1103,8 @@ public class 储物袋界面 : MonoBehaviour
       分解Btn.gameObject.SetActive(false);
       合成Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
-
+      法器整理Btn.gameObject.SetActive(false);
+      仙石整理Btn.gameObject.SetActive(false);
       材料Btn.image.sprite = ResourcesConfig.按钮暗;
       功法Btn.image.sprite = ResourcesConfig.按钮暗;
       灵物Btn.image.sprite = ResourcesConfig.按钮暗;
