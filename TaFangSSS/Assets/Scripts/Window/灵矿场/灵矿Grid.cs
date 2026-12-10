@@ -20,10 +20,10 @@ public class 灵矿Grid : MonoBehaviour
     {
         bg.image.sprite = ResourcesConfig.Get灵植背包格子(品质);
         icon.sprite = ResourcesConfig.Get灵矿Sprite(阶数值, 品质);
-        阶数.text = PlayerData.S.Get阶数string(阶数值);
+        阶数.text = 多语言Config.Get多语言(阶数值);
         阶数.colorGradientPreset = ResourcesConfig.Get品质TMP(品质);
         count.text = PlayerData.S.格式化数字(PlayerData.S.Get灵矿数量(阶数值, 品质));
-        name.text = 品质 + "灵矿";
+        name.text = PropConfig.多语言QualityNameDic[品质] + 多语言Config.Get多语言(378);
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(品质);
         选中.SetActive(false);
     }

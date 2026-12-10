@@ -1185,7 +1185,27 @@ namespace Config
             { 道具信息Type.仙石16, "十六阶仙石，可以镶嵌在法器上" },
         };
 
-        
+        private static readonly Dictionary<语言Type, Dictionary<QualityType, string>> 多语言QualityNameDic缓存
+            = new Dictionary<语言Type, Dictionary<QualityType, string>>();
+
+        /// <summary>品质名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+        public static Dictionary<QualityType, string> 多语言QualityNameDic
+        {
+            get
+            {
+                var lang = PlayerData.S.当前语言;
+                if (lang == 语言Type.简体中文) return QualityNameDic;
+                if (!多语言QualityNameDic缓存.TryGetValue(lang, out var dict))
+                {
+                    dict = new Dictionary<QualityType, string>();
+                    foreach (var kv in QualityNameDic)
+                        dict[kv.Key] = 多语言Config.Get多语言品质(kv.Key);
+                    多语言QualityNameDic缓存[lang] = dict;
+                }
+                return dict;
+            }
+        }
+
         public static Dictionary<QualityType, string> QualityNameDic = new Dictionary<QualityType, string>()
         {
             { QualityType.黄品, "黄品" },

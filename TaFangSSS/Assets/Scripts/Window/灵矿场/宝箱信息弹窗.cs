@@ -31,9 +31,9 @@ public class 宝箱信息弹窗 : MonoBehaviour
         
 
         图片.sprite = ResourcesConfig.Get宝箱Sprite(宝箱品质);
-        name.text = 灵矿场Config.Get多语言宝箱品质名称(宝箱品质) + 多语言Config.Get多语言(157);
-        品质.text = 灵矿场Config.Get多语言宝箱品质名称(宝箱品质);
-        info.text = 灵矿场Config.宝箱介绍[宝箱品质];
+        name.text = 灵矿场Config.Get多语言宝箱品质(宝箱品质) + 多语言Config.Get多语言(157);
+        品质.text = 灵矿场Config.Get多语言宝箱品质(宝箱品质);
+        info.text = 灵矿场Config.多语言宝箱介绍[宝箱品质];
     }
     
 }

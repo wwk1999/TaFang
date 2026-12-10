@@ -129,8 +129,8 @@ public class 宝物弹窗 : MonoBehaviour
         bg.sprite = ResourcesConfig.Get灵植背包格子(QualityType1);
         icon.sprite = ResourcesConfig.Get宝物Sprite(宝物Type1);
         name.text = 灵矿场Config.多语言宝物名[宝物Type1];
-        品质.text = 灵矿场Config.Get品质显示名(QualityType1);
-        效果.text = 灵矿场Config.Get宝物效果(宝物Type1, QualityType1);
+        品质.text = 灵矿场Config.Get多语言品质显示名(QualityType1);
+        效果.text = 灵矿场Config.Get多语言宝物效果(宝物Type1, QualityType1);
     }
 
     public void 升级宝物格子(object[] obj)

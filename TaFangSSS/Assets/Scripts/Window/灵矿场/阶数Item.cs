@@ -1,4 +1,5 @@
 using System;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,7 +12,7 @@ public class 阶数Item : MonoBehaviour
 
     public void SetItem()
     {
-        text.text = 阶数 == 0 ? "所有" : PlayerData.S.Get阶数string(阶数);
+        text.text = 阶数 == 0 ? 多语言Config.Get多语言(426) : 多语言Config.Get多语言阶数(阶数);
     }
 
     private void Start()

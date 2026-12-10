@@ -1,4 +1,5 @@
 using System;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,9 +23,9 @@ public class 矿工管理item : MonoBehaviour
         icon.sprite = ResourcesConfig.Get矿工头像(矿工.矿工类型, 矿工.阶数, 矿工.QualityType);
         name.text = 矿工.name;
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(矿工.QualityType);
-        类型.text = 灵矿场Config.矿工类型string[矿工.矿工类型];
-        阶数.text = PlayerData.S.Get阶数string(矿工.阶数);
-        等级.text = "等级：LV." + 矿工.等级;
+        类型.text = 灵矿场Config.多语言矿工类型string[矿工.矿工类型];
+        阶数.text = 多语言Config.Get多语言阶数(矿工.阶数);
+        等级.text = 多语言Config.Get多语言(312)+"LV." + 矿工.等级;
         选中.SetActive(false);
         Set功法星级();
     }

@@ -21,7 +21,7 @@ public class 宝箱Grid : MonoBehaviour
         bg.image.sprite = ResourcesConfig.Get灵植背包格子(背景品质);
         icon.sprite = ResourcesConfig.Get宝箱Sprite(品质);
         count.text = PlayerData.S.格式化数字(数量);
-        name.text = 品质 + "宝箱";
+        name.text = 灵矿场Config.Get多语言宝箱品质(品质) + 多语言Config.Get多语言(380);
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(背景品质);
         选中.SetActive(false);
     }

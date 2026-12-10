@@ -230,11 +230,11 @@ public class 灵矿场界面 : MonoBehaviour
     }
     public void Show开采信息()
     {
-        当前层.text = 灵矿场Config.土层名称[灵矿场Config.Get当前层()];
-        当前米.text = PlayerData.S.格式化数字(PlayerData.S.灵矿场当前米数) + "米";
-        下一层米数.text = PlayerData.S.格式化数字(灵矿场Config.土层米数[灵矿场Config.Get当前层() + 1]) + "米";
+        当前层.text = 灵矿场Config.多语言土层名称[灵矿场Config.Get当前层()];
+        当前米.text = PlayerData.S.格式化数字(PlayerData.S.灵矿场当前米数) + 多语言Config.Get多语言(424);
+        下一层米数.text = PlayerData.S.格式化数字(灵矿场Config.土层米数[灵矿场Config.Get当前层() + 1]) + 多语言Config.Get多语言(424);
         当前灵矿.text = 灵矿场Config.Get多语言灵矿名称((int)灵矿场Config.Get当前层());
-        挖掘速度.text = PlayerData.S.格式化数字(灵矿场Config.Get总挖掘速度())+"/每道年";
-        灵石收益.text = PlayerData.S.格式化数字(灵矿场Config.Get总固定收益())+"/每道年";
+        挖掘速度.text = PlayerData.S.格式化数字(灵矿场Config.Get总挖掘速度())+多语言Config.Get多语言(425);
+        灵石收益.text = PlayerData.S.格式化数字(灵矿场Config.Get总固定收益())+多语言Config.Get多语言(425);
     }
 }

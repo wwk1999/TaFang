@@ -51,9 +51,9 @@ public class 肥料信息弹窗 : MonoBehaviour
         }
     }
 
-    private static readonly 语言Key 描述_提速 = new 语言Key(){ 简体中文="提升生长速度", 繁体中文="提升生長速度", 英文="Boost Growth Speed", 日文="成長速度上昇", 韩文="성장 속도 증가", 泰文="เพิ่มความเร็วเติบโต" };
-    private static readonly 语言Key 描述_增产 = new 语言Key(){ 简体中文="增加产量", 繁体中文="增加產量", 英文="Increase Yield", 日文="産量増加", 韩文="생산량 증가", 泰文="เพิ่มผลผลิต" };
-    private static readonly 语言Key 描述_异化 = new 语言Key(){ 简体中文="提高变异概率", 繁体中文="提高變異概率", 英文="Raise Mutation Chance", 日文="変異確率上昇", 韩文="변이 확률 증가", 泰文="เพิ่มโอกาสกลายพันธุ์" };
+    private static readonly 语言Key 描述_提速 = new 语言Key(){ 简体中文="提升生长速度", 繁体中文="提升生長速度", 英文="Growth Speed", 日文="成長速度上昇", 韩文="성장 속도 증가", 泰文="ความเร็วโต" };
+    private static readonly 语言Key 描述_增产 = new 语言Key(){ 简体中文="增加产量", 繁体中文="增加產量", 英文="Yield Up", 日文="産量増加", 韩文="생산량 증가", 泰文="ผลผลิต" };
+    private static readonly 语言Key 描述_异化 = new 语言Key(){ 简体中文="提高变异概率", 繁体中文="提高變異概率", 英文="Mutation Rate", 日文="変異確率上昇", 韩文="변이 확률 증가", 泰文="กลายพันธุ์" };
     private static readonly 语言Key 描述_延时 = new 语言Key(){ 简体中文="延长成熟时间并增加产量和经验", 繁体中文="延長成熟時間並增加產量和經驗", 英文="Extend ripening time, raise yield and EXP", 日文="成熟時間を延長し、産量と経験値を増加", 韩文="성숙 시간 연장, 생산량과 경험치 증가", 泰文="ยืดเวลาสุกและเพิ่มผลผลิตกับประสบการณ์" };
     private static readonly 语言Key 描述_无 = new 语言Key(){ 简体中文="无", 繁体中文="無", 英文="None", 日文="なし", 韩文="없음", 泰文="ไม่มี" };
     private static readonly 语言Key 文本_倍 = new 语言Key(){ 简体中文="倍", 繁体中文="倍", 英文="", 日文="倍", 韩文="배", 泰文="เท่า" };

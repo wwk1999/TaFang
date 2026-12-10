@@ -187,11 +187,11 @@ public class 矿工装备洗练弹窗 : MonoBehaviour
 
         需要矿工粉尘.text = PlayerData.S.格式化数字(灵矿场Config.Get装备洗练粉尘(矿工装备.阶数, 矿工装备.QualityType)*Math.Pow(2,Get锁个数(矿工装备)));
         当前矿工粉尘.text = PlayerData.S.格式化数字(PlayerData.S.矿工粉尘);
-        阶数.text = PlayerData.S.Get阶数string(矿工装备.阶数);
+        阶数.text = 多语言Config.Get多语言阶数(矿工装备.阶数);
         bg.sprite = ResourcesConfig.Get灵植背包格子(矿工装备.QualityType);
         icon.sprite = ResourcesConfig.Get矿工装备Sprite(矿工装备.矿工装备Type, 矿工装备.阶数);
         name.text = 灵矿场Config.Get多语言装备名称(矿工装备.矿工装备Type, 矿工装备.阶数);
-        类型count.text = 矿工装备.矿工装备Type.ToString();
+        类型count.text = 当前装备item.Get多语言矿工装备Type(矿工装备.矿工装备Type);
         info.text = 灵矿场Config.Get多语言装备介绍(矿工装备.矿工装备Type, 矿工装备.阶数);
         Set属性();
     }
@@ -212,10 +212,10 @@ public class 矿工装备洗练弹窗 : MonoBehaviour
 
         if (属性 == null || 属性.Length < 4) return;
 
-        属性[0].SetItem("挖掘速度", 四维.挖掘速度, 矿工装备.挖掘速度无暇, 上限[0],矿工装备.QualityType);
-        属性[1].SetItem("固定收益", 四维.固定收益, 矿工装备.固定收益无暇, 上限[1],矿工装备.QualityType);
-        属性[2].SetItem("挖宝速度", 四维.挖宝时间, 矿工装备.挖宝时间无暇, 上限[2],矿工装备.QualityType);
-        属性[3].SetItem("成长速度", 四维.成长速度, 矿工装备.成长速度无暇, 上限[3],矿工装备.QualityType);
+        属性[0].SetItem(多语言Config.Get多语言(194), 四维.挖掘速度, 矿工装备.挖掘速度无暇, 上限[0],矿工装备.QualityType);
+        属性[1].SetItem(多语言Config.Get多语言(195), 四维.固定收益, 矿工装备.固定收益无暇, 上限[1],矿工装备.QualityType);
+        属性[2].SetItem(多语言Config.Get多语言(197), 四维.挖宝时间, 矿工装备.挖宝时间无暇, 上限[2],矿工装备.QualityType);
+        属性[3].SetItem(多语言Config.Get多语言(196), 四维.成长速度, 矿工装备.成长速度无暇, 上限[3],矿工装备.QualityType);
     }
 
     // 同阶同品质、未触发无暇时的属性上限，用于进度条比例

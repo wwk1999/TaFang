@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,7 +39,7 @@ public class 矿工列表item : MonoBehaviour
 
     public void SetItem()
     {
-        name.text = PlayerData.S.Get阶数string(阶数);
+        name.text = 多语言Config.Get多语言阶数(阶数);
         if (HeroWindowController.S.灵矿场当前招募阶数 == 阶数)
         {
             bg.image.sprite = ResourcesConfig.灵矿场按钮亮;

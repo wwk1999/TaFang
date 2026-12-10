@@ -152,10 +152,10 @@ public class 灵植园Config
     };
     private static readonly Dictionary<肥料Type, 语言Key> 肥料名多语言原文 = new Dictionary<肥料Type, 语言Key>()
     {
-        { 肥料Type.提速, new 语言Key(){ 简体中文="催生肥", 繁体中文="催生肥", 英文="Growth Fertilizer", 日文="催生肥", 韩文="촉성비", 泰文="ปุ๋ยเร่งโต" } },
-        { 肥料Type.增产, new 语言Key(){ 简体中文="增产肥", 繁体中文="增產肥", 英文="Yield Fertilizer", 日文="増産肥", 韩文="증산비", 泰文="ปุ๋ยเพิ่มผลผลิต" } },
-        { 肥料Type.异化, new 语言Key(){ 简体中文="异化肥", 繁体中文="異化肥", 英文="Mutation Fertilizer", 日文="異化肥", 韩文="이화비", 泰文="ปุ๋ยกลายพันธุ์" } },
-        { 肥料Type.延时, new 语言Key(){ 简体中文="延时肥", 繁体中文="延時肥", 英文="Duration Fertilizer", 日文="延時肥", 韩文="연시비", 泰文="ปุ๋ยยืดเวลา" } },
+        { 肥料Type.提速, new 语言Key(){ 简体中文="催生肥", 繁体中文="催生肥", 英文="Growth", 日文="催生肥", 韩文="촉성비", 泰文="เร่งโต" } },
+        { 肥料Type.增产, new 语言Key(){ 简体中文="增产肥", 繁体中文="增產肥", 英文="Yield", 日文="増産肥", 韩文="증산비", 泰文="ผลผลิต" } },
+        { 肥料Type.异化, new 语言Key(){ 简体中文="异化肥", 繁体中文="異化肥", 英文="Mutation", 日文="異化肥", 韩文="이화비", 泰文="กลายพันธุ์" } },
+        { 肥料Type.延时, new 语言Key(){ 简体中文="延时肥", 繁体中文="延時肥", 英文="Delay", 日文="延時肥", 韩文="연시비", 泰文="ยืดเวลา" } },
     };
 
     private static readonly Dictionary<语言Type, Dictionary<肥料Type, string>> 多语言肥料名缓存

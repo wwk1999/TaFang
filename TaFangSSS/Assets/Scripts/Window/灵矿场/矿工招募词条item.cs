@@ -14,7 +14,7 @@ public class 矿工招募词条item : MonoBehaviour
 
     public void SetItem()
     {
-        name.text = 灵矿场Config.矿工词条名[矿工词条类型];
+        name.text = 灵矿场Config.多语言矿工词条名[矿工词条类型];
     }
 
     private void Start()

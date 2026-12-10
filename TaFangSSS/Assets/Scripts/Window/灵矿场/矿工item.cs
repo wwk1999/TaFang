@@ -75,7 +75,7 @@ public class 矿工item : MonoBehaviour
     if (当前 == null) return;
 
     // 皮肤命名：一阶_白 / 一阶_蓝 / 一阶_橙 / 一阶_红 / 一阶_彩；6-10 阶没有白色皮肤，默认皮肤即为白色。
-    string 阶数名 = PlayerData.S.Get阶数string(阶数);
+    string 阶数名 = 多语言Config.Get多语言阶数(阶数);
     string 后缀 = Get品质后缀(品质);
     string 皮肤名 = 后缀 == "白" && 六阶以上 ? 阶数名 : 阶数名 + "_" + 后缀;
 

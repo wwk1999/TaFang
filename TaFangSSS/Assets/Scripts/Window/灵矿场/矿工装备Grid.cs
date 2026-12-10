@@ -1,4 +1,5 @@
 ﻿using System;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,7 +20,7 @@ public class 矿工装备Grid : MonoBehaviour
         锁.SetActive(矿工装备.锁);
         bg.image.sprite = ResourcesConfig.Get灵植背包格子(矿工装备.QualityType);
         icon.sprite = ResourcesConfig.Get矿工装备Sprite(矿工装备.矿工装备Type, 矿工装备.阶数);
-        阶数.text = PlayerData.S.Get阶数string(矿工装备.阶数);
+        阶数.text = 多语言Config.Get多语言(矿工装备.阶数);
         阶数.colorGradientPreset = ResourcesConfig.Get品质TMP(矿工装备.QualityType);
         name.text = 灵矿场Config.Get多语言装备名称(矿工装备.矿工装备Type, 矿工装备.阶数);
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(矿工装备.QualityType);

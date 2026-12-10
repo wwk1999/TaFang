@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -41,7 +42,7 @@ public class 法器打造item : MonoBehaviour
 
    public void SetItem()
    {
-      阶数text.text = PlayerData.S.Get阶数string(阶数);
+      阶数text.text = 多语言Config.Get多语言阶数(阶数);
       bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(法器Config.Get阶数对应品质(阶数));
       icon.sprite = ResourcesConfig.Get法器Sprite(法器Type, 阶数);
       name.text = 法器Config.Get法器Name(法器Type, 阶数);

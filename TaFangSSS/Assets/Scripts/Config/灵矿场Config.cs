@@ -218,6 +218,17 @@ public class 灵矿场Config
         new minmax() { min = 0, max = 0 },
         new minmax() { min = 0, max = 0 },
     };
+    /// <summary>宝箱品质名：按当前语言返回，简中与原枚举名一致。</summary>
+    public static string Get多语言宝箱品质(宝箱品质 品质)
+    {
+        switch (品质)
+        {
+            case 宝箱品质.普通: return 取多语言(宝箱品质名_普通);
+            case 宝箱品质.卓越: return 取多语言(宝箱品质名_卓越);
+            case 宝箱品质.至尊: return 取多语言(宝箱品质名_至尊);
+            default: return 品质.ToString();
+        }
+    }
 
     private static string 取多语言(语言Key key)
     {
@@ -252,16 +263,6 @@ public class 灵矿场Config
 
         string 数值 = Get矿工词条属性(矿工词条类型, qualityType).ToString("0");
         return string.Format(取多语言(模板), 数值);
-    }
-    public static string Get多语言宝箱品质名称(宝箱品质 宝箱品质)
-    {
-        switch (宝箱品质)
-        {
-            case 宝箱品质.普通: return 取多语言(宝箱品质名_普通);
-            case 宝箱品质.卓越: return 取多语言(宝箱品质名_卓越);
-            case 宝箱品质.至尊: return 取多语言(宝箱品质名_至尊);
-            default: return 宝箱品质.ToString();
-        }
     }
 
     private static readonly Dictionary<宝物Type, 语言Key> 宝物名多语言原文 = new Dictionary<宝物Type, 语言Key>()
@@ -330,6 +331,49 @@ public class 灵矿场Config
         { 宝物Type.等级效果, "登天阶" },
         { 宝物Type.升星效果, "星辰砂" },
     };
+    private static readonly Dictionary<宝物Type, 语言Key> 宝物效果名多语言原文 = new Dictionary<宝物Type, 语言Key>()
+    {
+        { 宝物Type.None, new 语言Key(){ 简体中文="无", 繁体中文="無", 英文="None", 日文="なし", 韩文="없음", 泰文="ไม่มี" } },
+        { 宝物Type.加挖掘速度, new 语言Key(){ 简体中文="破石穿山", 繁体中文="破石穿山", 英文="Rock Break", 日文="破石穿山", 韩文="파석천산", 泰文="ทะลุหิน" } },
+        { 宝物Type.加固定收益, new 语言Key(){ 简体中文="坐享灵脉", 繁体中文="坐享靈脈", 英文="Vein Yield", 日文="坐享霊脈", 韩文="좌향영맥", 泰文="รับแร่" } },
+        { 宝物Type.加挖宝速度, new 语言Key(){ 简体中文="寻龙探宝", 繁体中文="尋龍探寶", 英文="Seek Treasure", 日文="尋龍探宝", 韩文="심룡탐보", 泰文="หาสมบัติ" } },
+        { 宝物Type.加成长速度, new 语言Key(){ 简体中文="悟道通玄", 繁体中文="悟道通玄", 英文="Dao Insight", 日文="悟道通玄", 韩文="오도통현", 泰文="หยั่งเต๋า" } },
+        { 宝物Type.加秀灵矿工成长速度, new 语言Key(){ 简体中文="毓秀钟灵", 繁体中文="毓秀鍾靈", 英文="Spirit Grace", 日文="毓秀鍾霊", 韩文="육수종령", 泰文="งามวิญญาณ" } },
+        { 宝物Type.加多宝矿工挖宝时间, new 语言Key(){ 简体中文="宝光长明", 繁体中文="寶光長明", 英文="Ever Glow", 日文="宝光長明", 韩文="보광장명", 泰文="แสงยาว" } },
+        { 宝物Type.加守脉矿工固定收益, new 语言Key(){ 简体中文="守脉固元", 繁体中文="守脈固元", 英文="Vein Guard", 日文="守脈固元", 韩文="수맥고원", 泰文="เฝ้าแร่" } },
+        { 宝物Type.加疾行矿工挖掘速度, new 语言Key(){ 简体中文="疾行如风", 繁体中文="疾行如風", 英文="Swift Wind", 日文="疾行如風", 韩文="질행여풍", 泰文="ลมเร็ว" } },
+        { 宝物Type.挖宝概率两个白, new 语言Key(){ 简体中文="双宝临门", 繁体中文="雙寶臨門", 英文="Double Luck", 日文="双宝臨門", 韩文="쌍보임문", 泰文="โชคคู่" } },
+        { 宝物Type.灵矿价格上涨, new 语言Key(){ 简体中文="点石成金", 繁体中文="點石成金", 英文="Gold Touch", 日文="点石成金", 韩文="점석성금", 泰文="หินเป็นทอง" } },
+        { 宝物Type.装备效果, new 语言Key(){ 简体中文="器灵共鸣", 繁体中文="器靈共鳴", 英文="Spirit Sync", 日文="器霊共鳴", 韩文="기령공명", 泰文="ประสาน" } },
+        { 宝物Type.刷新价格降低, new 语言Key(){ 简体中文="开源节流", 繁体中文="開源節流", 英文="Save Cost", 日文="開源節流", 韩文="개원절류", 泰文="ประหยัด" } },
+        { 宝物Type.装备分解增多, new 语言Key(){ 简体中文="化器归元", 繁体中文="化器歸元", 英文="Refine Gear", 日文="化器帰元", 韩文="화기귀원", 泰文="คืนวัสดุ" } },
+        { 宝物Type.解雇增多, new 语言Key(){ 简体中文="散灵聚财", 繁体中文="散靈聚財", 英文="Gather Gold", 日文="散霊聚財", 韩文="산령취재", 泰文="รวมทรัพย์" } },
+        { 宝物Type.招募价格, new 语言Key(){ 简体中文="广纳贤才", 繁体中文="廣納賢才", 英文="Draw Talent", 日文="広納賢才", 韩文="광납현재", 泰文="รับคนเก่ง" } },
+        { 宝物Type.等级效果, new 语言Key(){ 简体中文="登阶问道", 繁体中文="登階問道", 英文="Climb Dao", 日文="登階問道", 韩文="등계문도", 泰文="ขึ้นขั้น" } },
+        { 宝物Type.升星效果, new 语言Key(){ 简体中文="星辉淬体", 繁体中文="星輝淬體", 英文="Star Forge", 日文="星輝淬体", 韩文="성휘쉬체", 泰文="หล่อดาว" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<宝物Type, string>> 多语言宝物效果名缓存
+        = new Dictionary<语言Type, Dictionary<宝物Type, string>>();
+
+    /// <summary>宝物效果名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<宝物Type, string> 多语言宝物效果名
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 宝物效果名;
+            if (!多语言宝物效果名缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<宝物Type, string>();
+                foreach (var kv in 宝物效果名)
+                    dict[kv.Key] = 宝物效果名多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言宝物效果名缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
+
     public static Dictionary<宝物Type, string> 宝物效果名 = new Dictionary<宝物Type, string>()
     {
         { 宝物Type.None, "无" },
@@ -438,6 +482,16 @@ public class 灵矿场Config
         { 9, 300000 },
         { 10, 1000000 },
     };
+    /// <summary>全局汇总宝物效果：按当前语言输出，数值口径与 Get总宝物效果 一致。</summary>
+    public static string Get多语言总宝物效果(宝物Type 宝物Type)
+    {
+        if (宝物Type == 宝物Type.None) return string.Empty;
+        if (!宝物效果模板.TryGetValue(宝物Type, out var 模板)) return string.Empty;
+
+        string 数值 = ((int)Get总宝物数值(宝物Type, 当前总宝物属性)).ToString();
+        return string.Format(取多语言(模板), 数值);
+    }
+
     public static string Get总宝物效果(宝物Type 宝物Type)
     {
         if (宝物Type == 宝物Type.None) return string.Empty;
@@ -531,7 +585,7 @@ public class 灵矿场Config
             case QualityType.宇品: return 取多语言(品质名_罕见);
             case QualityType.洪品: return 取多语言(品质名_神话);
             case QualityType.荒品: return 取多语言(品质名_永恒);
-            default: return PropConfig.QualityNameDic[qualityType];
+            default: return PropConfig.多语言QualityNameDic.TryGetValue(qualityType, out var 名) ? 名 : qualityType.ToString();
         }
     }
 
@@ -709,6 +763,34 @@ public class 灵矿场Config
         }
         return 土层Type.太初本源层;
     }
+    private static readonly Dictionary<矿工词条类型, 语言Key> 矿工词条名多语言原文 = new Dictionary<矿工词条类型, 语言Key>()
+    {
+        { 矿工词条类型.百分比加挖掘速度, new 语言Key(){ 简体中文="掘速如风", 繁体中文="掘速如風", 英文="Swift Dig", 日文="掘速如風", 韩文="굴속여풍", 泰文="ขุดดั่งลม" } },
+        { 矿工词条类型.百分比加固定收益, new 语言Key(){ 简体中文="聚灵纳财", 繁体中文="聚靈納財", 英文="Gather Wealth", 日文="聚霊納財", 韩文="취령납재", 泰文="รวมทรัพย์" } },
+        { 矿工词条类型.百分比加挖宝速度, new 语言Key(){ 简体中文="寻龙觅宝", 繁体中文="尋龍覓寶", 英文="Seek Treasure", 日文="尋龍覓宝", 韩文="심룡멱보", 泰文="หาสมบัติ" } },
+        { 矿工词条类型.百分比加成长速度, new 语言Key(){ 简体中文="悟道通玄", 繁体中文="悟道通玄", 英文="Dao Insight", 日文="悟道通玄", 韩文="오도통현", 泰文="หยั่งเต๋า" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<矿工词条类型, string>> 多语言矿工词条名缓存
+        = new Dictionary<语言Type, Dictionary<矿工词条类型, string>>();
+
+    /// <summary>矿工词条名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<矿工词条类型, string> 多语言矿工词条名
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 矿工词条名;
+            if (!多语言矿工词条名缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<矿工词条类型, string>();
+                foreach (var kv in 矿工词条名)
+                    dict[kv.Key] = 矿工词条名多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言矿工词条名缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
 
     public static Dictionary<矿工词条类型, string> 矿工词条名 = new Dictionary<矿工词条类型, string>()
     {
@@ -749,6 +831,33 @@ public class 灵矿场Config
             }
         }
         
+    }
+    private static readonly Dictionary<宝箱品质, 语言Key> 宝箱介绍多语言原文 = new Dictionary<宝箱品质, 语言Key>()
+    {
+        { 宝箱品质.普通, new 语言Key(){ 简体中文="普通宝箱，最高可开出稀有品质物品", 繁体中文="普通寶箱，最高可開出稀有品質物品", 英文="Common chest, best: Rare items", 日文="普通宝箱、最高でレア品質", 韩文="일반 상자, 최대 희귀 품질", 泰文="หีบธรรมดา สูงสุดไอเทมหรูหรา" } },
+        { 宝箱品质.卓越, new 语言Key(){ 简体中文="卓越宝箱，最高可开出神话品质物品", 繁体中文="卓越寶箱，最高可開出神話品質物品", 英文="Superior chest, best: Mythic items", 日文="卓越宝箱、最高でミシック品質", 韩文="탁월 상자, 최대 신화 품질", 泰文="หีบเลิศ สูงสุดไอเทมตำนาน" } },
+        { 宝箱品质.至尊, new 语言Key(){ 简体中文="至尊宝箱，最高可开出永恒品质物品", 繁体中文="至尊寶箱，最高可開出永恆品質物品", 英文="Supreme chest, best: Eternal items", 日文="至尊宝箱、最高でエターナル品質", 韩文="지존 상자, 최대 영원 품질", 泰文="หีบสูงสุด สูงสุดไอเทมนิรันดร์" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<宝箱品质, string>> 多语言宝箱介绍缓存
+        = new Dictionary<语言Type, Dictionary<宝箱品质, string>>();
+
+    /// <summary>宝箱介绍：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<宝箱品质, string> 多语言宝箱介绍
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 宝箱介绍;
+            if (!多语言宝箱介绍缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<宝箱品质, string>();
+                foreach (var kv in 宝箱介绍)
+                    dict[kv.Key] = 宝箱介绍多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言宝箱介绍缓存[lang] = dict;
+            }
+            return dict;
+        }
     }
 
     public static Dictionary<宝箱品质, string> 宝箱介绍 = new Dictionary<宝箱品质, string>()
@@ -2464,6 +2573,35 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
     { 491, 937.00f }, { 492, 944.00f }, { 493, 951.00f }, { 494, 958.00f }, { 495, 965.00f },
     { 496, 972.00f }, { 497, 979.00f }, { 498, 986.00f }, { 499, 993.00f }, { 500, 1000.00f },
 };
+    private static readonly Dictionary<矿工类型, 语言Key> 矿工类型多语言原文 = new Dictionary<矿工类型, 语言Key>()
+    {
+        { 矿工类型.多宝矿工, new 语言Key(){ 简体中文="多宝矿工", 繁体中文="多寶礦工", 英文="Treasurer", 日文="多宝鉱夫", 韩文="다보 광부", 泰文="สมบัติ" } },
+        { 矿工类型.守脉矿工, new 语言Key(){ 简体中文="守脉矿工", 繁体中文="守脈礦工", 英文="Vein Guard", 日文="守脈鉱夫", 韩文="수맥 광부", 泰文="เฝ้าแร่" } },
+        { 矿工类型.疾行矿工, new 语言Key(){ 简体中文="疾行矿工", 繁体中文="疾行礦工", 英文="Sprinter", 日文="疾行鉱夫", 韩文="질행 광부", 泰文="ขุดเร็ว" } },
+        { 矿工类型.全脉矿工, new 语言Key(){ 简体中文="全脉矿工", 繁体中文="全脈礦工", 英文="All Veins", 日文="全脈鉱夫", 韩文="전맥 광부", 泰文="ทุกสายแร่" } },
+        { 矿工类型.秀灵矿工, new 语言Key(){ 简体中文="秀灵矿工", 繁体中文="秀靈礦工", 英文="Elegant", 日文="秀霊鉱夫", 韩文="수령 광부", 泰文="วิญญาณงาม" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<矿工类型, string>> 多语言矿工类型缓存
+        = new Dictionary<语言Type, Dictionary<矿工类型, string>>();
+
+    /// <summary>矿工类型名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<矿工类型, string> 多语言矿工类型string
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 矿工类型string;
+            if (!多语言矿工类型缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<矿工类型, string>();
+                foreach (var kv in 矿工类型string)
+                    dict[kv.Key] = 矿工类型多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言矿工类型缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
 
     public static Dictionary<矿工类型, string> 矿工类型string = new Dictionary<矿工类型, string>()
     {
@@ -2473,6 +2611,35 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
         { 矿工类型.全脉矿工, "全脉矿工" },
         { 矿工类型.秀灵矿工, "秀灵矿工" },
     };
+    private static readonly Dictionary<QualityType, 语言Key> 矿工品质多语言原文 = new Dictionary<QualityType, 语言Key>()
+    {
+        { QualityType.黄品, 品质名_普通 },
+        { QualityType.地品, 品质名_稀有 },
+        { QualityType.宇品, 品质名_罕见 },
+        { QualityType.洪品, 品质名_神话 },
+        { QualityType.荒品, 品质名_永恒 },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<QualityType, string>> 多语言矿工品质缓存
+        = new Dictionary<语言Type, Dictionary<QualityType, string>>();
+
+    /// <summary>矿工品质名：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<QualityType, string> 多语言矿工品质string
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 矿工品质string;
+            if (!多语言矿工品质缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<QualityType, string>();
+                foreach (var kv in 矿工品质string)
+                    dict[kv.Key] = 矿工品质多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言矿工品质缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
 
     public static Dictionary<QualityType, string> 矿工品质string = new Dictionary<QualityType, string>()
     {
@@ -2718,7 +2885,41 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
         { 土层Type.太初本源层,30000000000000000},
         { 土层Type.无量空处层, 999999999999999999 },
     };
-    
+    private static readonly Dictionary<土层Type, 语言Key> 土层名称多语言原文 = new Dictionary<土层Type, 语言Key>()
+    {
+        { 土层Type.黑土浅层, new 语言Key(){ 简体中文="黑土浅层", 繁体中文="黑土淺層", 英文="Topsoil", 日文="黒土浅層", 韩文="흑토 얕은 층", 泰文="ดินดำตื้น" } },
+        { 土层Type.岩石矿层, new 语言Key(){ 简体中文="岩石矿层", 繁体中文="岩石礦層", 英文="Rock Ore", 日文="岩石鉱層", 韩文="암석 광층", 泰文="แร่หิน" } },
+        { 土层Type.赤铜矿层, new 语言Key(){ 简体中文="赤铜矿层", 繁体中文="赤銅礦層", 英文="Copper Ore", 日文="赤銅鉱層", 韩文="적동 광층", 泰文="แร่ทองแดง" } },
+        { 土层Type.玄铁深层, new 语言Key(){ 简体中文="玄铁深层", 繁体中文="玄鐵深層", 英文="Deep Iron", 日文="玄鉄深層", 韩文="현철 심층", 泰文="เหล็กลึก" } },
+        { 土层Type.金玉灵层, new 语言Key(){ 简体中文="金玉灵层", 繁体中文="金玉靈層", 英文="Gold Jade", 日文="金玉霊層", 韩文="금옥 영층", 泰文="หยกทอง" } },
+        { 土层Type.紫晶幻层, new 语言Key(){ 简体中文="紫晶幻层", 繁体中文="紫晶幻層", 英文="Amethyst", 日文="紫晶幻層", 韩文="자정 환층", 泰文="ผลึกม่วง" } },
+        { 土层Type.地火熔层, new 语言Key(){ 简体中文="地火熔层", 繁体中文="地火熔層", 英文="Magma", 日文="地火熔層", 韩文="지화 용층", 泰文="แมกมา" } },
+        { 土层Type.深渊暗层, new 语言Key(){ 简体中文="深渊暗层", 繁体中文="深淵暗層", 英文="Abyss", 日文="深淵暗層", 韩文="심연 암층", 泰文="เหวมืด" } },
+        { 土层Type.归墟混元层, new 语言Key(){ 简体中文="归墟混元层", 繁体中文="歸墟混元層", 英文="Guixu Chaos", 日文="帰墟混元層", 韩文="귀허 혼원층", 泰文="เกยซวี๋" } },
+        { 土层Type.太初本源层, new 语言Key(){ 简体中文="太初本源层", 繁体中文="太初本源層", 英文="Taichu Origin", 日文="太初本源層", 韩文="태초 본원층", 泰文="ไท่ชู" } },
+    };
+
+    private static readonly Dictionary<语言Type, Dictionary<土层Type, string>> 多语言土层名称缓存
+        = new Dictionary<语言Type, Dictionary<土层Type, string>>();
+
+    /// <summary>土层名称：按当前语言即时返回；简中直接返回原表，其他语言构建后缓存。</summary>
+    public static Dictionary<土层Type, string> 多语言土层名称
+    {
+        get
+        {
+            var lang = PlayerData.S.当前语言;
+            if (lang == 语言Type.简体中文) return 土层名称;
+            if (!多语言土层名称缓存.TryGetValue(lang, out var dict))
+            {
+                dict = new Dictionary<土层Type, string>();
+                foreach (var kv in 土层名称)
+                    dict[kv.Key] = 土层名称多语言原文.TryGetValue(kv.Key, out var key) ? 取多语言(key) : kv.Value;
+                多语言土层名称缓存[lang] = dict;
+            }
+            return dict;
+        }
+    }
+
     public static Dictionary<土层Type, string> 土层名称 = new Dictionary<土层Type, string>()
     {
         { 土层Type.黑土浅层, "黑土浅层"},

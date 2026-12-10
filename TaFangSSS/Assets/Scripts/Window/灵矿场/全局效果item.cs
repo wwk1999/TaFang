@@ -12,7 +12,7 @@ public class 全局效果item : MonoBehaviour
 
    public void SetItem()
    {
-      name.text = 灵矿场Config.宝物效果名[宝物Type];
-      desc.text = 灵矿场Config.Get总宝物效果(宝物Type);
+      name.text = 灵矿场Config.多语言宝物效果名[宝物Type];
+      desc.text = 灵矿场Config.Get多语言总宝物效果(宝物Type);
    }
 }

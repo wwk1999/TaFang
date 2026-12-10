@@ -228,7 +228,7 @@ public class 矿工背包弹窗 : MonoBehaviour
             创建品质Item(品质prefab, QualityType.None, "所有");
             foreach (var 品质Type in 五种品质)
             {
-                创建品质Item(品质prefab, 品质Type, Get品质显示名(品质Type));
+                创建品质Item(品质prefab, 品质Type, Get多语言品质显示名(品质Type));
             }
         }
     }
@@ -249,18 +249,9 @@ public class 矿工背包弹窗 : MonoBehaviour
         item.显示名 = 显示名;
         item.SetItem();
     }
-
-    private static string Get品质显示名(QualityType 品质Type)
+    private static string Get多语言品质显示名(QualityType 品质Type)
     {
-        switch (品质Type)
-        {
-            case QualityType.黄品: return "普通";
-            case QualityType.地品: return "稀有";
-            case QualityType.宇品: return "罕见";
-            case QualityType.洪品: return "神话";
-            case QualityType.荒品: return "永恒";
-            default: return PropConfig.QualityNameDic[品质Type];
-        }
+        return 灵矿场Config.Get多语言品质显示名(品质Type);
     }
 
     private void 打开下拉(GameObject 下拉区域)
@@ -320,13 +311,13 @@ public class 矿工背包弹窗 : MonoBehaviour
     private void 刷新筛选文字()
     {
         阶数筛选Button.GetComponentInChildren<TextMeshProUGUI>().text = 阶数筛选 == 0
-            ? "所有"
-            : PlayerData.S.Get阶数string(阶数筛选);
+            ? 多语言Config.Get多语言(426)
+            : 多语言Config.Get多语言阶数(阶数筛选);
         品质筛选Button.GetComponentInChildren<TextMeshProUGUI>().text = 当前类型 == 背包类型.宝箱
-            ? (宝箱品质筛选 < 0 ? "所有" : ((宝箱品质)宝箱品质筛选).ToString())
-            : (品质筛选 == QualityType.None ? "所有" : Get品质显示名(品质筛选));
+            ? (宝箱品质筛选 < 0 ? 多语言Config.Get多语言(426): ((宝箱品质)宝箱品质筛选).ToString())
+            : (品质筛选 == QualityType.None ?多语言Config.Get多语言(426) : Get多语言品质显示名(品质筛选));
         排序Button.GetComponentInChildren<TextMeshProUGUI>().text =
-            排序类型 == 0 ? "所有" : 排序类型 == 1 ? "品质" : "阶数";
+            排序类型 == 0 ? 多语言Config.Get多语言(426) : 排序类型 == 1 ? 多语言Config.Get多语言(90) : 多语言Config.Get多语言(91);
     }
 
     private void 收集条目()
@@ -534,30 +525,30 @@ public class 矿工背包弹窗 : MonoBehaviour
             case 背包类型.灵矿:
                 icon.sprite = ResourcesConfig.Get灵矿Sprite(当前选中.阶数, 当前选中.品质);
                 name.text = 灵矿场Config.Get多语言灵矿名称(当前选中.阶数);
-                标签.text = "灵矿·" + PlayerData.S.Get阶数string(当前选中.阶数);
+                标签.text =多语言Config.Get多语言(427) + 多语言Config.Get多语言阶数(当前选中.阶数);
                 描述.text = 灵矿场Config.Get多语言灵矿介绍(当前选中.阶数);
-                品质.text = PropConfig.QualityNameDic[当前选中.品质];
+                品质.text = PropConfig.多语言QualityNameDic[当前选中.品质];
                 break;
             case 背包类型.装备:
                 icon.sprite = ResourcesConfig.Get矿工装备Sprite(当前选中.装备.矿工装备Type, 当前选中.装备.阶数);
                 name.text = 灵矿场Config.Get多语言装备名称(当前选中.装备.矿工装备Type, 当前选中.装备.阶数);
-                标签.text = "装备·" + PlayerData.S.Get阶数string(当前选中.装备.阶数);
+                标签.text = 多语言Config.Get多语言(428) + 多语言Config.Get多语言阶数(当前选中.阶数);
                 描述.text = 灵矿场Config.Get多语言装备介绍(当前选中.装备.矿工装备Type, 当前选中.装备.阶数);
-                品质.text = PropConfig.QualityNameDic[当前选中.装备.QualityType];
+                品质.text = PropConfig.多语言QualityNameDic[当前选中.装备.QualityType];
                 break;
             case 背包类型.宝箱:
                 icon.sprite = ResourcesConfig.Get宝箱Sprite(当前选中.宝箱品质);
-                name.text = 当前选中.宝箱品质 + "宝箱";
-                标签.text = "宝箱";
-                描述.text = 灵矿场Config.宝箱介绍[当前选中.宝箱品质];
-                品质.text = 当前选中.宝箱品质.ToString();
+                name.text = 灵矿场Config.Get多语言宝箱品质(当前选中.宝箱品质) + 多语言Config.Get多语言(157);
+                标签.text = 多语言Config.Get多语言(157);
+                描述.text = 灵矿场Config.多语言宝箱介绍[当前选中.宝箱品质];
+                品质.text = 灵矿场Config.Get多语言宝箱品质(当前选中.宝箱品质);
                 break;
             case 背包类型.宝物:
                 icon.sprite = ResourcesConfig.Get宝物Sprite(当前选中.宝物.宝物Type);
                 name.text = 灵矿场Config.多语言宝物名[当前选中.宝物.宝物Type];
-                标签.text = "宝物";
-                描述.text = 灵矿场Config.宝物描述[当前选中.宝物.宝物Type];
-                品质.text = PropConfig.QualityNameDic[当前选中.宝物.QualityType];
+                标签.text = 多语言Config.Get多语言(355);
+                描述.text = 灵矿场Config.多语言宝物描述[当前选中.宝物.宝物Type];
+                品质.text = PropConfig.多语言QualityNameDic[当前选中.宝物.QualityType];
                 break;
         }
     }

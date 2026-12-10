@@ -16,6 +16,6 @@ public class 矿工词条item : MonoBehaviour
     public void SetItem()
     {
         bg.sprite = ResourcesConfig.Get供奉特性标签(quality);
-        name.text = 灵矿场Config.矿工词条名[矿工词条类型];
+        name.text = 灵矿场Config.多语言矿工词条名[矿工词条类型];
     }
 }

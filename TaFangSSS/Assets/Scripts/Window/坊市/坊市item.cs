@@ -154,7 +154,7 @@ public class 坊市item : MonoBehaviour
             icon.sprite = ResourcesConfig.Get丹药icon(丹药Type, 阶数);
             bg.sprite = ResourcesConfig.Get传道背景框(QualityType);
             iconBg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
-            desc.text = 丹药Config.Get多语言丹药Desc(丹药Type, QualityType);
+            desc.text = 丹药Config.Get多语言丹药Desc(丹药Type, QualityType,阶数);
             价格.text = PlayerData.S.格式化数字(坊市Config.Get丹药阶数价格(丹药Type, 阶数, QualityType) );
         }
 
