@@ -947,26 +947,26 @@ public class 赌坊Config
     public static Dictionary<赌坊Type, 赌坊配置> 赌坊配置 = new Dictionary<赌坊Type, 赌坊配置>()
     {
         {
-            赌坊Type.铜钱巷 ,new 赌坊配置(){name = "青云赌坊",行数=8,首仓价格 = 130000,概率 = new List<float>(){2000,5000,3000,0,0,0,0,0},赌坊QualityType = QualityType.黄品}
+            赌坊Type.铜钱巷 ,new 赌坊配置(){name = "青云赌坊",行数=8,首仓价格 = 120000,概率 = new List<float>(){2000,5000,3000,0,0,0,0,0},赌坊QualityType = QualityType.黄品}
         },
         {
-            赌坊Type.骰子坊 ,new 赌坊配置(){name = "星落赌坊",行数=9,首仓价格 = 260000,概率 = new List<float>(){2000,3500,4000,500,0,0,0,0},赌坊QualityType = QualityType.玄品}
+            赌坊Type.骰子坊 ,new 赌坊配置(){name = "星落赌坊",行数=9,首仓价格 = 240000,概率 = new List<float>(){2000,3500,4000,500,0,0,0,0},赌坊QualityType = QualityType.玄品}
         },
         {
-            赌坊Type.聚宝斋 ,new 赌坊配置(){name = "聚宝赌坊",行数=10,首仓价格 = 420000,概率 = new List<float>(){2000,2000,5000,1000,0,0,0,0},赌坊QualityType = QualityType.地品}
+            赌坊Type.聚宝斋 ,new 赌坊配置(){name = "聚宝赌坊",行数=10,首仓价格 = 400000,概率 = new List<float>(){2000,2000,5000,1000,0,0,0,0},赌坊QualityType = QualityType.地品}
         },
         {
-            赌坊Type.千金楼 ,new 赌坊配置(){name = "千金赌坊",行数=11,首仓价格 = 1400000,概率 = new List<float>(){2000,2300,3700,1500,500,0,0,0},赌坊QualityType = QualityType.天品}
+            赌坊Type.千金楼 ,new 赌坊配置(){name = "千金赌坊",行数=11,首仓价格 = 1200000,概率 = new List<float>(){2000,2300,3700,1500,500,0,0,0},赌坊QualityType = QualityType.天品}
         },
         {
-            赌坊Type.灵石台 ,new 赌坊配置(){name = "灵石赌坊",行数=12,首仓价格 = 2600000,概率 = new List<float>(){1500,2000,3500,2000,1000,0,0,0},赌坊QualityType = QualityType.宇品}
+            赌坊Type.灵石台 ,new 赌坊配置(){name = "灵石赌坊",行数=12,首仓价格 = 2400000,概率 = new List<float>(){1500,2000,3500,2000,1000,0,0,0},赌坊QualityType = QualityType.宇品}
         },
         {
-            赌坊Type.风云阁 ,new 赌坊配置(){name = "风云赌坊",行数=13,首仓价格 = 12500000,概率 = new List<float>(){1000,1750,3000,3000,950,300,0,0},赌坊QualityType = QualityType.宙品}
+            赌坊Type.风云阁 ,new 赌坊配置(){name = "风云赌坊",行数=13,首仓价格 = 12000000,概率 = new List<float>(){1000,1750,3000,3000,950,300,0,0},赌坊QualityType = QualityType.宙品}
         },
         
         {
-            赌坊Type.万象庄 ,new 赌坊配置(){name = "万象赌坊",行数=14,首仓价格 = 25000000,概率 = new List<float>(){500,1500,2800,3300,1300,600,0,0},赌坊QualityType = QualityType.宙品}
+            赌坊Type.万象庄 ,new 赌坊配置(){name = "万象赌坊",行数=14,首仓价格 = 24000000,概率 = new List<float>(){500,1500,2800,3300,1300,600,0,0},赌坊QualityType = QualityType.宙品}
         },
         
         {

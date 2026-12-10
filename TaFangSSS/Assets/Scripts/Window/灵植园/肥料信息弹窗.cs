@@ -32,7 +32,7 @@ public class 肥料信息弹窗 : MonoBehaviour
         名称.text = 多语言Config.Get多语言品质(QualityType) + 灵植园Config.多语言肥料名[肥料Tyep];
         名称.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
 
-        获取效果文本(肥料Tyep, QualityType, out string 效果描述, out string 数值文本);
+        获取多语言效果文本(肥料Tyep, QualityType, out string 效果描述, out string 数值文本);
         效果.text = 效果描述;
         数值.text = 数值文本;
     }
@@ -58,15 +58,9 @@ public class 肥料信息弹窗 : MonoBehaviour
     private static readonly 语言Key 描述_无 = new 语言Key(){ 简体中文="无", 繁体中文="無", 英文="None", 日文="なし", 韩文="없음", 泰文="ไม่มี" };
     private static readonly 语言Key 文本_倍 = new 语言Key(){ 简体中文="倍", 繁体中文="倍", 英文="", 日文="倍", 韩文="배", 泰文="เท่า" };
 
-    /// <summary>肥料效果描述的多语言版本，数值格式与原方法保持一致。</summary>
+    /// <summary>肥料效果文本：中文与原实现逐字一致，其他语言仅描述不同，数值格式保持一致。</summary>
     private static void 获取多语言效果文本(肥料Type type, QualityType quality, out string 效果描述, out string 数值文本)
     {
-        if (PlayerData.S.当前语言 == 语言Type.简体中文)
-        {
-            获取效果文本(type, quality, out 效果描述, out 数值文本);
-            return;
-        }
-
         switch (type)
         {
             case 肥料Type.提速:
@@ -88,34 +82,6 @@ public class 肥料信息弹窗 : MonoBehaviour
                 break;
             default:
                 效果描述 = 取多语言(描述_无);
-                数值文本 = "";
-                break;
-        }
-    }
-
-    private static void 获取效果文本(肥料Type type, QualityType quality, out string 效果描述, out string 数值文本)
-    {
-        switch (type)
-        {
-            case 肥料Type.提速:
-                效果描述 = "提升生长速度";
-                数值文本 = $"+{灵植园Config.提速肥料数值[quality]:0.##}%";
-                break;
-            case 肥料Type.增产:
-                效果描述 = "增加产量";
-                数值文本 = $"+{灵植园Config.增产肥料数值[quality]:0.##}%";
-                break;
-            case 肥料Type.异化:
-                效果描述 = "提高变异概率";
-                数值文本 = $"+{灵植园Config.异化肥料数值[quality]:0.##}%";
-                break;
-            case 肥料Type.延时:
-                float v = 灵植园Config.延时肥料数值[quality];
-                效果描述 = "延长成熟时间并增加产量和经验";
-                数值文本 = $"X{1 + v:0.##}倍";
-                break;
-            default:
-                效果描述 = "无";
                 数值文本 = "";
                 break;
         }

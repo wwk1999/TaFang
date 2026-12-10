@@ -182,29 +182,29 @@ public class 仙石Config
                     break;
             }
         }
-        if (天罡石数量 > 4) value += 仙石羁绊效果Dic[4];
-        if (天罡石数量 > 6) value += 仙石羁绊效果Dic[6];
-        if (天罡石数量 > 8) value += 仙石羁绊效果Dic[8];
+        if (天罡石数量 >= 4) value += 仙石羁绊效果Dic[4];
+        if (天罡石数量 >= 6) value += 仙石羁绊效果Dic[6];
+        if (天罡石数量 >= 8) value += 仙石羁绊效果Dic[8];
             
-        if (赤阳石数量 > 4) value += 仙石羁绊效果Dic[4];
-        if (赤阳石数量 > 6) value += 仙石羁绊效果Dic[6];
-        if (赤阳石数量 > 8) value += 仙石羁绊效果Dic[8];
+        if (赤阳石数量 >= 4) value += 仙石羁绊效果Dic[4];
+        if (赤阳石数量 >= 6) value += 仙石羁绊效果Dic[6];
+        if (赤阳石数量 >= 8) value += 仙石羁绊效果Dic[8];
             
-        if (玄灵晶数量 > 4) value += 仙石羁绊效果Dic[4];
-        if (玄灵晶数量 > 6) value += 仙石羁绊效果Dic[6];
-        if (玄灵晶数量 > 8) value += 仙石羁绊效果Dic[8];
+        if (玄灵晶数量 >= 4) value += 仙石羁绊效果Dic[4];
+        if (玄灵晶数量 >= 6) value += 仙石羁绊效果Dic[6];
+        if (玄灵晶数量 >= 8) value += 仙石羁绊效果Dic[8];
             
-        if (太虚石数量 > 4) value += 仙石羁绊效果Dic[4];
-        if (太虚石数量 > 6) value += 仙石羁绊效果Dic[6];
-        if (太虚石数量 > 8) value += 仙石羁绊效果Dic[8];
+        if (太虚石数量 >= 4) value += 仙石羁绊效果Dic[4];
+        if (太虚石数量 >= 6) value += 仙石羁绊效果Dic[6];
+        if (太虚石数量 >= 8) value += 仙石羁绊效果Dic[8];
             
-        if (清心玉数量 > 4) value += 仙石羁绊效果Dic[4];
-        if (清心玉数量 > 6) value += 仙石羁绊效果Dic[6];
-        if (清心玉数量 > 8) value += 仙石羁绊效果Dic[8];
+        if (清心玉数量 >= 4) value += 仙石羁绊效果Dic[4];
+        if (清心玉数量 >= 6) value += 仙石羁绊效果Dic[6];
+        if (清心玉数量 >= 8) value += 仙石羁绊效果Dic[8];
             
-        if (玄冥石数量 > 4) value += 仙石羁绊效果Dic[4];
-        if (玄冥石数量 > 6) value += 仙石羁绊效果Dic[6];
-        if (玄冥石数量 > 8) value += 仙石羁绊效果Dic[8];
+        if (玄冥石数量 >= 4) value += 仙石羁绊效果Dic[4];
+        if (玄冥石数量 >= 6) value += 仙石羁绊效果Dic[6];
+        if (玄冥石数量 >= 8) value += 仙石羁绊效果Dic[8];
         return value;
     }
     public static Dictionary<int, float> 仙石羁绊效果Dic = new Dictionary<int, float>()
@@ -370,8 +370,8 @@ public class 仙石Config
     /// <summary>仙石显示名：赤阳石·3阶</summary>
     public static string Get仙石Name(仙石Type type, int 阶数)
     {
-        string name = 仙石名Dic.TryGetValue(type, out var value) ? value : type.ToString();
-        return name + "·" + Mathf.Clamp(阶数, 1, 16) + "阶";
+        string name = Get多语言仙石Name(type,阶数);
+        return name;
     }
     
 
