@@ -62,6 +62,11 @@ public class MainWindow : MonoBehaviour
     public HorizontalLayoutGroup 地图布局;   // 挂 HorizontalLayoutGroup 的那个「地图」
     public float 动画时长 = 0.05f;
     private Tween 翻页Tween;    
+
+    // 挂机保护：在 UI 场景无操作超过该时长且后台战斗仍在进行，自动切回战斗场景
+    private const float 无操作自动返回战斗时间 = 180f;
+    private float 最后操作时间;
+    private Vector3 上次鼠标位置;
     private 主页地图Type 主页地图Type = 主页地图Type.东胜神州;
     private float 当前Left;   // 用一个 float 跟踪，避免 int 取整导致跳变
     public 神通配置弹窗 神通配置弹窗;
@@ -192,6 +197,31 @@ public class MainWindow : MonoBehaviour
         玉髓.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.玉髓]);
         轮回次数.text=PlayerData.S.格式化数字(PlayerData.S.轮回次数);
 
+    }
+
+    // 切回后台挂机的战斗场景；战斗场景未加载（不在战斗中）返回 false
+    private bool 返回战斗()
+    {
+        Scene fightScene = SceneManager.GetSceneByName("FightScene");
+        if (!fightScene.IsValid() || !fightScene.isLoaded) return false;
+        ObserverModuleManager.S.SendEvent("播放BGM",false);
+        SceneManager.SetActiveScene(fightScene);
+        ObserverModuleManager.S.SendEvent("显示FightWindow");
+        gameObject.SetActive(false);
+        return true;
+    }
+
+    // 鼠标移动、滚轮、键盘/鼠标按键都算一次操作
+    private bool 检测到操作()
+    {
+        if (Input.anyKeyDown) return true;
+        if (Mathf.Abs(Input.mouseScrollDelta.y) > 0.01f) return true;
+        if (Input.mousePosition != 上次鼠标位置)
+        {
+            上次鼠标位置 = Input.mousePosition;
+            return true;
+        }
+        return false;
     }
     public void Init()
     {
@@ -595,14 +625,7 @@ public class MainWindow : MonoBehaviour
         });
         返回战斗按钮.onClick.AddListener(() =>
         {
-            ObserverModuleManager.S.SendEvent("播放BGM",false);
-            Scene fightScene = SceneManager.GetSceneByName("FightScene");
-            if (fightScene.IsValid() && fightScene.isLoaded)
-            {
-                SceneManager.SetActiveScene(fightScene);
-                ObserverModuleManager.S.SendEvent("显示FightWindow");
-                gameObject.SetActive(false);
-            }
+            返回战斗();
         });
         返回战斗按钮.gameObject.SetActive(false);
         灵物Debug.onClick.AddListener(() =>
@@ -933,6 +956,16 @@ public class MainWindow : MonoBehaviour
 
     private void Update()
     {
+        // 长时间挂在 UI、后台仍在战斗时，手动点返回战斗容易因积压卡死；
+        // 超过设定时长无操作就自动切回战斗场景（仅战斗场景还在时生效）
+        if (检测到操作())
+        {
+            最后操作时间 = Time.unscaledTime;
+        }
+        else if (Time.unscaledTime - 最后操作时间 >= 无操作自动返回战斗时间)
+        {
+            返回战斗();
+        }
         if (Input.GetKeyDown(KeyCode.W))
         {
             WindowController.S.打开窗口(WindowController.S.储物袋Window);
@@ -970,5 +1003,8 @@ public class MainWindow : MonoBehaviour
     private void OnEnable()
     {
         Init();
+        // 每次从战斗返回 UI 都重新计时，避免把进入战斗前的时间算进无操作时长
+        最后操作时间 = Time.unscaledTime;
+        上次鼠标位置 = Input.mousePosition;
     }
 }
