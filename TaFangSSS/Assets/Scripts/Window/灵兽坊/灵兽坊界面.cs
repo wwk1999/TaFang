@@ -145,7 +145,7 @@ public class 灵兽坊界面 : MonoBehaviour
 
     public void Show灵蛋信息()
     {
-        灵蛋count.text = "X" + (int)PlayerData.S.灵兽蛋数量;
+        灵蛋count.text = "X" + PlayerData.S.格式化数字(PlayerData.S.灵兽蛋数量);
         Slider.maxValue = PlayerData.S.灵兽蛋数量;
         Slider.value = 当前砸蛋数量;
         砸蛋数量.text = 当前砸蛋数量.ToString();
@@ -783,13 +783,14 @@ public class 灵兽坊界面 : MonoBehaviour
         });
         加Button.onClick.AddListener(() =>
         {
-            当前砸蛋数量++;
-            当前砸蛋数量 = Math.Min((int)PlayerData.S.灵兽蛋数量, 当前砸蛋数量);
+            // 灵兽蛋数量可能超过 int.MaxValue，先比较再自增，避免强转 int 溢出为负数
+            if (当前砸蛋数量 < PlayerData.S.灵兽蛋数量) 当前砸蛋数量++;
             Show灵蛋信息();
         });
         Slider.onValueChanged.AddListener((value) =>
         {
-            int newcount = (int)value;
+            // Slider 最大值是蛋数（float），可能超过 int.MaxValue，先钳到 int 上限再转换
+            int newcount = (int)Math.Min(value, (float)int.MaxValue);
             Slider.value = newcount;
             当前砸蛋数量 = newcount;
             Show灵蛋信息();
@@ -1059,7 +1060,8 @@ public class 灵兽坊界面 : MonoBehaviour
         try
         {
             // 数量缓存到局部变量并按当前蛋数夹紧，避免循环过程中读取被改动的字段脏值
-            int 开蛋数量 = Math.Min(当前砸蛋数量, (int)PlayerData.S.灵兽蛋数量);
+            // 当前砸蛋数量是 int，先取 min 再转换；蛋数超过 int.MaxValue 时直接强转会溢出成负数
+            int 开蛋数量 = (int)Math.Min((float)当前砸蛋数量, PlayerData.S.灵兽蛋数量);
             if (开蛋数量 <= 0)
             {
                 ObserverModuleManager.S.SendEvent("SendUIToast", "没有可砸的灵兽蛋");

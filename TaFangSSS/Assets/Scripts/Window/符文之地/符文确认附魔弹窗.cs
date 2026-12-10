@@ -31,10 +31,18 @@ public class 符文确认附魔弹窗 : MonoBehaviour
         });
         确认Button.onClick.AddListener(() =>
         {
-            HeroWindowController.S.当前符文附魔法器.符文 = HeroWindowController.S.当前符文附魔符文;
-            PlayerData.S.Get符文List(HeroWindowController.S.当前符文附魔法器.符文.quality)
-                .Remove(HeroWindowController.S.当前符文附魔法器.符文);
+            var 法器 = HeroWindowController.S.当前符文附魔法器;
+            var 新符文 = HeroWindowController.S.当前符文附魔符文;
+            // 只允许消耗背包里真实存在的符文：身上的符文再次附魔等于没消耗，直接拦截
+            var 背包 = 新符文 == null ? null : PlayerData.S.Get符文List(新符文.quality);
+            if (背包 == null || !背包.Remove(新符文))
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast", "请从背包中选择附魔符文");
+                gameObject.SetActive(false);
+                return;
+            }
 
+            法器.符文 = 新符文;
             HeroWindowController.S.当前符文附魔符文 = null;
             ObserverModuleManager.S.SendEvent("刷新符文附魔Panel");
             ObserverModuleManager.S.SendEvent("SendUIToast","附魔成功");

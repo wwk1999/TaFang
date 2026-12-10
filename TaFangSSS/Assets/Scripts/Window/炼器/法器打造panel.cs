@@ -16,7 +16,8 @@ public class 法器打造panel : MonoBehaviour
     public GameObject 背包;
     public Button 加Button;
     public Button 减Button;
-
+    public Button 左翻页Button;
+    public Button 右翻页Button;
 
     public Image icon;
     public Image 艺术字;
@@ -32,7 +33,10 @@ public class 法器打造panel : MonoBehaviour
     public Image 材料2bg;
     public Image 材料2icon;
     public TextMeshProUGUI 材料2Count;
+    public TextMeshProUGUI 页数;
     
+    private const int 每页数量 = 40;
+    private int 页数num = 1;
     private int 打造数量 = 0;
     public void Show左Panel()
     {
@@ -42,19 +46,33 @@ public class 法器打造panel : MonoBehaviour
             Destroy(item.gameObject);
         }
         int 最高阶数 = 道场Config.炼器室配置[PlayerData.S.建筑等级Dic[建筑Type.炼器室]].最高炼制阶数;
-        // 阶数从高到低列出当前部位所有可打造法器
+        // 先按“阶数从高到低”收集当前部位所有可打造法器，再按每页 40 个切片显示
+        List<KeyValuePair<法器Type, int>> 全部法器 = new List<KeyValuePair<法器Type, int>>();
         for (int 阶数 = 最高阶数; 阶数 >= 1; 阶数--)
         {
             foreach (var kvp in 法器Config.法器类型Dic)
             {
                 if (kvp.Value == HeroWindowController.S.法器打造法器类型)
                 {
-                    var 法器打造item = Instantiate(Resources.Load("Prefabs/Window/炼器/法器打造item"),背包.transform).GetComponent<法器打造item>();
-                    法器打造item.法器Type = kvp.Key;
-                    法器打造item.阶数 = 阶数;
-                    法器打造item.SetItem();
+                    全部法器.Add(new KeyValuePair<法器Type, int>(kvp.Key, 阶数));
                 }
             }
+        }
+
+        // 翻页钳制：切换部位/阶数上限变化后，页码不能超出总页数
+        int 最大页数 = Mathf.Max(1, Mathf.CeilToInt(全部法器.Count / (float)每页数量));
+        if (页数num > 最大页数) 页数num = 最大页数;
+        if (页数num < 1) 页数num = 1;
+        if (页数 != null) 页数.text = 页数num.ToString();
+
+        int start = 每页数量 * (页数num - 1);
+        int end = Mathf.Min(start + 每页数量, 全部法器.Count);
+        for (int i = start; i < end; i++)
+        {
+            var 法器打造item = Instantiate(Resources.Load("Prefabs/Window/炼器/法器打造item"), 背包.transform).GetComponent<法器打造item>();
+            法器打造item.法器Type = 全部法器[i].Key;
+            法器打造item.阶数 = 全部法器[i].Value;
+            法器打造item.SetItem();
         }
     }
 
@@ -171,6 +189,7 @@ public class 法器打造panel : MonoBehaviour
     {
         HeroWindowController.S.法器打造法器类型 = 法器类型.武器;
         HeroWindowController.S.法器打造法器Type = 法器Type.None;
+        页数num = 1;
         Show法器打造Panel();
     }
 
@@ -202,6 +221,7 @@ public class 法器打造panel : MonoBehaviour
         {
             HeroWindowController.S.法器打造法器类型 = 法器类型.武器;
             HeroWindowController.S.法器打造法器Type = 法器Type.None;
+            页数num = 1;
             Show法器打造Panel();
         });
         加Button.onClick.AddListener(() =>
@@ -220,18 +240,21 @@ public class 法器打造panel : MonoBehaviour
         {
             HeroWindowController.S.法器打造法器类型 = 法器类型.头盔;
             HeroWindowController.S.法器打造法器Type = 法器Type.None;
+            页数num = 1;
             Show法器打造Panel();
         });
         衣服Button.onClick.AddListener(() =>
         {
             HeroWindowController.S.法器打造法器类型 = 法器类型.衣服;
             HeroWindowController.S.法器打造法器Type = 法器Type.None;
+            页数num = 1;
             Show法器打造Panel();
         });
         鞋子Button.onClick.AddListener(() =>
         {
             HeroWindowController.S.法器打造法器类型 = 法器类型.鞋子;
             HeroWindowController.S.法器打造法器Type = 法器Type.None;
+            页数num = 1;
             Show法器打造Panel();
         });
         数量进度条.onValueChanged.AddListener(数量进度条监听);
@@ -268,5 +291,26 @@ public class 法器打造panel : MonoBehaviour
             // 刷新左右面板，更新剩余材料数量与可打造数量
             ObserverModuleManager.S.SendEvent("刷新法器打造Panel");
         });
+        // 翻页按钮未绑定时跳过，避免空引用
+        if (左翻页Button != null)
+        {
+            左翻页Button.onClick.AddListener(() =>
+            {
+                if (页数num > 1)
+                {
+                    页数num--;
+                    Show左Panel();
+                }
+            });
+        }
+        if (右翻页Button != null)
+        {
+            右翻页Button.onClick.AddListener(() =>
+            {
+                // 超出总页数时由 Show左Panel 内部钳制
+                页数num++;
+                Show左Panel();
+            });
+        }
     }
 }
