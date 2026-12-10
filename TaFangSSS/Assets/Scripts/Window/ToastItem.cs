@@ -4,11 +4,13 @@ using System.Collections.Generic;
 using Config;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ToastItem : MonoBehaviour
 {
    public TextMeshProUGUI Text;
    public GameObject 奖励obj;
+   public RectTransform 奖励rec;
    public TextMeshProUGUI 奖励;
    public TextMeshProUGUI countText;
    [NonSerialized] public string Content;
@@ -28,6 +30,12 @@ public class ToastItem : MonoBehaviour
       Invoke(nameof(Destroy1), 5f);
    }
 
+   IEnumerator Delay()
+   {
+      yield return null;
+      LayoutRebuilder.ForceRebuildLayoutImmediate(奖励rec);
+      Canvas.ForceUpdateCanvases();
+   }
    public void SetItem()
    {
       if (name == null)
@@ -40,9 +48,10 @@ public class ToastItem : MonoBehaviour
       {
          奖励obj.gameObject.SetActive(true);
          Text.gameObject.SetActive(false);
-         countText.text = count.ToString();
+         countText.text = "X"+count;
          奖励.text=name;
          奖励.colorGradientPreset=ResourcesConfig.Get品质TMP(quality);
       }
+      StartCoroutine(Delay());
    }
 }

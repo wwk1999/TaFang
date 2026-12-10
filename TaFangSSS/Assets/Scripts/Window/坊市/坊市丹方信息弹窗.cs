@@ -29,7 +29,7 @@ public class 坊市丹方信息弹窗 : MonoBehaviour
       类型.text = 丹药Config.多语言丹药类型String[丹药Config.丹药类型Dic[丹药Type]];
       info.text = 丹药Config.多语言丹方DescDic[丹药Type];
       等级.text = $"{多语言Config.Get多语言(128)}Lv{丹药Config.Get炼丹等级要求(丹药Type, 阶数)}";
-      丹药名.text = $"{丹药Config.多语言丹药名Dic[丹药Type]}·{多语言Config.Get多语言阶数(阶数)}";
+      丹药名.text = $"{丹药Config.Get多语言丹药名(丹药Type)}·{多语言Config.Get多语言阶数(阶数)}";
       丹药介绍.text = 丹药Config.Get多语言丹药Desc(丹药Type, QualityType.黄品,阶数);
    }
 }

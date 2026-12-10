@@ -114,11 +114,11 @@ public class 炼丹界面 : MonoBehaviour
         丹药信息.阶数 = 阶数;
         丹药信息.SetItem();
 
-        炼制ButtonText.text = "开始炼制";
+        炼制ButtonText.text = 多语言Config.Get多语言(441);
         炼制数量Slider.value = 0;
         炼制数量Slider.maxValue = 0; // 由SetMax炼制数量按钮/逻辑设置
         炼制数量.text = "0";
-        炼丹等级.text = "炼丹等级Lv" + PlayerData.S.炼丹等级 + ":";
+        炼丹等级.text = 多语言Config.Get多语言(435)+ "Lv" + PlayerData.S.炼丹等级 + ":";
         炼丹经验条.maxValue = 丹药Config.Get炼丹经验(PlayerData.S.炼丹等级);
         炼丹经验条.value = PlayerData.S.炼丹经验;
         当前经验.text = PlayerData.S.炼丹经验.ToString("F0");
@@ -155,7 +155,7 @@ public class 炼丹界面 : MonoBehaviour
 
         炼制数量Slider.value = 0;
         炼制数量.text = "0";
-        炼丹等级.text = "炼丹等级Lv" + PlayerData.S.炼丹等级 + ":";
+        炼丹等级.text = 多语言Config.Get多语言(435)+ "Lv" + PlayerData.S.炼丹等级 + ":";
         炼丹经验条.maxValue = 丹药Config.Get炼丹经验(PlayerData.S.炼丹等级);
         炼丹经验条.value = PlayerData.S.炼丹经验;
         当前经验.text = PlayerData.S.炼丹经验.ToString();
@@ -175,7 +175,7 @@ public class 炼丹界面 : MonoBehaviour
 
     public void 炼制刷新(object[] obj)
     {
-        炼丹等级.text = "炼丹等级Lv" + PlayerData.S.炼丹等级 + ":";
+        炼丹等级.text = 多语言Config.Get多语言(435)+"Lv" + PlayerData.S.炼丹等级 + ":";
         炼丹经验条.maxValue = 丹药Config.Get炼丹经验(PlayerData.S.炼丹等级);
         炼丹经验条.value = PlayerData.S.炼丹经验;
         当前经验.text = PlayerData.S.炼丹经验.ToString("F0");

@@ -1318,6 +1318,23 @@ public class 丹药Config
     }
 
     // ============ 新的方法：按阶数获取炼制参数 ============
+    /// <summary>炼丹等级要求：纯数值，与语言无关，委托原实现。</summary>
+    public static long Get多语言炼丹等级要求(丹药Type type, int 阶数)
+    {
+        return Get炼丹等级要求(type, 阶数);
+    }
+
+    /// <summary>炼制经验：纯数值，与语言无关，委托原实现。</summary>
+    public static float Get多语言炼制经验(丹药Type type, int 阶数)
+    {
+        return Get炼制经验(type, 阶数);
+    }
+
+    /// <summary>炼制时间：纯数值，与语言无关，委托原实现。</summary>
+    public static float Get多语言炼制时间(丹药Type type, int 阶数)
+    {
+        return Get炼制时间(type, 阶数);
+    }
 
     /// <summary>按阶数获取炼丹等级要求</summary>
     public static long Get炼丹等级要求(丹药Type type, int 阶数)

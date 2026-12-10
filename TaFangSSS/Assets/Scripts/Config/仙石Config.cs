@@ -324,7 +324,7 @@ public class 仙石Config
 
     public static string Get多语言仙石Name(仙石Type type, int 阶数)
     {
-        if (多语言仙石名Dic.TryGetValue(type, out var key)) return 取多语言(key) + "·" + 取阶数后缀(阶数);
+        if (多语言仙石名Dic.TryGetValue(type, out var key)) return 取多语言(key);
         return Get仙石Name(type, 阶数);
     }
 

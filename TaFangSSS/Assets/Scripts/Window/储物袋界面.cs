@@ -89,10 +89,10 @@ public class 储物袋界面 : MonoBehaviour
       Set头像框();
       体质.text = 体质Config.多语言体质名Dic[PlayerData.S.当前体质];
       体质.colorGradientPreset = ResourcesConfig.Get品质TMP(体质Config.体质品质Dic[PlayerData.S.当前体质]);
-      修炼速度count.text = 属性config.显示修炼速度 + "%";
+      修炼速度count.text = PlayerData.S.格式化数字(属性config.显示修炼速度) + "%";
       if (JingJieConfig.跟脚 > 10000)
       {
-         跟脚.text = PlayerData.S.格式化数字(JingJieConfig.跟脚)+"("+PlayerData.S.Get数字阶数(JingJieConfig.跟脚)+")";
+         跟脚.text = PlayerData.S.格式化数字(JingJieConfig.跟脚)+"("+PlayerData.S.Get数字阶数(JingJieConfig.跟脚)+多语言Config.Get多语言(433)+")";
       }
       else
       {

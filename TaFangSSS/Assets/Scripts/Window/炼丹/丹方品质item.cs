@@ -17,7 +17,7 @@ public class 丹方品质item : MonoBehaviour,IPointerEnterHandler,IPointerExitH
 
    public void SetItem()
    {
-       name.text = 丹药Config.Get阶数string(阶数)+丹药Config.丹药名Dic[丹药Type];
+       name.text = 多语言Config.Get多语言阶数(阶数)+丹药Config.Get多语言丹药名(丹药Type);
        mask.gameObject.SetActive(false);
     }
 

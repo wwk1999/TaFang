@@ -32,7 +32,7 @@ public class 丹药信息 : MonoBehaviour
         bool 是造化丹药 = 丹药类型 == 丹药类型.造化丹药;
 
         // 名称：类型 + 阶数
-        name.text = $"{丹药Config.丹药名Dic[丹药Type]}·{阶数}阶";
+        name.text = $"{丹药Config.Get多语言丹药名(丹药Type)}·"+多语言Config.Get多语言阶数(阶数);
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(材料品质);
         bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(材料品质);
 
@@ -40,16 +40,16 @@ public class 丹药信息 : MonoBehaviour
         icon.sprite = ResourcesConfig.Get丹药icon(丹药Type, 阶数);
 
         类型.text = 丹药Config.多语言丹药类型String[丹药类型];
-        品质.text = "随机"; // 炼制完成后品质才随机确定
+        品质.text = 多语言Config.Get多语言(448); // 炼制完成后品质才随机确定
         功效.text = 丹药Config.Get多语言丹药Desc(丹药Type, QualityType.黄品); // 默认按黄品显示功效说明
 
         // 炼制要求：按阶数查
-        long 等级要求 = 丹药Config.Get炼丹等级要求(丹药Type, 阶数);
-        float 经验 = 丹药Config.Get炼制经验(丹药Type, 阶数);
-        float 时间秒 = 丹药Config.Get炼制时间(丹药Type, 阶数);
+        long 等级要求 = 丹药Config.Get多语言炼丹等级要求(丹药Type, 阶数);
+        float 经验 = 丹药Config.Get多语言炼制经验(丹药Type, 阶数);
+        float 时间秒 = 丹药Config.Get多语言炼制时间(丹药Type, 阶数);
         炼制等级.text = $"Lv{等级要求}";
         增加经验.text = PlayerData.S.格式化数字(经验);
-        需要时间.text = $"{时间秒 / 属性config.每年秒数:F2} 道年";
+        需要时间.text = $"{时间秒 / 属性config.每年秒数:F2} "+多语言Config.Get多语言(187);
 
         // 材料显示
         if (是造化丹药)
@@ -79,7 +79,7 @@ public class 丹药信息 : MonoBehaviour
             {
                 var 文本引用 = i switch { 0 => 灵药1, 1 => 灵药2, 2 => 灵药3, _ => 灵药4 };
                 if (i < 灵药list.Count)
-                    文本引用.text = $"{PropConfig.QualityNameDic[材料品质]}{丹药Config.多语言灵药名Dic[灵药list[i]]} ×{丹药Config.Get单种材料数量(阶数)}";
+                    文本引用.text = $"{PropConfig.多语言QualityNameDic[材料品质]}{丹药Config.多语言灵药名Dic[灵药list[i]]} ×{丹药Config.Get单种材料数量(阶数)}";
                 else
                     文本引用.text = "";
             }

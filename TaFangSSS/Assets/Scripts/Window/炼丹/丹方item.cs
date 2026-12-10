@@ -19,7 +19,7 @@ public class 丹方item : MonoBehaviour
 
     public void SetItem()
     {
-        name.text = 丹药Config.丹药名Dic[丹药Type];
+        name.text = 丹药Config.Get多语言丹药名(丹药Type);
         箭头.localScale = new Vector3(1, -1, 1);
         丹方下拉区域.gameObject.SetActive(false);
         展开 = false;
