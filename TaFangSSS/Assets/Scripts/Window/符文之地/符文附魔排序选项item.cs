@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,7 +16,7 @@ public class 符文附魔排序选项item : MonoBehaviour
     {
         if (符文Type == 符文Type.None)
         {
-            text.text = "无排序";
+            text.text = 多语言Config.Get多语言(498);
         }
         else
         {

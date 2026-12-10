@@ -16,7 +16,7 @@ public class 符文融合筛选选项item : MonoBehaviour
     {
         if (符文Type == 符文Type.None)
         {
-            text.text = "无筛选";
+            text.text = 多语言Config.Get多语言(499);
         }
         else
         {

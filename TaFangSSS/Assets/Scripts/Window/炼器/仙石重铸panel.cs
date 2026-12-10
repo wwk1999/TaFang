@@ -80,7 +80,7 @@ public class 仙石重铸panel : MonoBehaviour
             洗练前词条.gameObject.SetActive(true);
             洗练后词条.gameObject.SetActive(true);
             艺术字.sprite = ResourcesConfig.Get艺术字(HeroWindowController.S.重铸panel当前仙石.quality);
-            nameText.text = 仙石Config.Get仙石Name(HeroWindowController.S.重铸panel当前仙石.type, HeroWindowController.S.重铸panel当前仙石.阶数);
+            nameText.text = 仙石Config.Get多语言仙石Name(HeroWindowController.S.重铸panel当前仙石.type);
             icon.sprite = ResourcesConfig.Get仙石Sprite(HeroWindowController.S.重铸panel当前仙石.type,HeroWindowController.S.重铸panel当前仙石.阶数);
             最大粉尘Count.text = PlayerData.S.格式化数字(仙石Config.Get仙石重铸消耗(HeroWindowController.S.重铸panel当前仙石));
             当前粉尘Count.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.仙石精华]);

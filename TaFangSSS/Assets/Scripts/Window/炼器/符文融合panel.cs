@@ -251,9 +251,9 @@ public class 符文融合panel : MonoBehaviour
         if (!有符文) return;
 
         icon.sprite = ResourcesConfig.Get符文Sprite(符文.type, 符文.quality);
-        效果.text = "效果：" + 符文Config.Get多语言符文描述(符文.type);
+        效果.text = 符文Config.Get多语言符文描述(符文.type);
         数值.text = 数值文本(符文);
-        无暇.text = 符文.无暇 ? "无暇" : "";
+        无暇.text = 符文.无暇 ? 多语言Config.Get多语言(139) : "";
     }
 
     public void 符文融合点击(object[] obj)

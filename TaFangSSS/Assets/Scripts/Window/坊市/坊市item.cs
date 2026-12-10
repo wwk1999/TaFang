@@ -138,7 +138,7 @@ public class 坊市item : MonoBehaviour
 
         if (仙石Type != 仙石Type.None)
         {
-            name.text = 仙石Config.Get仙石Name(仙石Type, 阶数);
+            name.text = 仙石Config.Get多语言仙石Name(仙石Type);
             name.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
             icon.sprite = ResourcesConfig.Get仙石Sprite(仙石Type, 阶数);
             bg.sprite = ResourcesConfig.Get传道背景框(QualityType);

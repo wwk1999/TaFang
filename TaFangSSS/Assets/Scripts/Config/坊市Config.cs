@@ -210,7 +210,7 @@ public class 坊市Config
                     仙石 仙石 = 仙石Config.Get坊市仙石(PlayerData.S.坊市物品列表[i].仙石Type,PlayerData.S.坊市物品列表[i].QualityType,PlayerData.S.坊市物品列表[i].阶数);
                     PlayerData.S.仙石列表.Add(仙石);
                     PlayerData.S.坊市物品列表[i].是否被购买 = true;
-                    ObserverModuleManager.S.SendEvent("SendUIToast",仙石Config.Get仙石Name(PlayerData.S.坊市物品列表[i].仙石Type, PlayerData.S.坊市物品列表[i].阶数),PlayerData.S.坊市物品列表[i].QualityType,1);
+                    ObserverModuleManager.S.SendEvent("SendUIToast",仙石Config.Get多语言仙石Name(PlayerData.S.坊市物品列表[i].仙石Type),PlayerData.S.坊市物品列表[i].QualityType,1);
 
                 }
             }

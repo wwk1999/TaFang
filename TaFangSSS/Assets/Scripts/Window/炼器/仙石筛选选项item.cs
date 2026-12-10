@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,11 +16,11 @@ public class 仙石筛选选项item : MonoBehaviour
     {
         if (仙石Type == 仙石Type.None)
         {
-            text.text = "全部";
+            text.text = 多语言Config.Get多语言(497);
         }
         else
         {
-            text.text = 仙石Config.仙石名Dic[仙石Type];
+            text.text = 仙石Config.Get多语言仙石Name(仙石Type);
         }
     }
 

@@ -23,7 +23,7 @@ public class 镶嵌法器item : MonoBehaviour
       出战.SetActive(法器.HeroType!=HeroType.None);
       bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(法器.品质);
       icon.sprite = ResourcesConfig.Get法器Sprite(法器.法器Type, 法器.阶数);
-      name.text = 法器Config.Get法器Name(法器.法器Type, 法器.阶数);
+      name.text = 法器Config.Get多语言法器Name(法器.法器Type, 法器.阶数);
       gou.SetActive(HeroWindowController.S.仙石镶嵌panel当前法器==法器);
    }
 

@@ -15,7 +15,7 @@ public class 法器洗练英雄筛选Item : MonoBehaviour
     {
         if (HeroType == HeroType.None)
         {
-            text.text = "所有英雄";
+            text.text = 多语言Config.Get多语言(496);
         }
         else
         {

@@ -60,7 +60,7 @@ public class 胜利弹窗item : MonoBehaviour
         }
         if (仙石Type != 仙石Type.None)
         {
-            Name.text = 仙石Config.Get仙石Name(仙石Type, 仙石阶数);
+            Name.text = 仙石Config.Get多语言仙石Name(仙石Type);
             Name.colorGradientPreset = ResourcesConfig.Get品质TMP(仙石QualityType);
             CountText.text = "";
             image.sprite=ResourcesConfig.Get仙石Sprite(仙石Type,仙石阶数);

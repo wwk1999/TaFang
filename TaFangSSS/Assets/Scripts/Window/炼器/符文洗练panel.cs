@@ -259,7 +259,7 @@ public class 符文洗练panel : MonoBehaviour
             {
                 符文数值.text = 符文.count.ToString("F1") + "%";
             }
-            无暇Text.text = 符文.无暇 ? "无暇" : "";
+            无暇Text.text = 符文.无暇 ? 多语言Config.Get多语言(139) : "";
 
             float 需要符箓 = 符文Config.符文洗练Dictionary[符文.quality];
             需要符箓Count.text = PlayerData.S.格式化数字(需要符箓);

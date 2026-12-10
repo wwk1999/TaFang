@@ -15,7 +15,7 @@ public class 符文附魔英雄筛选Item : MonoBehaviour
     {
         if (HeroType == HeroType.None)
         {
-            text.text = "所有英雄";
+            text.text = 多语言Config.Get多语言(496);
         }
         else
         {

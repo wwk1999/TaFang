@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,11 +16,11 @@ public class 仙石排序选项item : MonoBehaviour
     {
         if (法器附加属性Type == 法器附加属性Type.None)
         {
-            text.text = "无排序";
+            text.text = 多语言Config.Get多语言(498);
         }
         else
         {
-            text.text = "按" + 法器Config.法器附加属性多语言Desc[法器附加属性Type] + "排序";
+            text.text = 法器Config.法器附加属性多语言Desc[法器附加属性Type];
         }
     }
 

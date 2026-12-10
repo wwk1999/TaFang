@@ -322,10 +322,10 @@ public class 仙石Config
         return list;
     }
 
-    public static string Get多语言仙石Name(仙石Type type, int 阶数)
+    public static string Get多语言仙石Name(仙石Type type)
     {
         if (多语言仙石名Dic.TryGetValue(type, out var key)) return 取多语言(key);
-        return Get仙石Name(type, 阶数);
+        return "";
     }
 
     private static string 取多语言(语言Key key)
@@ -366,15 +366,7 @@ public class 仙石Config
         { 仙石Type.玄灵晶, new 语言Key(){ 简体中文 = "玄灵晶", 繁体中文 = "玄靈晶", 英文 = "Spirit Crystal", 日文 = "玄霊晶", 韩文 = "현령정", 泰文 = "ผลึกวิญญาณ" } },
         { 仙石Type.天罡石, new 语言Key(){ 简体中文 = "天罡石", 繁体中文 = "天罡石", 英文 = "Tiangang Stone", 日文 = "天罡石", 韩文 = "천강석", 泰文 = "หินเทียนกัง" } },
     };
-
-    /// <summary>仙石显示名：赤阳石·3阶</summary>
-    public static string Get仙石Name(仙石Type type, int 阶数)
-    {
-        string name = Get多语言仙石Name(type,阶数);
-        return name;
-    }
     
-
     /// <summary>仙石重铸消耗 = 阶数基础值 × 重铸品质倍数</summary>
     public static float Get仙石重铸消耗(仙石 仙石)
     {

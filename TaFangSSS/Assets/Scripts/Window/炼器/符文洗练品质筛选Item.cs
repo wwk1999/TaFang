@@ -16,11 +16,11 @@ public class 符文洗练品质筛选Item : MonoBehaviour
     {
         if (qualityType == QualityType.None)
         {
-            text.text = "全部";
+            text.text = 多语言Config.Get多语言(497);
         }
         else
         {
-            text.text = PropConfig.QualityNameDic[qualityType];
+            text.text = PropConfig.多语言QualityNameDic[qualityType];
         }
     }
 

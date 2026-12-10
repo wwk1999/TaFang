@@ -36,7 +36,7 @@ public class 法器洗练词条Item : MonoBehaviour
        if (仙石Type != 仙石Type.None)
        {
            无暇.gameObject.SetActive(false);
-           text.text = "仙石类型：" + 仙石Config.仙石名Dic[仙石Type];
+           text.text =多语言Config.Get多语言(500)+ 仙石Config.Get多语言仙石Name(仙石Type);
            return;
        }
       // 词条存的是基础值，展示时需乘品质倍率，与法器信息弹窗口径保持一致

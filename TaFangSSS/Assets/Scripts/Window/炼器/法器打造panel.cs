@@ -121,7 +121,7 @@ public class 法器打造panel : MonoBehaviour
         材料2icon.sprite = ResourcesConfig.GetPropSprite(list[1]);
         icon.sprite = ResourcesConfig.Get法器Sprite(HeroWindowController.S.法器打造法器Type, HeroWindowController.S.法器打造法器阶数);
         艺术字.sprite = ResourcesConfig.Get艺术字(法器Config.Get阶数对应品质(HeroWindowController.S.法器打造法器阶数));
-        Name.text = 法器Config.Get法器Name(HeroWindowController.S.法器打造法器Type, HeroWindowController.S.法器打造法器阶数);
+        Name.text = 法器Config.Get多语言法器Name(HeroWindowController.S.法器打造法器Type, HeroWindowController.S.法器打造法器阶数);
         数量进度条.value = 0;
         Count.text = "0";
        
