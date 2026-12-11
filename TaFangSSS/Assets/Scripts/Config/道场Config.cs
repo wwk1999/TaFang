@@ -226,7 +226,7 @@ public class 供奉
     public float 兽;
     public List<供奉特性> 特性list=new List<供奉特性>();
 }
-public class 道场Config
+public partial class 道场Config
 {
     public static  供奉总属性 供奉总属性 = new 供奉总属性();
 
@@ -530,7 +530,6 @@ public class 道场Config
         供奉总属性.获得玉髓概率获得矿石=特性获得玉髓概率获得矿石;
 
     }
-
     public static Dictionary<建筑Type, string> 建筑info = new Dictionary<建筑Type, string>()
     {
         { 建筑Type.矿场 ,"坐落于洪荒地脉之上的天然矿场，蕴藏着丰富的矿石资源，由灵脉滋养，源源不断产出各类矿石，是建筑筑造的重要资源来源。"},
@@ -569,8 +568,6 @@ public class 道场Config
         { 供奉特性Type.增加孵化速度 ,new List<float>(){5,10,15,25,50} },
 
     };
-    public static Dictionary<供奉特性Type, string> 多语言供奉特性名Dic = new Dictionary<供奉特性Type, string>()
-
     public static Dictionary<供奉特性Type, string> 供奉特性名Dic = new Dictionary<供奉特性Type, string>()
     {
         { 供奉特性Type.采矿速度, "点石成金" },
@@ -592,8 +589,6 @@ public class 道场Config
         { 供奉特性Type.增加孵化速度, "破壳先机" },
         { 供奉特性Type.增加灵兽蛋速度, "灵胎速蕴" },
     };
-    public static string Get多语言领主数值string(建筑Type 建筑type)
-
     public static string Get领主数值string(建筑Type 建筑type)
     {
         switch (建筑type)
@@ -620,7 +615,6 @@ public class 道场Config
 
         return "";
     }
-    
     public static string Get道场建筑名(建筑Type 建筑type)
     {
         switch (建筑type)

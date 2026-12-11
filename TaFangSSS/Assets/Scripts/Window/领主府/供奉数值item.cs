@@ -15,7 +15,7 @@ public class 供奉数值item : MonoBehaviour
 
    public void SetItem()
    {
-      name.text = 道场Config.Get领主数值string(建筑Type);
+      name.text = 道场Config.Get多语言领主数值string(建筑Type);
       icon.sprite = ResourcesConfig.Get领主数值icon(建筑Type);
       countText.text = count.ToString("F0");
    }

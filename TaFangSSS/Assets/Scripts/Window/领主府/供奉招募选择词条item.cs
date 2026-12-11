@@ -14,7 +14,7 @@ public class 供奉招募选择词条item : MonoBehaviour
 
     public void SetItem()
     {
-        name.text = 道场Config.供奉特性名Dic[供奉特性Type];
+        name.text = 道场Config.多语言供奉特性名Dic[供奉特性Type];
     }
 
     private void Start()

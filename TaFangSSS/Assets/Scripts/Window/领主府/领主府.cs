@@ -585,9 +585,9 @@ public class 领主府 : MonoBehaviour
    }
    public void Show建筑信息()
    {
-      建筑名.text = 道场Config.Get道场建筑名(HeroWindowController.S.当前显示建筑Type);
+      建筑名.text = 道场Config.Get多语言道场建筑名(HeroWindowController.S.当前显示建筑Type);
       icon.sprite = ResourcesConfig.Get道场建筑Sprite(HeroWindowController.S.当前显示建筑Type);
-      info.text = 道场Config.建筑info[HeroWindowController.S.当前显示建筑Type];
+      info.text = 道场Config.多语言建筑info[HeroWindowController.S.当前显示建筑Type];
       Show升级材料();
       Show升级效果();
    }

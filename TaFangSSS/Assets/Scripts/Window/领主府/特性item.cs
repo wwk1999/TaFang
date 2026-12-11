@@ -15,7 +15,7 @@ public class 特性item : MonoBehaviour
    public void SetItem()
    {
       bg.sprite = ResourcesConfig.Get供奉特性标签(供奉品质Type);
-      name.text = 道场Config.供奉特性名Dic[供奉特性Type];
+      name.text = 道场Config.多语言供奉特性名Dic[供奉特性Type];
    }
 
 }

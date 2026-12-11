@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,7 +36,7 @@ public class 建筑item : MonoBehaviour
          bg.image.sprite = ResourcesConfig.建筑item亮;
       }
       
-      name.text = 道场Config.Get道场建筑名(建筑Type);
-      等级.text="等级："+PlayerData.S.建筑等级Dic[建筑Type].ToString();
+      name.text = 道场Config.Get多语言道场建筑名(建筑Type);
+      等级.text=多语言Config.Get多语言(312)+PlayerData.S.建筑等级Dic[建筑Type];
    }
 }

@@ -29,7 +29,7 @@ public class 供奉申请item : MonoBehaviour
         if (_数值itemprefab == null) _数值itemprefab = Resources.Load<GameObject>("Prefabs/Window/领主府/供奉数值item");
         if (_特性itemprefab == null) _特性itemprefab = Resources.Load<GameObject>("Prefabs/Window/领主府/特性item");
         icon.sprite = ResourcesConfig.Get女供奉Sprite(供奉.供奉头像id);
-        name.text = 供奉.name;
+        name.text = 道场Config.Get多语言供奉名(供奉);
         品质bg.sprite = ResourcesConfig.Get供奉品质标签(供奉.供奉品质Type);
 
         foreach (Transform item in 数值Content.transform)

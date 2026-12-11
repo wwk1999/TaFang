@@ -30,19 +30,19 @@ public class 概率升级效果item : MonoBehaviour
                switch (index)
                {
                   case 0:
-                     品质概率.品质 = "凡品";
+                     品质概率.品质 = 多语言Config.Get多语言(587);
                      break;
                   case 1:
-                     品质概率.品质 = "灵品";
+                     品质概率.品质 = 多语言Config.Get多语言(588);
                      break;
                   case 2:
-                     品质概率.品质 = "仙品";
+                     品质概率.品质 = 多语言Config.Get多语言(589);
                      break;
                   case 3:
-                     品质概率.品质 = "圣品";
+                     品质概率.品质 = 多语言Config.Get多语言(591);
                      break;
                   case 4:
-                     品质概率.品质 = "道品";
+                     品质概率.品质 = 多语言Config.Get多语言(592);
                      break;
                }
                品质概率.SetItem();
