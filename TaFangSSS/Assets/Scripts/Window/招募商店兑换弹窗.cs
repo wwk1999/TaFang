@@ -66,9 +66,9 @@ public class 招募商店兑换弹窗 : MonoBehaviour
 
    public void SetItem()
    {
-      职业.text=HeroConfig.Get职业Name(HeroConfig.HeroZhiYeDic[PropConfig.PropToHeroDic[Type]].zhiYeType);
+      职业.text=HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[PropConfig.PropToHeroDic[Type]].zhiYeType);
       Name.text=HeroConfig.多语言HeroNameDic[PropConfig.PropToHeroDic[Type]];
-      Description.text=HeroConfig.HeroDescDic[PropConfig.PropToHeroDic[Type]];
+      Description.text=HeroConfig.多语言HeroDescDic[PropConfig.PropToHeroDic[Type]];
       image.sprite = ResourcesConfig.GetHeroSprite(PropConfig.PropToHeroDic[Type]);
       JiFen.text = ZhaoMuConfig.招募商店价格Dic[Type].ToString();
       switch (PropConfig.GetProp品质(Type))

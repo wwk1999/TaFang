@@ -2126,6 +2126,7 @@ namespace Config
                 { QualityType.洪品, new List<HeroType>() { HeroType.女娲, HeroType.老子, HeroType.通天, HeroType.元始 } },
                 { QualityType.荒品, new List<HeroType>() { HeroType.盘古, HeroType.鸿钧 } },
             };
+        public static Dictionary<HeroType, string> 多语言HeroDescDic = new Dictionary<HeroType, string>()
 
         public static Dictionary<HeroType, string> HeroDescDic = new Dictionary<HeroType, string>()
         {
