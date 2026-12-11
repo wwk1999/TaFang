@@ -68,7 +68,7 @@ public class 招募概率弹窗 : MonoBehaviour
          var gailvItem = Instantiate(Resources.Load("Prefabs/Window/概率Item"),Content.transform).GetComponent<招募概率item>();
          gailvItem.QualityType=(QualityType)index;
          gailvItem.Count = item;
-         gailvItem.StringType = "元神";
+         gailvItem.StringType = 多语言Config.Get多语言(532);
          gailvItem.SetItem();
       }
    }

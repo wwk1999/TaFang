@@ -19,9 +19,9 @@ public class 招募概率item : MonoBehaviour
 
    public void SetItem()
    {   
-      LabelText.text=PropConfig.QualityNameDic[QualityType];
+      LabelText.text=PropConfig.多语言QualityNameDic[QualityType];
       CountText.text = Count.ToString("F1")+"%";
-      Title.text = PropConfig.QualityNameDic[QualityType]+StringType;
+      Title.text = PropConfig.多语言QualityNameDic[QualityType]+StringType;
       switch (QualityType)
       {
          case QualityType.黄品:
