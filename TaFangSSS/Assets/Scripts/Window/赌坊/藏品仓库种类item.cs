@@ -19,7 +19,7 @@ public class 藏品仓库种类item : MonoBehaviour
 
     public void SetItem()
     {
-        title.text = PropConfig.QualityNameDic[QualityType]+"藏物";
+        title.text = PropConfig.多语言QualityNameDic[QualityType]+多语言Config.Get多语言(563);
         foreach (Transform item in content.transform)
         {
             Destroy(item.gameObject);

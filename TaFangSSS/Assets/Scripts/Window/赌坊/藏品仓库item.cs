@@ -39,7 +39,7 @@ public class 藏品仓库item : MonoBehaviour
     }
 
     private static readonly Dictionary<藏品Type, 展示数据> 展示缓存 = new Dictionary<藏品Type, 展示数据>();
-    private static FieldInfo[] 效果字段缓存;
+    private static 语言Type 缓存语言;
 
     private static string 获取尺寸文本(藏品尺寸Type size)
     {
@@ -69,6 +69,13 @@ public class 藏品仓库item : MonoBehaviour
         自动查找引用();
         藏品Type = type;
 
+        // 切换语言后展示文本需要重建
+        if (缓存语言 != PlayerData.S.当前语言)
+        {
+            展示缓存.Clear();
+            缓存语言 = PlayerData.S.当前语言;
+        }
+
         if (!展示缓存.TryGetValue(type, out 展示数据 数据))
         {
             数据 = 构建展示数据(type);
@@ -86,11 +93,11 @@ public class 藏品仓库item : MonoBehaviour
         if (灵气 != null) 灵气.text = 数据.灵气值;
 
         // 效果文本
-        if (效果text != null) 效果text.text = "效果:";
+        if (效果text != null) 效果text.text = 多语言Config.Get多语言(155);
         if (效果Count != null) 效果Count.text = 数据.效果;
 
         // 轮廓（尺寸）
-        if (轮廓text != null) 轮廓text.text = "轮廓:";
+        if (轮廓text != null) 轮廓text.text = 多语言Config.Get多语言(554);
         if (轮廓Count != null) 轮廓Count.text = 数据.尺寸文本;
 
         // 根据尺寸显示对应icon子物体，其余隐藏
@@ -106,30 +113,12 @@ public class 藏品仓库item : MonoBehaviour
         {
             名称 = config.name,
             灵气值 = PlayerData.S.格式化数字(价格),
-            效果 = 获取效果文本(config.效果),
+            效果 = 赌坊Config.Get多语言藏品效果文本(config.效果),
             尺寸文本 = 获取尺寸文本(config.藏品尺寸Type),
             尺寸Key = config.藏品尺寸Type.ToString().Replace("C", "").Replace("x", ""),
             品质 = config.QualityType,
             图标 = ResourcesConfig.Get藏品Sprite(type),
         };
-    }
-    
-    private static string 获取效果文本(藏品效果 effect)
-    {
-        if (effect == null) return string.Empty;
-        if (效果字段缓存 == null)
-        {
-            效果字段缓存 = typeof(藏品效果).GetFields(BindingFlags.Public | BindingFlags.Instance);
-        }
-        foreach (FieldInfo f in 效果字段缓存)
-        {
-            float v = (float)f.GetValue(effect);
-            if (Mathf.Abs(v) > 0.0001f)
-            {
-                return $"{f.Name}+{v}%";
-            }
-        }
-        return "无";
     }
     
     private void 刷新尺寸icon(string sizeKey, Sprite 图标)

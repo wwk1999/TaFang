@@ -820,7 +820,7 @@ public class 赌坊界面 : MonoBehaviour
         刷新信息();
         刷新按钮();
 
-        提示("已更换仓库");
+        提示(赌坊Config.Get多语言赌坊消息(赌坊消息Type.已更换仓库));
         StoreController.S.SaveStoreData();
     }
 
@@ -832,7 +832,7 @@ public class 赌坊界面 : MonoBehaviour
         int 最大轮数 = 取最大轮数();
         if (存档.轮数 >= 最大轮数)
         {
-            提示("已经是最后一轮");
+            提示(赌坊Config.Get多语言赌坊消息(赌坊消息Type.已是最后一轮));
             return;
         }
 
@@ -842,7 +842,7 @@ public class 赌坊界面 : MonoBehaviour
         刷新信息();
         刷新按钮();
 
-        提示($"已进入第{存档.轮数}轮");
+        提示(赌坊Config.Get多语言赌坊消息(赌坊消息Type.已进入轮次, 存档.轮数.ToString()));
         StoreController.S.SaveStoreData();
     }
 
@@ -854,7 +854,7 @@ public class 赌坊界面 : MonoBehaviour
         float 价格 = 计算价格();
         if (PlayerData.S.PropListDic[PropType.灵石] < 价格)
         {
-            提示("灵石不足");
+            提示(赌坊Config.Get多语言赌坊消息(赌坊消息Type.灵石不足));
             return;
         }
 
@@ -881,7 +881,7 @@ public class 赌坊界面 : MonoBehaviour
         刷新按钮();
 
         StoreController.S.SaveStoreData();
-        提示("买下成功");
+        提示(赌坊Config.Get多语言赌坊消息(赌坊消息Type.买下成功));
     }
 
     /// <summary>调试：真实逻辑模拟开仓 10000 次（不扣灵石、不写存档、不渲染），显示平均每仓藏品灵石</summary>
@@ -966,20 +966,20 @@ public class 赌坊界面 : MonoBehaviour
 
         if (存档.已买下)
         {
-            提示("仓库已买下");
+            提示(赌坊Config.Get多语言赌坊消息(赌坊消息Type.仓库已买下));
             return;
         }
 
         if (存档.本轮已用道具 != 赌坊道具Type.None)
         {
-            提示("本轮已经使用过道具");
+            提示(赌坊Config.Get多语言赌坊消息(赌坊消息Type.本轮已使用道具));
             return;
         }
 
         float 价格 = 赌坊Config.Get道具价格(存档.当前赌坊Type, type);
         if (PlayerData.S.PropListDic[PropType.灵石] < 价格)
         {
-            提示("灵石不足");
+            提示(赌坊Config.Get多语言赌坊消息(赌坊消息Type.灵石不足));
             return;
         }
 
@@ -987,7 +987,7 @@ public class 赌坊界面 : MonoBehaviour
         {
             if (!揭晓藏品(查看数量))
             {
-                提示("没有可查看的藏品");
+                提示(赌坊Config.Get多语言赌坊消息(赌坊消息Type.无可查看藏品));
                 return;
             }
 
@@ -998,24 +998,19 @@ public class 赌坊界面 : MonoBehaviour
             switch (type)
             {
                 case 赌坊道具Type.看仓库总格子数:
-                    添加道具信息($"仓库总格子数为{PlayerData.S.格式化数字(统计总藏品())}");
-                    提示($"仓库总格子数为{PlayerData.S.格式化数字(统计总藏品())}");
+                    记录道具信息(赌坊消息Type.仓库总格子数, PlayerData.S.格式化数字(统计总藏品()));
                     break;
                 case 赌坊道具Type.白格子数量:
-                    添加道具信息($"白格子数量为{PlayerData.S.格式化数字(统计品质格子(QualityType.黄品))}");
-                    提示($"白格子数量为{PlayerData.S.格式化数字(统计品质格子(QualityType.黄品))}");
+                    记录道具信息(赌坊消息Type.白格子数量, PlayerData.S.格式化数字(统计品质格子(QualityType.黄品)));
                     break;
                 case 赌坊道具Type.绿格子数量:
-                    添加道具信息($"绿格子数量为{PlayerData.S.格式化数字(统计品质格子(QualityType.玄品))}");
-                    提示($"绿格子数量为{PlayerData.S.格式化数字(统计品质格子(QualityType.玄品))}");
+                    记录道具信息(赌坊消息Type.绿格子数量, PlayerData.S.格式化数字(统计品质格子(QualityType.玄品)));
                     break;
                 case 赌坊道具Type.蓝格子数量:
-                    添加道具信息($"蓝格子数量为{PlayerData.S.格式化数字(统计品质格子(QualityType.地品))}");
-                    提示($"蓝格子数量为{PlayerData.S.格式化数字(统计品质格子(QualityType.地品))}");
+                    记录道具信息(赌坊消息Type.蓝格子数量, PlayerData.S.格式化数字(统计品质格子(QualityType.地品)));
                     break;
                 case 赌坊道具Type.藏品平均价值:
-                    添加道具信息($"藏品平均价值为{PlayerData.S.格式化数字(统计平均价值())}");
-                    提示($"藏品平均价值为{PlayerData.S.格式化数字(统计平均价值())}");
+                    记录道具信息(赌坊消息Type.藏品平均价值, PlayerData.S.格式化数字(统计平均价值()));
                     break;
                 case 赌坊道具Type.看最大藏品轮廓:
                     存档.已显示最大藏品轮廓 = true;
@@ -1033,7 +1028,7 @@ public class 赌坊界面 : MonoBehaviour
         // 信息类道具已直接弹出信息toast，不再额外提示使用了什么道具
         if (赌坊Config.品质道具数量.ContainsKey(type))
         {
-            提示($"使用了{赌坊Config.Get多语言道具名(type)}");
+            提示(赌坊Config.Get多语言赌坊消息(赌坊消息Type.使用了道具, 赌坊Config.Get多语言道具名(type)));
         }
 
         StoreController.S.SaveStoreData();
@@ -1104,11 +1099,36 @@ public class 赌坊界面 : MonoBehaviour
         return 总价 / 列表.Count;
     }
 
+    /// <summary>道具信息存档前缀：带前缀的条目在显示时按当前语言渲染，旧存档纯文本原样显示</summary>
+    private const string 道具信息前缀 = "#";
+
+    /// <summary>记录一条道具信息并弹出同文案的提示</summary>
+    private void 记录道具信息(赌坊消息Type type, string 数值)
+    {
+        添加道具信息($"{道具信息前缀}{(int)type}|{数值}");
+        提示(赌坊Config.Get多语言赌坊消息(type, 数值));
+    }
+
     /// <summary>添加一条道具信息到存档并即时渲染</summary>
     private void 添加道具信息(string text)
     {
         PlayerData.S.赌坊存档.道具信息列表.Add(text);
         创建道具信息Item(text);
+    }
+
+    /// <summary>解析道具信息存档文本：带前缀的按当前语言渲染，旧存档纯文本原样显示</summary>
+    private static string 解析道具信息(string 存档文本)
+    {
+        if (string.IsNullOrEmpty(存档文本) || !存档文本.StartsWith(道具信息前缀)) return 存档文本;
+
+        string 内容 = 存档文本.Substring(道具信息前缀.Length);
+        int 分隔 = 内容.IndexOf('|');
+        if (分隔 <= 0) return 存档文本;
+
+        if (!int.TryParse(内容.Substring(0, 分隔), out int id) || !System.Enum.IsDefined(typeof(赌坊消息Type), id))
+            return 存档文本;
+
+        return 赌坊Config.Get多语言赌坊消息((赌坊消息Type)id, 内容.Substring(分隔 + 1));
     }
 
     /// <summary>从存档恢复道具信息列表的显示</summary>
@@ -1134,7 +1154,7 @@ public class 赌坊界面 : MonoBehaviour
         道具信息Item item = Instantiate(prefab, 道具信息Content.transform).GetComponent<道具信息Item>();
         if (item == null) return;
 
-        item.SetItem(text);
+        item.SetItem(解析道具信息(text));
     }
 
     private static void 提示(string text)

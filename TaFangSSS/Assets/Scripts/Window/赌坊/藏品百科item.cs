@@ -55,11 +55,11 @@ public class 藏品百科item : MonoBehaviour
         if (灵气 != null) 灵气.text = PlayerData.S.格式化数字(赌坊Config.藏品价格Dic[type]);
 
         // 效果文本
-        if (效果text != null) 效果text.text = "效果:";
-        if (效果Count != null) 效果Count.text = 获取效果文本(config.效果);
+        if (效果text != null) 效果text.text = 多语言Config.Get多语言(155);
+        if (效果Count != null) 效果Count.text = 赌坊Config.Get多语言藏品效果文本(config.效果);
 
         // 轮廓（尺寸）
-        if (轮廓text != null) 轮廓text.text = "轮廓:";
+        if (轮廓text != null) 轮廓text.text = 多语言Config.Get多语言(554);
         if (轮廓Count != null) 轮廓Count.text = 获取尺寸文本(config.藏品尺寸Type);
 
         // 根据尺寸显示对应icon子物体，其余隐藏
@@ -70,22 +70,6 @@ public class 藏品百科item : MonoBehaviour
     private string 获取尺寸文本(藏品尺寸Type size)
     {
         return size.ToString().Replace("C", "").Replace("x", "X");
-    }
-
-    /// <summary>藏品现在只有一个效果字段，遍历找到非零字段并显示"字段名+值%"</summary>
-    private string 获取效果文本(藏品效果 effect)
-    {
-        if (effect == null) return string.Empty;
-        FieldInfo[] fields = typeof(藏品效果).GetFields(BindingFlags.Public | BindingFlags.Instance);
-        foreach (FieldInfo f in fields)
-        {
-            float v = (float)f.GetValue(effect);
-            if (Mathf.Abs(v) > 0.0001f)
-            {
-                return $"{f.Name}+{v}%";
-            }
-        }
-        return "无";
     }
 
     /// <summary>隐藏所有尺寸子物体，只显示与藏品尺寸匹配的那个，并把它的图片设为藏品icon</summary>
