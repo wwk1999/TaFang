@@ -26,6 +26,7 @@ public class 丹药信息 : MonoBehaviour
 
     public void SetItem()
     {
+        if (丹药Type == 丹药Type.None) return;
         // 阶数决定材料品质和icon底色
         QualityType 材料品质 = 丹药Config.Get材料品质(阶数);
         丹药类型 丹药类型 = 丹药Config.丹药类型Dic[丹药Type];
@@ -84,5 +85,21 @@ public class 丹药信息 : MonoBehaviour
                     文本引用.text = "";
             }
         }
+    }
+
+    /// <summary>切换语言后按当前语言重新取文本，避免残留旧语言</summary>
+    public void 切换语言(object[] obj)
+    {
+        SetItem();
+    }
+
+    private void Start()
+    {
+        ObserverModuleManager.S.RegisterEvent("切换语言", 切换语言);
+    }
+
+    private void OnDestroy()
+    {
+        ObserverModuleManager.S.UnRegisterEvent("切换语言", 切换语言);
     }
 }

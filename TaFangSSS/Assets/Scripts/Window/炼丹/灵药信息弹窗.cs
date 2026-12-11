@@ -22,4 +22,21 @@ public class 灵药信息弹窗 : MonoBehaviour
         name.text=丹药Config.多语言灵药名Dic[灵药Type];
         品质.text = 多语言Config.Get多语言品质(QualityType);
     }
+
+    /// <summary>切换语言后按当前语言重新取灵药名/品质</summary>
+    public void 切换语言(object[] obj)
+    {
+        if (灵药Type == 灵药Type.None) return;
+        SetItem();
+    }
+
+    private void Start()
+    {
+        ObserverModuleManager.S.RegisterEvent("切换语言", 切换语言);
+    }
+
+    private void OnDestroy()
+    {
+        ObserverModuleManager.S.UnRegisterEvent("切换语言", 切换语言);
+    }
 }

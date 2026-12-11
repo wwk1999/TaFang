@@ -226,6 +226,7 @@ public class 炼丹界面 : MonoBehaviour
 
     private void Start()
     {
+        ObserverModuleManager.S.RegisterEvent("切换语言", 切换语言);
         ObserverModuleManager.S.RegisterEvent("刷新丹药炼制区域", 刷新丹药炼制区域);
         ObserverModuleManager.S.RegisterEvent("炼制结束", 炼制结束);
         ObserverModuleManager.S.RegisterEvent("炼制刷新", 炼制刷新);
@@ -363,6 +364,7 @@ public class 炼丹界面 : MonoBehaviour
 
     private void OnDestroy()
     {
+        ObserverModuleManager.S.UnRegisterEvent("切换语言", 切换语言);
         ObserverModuleManager.S.UnRegisterEvent("刷新丹药炼制区域", 刷新丹药炼制区域);
         ObserverModuleManager.S.UnRegisterEvent("炼制结束", 炼制结束);
         ObserverModuleManager.S.UnRegisterEvent("炼制刷新", 炼制刷新);
@@ -373,6 +375,13 @@ public class 炼丹界面 : MonoBehaviour
     public void 更新炼丹界面UI(object[] obj)
     {
         StartCoroutine(延迟渲染());
+    }
+
+    /// <summary>切换语言后刷新界面里由代码赋值、不随多语言Tool刷新的文本</summary>
+    public void 切换语言(object[] obj)
+    {
+        炼丹等级.text = 多语言Config.Get多语言(435) + "Lv" + PlayerData.S.炼丹等级 + ":";
+        炼制ButtonText.text = 多语言Config.Get多语言(441);
     }
 
     IEnumerator 延迟渲染()

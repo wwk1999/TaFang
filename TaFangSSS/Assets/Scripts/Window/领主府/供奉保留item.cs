@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -102,19 +103,19 @@ public class 供奉保留item : MonoBehaviour
         switch (供奉.供奉品质Type)
         {
             case 供奉品质Type.凡:
-                品质name.text = "凡品";
+                品质name.text = 多语言Config.Get多语言(587);
                 break;
             case 供奉品质Type.灵:
-                品质name.text = "灵品";
+                品质name.text = 多语言Config.Get多语言(588);
                 break;
             case 供奉品质Type.仙:
-                品质name.text = "仙品";
+                品质name.text = 多语言Config.Get多语言(589);
                 break;
             case 供奉品质Type.圣:
-                品质name.text = "圣品";
+                品质name.text = 多语言Config.Get多语言(591);
                 break;
             case 供奉品质Type.道:
-                品质name.text = "道品";
+                品质name.text = 多语言Config.Get多语言(592);
                 break;
         }
     }

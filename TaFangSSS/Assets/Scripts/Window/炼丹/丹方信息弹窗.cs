@@ -24,4 +24,21 @@ public class 丹方信息弹窗 : MonoBehaviour
         品质.text = $"{多语言Config.Get多语言(128)}Lv{丹药Config.Get炼丹等级要求(丹药Type, 阶数)}";
         desc.text = 丹药Config.多语言丹方DescDic[丹药Type];
     }
+
+    /// <summary>切换语言后按当前语言重新取文本</summary>
+    public void 切换语言(object[] obj)
+    {
+        if (丹药Type == 丹药Type.None) return;
+        SetItem();
+    }
+
+    private void Start()
+    {
+        ObserverModuleManager.S.RegisterEvent("切换语言", 切换语言);
+    }
+
+    private void OnDestroy()
+    {
+        ObserverModuleManager.S.UnRegisterEvent("切换语言", 切换语言);
+    }
 }

@@ -14,11 +14,11 @@ public class 孵化品级筛选Item : MonoBehaviour
     {
         if (QualityType == QualityType.None)
         {
-            text.text = "所有";
+            text.text = 多语言Config.Get多语言(426);
         }
         else
         {
-            text.text = PropConfig.QualityNameDic[QualityType];
+            text.text = PropConfig.多语言QualityNameDic[QualityType];
         }
     }
 

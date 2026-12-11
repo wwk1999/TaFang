@@ -53,7 +53,7 @@ public class 灵兽item : MonoBehaviour
         头像Image.sprite = ResourcesConfig.GetHeroSprite(灵兽.HeroType);
         bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(灵兽.QualityType);
         icon.sprite = ResourcesConfig.Get灵兽Sprite(灵兽.灵兽Type);
-        name.text = 灵兽坊Config.灵兽名[灵兽.灵兽Type];
+        name.text = 灵兽坊Config.多语言灵兽名[灵兽.灵兽Type];
         if (灵兽.性别 == global::性别.母)
         {
             性别.sprite = ResourcesConfig.母;

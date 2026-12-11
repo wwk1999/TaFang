@@ -14,11 +14,11 @@ public class 孵化血脉筛选Item : MonoBehaviour
     {
         if (血脉Type == 血脉Type.None)
         {
-            text.text = "所有";
+            text.text = 多语言Config.Get多语言(426);
         }
         else
         {
-            text.text = 灵兽坊Config.血脉Name[血脉Type];
+            text.text = 灵兽坊Config.多语言血脉Name[血脉Type];
         }
     }
 

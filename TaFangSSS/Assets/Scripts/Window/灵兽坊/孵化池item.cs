@@ -87,8 +87,8 @@ public class 孵化池item : MonoBehaviour
         if (孵化池.父 != null)
         {
             父Content.SetActive(true);
-            父血脉.text = 灵兽坊Config.血脉Name[孵化池.父.血脉Type];
-            父名字.text = 灵兽坊Config.灵兽名[孵化池.父.灵兽Type];
+            父血脉.text = 灵兽坊Config.多语言血脉Name[孵化池.父.血脉Type];
+            父名字.text = 灵兽坊Config.多语言灵兽名[孵化池.父.灵兽Type];
             父名字.colorGradientPreset = ResourcesConfig.Get品质TMP(孵化池.父.QualityType);
             父血脉.colorGradientPreset = ResourcesConfig.Get品质TMP((QualityType)孵化池.父.血脉Type);
         }
@@ -100,8 +100,8 @@ public class 孵化池item : MonoBehaviour
         if (孵化池.母 != null)
         {
             母Content.SetActive(true);
-            母血脉.text = 灵兽坊Config.血脉Name[孵化池.母.血脉Type];
-            母名字.text = 灵兽坊Config.灵兽名[孵化池.母.灵兽Type];
+            母血脉.text = 灵兽坊Config.多语言血脉Name[孵化池.母.血脉Type];
+            母名字.text = 灵兽坊Config.多语言灵兽名[孵化池.母.灵兽Type];
             母名字.colorGradientPreset = ResourcesConfig.Get品质TMP(孵化池.母.QualityType);
             母血脉.colorGradientPreset = ResourcesConfig.Get品质TMP((QualityType)孵化池.母.血脉Type);
         }

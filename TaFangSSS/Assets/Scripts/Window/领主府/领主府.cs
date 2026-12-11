@@ -57,6 +57,8 @@ public class 领主府 : MonoBehaviour
 
    private void OnEnable()
    {
+      // 图集贴图被卸载/重载销毁后，下面的 ForceUpdateCanvases 补字会抛 MissingReferenceException
+      字体图集修复.检查并修复();
       Show城主府();
       Canvas.ForceUpdateCanvases();
    }
@@ -389,8 +391,8 @@ public class 领主府 : MonoBehaviour
       }
       if (显示申请列表)
       {
-         申请列表标题.text = "供奉申请列表";
-         申请列表buttontext.text = "申请列表";
+         申请列表标题.text = 多语言Config.Get多语言(570);
+         申请列表buttontext.text = 多语言Config.Get多语言(571);
          申请列表Button.image.sprite = ResourcesConfig.toggle亮;
          var 申请prefab = Resources.Load("Prefabs/Window/领主府/供奉申请item");
          foreach (var item in PlayerData.S.供奉申请列表)
@@ -403,8 +405,8 @@ public class 领主府 : MonoBehaviour
       else
       {
          申请列表Button.image.sprite = ResourcesConfig.toggle暗;
-         申请列表标题.text = "供奉保留列表";
-         申请列表buttontext.text = "保留列表";
+         申请列表标题.text = 多语言Config.Get多语言(632);
+         申请列表buttontext.text = 多语言Config.Get多语言(633);
          var 保留prefab = Resources.Load("Prefabs/Window/领主府/供奉保留item");
          foreach (var item in PlayerData.S.供奉保留列表)
          {
@@ -616,31 +618,31 @@ public class 领主府 : MonoBehaviour
          case 建筑Type.炼丹室:
             var 当前炼丹速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前炼丹速度.info = "炼丹速度加成";
+            当前炼丹速度.info = 多语言Config.Get多语言(611);
             当前炼丹速度.count = 道场Config.炼丹室配置[PlayerData.S.建筑等级Dic[建筑Type.炼丹室]].速度加成+"%";
             当前炼丹速度.SetItem();
             
             var 升级炼丹速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级炼丹速度.info = "炼丹速度加成";
+            升级炼丹速度.info = 多语言Config.Get多语言(611);
             升级炼丹速度.count = 道场Config.炼丹室配置[1+PlayerData.S.建筑等级Dic[建筑Type.炼丹室]].速度加成+"%";
             升级炼丹速度.SetItem();
             
             
             var 当前最高炼丹品质 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前最高炼丹品质.info = "最高炼丹阶数";
+            当前最高炼丹品质.info = 多语言Config.Get多语言(612);
             int 当前炼丹室等级 = PlayerData.S.建筑等级Dic[建筑Type.炼丹室];
             int 当前最高阶数 = Math.Min(16, Math.Max(1, (当前炼丹室等级 - 1) / 3 + 1));
-            当前最高炼丹品质.count = 当前最高阶数 + "阶";
+            当前最高炼丹品质.count = 多语言Config.Get多语言阶数(当前最高阶数);
             当前最高炼丹品质.SetItem();
             
             var 升级最高炼丹品质 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级最高炼丹品质.info = "最高炼丹阶数";
+            升级最高炼丹品质.info = 多语言Config.Get多语言(612);
             int 升级后炼丹室等级 = 1 + 当前炼丹室等级;
             int 升级后最高阶数 = Math.Min(16, Math.Max(1, (升级后炼丹室等级 - 1) / 3 + 1));
-            升级最高炼丹品质.count = 升级后最高阶数 + "阶";
+            升级最高炼丹品质.count = 多语言Config.Get多语言阶数(升级后最高阶数);
             升级最高炼丹品质.SetItem();
             break;
          
@@ -649,7 +651,7 @@ public class 领主府 : MonoBehaviour
          case 建筑Type.炼器室:
             var 当前炼器速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前炼器速度.info = "炼器速度加成";
+            当前炼器速度.info = 多语言Config.Get多语言(613);
             当前炼器速度.count = 道场Config.炼器室配置[PlayerData.S.建筑等级Dic[建筑Type.炼器室]].速度加成+"%";
             当前炼器速度.SetItem();
             
@@ -660,21 +662,21 @@ public class 领主府 : MonoBehaviour
             
             var 升级炼器速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级炼器速度.info = "炼器速度加成";
+            升级炼器速度.info = 多语言Config.Get多语言(613);
             升级炼器速度.count = 炼器室升级配置.速度加成+"%";
             升级炼器速度.SetItem();
             
             
             var 当前最高炼器品质 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前最高炼器品质.info = "最高炼器阶数";
-            当前最高炼器品质.count = 炼器室当前配置.最高炼制阶数 + "阶";
+            当前最高炼器品质.info = 多语言Config.Get多语言(614);
+            当前最高炼器品质.count = 多语言Config.Get多语言阶数(炼器室当前配置.最高炼制阶数);
             当前最高炼器品质.SetItem();
             
             var 升级最高炼器品质 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级最高炼器品质.info = "最高炼器阶数";
-            升级最高炼器品质.count = 炼器室升级配置.最高炼制阶数 + "阶";
+            升级最高炼器品质.info = 多语言Config.Get多语言(614);
+            升级最高炼器品质.count = 多语言Config.Get多语言阶数(炼器室升级配置.最高炼制阶数);
             升级最高炼器品质.SetItem();
             break;
          
@@ -703,28 +705,28 @@ public class 领主府 : MonoBehaviour
          case 建筑Type.灵兽坊:
             var 当前灵兽丹数量 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前灵兽丹数量.count = 道场Config.灵兽坊配置[PlayerData.S.建筑等级Dic[建筑Type.灵兽坊]].灵兽蛋数量+"/道年";
-            当前灵兽丹数量.info = "灵兽蛋生成数量";
+            当前灵兽丹数量.count = 道场Config.灵兽坊配置[PlayerData.S.建筑等级Dic[建筑Type.灵兽坊]].灵兽蛋数量+多语言Config.Get多语言(631);
+            当前灵兽丹数量.info = 多语言Config.Get多语言(615);
             当前灵兽丹数量.SetItem();
             
             var 孵化池数量 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
             孵化池数量.count = 道场Config.灵兽坊配置[PlayerData.S.建筑等级Dic[建筑Type.灵兽坊]].孵化池数量.ToString();
-            孵化池数量.info = "孵化池数量";
+            孵化池数量.info = 多语言Config.Get多语言(616);
             孵化池数量.SetItem();
             
             
             
             var 当前灵兽丹数量1 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前灵兽丹数量1.count = 道场Config.灵兽坊配置[1+PlayerData.S.建筑等级Dic[建筑Type.灵兽坊]].灵兽蛋数量+"/道年";
-            当前灵兽丹数量1.info = "灵兽蛋生成数量";
+            当前灵兽丹数量1.count = 道场Config.灵兽坊配置[1+PlayerData.S.建筑等级Dic[建筑Type.灵兽坊]].灵兽蛋数量+多语言Config.Get多语言(631);
+            当前灵兽丹数量1.info = 多语言Config.Get多语言(615);
             当前灵兽丹数量1.SetItem();
             
             var 孵化池数量1 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
             孵化池数量1.count = 道场Config.灵兽坊配置[1+PlayerData.S.建筑等级Dic[建筑Type.灵兽坊]].孵化池数量.ToString();
-            孵化池数量1.info = "孵化池数量";
+            孵化池数量1.info = 多语言Config.Get多语言(616);
             孵化池数量1.SetItem();
 
             break;
@@ -732,37 +734,37 @@ public class 领主府 : MonoBehaviour
          case 建筑Type.灵植园:
             var 当前土地个数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前土地个数.info = "已解锁土地个数";
+            当前土地个数.info = 多语言Config.Get多语言(617);
             当前土地个数.count = 道场Config.灵植园配置[PlayerData.S.建筑等级Dic[建筑Type.灵植园]].土地个数.ToString();
             当前土地个数.SetItem();
 
             var 升级土地个数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级土地个数.info = "已解锁土地个数";
+            升级土地个数.info = 多语言Config.Get多语言(617);
             升级土地个数.count = 道场Config.灵植园配置[1+PlayerData.S.建筑等级Dic[建筑Type.灵植园]].土地个数.ToString();
             升级土地个数.SetItem();
 
             var 当前土地最高等级 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前土地最高等级.info = "可开辟土地品阶";
+            当前土地最高等级.info = 多语言Config.Get多语言(618);
             当前土地最高等级.count = 道场Config.灵植园配置[PlayerData.S.建筑等级Dic[建筑Type.灵植园]].土地最高等级.ToString();
             当前土地最高等级.SetItem();
 
             var 升级土地最高等级 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级土地最高等级.info = "可开辟土地品阶";
+            升级土地最高等级.info = 多语言Config.Get多语言(618);
             升级土地最高等级.count = 道场Config.灵植园配置[1+PlayerData.S.建筑等级Dic[建筑Type.灵植园]].土地最高等级.ToString();
             升级土地最高等级.SetItem();
 
             var 当前每道年青石数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前每道年青石数.info = "每道年青石产出";
+            当前每道年青石数.info = 多语言Config.Get多语言(619);
             当前每道年青石数.count = 道场Config.灵植园配置[PlayerData.S.建筑等级Dic[建筑Type.灵植园]].每道年青石数.ToString();
             当前每道年青石数.SetItem();
 
             var 升级每道年青石数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级每道年青石数.info = "每道年青石产出";
+            升级每道年青石数.info = 多语言Config.Get多语言(619);
             升级每道年青石数.count = 道场Config.灵植园配置[1+PlayerData.S.建筑等级Dic[建筑Type.灵植园]].每道年青石数.ToString();
             升级每道年青石数.SetItem();
             break;
@@ -770,119 +772,119 @@ public class 领主府 : MonoBehaviour
          case 建筑Type.坊市:
             var 当前最高购买阶数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前最高购买阶数.info = "最高购买法器阶数";
-            当前最高购买阶数.count = 道场Config.坊市配置[PlayerData.S.建筑等级Dic[建筑Type.坊市]].最高购买阶数 + "阶";
+            当前最高购买阶数.info = 多语言Config.Get多语言(620);
+            当前最高购买阶数.count = 多语言Config.Get多语言阶数(道场Config.坊市配置[PlayerData.S.建筑等级Dic[建筑Type.坊市]].最高购买阶数);
             当前最高购买阶数.SetItem();
 
             var 升级最高购买阶数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级最高购买阶数.info = "最高购买法器阶数";
-            升级最高购买阶数.count = 道场Config.坊市配置[1+PlayerData.S.建筑等级Dic[建筑Type.坊市]].最高购买阶数 + "阶";
+            升级最高购买阶数.info = 多语言Config.Get多语言(620);
+            升级最高购买阶数.count = 多语言Config.Get多语言阶数(道场Config.坊市配置[1+PlayerData.S.建筑等级Dic[建筑Type.坊市]].最高购买阶数);
             升级最高购买阶数.SetItem();
 
             break;
          case 建筑Type.矿场:
             var 当前矿石速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前矿石速度.info = "矿石开采速度";
-            当前矿石速度.count = 道场Config.矿场配置[PlayerData.S.建筑等级Dic[建筑Type.矿场]].数值+"/道年";
+            当前矿石速度.info = 多语言Config.Get多语言(621);
+            当前矿石速度.count = 道场Config.矿场配置[PlayerData.S.建筑等级Dic[建筑Type.矿场]].数值+多语言Config.Get多语言(631);
             当前矿石速度.SetItem();
             
             var 升级矿石速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级矿石速度.info = "矿石开采速度";
-            升级矿石速度.count = 道场Config.矿场配置[1+PlayerData.S.建筑等级Dic[建筑Type.矿场]].数值+"/道年";
+            升级矿石速度.info = 多语言Config.Get多语言(621);
+            升级矿石速度.count = 道场Config.矿场配置[1+PlayerData.S.建筑等级Dic[建筑Type.矿场]].数值+多语言Config.Get多语言(631);
             升级矿石速度.SetItem();
             break;
          
          case 建筑Type.玄铁洞:
             var 当前玄铁速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前玄铁速度.info = "玄铁开采速度";
-            当前玄铁速度.count = 道场Config.玄铁洞配置[PlayerData.S.建筑等级Dic[建筑Type.玄铁洞]].数值+"/道年";
+            当前玄铁速度.info = 多语言Config.Get多语言(622);
+            当前玄铁速度.count = 道场Config.玄铁洞配置[PlayerData.S.建筑等级Dic[建筑Type.玄铁洞]].数值+多语言Config.Get多语言(631);
             当前玄铁速度.SetItem();
             
             var 升级玄铁速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级玄铁速度.info = "玄铁开采速度";
-            升级玄铁速度.count = 道场Config.玄铁洞配置[1+PlayerData.S.建筑等级Dic[建筑Type.玄铁洞]].数值+"/道年";
+            升级玄铁速度.info = 多语言Config.Get多语言(622);
+            升级玄铁速度.count = 道场Config.玄铁洞配置[1+PlayerData.S.建筑等级Dic[建筑Type.玄铁洞]].数值+多语言Config.Get多语言(631);
             升级玄铁速度.SetItem();
             break;
          
          case 建筑Type.地脉:
             var 当前玉髓速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前玉髓速度.info = "玉髓开采速度";
-            当前玉髓速度.count = 道场Config.地脉配置[PlayerData.S.建筑等级Dic[建筑Type.地脉]].数值+"/道年";
+            当前玉髓速度.info = 多语言Config.Get多语言(623);
+            当前玉髓速度.count = 道场Config.地脉配置[PlayerData.S.建筑等级Dic[建筑Type.地脉]].数值+多语言Config.Get多语言(631);
             当前玉髓速度.SetItem();
             
             var 升级玉髓速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级玉髓速度.info = "玉髓开采速度";
-            升级玉髓速度.count = 道场Config.地脉配置[1+PlayerData.S.建筑等级Dic[建筑Type.地脉]].数值+"/道年";
+            升级玉髓速度.info = 多语言Config.Get多语言(623);
+            升级玉髓速度.count = 道场Config.地脉配置[1+PlayerData.S.建筑等级Dic[建筑Type.地脉]].数值+多语言Config.Get多语言(631);
             升级玉髓速度.SetItem();
             break;
          
          case 建筑Type.功德碑:
             var 当前功德速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前功德速度.info = "功德生成速度";
-            当前功德速度.count = 道场Config.功德碑配置[PlayerData.S.建筑等级Dic[建筑Type.功德碑]].数值+"/道年";
+            当前功德速度.info = 多语言Config.Get多语言(624);
+            当前功德速度.count = 道场Config.功德碑配置[PlayerData.S.建筑等级Dic[建筑Type.功德碑]].数值+多语言Config.Get多语言(631);
             当前功德速度.SetItem();
             
             var 升级功德速度 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级功德速度.info = "功德生成速度";
-            升级功德速度.count = 道场Config.功德碑配置[1+PlayerData.S.建筑等级Dic[建筑Type.功德碑]].数值+"/道年";
+            升级功德速度.info = 多语言Config.Get多语言(624);
+            升级功德速度.count = 道场Config.功德碑配置[1+PlayerData.S.建筑等级Dic[建筑Type.功德碑]].数值+多语言Config.Get多语言(631);
             升级功德速度.SetItem();
             break;
          case 建筑Type.领主府:
             var 当前供奉个数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前供奉个数.info = "最大供奉个数";
+            当前供奉个数.info = 多语言Config.Get多语言(625);
             当前供奉个数.count = 道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉个数.ToString();
             当前供奉个数.SetItem();
             
             var 升级供奉个数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级供奉个数.info = "最大供奉个数";
+            升级供奉个数.info = 多语言Config.Get多语言(625);
             升级供奉个数.count = 道场Config.领主府配置[1+PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉个数.ToString();
             升级供奉个数.SetItem();
             
             var 当前供奉申请个数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前供奉申请个数 .info = "供奉申请个数";
+            当前供奉申请个数 .info = 多语言Config.Get多语言(626);
             当前供奉申请个数 .count = 道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉申请个数.ToString();
             当前供奉申请个数 .SetItem();
             
             var 升级供奉申请个数  = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级供奉申请个数 .info = "供奉申请个数";
+            升级供奉申请个数 .info = 多语言Config.Get多语言(626);
             升级供奉申请个数 .count = 道场Config.领主府配置[1+PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉申请个数.ToString();
             升级供奉申请个数 .SetItem();
             
             
             var 当前供奉保留个数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前供奉保留个数 .info = "供奉保留个数";
+            当前供奉保留个数 .info = 多语言Config.Get多语言(627);
             当前供奉保留个数 .count = 道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉保留个数.ToString();
             当前供奉保留个数 .SetItem();
             
             var 升级供奉保留个数  = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级供奉保留个数 .info = "供奉保留个数";
+            升级供奉保留个数 .info = 多语言Config.Get多语言(627);
             升级供奉保留个数 .count = 道场Config.领主府配置[1+PlayerData.S.建筑等级Dic[建筑Type.领主府]].供奉保留个数.ToString();
             升级供奉保留个数 .SetItem();
          
             var 当前每道年供奉申请个数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前每道年供奉申请个数 .info = "每道年供奉申请个数";
+            当前每道年供奉申请个数 .info = 多语言Config.Get多语言(628);
             当前每道年供奉申请个数 .count = 道场Config.领主府配置[PlayerData.S.建筑等级Dic[建筑Type.领主府]].每道年供奉申请个数.ToString();
             当前每道年供奉申请个数 .SetItem();
             
             var 升级每道年供奉申请个数  = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级每道年供奉申请个数 .info = "每道年供奉申请个数";
+            升级每道年供奉申请个数 .info = 多语言Config.Get多语言(628);
             升级每道年供奉申请个数 .count = 道场Config.领主府配置[1+PlayerData.S.建筑等级Dic[建筑Type.领主府]].每道年供奉申请个数.ToString();
             升级每道年供奉申请个数 .SetItem();
             
@@ -904,13 +906,13 @@ public class 领主府 : MonoBehaviour
 
             var 当前仙子个数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 当前效果content.transform)
                .GetComponent<数值升级效果item>();
-            当前仙子个数.info = "已解锁仙子个数";
+            当前仙子个数.info = 多语言Config.Get多语言(629);
             当前仙子个数.count = 仙女殿当前配置.仙子个数.ToString();
             当前仙子个数.SetItem();
 
             var 升级仙子个数 = Instantiate(Resources.Load("Prefabs/Window/领主府/数值升级效果item"), 升级效果content.transform)
                .GetComponent<数值升级效果item>();
-            升级仙子个数.info = "升级后仙子个数";
+            升级仙子个数.info = 多语言Config.Get多语言(630);
             升级仙子个数.count = 仙女殿升级配置.仙子个数.ToString();
             升级仙子个数.SetItem();
             break;

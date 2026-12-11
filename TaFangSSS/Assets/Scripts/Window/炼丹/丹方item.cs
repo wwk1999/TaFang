@@ -40,11 +40,19 @@ public class 丹方item : MonoBehaviour
     private void OnDestroy()
     {
         ObserverModuleManager.S.UnRegisterEvent("关闭下拉区域", 关闭下拉区域);
+        ObserverModuleManager.S.UnRegisterEvent("切换语言", 切换语言);
+    }
+
+    /// <summary>切换语言后按当前语言重新取丹方名</summary>
+    public void 切换语言(object[] obj)
+    {
+        name.text = 丹药Config.Get多语言丹药名(丹药Type);
     }
 
     private void Start()
     {
         ObserverModuleManager.S.RegisterEvent("关闭下拉区域", 关闭下拉区域);
+        ObserverModuleManager.S.RegisterEvent("切换语言", 切换语言);
         按钮.onClick.AddListener(() =>
         {
             if (!展开)

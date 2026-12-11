@@ -212,6 +212,7 @@ public class QueueController:XSingleton<QueueController>
         }
         // 同"退出战斗回道场"：卸载场景后释放它引用的原生资源，防止重开循环累积
         yield return Resources.UnloadUnusedAssets();
+        字体图集修复.检查并修复();
         // additive 重新走加载流程，LoadWindow.Start 会自动加载新 FightScene 并切换 active scene
         var load = SceneManager.LoadSceneAsync("LoadScene", LoadSceneMode.Additive);
         while (load != null && !load.isDone)
@@ -252,6 +253,8 @@ public class QueueController:XSingleton<QueueController>
         // 场景卸载不会自动释放它引用的原生资源（纹理/材质/动画等），
         // 每次往返战斗会累积一套场景资源导致内存只涨不降，必须手动卸载未使用资源
         yield return Resources.UnloadUnusedAssets();
+        // 卸载未使用资源可能连带销毁 TMP 图集贴图，立即检查修复，避免之后补字报错
+        字体图集修复.检查并修复();
         Scene uiScene = SceneManager.GetSceneByName("UIScene");
         if (uiScene.IsValid() && uiScene.isLoaded)
         {

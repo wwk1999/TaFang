@@ -42,7 +42,7 @@ public class 孵化灵兽item : MonoBehaviour
                         if ((int)灵兽.血脉Type > (int)灵兽.阶段Type)
                         {
                             ObserverModuleManager.S.SendEvent("SendUIToast",
-                                $"{灵兽坊Config.血脉Name[灵兽.血脉Type]}血脉需要{灵兽坊Config.阶段Name[(阶段Type)灵兽.血脉Type]}阶段才可孵化");
+                                $"{灵兽坊Config.多语言血脉Name[灵兽.血脉Type]}血脉需要{灵兽坊Config.阶段Name[(阶段Type)灵兽.血脉Type]}阶段才可孵化");
                             return;
                         }
                         else
@@ -75,7 +75,7 @@ public class 孵化灵兽item : MonoBehaviour
         头像Image.sprite = ResourcesConfig.GetHeroSprite(灵兽.HeroType);
         bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(灵兽.QualityType);
         icon.sprite = ResourcesConfig.Get灵兽Sprite(灵兽.灵兽Type);
-        name.text = 灵兽坊Config.灵兽名[灵兽.灵兽Type];
+        name.text = 灵兽坊Config.多语言灵兽名[灵兽.灵兽Type];
         if (灵兽.性别 == global::性别.母)
         {
             性别.sprite = ResourcesConfig.母;

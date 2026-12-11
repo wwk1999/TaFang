@@ -27,6 +27,18 @@ public class 丹方品质item : MonoBehaviour,IPointerEnterHandler,IPointerExitH
        {
            
        });
+       ObserverModuleManager.S.RegisterEvent("切换语言", 切换语言);
+   }
+
+   /// <summary>切换语言后按当前语言重新取阶数+丹方名</summary>
+   public void 切换语言(object[] obj)
+   {
+       SetItem();
+   }
+
+   private void OnDestroy()
+   {
+       ObserverModuleManager.S.UnRegisterEvent("切换语言", 切换语言);
    }
 
    public void OnPointerEnter(PointerEventData eventData)

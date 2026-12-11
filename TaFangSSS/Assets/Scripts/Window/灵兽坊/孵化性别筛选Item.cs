@@ -1,4 +1,5 @@
 using System;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,17 +14,17 @@ public class 孵化性别筛选Item : MonoBehaviour
     {
         if (性别 == 性别.None)
         {
-            text.text = "所有";
+            text.text = 多语言Config.Get多语言(426);
         }
         else
         {
             if (性别 == 性别.公)
             {
-                text.text = "公";
+                text.text = 多语言Config.Get多语言(661);
             }
             else
             {
-                text.text = "母";
+                text.text = 多语言Config.Get多语言(662);
             }
         }
     }

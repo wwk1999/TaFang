@@ -50,4 +50,20 @@ public class 灵药item : MonoBehaviour
             Count.text = 显示数量 > 0 ? $"{库存}/{显示数量}" : 库存.ToString();
         }
     }
+
+    /// <summary>切换语言后按当前语言重新取灵药名</summary>
+    public void 切换语言(object[] obj)
+    {
+        SetItem();
+    }
+
+    private void Start()
+    {
+        ObserverModuleManager.S.RegisterEvent("切换语言", 切换语言);
+    }
+
+    private void OnDestroy()
+    {
+        ObserverModuleManager.S.UnRegisterEvent("切换语言", 切换语言);
+    }
 }

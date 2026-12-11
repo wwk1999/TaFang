@@ -30,6 +30,8 @@ public class WindowController : XSingleton<WindowController>
    public void Init()
    {
       MainWindow=Instantiate(Resources.Load<GameObject>("Prefabs/Window/MainWindow"));
+      // 主界面加载后字体资源已就位，先做一次图集体检+保护，避免后续被卸载或补字报错
+      字体图集修复.检查并修复();
       // 仅在主场景（UIScene）默认显示主界面；开始界面等其它场景若意外触发单例创建，
       // 不自动弹出主界面 HUD，避免覆盖开始界面。
       MainWindow.SetActive(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "UIScene");
@@ -42,6 +44,8 @@ public class WindowController : XSingleton<WindowController>
    /// </summary>
    public void 打开窗口(GameObject window)
    {
+      // 打开前先确保 TMP 图集健康，否则 OnEnable 里的 ForceUpdateCanvases 补字会抛 MissingReferenceException
+      字体图集修复.检查并修复();
       // 先激活，再延迟刷新：窗口未激活时其 Canvas 不在全局排序列表里，改了也没用
       window.SetActive(true);
       强制刷新画布排序(window);
