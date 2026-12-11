@@ -49,7 +49,7 @@ public class 藏品百科item : MonoBehaviour
         if (!赌坊Config.藏品配置.TryGetValue(type, out 藏品配置 config)) return;
 
         // 名称
-        if (name != null) name.text = config.name;
+        if (name != null) name.text = 赌坊Config.Get多语言藏品名(type);
 
         // 价格（灵气）
         if (灵气 != null) 灵气.text = PlayerData.S.格式化数字(赌坊Config.藏品价格Dic[type]);

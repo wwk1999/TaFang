@@ -111,7 +111,7 @@ public class 藏品仓库item : MonoBehaviour
         float 价格 = 赌坊Config.藏品价格Dic.TryGetValue(type, out float p) ? p : 0f;
         return new 展示数据
         {
-            名称 = config.name,
+            名称 = 赌坊Config.Get多语言藏品名(type),
             灵气值 = PlayerData.S.格式化数字(价格),
             效果 = 赌坊Config.Get多语言藏品效果文本(config.效果),
             尺寸文本 = 获取尺寸文本(config.藏品尺寸Type),

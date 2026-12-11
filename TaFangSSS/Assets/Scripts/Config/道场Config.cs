@@ -569,6 +569,7 @@ public class 道场Config
         { 供奉特性Type.增加孵化速度 ,new List<float>(){5,10,15,25,50} },
 
     };
+    public static Dictionary<供奉特性Type, string> 多语言供奉特性名Dic = new Dictionary<供奉特性Type, string>()
 
     public static Dictionary<供奉特性Type, string> 供奉特性名Dic = new Dictionary<供奉特性Type, string>()
     {
@@ -591,6 +592,8 @@ public class 道场Config
         { 供奉特性Type.增加孵化速度, "破壳先机" },
         { 供奉特性Type.增加灵兽蛋速度, "灵胎速蕴" },
     };
+    public static string Get多语言领主数值string(建筑Type 建筑type)
+
     public static string Get领主数值string(建筑Type 建筑type)
     {
         switch (建筑type)

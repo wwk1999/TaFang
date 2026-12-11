@@ -530,7 +530,7 @@ public class 赌坊界面 : MonoBehaviour
             if (视图.name节点 != null)
             {
                 视图.name节点.gameObject.SetActive(全部显示);
-                if (全部显示 && 视图.name文本 != null) 视图.name文本.text = config.name;
+                if (全部显示 && 视图.name文本 != null) 视图.name文本.text = 赌坊Config.Get多语言藏品名(数据.藏品Type);
             }
         }
     }
