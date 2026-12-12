@@ -60,7 +60,8 @@ public class 土地item : MonoBehaviour
       经验count.text = 经验.ToString("F0");
       PlayerData.S.青石 += 青石;
       PlayerData.S.灵植园经验 += 经验;
-      if (PlayerData.S.灵植园经验 >= 灵植园Config.灵植园等级经验[PlayerData.S.灵植园等级])
+      while (PlayerData.S.灵植园等级 < 100
+         && PlayerData.S.灵植园经验 >= 灵植园Config.灵植园等级经验[PlayerData.S.灵植园等级])
       {
          PlayerData.S.灵植园经验 -= 灵植园Config.灵植园等级经验[PlayerData.S.灵植园等级];
          PlayerData.S.灵植园等级++;

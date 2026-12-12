@@ -404,8 +404,39 @@ public class MainWindow : MonoBehaviour
         显示道场 = true;
         Show道场和地图();
         WindowController.S.打开窗口(WindowController.S.储物袋Window);
-        int value = (int)obj[0];
-        ObserverModuleManager.S.SendEvent("领主强化",value);
+        ObserverModuleManager.S.SendEvent("打开强化弹窗");
+    }
+
+    public void 打开灵矿场(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        WindowController.S.打开窗口(WindowController.S.灵矿场Window);
+    }
+    public void 打开炼丹室(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        WindowController.S.打开窗口(WindowController.S.炼丹Window);
+    }
+    
+    public void 打开灵兽坊(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        WindowController.S.打开窗口(WindowController.S.灵兽坊Window);
+    }
+    public void 打开灵植园(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        WindowController.S.打开窗口(WindowController.S.灵植园Window);
+    }
+    public void 打开坊市(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        激活窗口(坊市窗口);
     }
     public void 跳转领主府(object[] obj)
     {
@@ -422,9 +453,16 @@ public class MainWindow : MonoBehaviour
             ObserverModuleManager.S.SendEvent("显示建筑界面");
         }
     }
-   
+    
     private void OnDestroy()
     {               
+        ObserverModuleManager.S.UnRegisterEvent("打开聚贤阁",打开聚贤阁);
+        ObserverModuleManager.S.UnRegisterEvent("打开坊市",打开坊市);
+        ObserverModuleManager.S.UnRegisterEvent("打开灵矿场",打开灵矿场);
+        ObserverModuleManager.S.UnRegisterEvent("打开炼丹室",打开炼丹室);
+        ObserverModuleManager.S.UnRegisterEvent("打开仙女殿",打开仙女殿);
+        ObserverModuleManager.S.UnRegisterEvent("打开灵兽坊",打开灵兽坊);
+        ObserverModuleManager.S.UnRegisterEvent("打开灵植园",打开灵植园);
         ObserverModuleManager.S.UnRegisterEvent("领主强化",领主强化);
         ObserverModuleManager.S.UnRegisterEvent("跳转英雄界面",跳转英雄界面);
         ObserverModuleManager.S.UnRegisterEvent("跳转炼器室",跳转炼器室);
@@ -588,7 +626,18 @@ public class MainWindow : MonoBehaviour
             地图布局.padding.bottom);
         LayoutRebuilder.ForceRebuildLayoutImmediate(地图布局RectTransform);
     }
-
+    public void 打开聚贤阁(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        WindowController.S.打开窗口(WindowController.S.招募Window);
+    }
+    public void 打开仙女殿(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        WindowController.S.打开窗口(WindowController.S.仙女阁Window);
+    }
     public void 跳转储物袋(object[] obj)
     {
         显示道场 = true;
@@ -624,7 +673,14 @@ public class MainWindow : MonoBehaviour
         {
             任务区域.gameObject.SetActive(true);
         });
-        设置秘境点击像素();      
+        设置秘境点击像素();    
+        ObserverModuleManager.S.RegisterEvent("打开聚贤阁",打开聚贤阁);
+        ObserverModuleManager.S.RegisterEvent("打开仙女殿",打开仙女殿);
+        ObserverModuleManager.S.RegisterEvent("打开坊市",打开坊市);
+        ObserverModuleManager.S.RegisterEvent("打开炼丹室",打开炼丹室);
+        ObserverModuleManager.S.RegisterEvent("打开灵矿场",打开灵矿场);
+        ObserverModuleManager.S.RegisterEvent("打开灵兽坊",打开灵兽坊);
+        ObserverModuleManager.S.RegisterEvent("打开灵植园",打开灵植园);
         ObserverModuleManager.S.RegisterEvent("领主强化",领主强化);
         ObserverModuleManager.S.RegisterEvent("跳转英雄界面",跳转英雄界面);
         ObserverModuleManager.S.RegisterEvent("跳转炼器室",跳转炼器室);

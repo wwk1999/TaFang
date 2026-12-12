@@ -142,15 +142,19 @@ public class 任务界面 : MonoBehaviour
             case 任务Type.混元圣人:
           ObserverModuleManager.S.SendEvent("跳转储物袋");
                 break;
-            
-           
             case 任务Type.通关一次符文之地:
                 ObserverModuleManager.S.SendEvent("跳转地图",主页地图Type.北俱芦洲);
                 break;
-            
-           
+            case 任务Type.远古遗迹掉落神物:
+            case 任务Type.世界树寻宝:
+                ObserverModuleManager.S.SendEvent("跳转地图",主页地图Type.西牛贺州);
+                break;
             case 任务Type.上场供奉:
                 ObserverModuleManager.S.SendEvent("跳转领主府",1);
+                break;
+            case 任务Type.获取一本功法:
+            case 任务Type.通天塔寻宝:
+                ObserverModuleManager.S.SendEvent("跳转地图",主页地图Type.东胜神州);
                 break;
             case 任务Type.升级矿场:
             case 任务Type.升级地脉:
@@ -158,50 +162,75 @@ public class 任务界面 : MonoBehaviour
             case 任务Type.升级功德碑:
                 ObserverModuleManager.S.SendEvent("跳转领主府",2);
                 break;
-            
             case 任务Type.打造一件法器:
                 ObserverModuleManager.S.SendEvent("跳转炼器室",6);
                 break;
+            case 任务Type.坊市购买物品:
+                ObserverModuleManager.S.SendEvent("打开坊市");
+                break;
+            case 任务Type.招募:
+                ObserverModuleManager.S.SendEvent("打开聚贤阁");
+                break;
+            case 任务Type.分解一次法器:
+            case 任务Type.轮回:
+                ObserverModuleManager.S.SendEvent("跳转储物袋");
+                break;
+            case 任务Type.镶嵌仙石:
+                ObserverModuleManager.S.SendEvent("跳转炼器室",1);
+                break;
+            case 任务Type.仙石洗练:
+                ObserverModuleManager.S.SendEvent("跳转炼器室",3);
+                break;
+            case 任务Type.符文附魔:
+                ObserverModuleManager.S.SendEvent("跳转炼器室",4);
+                break;
+            case 任务Type.符文重铸:
+                ObserverModuleManager.S.SendEvent("跳转炼器室",5);
+                break;
+            case 任务Type.洗练一次法器:
+                ObserverModuleManager.S.SendEvent("跳转炼器室",2);
+                break;
+            
+            case 任务Type.符文融合:
+                ObserverModuleManager.S.SendEvent("跳转炼器室",8);
+                break;
+            case 任务Type.符文洗练:
+                ObserverModuleManager.S.SendEvent("跳转炼器室",7);
+                break;
+            
+            
             case 任务Type.装备一件法器:
                 ObserverModuleManager.S.SendEvent("跳转英雄界面",1);
                 break;
             case 任务Type.领主装备洗练:
-                ObserverModuleManager.S.SendEvent("领主强化",1);
+                ObserverModuleManager.S.SendEvent("领主强化");
                 break;
             case 任务Type.领主装备强化:
-                任务Config.添加任务(任务Type.领主装备洗练);
+                ObserverModuleManager.S.SendEvent("领主强化");
                 break;
-            
-            
-            
             case 任务Type.种植一个灵植:
-                任务Config.添加任务(任务Type.施一次肥);
-                break;
             case 任务Type.施一次肥:
-                任务Config.添加任务(任务Type.收获一次);
-                break;
             case 任务Type.收获一次:
-                任务Config.添加任务(任务Type.收获一次变异灵植);
+            case 任务Type.收获一次变异灵植:
+                ObserverModuleManager.S.SendEvent("打开灵植园");
                 break;
-            
-            case 任务Type.解锁上等大道:
-                任务Config.添加任务(任务Type.解锁至尊大道);
+           
+            case 任务Type.赠送灵植:
+                ObserverModuleManager.S.SendEvent("打开仙女殿");
                 break;
-            
             case 任务Type.开灵兽蛋:
-                任务Config.添加任务(任务Type.灵兽孵化);
+            case 任务Type.灵兽孵化:
+                ObserverModuleManager.S.SendEvent("打开灵兽坊");
+                break;
+            case 任务Type.炼制丹药:
+                ObserverModuleManager.S.SendEvent("打开炼丹室");
                 break;
             case 任务Type.招募矿工:
-                任务Config.添加任务(任务Type.开宝箱);
-                break;
             case 任务Type.开宝箱:
-                任务Config.添加任务(任务Type.洗练矿工装备);
-                break;
             case 任务Type.洗练矿工装备:
-                任务Config.添加任务(任务Type.升级矿洞);
-                break;
             case 任务Type.升级矿洞:
-                任务Config.添加任务(任务Type.佩戴宝物);
+            case 任务Type.佩戴宝物:
+                ObserverModuleManager.S.SendEvent("打开灵矿场");
                 break;
         }
 
@@ -364,7 +393,6 @@ public class 任务界面 : MonoBehaviour
                 任务Config.添加任务(任务Type.天仙);
                 break;
             case 任务Type.天仙:
-                任务Config.添加任务(任务Type.解锁上等大道);
                 任务Config.添加任务(任务Type.玄仙);
                 break;
             case 任务Type.玄仙:

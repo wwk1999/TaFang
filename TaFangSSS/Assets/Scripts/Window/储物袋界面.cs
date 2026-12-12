@@ -144,6 +144,7 @@ public class 储物袋界面 : MonoBehaviour
    }
    private void OnDestroy()
    {
+      ObserverModuleManager.S.UnRegisterEvent("打开强化弹窗",打开强化弹窗);
       ObserverModuleManager.S.UnRegisterEvent("显示法器材料分解弹窗",显示法器材料分解弹窗);
       ObserverModuleManager.S.UnRegisterEvent("刷新人物信息",刷新人物信息);
       ObserverModuleManager.S.UnRegisterEvent("显示使用丹方弹窗",显示使用丹方弹窗);
@@ -306,9 +307,13 @@ public class 储物袋界面 : MonoBehaviour
       }
    }
 
-   
+   public void 打开强化弹窗(object[] obj)
+   {
+      强化弹窗.gameObject.SetActive(true);
+   }
    private void Start()
    {
+      ObserverModuleManager.S.RegisterEvent("打开强化弹窗",打开强化弹窗);
       ObserverModuleManager.S.RegisterEvent("显示法器材料分解弹窗",显示法器材料分解弹窗);
       ObserverModuleManager.S.RegisterEvent("刷新人物信息",刷新人物信息);
       ObserverModuleManager.S.RegisterEvent("显示使用丹方弹窗",显示使用丹方弹窗);
