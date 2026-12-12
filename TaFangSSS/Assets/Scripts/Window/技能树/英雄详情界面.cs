@@ -1145,9 +1145,9 @@ public class 英雄详情界面 : MonoBehaviour
         灵兽icon.sprite = ResourcesConfig.Get灵兽Sprite(当前灵兽.灵兽Type);
         灵兽Name.text = 灵兽坊Config.灵兽名[当前灵兽.灵兽Type];
         灵兽Name.colorGradientPreset = ResourcesConfig.Get品质TMP(灵兽坊Config.灵兽品质[当前灵兽.灵兽Type]);
-        阶段.text = 灵兽坊Config.阶段Name[当前灵兽.阶段Type];
-        血脉.text = 灵兽坊Config.血脉Name[当前灵兽.血脉Type];
-        desc.text = 灵兽坊Config.灵兽介绍[当前灵兽.灵兽Type];
+        阶段.text = 灵兽坊Config.多语言阶段Name[当前灵兽.阶段Type];
+        血脉.text = 灵兽坊Config.多语言血脉Name[当前灵兽.血脉Type];
+        desc.text = 灵兽坊Config.多语言灵兽介绍[当前灵兽.灵兽Type];
         道龄.text = PlayerData.S.格式化数字(当前灵兽.道龄) + "年";
         最终伤害资质.text = PlayerData.S.格式化数字(当前灵兽.最终伤害);
         暴击伤害资质.text = PlayerData.S.格式化数字(当前灵兽.暴击伤害);
@@ -1240,13 +1240,13 @@ public class 英雄详情界面 : MonoBehaviour
         var 血脉Text = 血脉Button.GetComponentInChildren<TextMeshProUGUI>();
         if (血脉Text != null)
         {
-            血脉Text.text = "血脉：" + (血脉筛选 == 血脉Type.None ? "所有" : 灵兽坊Config.血脉Name[血脉筛选]);
+            血脉Text.text = "血脉：" + (血脉筛选 == 血脉Type.None ? "所有" : 灵兽坊Config.多语言血脉Name[血脉筛选]);
         }
 
         var 阶段Text = 阶段Button.GetComponentInChildren<TextMeshProUGUI>();
         if (阶段Text != null)
         {
-            阶段Text.text = "阶段：" + (阶段筛选 == 阶段Type.None ? "所有" : 灵兽坊Config.阶段Name[阶段筛选]);
+            阶段Text.text = "阶段：" + (阶段筛选 == 阶段Type.None ? "所有" : 灵兽坊Config.多语言阶段Name[阶段筛选]);
         }
     }
 

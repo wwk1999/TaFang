@@ -63,6 +63,16 @@ public class 领主府 : MonoBehaviour
       Canvas.ForceUpdateCanvases();
    }
 
+   public void 显示供奉界面(object[] obj)
+   {
+      显示供奉 = true;
+      Show城主府();
+   }
+   public void 显示建筑界面(object[] obj)
+   {
+      显示供奉 = false;
+      Show城主府();
+   }
    public void 刷新城主府(object[] obj)
    {
       Show城主府();
@@ -70,13 +80,18 @@ public class 领主府 : MonoBehaviour
 
    private void OnDestroy()
    {
+      ObserverModuleManager.S.UnRegisterEvent("刷新",刷新城主府);
       ObserverModuleManager.S.UnRegisterEvent("刷新领主府",刷新城主府);
+      ObserverModuleManager.S.UnRegisterEvent("显示供奉界面",显示供奉界面);
+      ObserverModuleManager.S.UnRegisterEvent("显示建筑界面",显示建筑界面);
    }
 
    private void Start()
    {
-      ObserverModuleManager.S.RegisterEvent("刷新",刷新城主府);
+      ObserverModuleManager.S.RegisterEvent("显示供奉界面",显示供奉界面);
+      ObserverModuleManager.S.RegisterEvent("显示建筑界面",显示建筑界面);
 
+      ObserverModuleManager.S.RegisterEvent("刷新",刷新城主府);
       ObserverModuleManager.S.RegisterEvent("刷新领主府",刷新城主府);
       招募设置Button.onClick.AddListener(() =>
       {

@@ -484,8 +484,15 @@ public class PlayerData : XSingleton<PlayerData>
         // 本源
         { 大道Type.力, new 大道(){ 大道Type = 大道Type.力, 等级 = 0, 经验 = 0 } },
     };
-
+    public bool 一键施肥 = false;
     public bool 一键种植 = false;
+
+    public 灵植Type 自动种植灵植 = 灵植Type.None;
+    public QualityType 自动种植催生肥品质 = QualityType.None;
+    public QualityType 自动种植增产肥品质 = QualityType.None;
+    public QualityType 自动种植延时肥品质 = QualityType.None;
+    public QualityType 自动种植异化肥品质 = QualityType.None;
+
     public Dictionary<int, 土地> 灵植土地列表 = new Dictionary<int, 土地>()
     {
         {1,new 土地(){index = 1,土地Type =土地Type.普通土地,灵植Type = 灵植Type.None,当前time=0,所需time = 9999999}},

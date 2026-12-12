@@ -17,6 +17,7 @@ public class 任务界面 : MonoBehaviour
     public TextMeshProUGUI 详情;
     public TextMeshProUGUI 灵气;
     public Button 完成任务按钮;
+    public Button 跳转按钮;
 
     public Button exitButton;
     public void Show任务信息()
@@ -76,6 +77,131 @@ public class 任务界面 : MonoBehaviour
     {
         Show任务信息();
     }
+
+    public void 跳转()
+    {
+        gameObject.SetActive(false);
+               switch (HeroWindowController.S.当前显示任务Type)
+        {
+            // 主线关卡
+            case 任务Type.花果山:
+            case 任务Type.水帘洞:
+            case 任务Type.蓬莱仙岛:
+            case 任务Type.五行山:
+                ObserverModuleManager.S.SendEvent("跳转地图",主页地图Type.东胜神州);
+                break;
+            case 任务Type.傲来国:
+            case 任务Type.高老庄:
+            case 任务Type.女儿国:
+            case 任务Type.小雷音寺:
+                ObserverModuleManager.S.SendEvent("跳转地图",主页地图Type.南蟾部洲);
+                break;
+            case 任务Type.平顶山:
+            case 任务Type.火焰山:
+            case 任务Type.芭蕉洞:
+            case 任务Type.流沙河:
+                ObserverModuleManager.S.SendEvent("跳转地图",主页地图Type.西牛贺州);
+                break;
+            case 任务Type.狮驼岭:
+            case 任务Type.东海龙宫:
+            case 任务Type.冥府:
+                ObserverModuleManager.S.SendEvent("跳转地图",主页地图Type.北俱芦洲);
+                break;
+            case 任务Type.南天门:
+            case 任务Type.瑶池仙境:
+            case 任务Type.斩妖台:
+            case 任务Type.御马监:
+            case 任务Type.蟠桃园:
+            case 任务Type.兜率宫:
+            case 任务Type.紫微宫:
+            case 任务Type.昊天殿:
+            case 任务Type.三十三重天50层:
+            case 任务Type.三十三重天150层:
+            case 任务Type.三十三重天300层:
+            case 任务Type.三十三重天600层:
+            case 任务Type.三十三重天1000层:
+                ObserverModuleManager.S.SendEvent("跳转地图",主页地图Type.天庭);
+                break;
+
+            // 境界突破
+            case 任务Type.筑基:
+            case 任务Type.金丹:
+            case 任务Type.元婴:
+            case 任务Type.化神:
+            case 任务Type.合体:
+            case 任务Type.大乘:
+            case 任务Type.天仙:
+            case 任务Type.玄仙:
+            case 任务Type.金仙:
+            case 任务Type.太乙金仙:
+            case 任务Type.大罗金仙:
+            case 任务Type.准圣:
+            case 任务Type.圣人:
+            case 任务Type.天道圣人:
+            case 任务Type.大道圣人:
+            case 任务Type.混元圣人:
+          ObserverModuleManager.S.SendEvent("跳转储物袋");
+                break;
+            
+           
+            case 任务Type.通关一次符文之地:
+                ObserverModuleManager.S.SendEvent("跳转地图",主页地图Type.北俱芦洲);
+                break;
+            
+           
+            case 任务Type.上场供奉:
+                ObserverModuleManager.S.SendEvent("跳转领主府",1);
+                break;
+            case 任务Type.升级矿场:
+            case 任务Type.升级地脉:
+            case 任务Type.升级玄铁:
+            case 任务Type.升级功德碑:
+                ObserverModuleManager.S.SendEvent("跳转领主府",2);
+                break;
+            
+            case 任务Type.打造一件法器:
+                任务Config.添加任务(任务Type.装备一件法器);
+                任务Config.添加任务(任务Type.领主装备强化);
+                break;
+
+            case 任务Type.领主装备强化:
+                任务Config.添加任务(任务Type.领主装备洗练);
+                break;
+            
+            
+            
+            case 任务Type.种植一个灵植:
+                任务Config.添加任务(任务Type.施一次肥);
+                break;
+            case 任务Type.施一次肥:
+                任务Config.添加任务(任务Type.收获一次);
+                break;
+            case 任务Type.收获一次:
+                任务Config.添加任务(任务Type.收获一次变异灵植);
+                break;
+            
+            case 任务Type.解锁上等大道:
+                任务Config.添加任务(任务Type.解锁至尊大道);
+                break;
+            
+            case 任务Type.开灵兽蛋:
+                任务Config.添加任务(任务Type.灵兽孵化);
+                break;
+            case 任务Type.招募矿工:
+                任务Config.添加任务(任务Type.开宝箱);
+                break;
+            case 任务Type.开宝箱:
+                任务Config.添加任务(任务Type.洗练矿工装备);
+                break;
+            case 任务Type.洗练矿工装备:
+                任务Config.添加任务(任务Type.升级矿洞);
+                break;
+            case 任务Type.升级矿洞:
+                任务Config.添加任务(任务Type.佩戴宝物);
+                break;
+        }
+
+    }
     private void Start()
     {
         ObserverModuleManager.S.RegisterEvent("任务界面item点击",任务界面item点击);
@@ -89,6 +215,10 @@ public class 任务界面 : MonoBehaviour
             ObserverModuleManager.S.SendEvent("刷新任务栏");
             Show任务信息();
             刷新列表();
+        });
+        跳转按钮.onClick.AddListener(() =>
+        {
+            跳转();
         });
         exitButton.onClick.AddListener(() =>
         {

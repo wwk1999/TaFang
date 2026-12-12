@@ -214,6 +214,12 @@ public class StoreDefine : XSingleton<StoreController>
             { 灵植Type.白玉莲, 0 },
         };
         public bool 一键种植 = false;
+        public bool 一键施肥 = false;
+        public 灵植Type 自动种植灵植 = 灵植Type.None;
+        public QualityType 自动种植催生肥品质 = QualityType.None;
+        public QualityType 自动种植增产肥品质 = QualityType.None;
+        public QualityType 自动种植延时肥品质 = QualityType.None;
+        public QualityType 自动种植异化肥品质 = QualityType.None;
 
         public int 灵植园等级=1;
         public float 灵植园经验=0;
@@ -2916,6 +2922,13 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             肥料数量Dic = runtime.肥料数量Dic;
             青石 = runtime.青石;
             一键种植 = runtime.一键种植;
+            一键施肥 = runtime.一键施肥;
+            自动种植灵植 = runtime.自动种植灵植;
+            自动种植催生肥品质 = runtime.自动种植催生肥品质;
+            自动种植增产肥品质 = runtime.自动种植增产肥品质;
+            自动种植延时肥品质 = runtime.自动种植延时肥品质;
+            自动种植异化肥品质 = runtime.自动种植异化肥品质;
+
             灵植园等级=runtime.灵植园等级;
             灵植园经验=runtime.灵植园经验;
             大道配置 = runtime.大道配置;
@@ -3194,6 +3207,11 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             runtime.肥料数量Dic = 肥料数量Dic;
             runtime.青石 = 青石;
             runtime.一键种植 = 一键种植;
+            runtime.一键施肥 = 一键施肥;
+            runtime.自动种植催生肥品质 = 自动种植催生肥品质;
+            runtime.自动种植增产肥品质 = 自动种植增产肥品质;
+            runtime.自动种植延时肥品质 = 自动种植延时肥品质;
+            runtime.自动种植异化肥品质 = 自动种植异化肥品质;
             runtime.灵植园等级=灵植园等级;
             runtime.灵植园经验=灵植园经验;
             runtime.大道配置 = 大道配置;

@@ -62,7 +62,7 @@ public class 英雄详情灵兽item : MonoBehaviour
       icon.sprite = ResourcesConfig.Get灵兽Sprite(灵兽.灵兽Type);
       name.text = 灵兽坊Config.灵兽名[灵兽.灵兽Type];
       name.colorGradientPreset = ResourcesConfig.Get品质TMP(灵兽.QualityType);
-      阶段.text = 灵兽坊Config.阶段Name[灵兽.阶段Type];
-      血脉.text = 灵兽坊Config.血脉Name[灵兽.血脉Type];
+      阶段.text = 灵兽坊Config.多语言阶段Name[灵兽.阶段Type];
+      血脉.text = 灵兽坊Config.多语言血脉Name[灵兽.血脉Type];
    }
 }

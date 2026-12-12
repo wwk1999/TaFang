@@ -10,9 +10,11 @@ public class 肥料窗口 : MonoBehaviour
 {
     public Button mask;
     public GameObject 背包;
+    public Button 一键施肥;
 
     private void OnEnable()
     {
+        一键施肥.image.sprite = PlayerData.S.一键施肥 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
         HeroWindowController.S.当前选择肥料 = 肥料Type.None;
         HeroWindowController.S.当前选择肥料品质 = QualityType.None;
         HeroWindowController.设置光标(null);
@@ -20,7 +22,12 @@ public class 肥料窗口 : MonoBehaviour
     }
 
     private void Start()
-    {
+    { 
+        一键施肥.onClick.AddListener(() =>
+             {
+                 PlayerData.S.一键施肥 = !PlayerData.S.一键施肥;
+                 一键施肥.image.sprite = PlayerData.S.一键施肥 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
+             });
         mask.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);

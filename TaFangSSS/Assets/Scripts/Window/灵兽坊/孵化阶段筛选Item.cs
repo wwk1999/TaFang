@@ -18,7 +18,7 @@ public class 孵化阶段筛选Item : MonoBehaviour
         }
         else
         {
-            text.text = 灵兽坊Config.阶段Name[阶段Type];
+            text.text = 灵兽坊Config.多语言阶段Name[阶段Type];
         }
     }
 

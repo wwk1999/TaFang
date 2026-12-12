@@ -42,7 +42,7 @@ public class 孵化灵兽item : MonoBehaviour
                         if ((int)灵兽.血脉Type > (int)灵兽.阶段Type)
                         {
                             ObserverModuleManager.S.SendEvent("SendUIToast",
-                                $"{灵兽坊Config.多语言血脉Name[灵兽.血脉Type]}血脉需要{灵兽坊Config.阶段Name[(阶段Type)灵兽.血脉Type]}阶段才可孵化");
+                                $"{灵兽坊Config.多语言血脉Name[灵兽.血脉Type]}血脉需要{灵兽坊Config.多语言阶段Name[(阶段Type)灵兽.血脉Type]}阶段才可孵化");
                             return;
                         }
                         else

@@ -230,49 +230,49 @@ public class 灵兽坊界面 : MonoBehaviour
     // 筛选按钮上的文字：类型名 + 当前筛选值（无筛选显示“所有”）
     private void Show筛选文字()
     {
-        性别筛选Text.text = "性别：" + 性别文字(性别筛选);
-        品级筛选Text.text = "品级：" + 品级文字(品级筛选);
-        血脉筛选Text.text = "血脉：" + 血脉文字(血脉筛选);
-        阶段筛选Text.text = "阶段：" + 阶段文字(阶段筛选);
-        元素筛选Text.text = "元素：" + 元素文字(元素筛选);
+        性别筛选Text.text = 多语言Config.Get多语言(666)+ 性别文字(性别筛选);
+        品级筛选Text.text = 多语言Config.Get多语言(659) + 品级文字(品级筛选);
+        血脉筛选Text.text = 多语言Config.Get多语言(271) + 血脉文字(血脉筛选);
+        阶段筛选Text.text = 多语言Config.Get多语言(667) + 阶段文字(阶段筛选);
+        元素筛选Text.text = 多语言Config.Get多语言(236) + 元素文字(元素筛选);
     }
 
     private void Show孵化筛选文字()
     {
-        孵化性别筛选Text.text = "性别：" + 性别文字(孵化性别筛选);
-        孵化品级筛选Text.text = "品级：" + 品级文字(孵化品级筛选);
-        孵化血脉筛选Text.text = "血脉：" + 血脉文字(孵化血脉筛选);
-        孵化阶段筛选Text.text = "阶段：" + 阶段文字(孵化阶段筛选);
+        孵化性别筛选Text.text = 多语言Config.Get多语言(666) + 性别文字(孵化性别筛选);
+        孵化品级筛选Text.text = 多语言Config.Get多语言(659)  + 品级文字(孵化品级筛选);
+        孵化血脉筛选Text.text = 多语言Config.Get多语言(271) + 血脉文字(孵化血脉筛选);
+        孵化阶段筛选Text.text = 多语言Config.Get多语言(667) + 阶段文字(孵化阶段筛选);
     }
 
     private static string 性别文字(global::性别 值)
     {
         if (值 == global::性别.None)
         {
-            return "所有";
+            return 多语言Config.Get多语言(426);
         }
 
-        return 值 == global::性别.公 ? "公" : "母";
+        return 值 == global::性别.公 ? 多语言Config.Get多语言(661) : 多语言Config.Get多语言(662);
     }
 
     private static string 品级文字(QualityType 值)
     {
-        return 值 == QualityType.None ? "所有" : PropConfig.QualityNameDic[值];
+        return 值 == QualityType.None ? 多语言Config.Get多语言(426) : PropConfig.多语言QualityNameDic[值];
     }
 
     private static string 血脉文字(血脉Type 值)
     {
-        return 值 == 血脉Type.None ? "所有" : 灵兽坊Config.血脉Name[值];
+        return 值 == 血脉Type.None ? 多语言Config.Get多语言(426) : 灵兽坊Config.多语言血脉Name[值];
     }
 
     private static string 阶段文字(阶段Type 值)
     {
-        return 值 == 阶段Type.None ? "所有" : 灵兽坊Config.阶段Name[值];
+        return 值 == 阶段Type.None ? 多语言Config.Get多语言(426) : 灵兽坊Config.多语言阶段Name[值];
     }
 
     private static string 元素文字(YuanSuType 值)
     {
-        return 值 == YuanSuType.None ? "所有" : HeroConfig.Get元素string(值);
+        return 值 == YuanSuType.None ? 多语言Config.Get多语言(426) : HeroConfig.Get多语言元素(值);
     }
 
     public void Show灵兽信息()
@@ -316,12 +316,12 @@ public class 灵兽坊界面 : MonoBehaviour
         QualityType qualityType = HeroWindowController.S.当前选择灵兽.QualityType;
 
         灵兽icon.sprite = ResourcesConfig.Get灵兽Sprite(type);
-        name.text = 灵兽坊Config.阶段Name[HeroWindowController.S.当前选择灵兽.阶段Type] + "·" + 灵兽坊Config.灵兽名[type];
-        品级Text.text = PropConfig.QualityNameDic[qualityType];
-        血脉Text.text = 灵兽坊Config.血脉Name[HeroWindowController.S.当前选择灵兽.血脉Type];
-        阶段.text = 灵兽坊Config.阶段Name[HeroWindowController.S.当前选择灵兽.阶段Type];
-        元素text.text = HeroConfig.Get元素string(HeroWindowController.S.当前选择灵兽.元素Type);
-        介绍.text = 灵兽坊Config.灵兽介绍[type];
+        name.text = 灵兽坊Config.多语言阶段Name[HeroWindowController.S.当前选择灵兽.阶段Type] + "·" + 灵兽坊Config.多语言灵兽名[type];
+        品级Text.text = PropConfig.多语言QualityNameDic[qualityType];
+        血脉Text.text = 灵兽坊Config.多语言血脉Name[HeroWindowController.S.当前选择灵兽.血脉Type];
+        阶段.text = 灵兽坊Config.多语言阶段Name[HeroWindowController.S.当前选择灵兽.阶段Type];
+        元素text.text = HeroConfig.Get多语言元素(HeroWindowController.S.当前选择灵兽.元素Type);
+        介绍.text = 灵兽坊Config.多语言灵兽介绍[type];
         float 最大资质 = 灵兽坊Config.品级最大资质[qualityType] * 灵兽坊Config.血脉倍数[(int)(HeroWindowController.S.当前选择灵兽.血脉Type - 1)] *
                      灵兽坊Config.阶段倍数[(int)(HeroWindowController.S.当前选择灵兽.阶段Type - 1)];
         最终伤害当前.text = PlayerData.S.格式化数字(HeroWindowController.S.当前选择灵兽.最终伤害);
@@ -1317,8 +1317,8 @@ public class 灵兽坊界面 : MonoBehaviour
                 父bg.image.sprite =
                     ResourcesConfig.Get道具背景框SpriteByQuality(灵兽坊Config.灵兽品质[HeroWindowController.S.当前选择孵化池.父.灵兽Type]);
                 父icon.sprite = ResourcesConfig.Get灵兽Sprite(HeroWindowController.S.当前选择孵化池.父.灵兽Type);
-                父Name.text = 灵兽坊Config.灵兽名[HeroWindowController.S.当前选择孵化池.父.灵兽Type];
-                父血脉.text=灵兽坊Config.血脉Name[HeroWindowController.S.当前选择孵化池.父.血脉Type];
+                父Name.text = 灵兽坊Config.多语言灵兽名[HeroWindowController.S.当前选择孵化池.父.灵兽Type];
+                父血脉.text=灵兽坊Config.多语言血脉Name[HeroWindowController.S.当前选择孵化池.父.血脉Type];
             }
             
             if (HeroWindowController.S.当前选择孵化池.母 == null)
@@ -1331,8 +1331,8 @@ public class 灵兽坊界面 : MonoBehaviour
                 母bg.image.sprite =
                     ResourcesConfig.Get道具背景框SpriteByQuality(灵兽坊Config.灵兽品质[HeroWindowController.S.当前选择孵化池.母.灵兽Type]);
                 母icon.sprite = ResourcesConfig.Get灵兽Sprite(HeroWindowController.S.当前选择孵化池.母.灵兽Type);
-                母Name.text = 灵兽坊Config.灵兽名[HeroWindowController.S.当前选择孵化池.母.灵兽Type];
-                母血脉.text=灵兽坊Config.血脉Name[HeroWindowController.S.当前选择孵化池.母.血脉Type];
+                母Name.text = 灵兽坊Config.多语言灵兽名[HeroWindowController.S.当前选择孵化池.母.灵兽Type];
+                母血脉.text=灵兽坊Config.多语言血脉Name[HeroWindowController.S.当前选择孵化池.母.血脉Type];
             }
 
             if (HeroWindowController.S.当前选择孵化池.需要道年 == 0)

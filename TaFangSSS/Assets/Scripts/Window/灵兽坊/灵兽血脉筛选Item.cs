@@ -20,7 +20,7 @@ public class 灵兽血脉筛选Item : MonoBehaviour
         }
         else
         {
-            text.text = 灵兽坊Config.血脉Name[血脉Type];
+            text.text = 灵兽坊Config.多语言血脉Name[血脉Type];
         }
     }
 

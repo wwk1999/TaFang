@@ -383,10 +383,28 @@ public class MainWindow : MonoBehaviour
         激活窗口(混沌虚空窗口);
     }
 
+    public void 跳转领主府(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        WindowController.S.打开窗口(WindowController.S.领主府Window);
+        int value = (int)obj[0];
+        if (value == 1)
+        {
+            ObserverModuleManager.S.SendEvent("显示供奉界面");
+        }
+        else
+        {
+            ObserverModuleManager.S.SendEvent("显示建筑界面");
+        }
+    }
    
     private void OnDestroy()
-    {        
-       ObserverModuleManager.S.UnRegisterEvent("显示神通配置弹窗",显示神通配置弹窗);
+    {               
+        ObserverModuleManager.S.UnRegisterEvent("跳转领主府",跳转领主府);
+        ObserverModuleManager.S.UnRegisterEvent("跳转储物袋",跳转储物袋);
+        ObserverModuleManager.S.UnRegisterEvent("跳转地图",跳转地图);
+        ObserverModuleManager.S.UnRegisterEvent("显示神通配置弹窗",显示神通配置弹窗);
         ObserverModuleManager.S.UnRegisterEvent("刷新主页Buff",刷新主页Buff);
         ObserverModuleManager.S.UnRegisterEvent("显示丹药选择弹窗",显示丹药选择弹窗);
         ObserverModuleManager.S.UnRegisterEvent("刷新主页面",刷新主页面);
@@ -516,6 +534,41 @@ public class MainWindow : MonoBehaviour
         远古遗迹按钮.image.alphaHitTestMinimumThreshold = 0.1f;
         
     }
+
+    public void 跳转地图(object[] obj)
+    {
+        if (obj == null || obj.Length < 1) return;
+        主页地图Type type = (主页地图Type)obj[0];
+        Show地图(type);
+    }
+
+    public void Show地图(主页地图Type  type)
+    {
+        if (type < 主页地图Type.东胜神州 || type > 主页地图Type.天外天) return;
+        // 关闭道场，切到地图界面
+        显示道场 = false;
+        Show道场和地图();
+        // 终止正在进行的翻页动画，避免动画回调覆盖瞬时定位
+        翻页Tween?.Kill();
+        // 直接跳转到对应地图页
+        PlayerData.S.主页地图Type = type;
+        float 目标 = Math.Min(0, -1920 * ((int)type - 1));
+        当前Left = 目标;
+        地图布局.padding = new RectOffset(
+            Mathf.RoundToInt(目标),
+            地图布局.padding.right,
+            地图布局.padding.top,
+            地图布局.padding.bottom);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(地图布局RectTransform);
+    }
+
+    public void 跳转储物袋(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        ObserverModuleManager.S.SendEvent("清除引导小手");
+        WindowController.S.打开窗口(WindowController.S.储物袋Window);
+    }
     private void Start()
     {
         if (PlayerData.S.是否首次进入游戏 )
@@ -545,7 +598,9 @@ public class MainWindow : MonoBehaviour
             任务区域.gameObject.SetActive(true);
         });
         设置秘境点击像素();
-       ObserverModuleManager.S.RegisterEvent("显示神通配置弹窗",显示神通配置弹窗);
+        ObserverModuleManager.S.RegisterEvent("跳转储物袋",跳转储物袋);
+        ObserverModuleManager.S.RegisterEvent("跳转地图",跳转地图);
+        ObserverModuleManager.S.RegisterEvent("显示神通配置弹窗",显示神通配置弹窗);
         ObserverModuleManager.S.RegisterEvent("刷新主页Buff",刷新主页Buff);
         ObserverModuleManager.S.RegisterEvent("显示丹药选择弹窗",显示丹药选择弹窗);
         ObserverModuleManager.S.RegisterEvent("刷新主页面",刷新主页面);
