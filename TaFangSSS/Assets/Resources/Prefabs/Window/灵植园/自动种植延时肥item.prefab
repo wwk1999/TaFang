@@ -129,6 +129,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7240190401892095530}
+  - component: {fileID: 61746194124030168}
   m_Layer: 0
   m_Name: "\u81EA\u52A8\u79CD\u690D\u5EF6\u65F6\u80A5item"
   m_TagString: Untagged
@@ -157,6 +158,20 @@ RectTransform:
   m_AnchoredPosition: {x: 93.405, y: -27.8}
   m_SizeDelta: {x: 186.81, y: 55.6}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &61746194124030168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3606373978831763054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a19981ea6a0a07649829e5acb19961a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  name: {fileID: 8338847371997268628}
+  btn: {fileID: 6893043099774520140}
 --- !u!1 &6926721874523650078
 GameObject:
   m_ObjectHideFlags: 0
@@ -168,7 +183,6 @@ GameObject:
   - component: {fileID: 5964104052148716842}
   - component: {fileID: 1425994761696849693}
   - component: {fileID: 8338847371997268628}
-  - component: {fileID: 551295279251889872}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -292,17 +306,3 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &551295279251889872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6926721874523650078}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6644107eac8c2941a0d09e4ba43be13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  "\u591A\u8BED\u8A00Key": 392
-  text: {fileID: 8338847371997268628}
