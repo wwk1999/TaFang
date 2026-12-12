@@ -33,7 +33,18 @@ public class 自动种植增产肥item : MonoBehaviour
     private void Start()
     {
         ObserverModuleManager.S.RegisterEvent("自动种植增产肥",自动种植灵植点击);
-        PlayerData.S.自动种植增产肥品质 = QualityType;
-        ObserverModuleManager.S.SendEvent("自动种植增产肥");
+        btn.onClick.AddListener(() =>
+        {
+             if (QualityType == PlayerData.S.自动种植增产肥品质)
+                    {
+                        PlayerData.S.自动种植增产肥品质 = QualityType.None;
+                    }
+                    else
+                    {
+                        PlayerData.S.自动种植增产肥品质 = QualityType;
+                    }ObserverModuleManager.S.SendEvent("自动种植增产肥");
+        });
+       
+        
     }
 }

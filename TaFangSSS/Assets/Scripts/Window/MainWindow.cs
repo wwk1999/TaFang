@@ -383,6 +383,30 @@ public class MainWindow : MonoBehaviour
         激活窗口(混沌虚空窗口);
     }
 
+    public void 跳转炼器室(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        WindowController.S.打开窗口(WindowController.S.炼器Window);
+        int value = (int)obj[0];
+        ObserverModuleManager.S.SendEvent("显示炼器界面",value);
+    }
+    public void 跳转英雄界面(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        WindowController.S.打开窗口(WindowController.S.英雄Window);
+        int value = (int)obj[0];
+        ObserverModuleManager.S.SendEvent("显示英雄界面",value);
+    }
+    public void 领主强化(object[] obj)
+    {
+        显示道场 = true;
+        Show道场和地图();
+        WindowController.S.打开窗口(WindowController.S.储物袋Window);
+        int value = (int)obj[0];
+        ObserverModuleManager.S.SendEvent("领主强化",value);
+    }
     public void 跳转领主府(object[] obj)
     {
         显示道场 = true;
@@ -401,6 +425,9 @@ public class MainWindow : MonoBehaviour
    
     private void OnDestroy()
     {               
+        ObserverModuleManager.S.UnRegisterEvent("领主强化",领主强化);
+        ObserverModuleManager.S.UnRegisterEvent("跳转英雄界面",跳转英雄界面);
+        ObserverModuleManager.S.UnRegisterEvent("跳转炼器室",跳转炼器室);
         ObserverModuleManager.S.UnRegisterEvent("跳转领主府",跳转领主府);
         ObserverModuleManager.S.UnRegisterEvent("跳转储物袋",跳转储物袋);
         ObserverModuleManager.S.UnRegisterEvent("跳转地图",跳转地图);
@@ -597,7 +624,11 @@ public class MainWindow : MonoBehaviour
         {
             任务区域.gameObject.SetActive(true);
         });
-        设置秘境点击像素();
+        设置秘境点击像素();      
+        ObserverModuleManager.S.RegisterEvent("领主强化",领主强化);
+        ObserverModuleManager.S.RegisterEvent("跳转英雄界面",跳转英雄界面);
+        ObserverModuleManager.S.RegisterEvent("跳转炼器室",跳转炼器室);
+        ObserverModuleManager.S.RegisterEvent("跳转领主府",跳转领主府);
         ObserverModuleManager.S.RegisterEvent("跳转储物袋",跳转储物袋);
         ObserverModuleManager.S.RegisterEvent("跳转地图",跳转地图);
         ObserverModuleManager.S.RegisterEvent("显示神通配置弹窗",显示神通配置弹窗);

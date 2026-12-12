@@ -98,6 +98,7 @@ public class HeroWindow : MonoBehaviour
 
    private void OnDestroy()
    {
+      ObserverModuleManager.S.UnRegisterEvent("显示英雄界面",显示英雄界面);
       ObserverModuleManager.S.UnRegisterEvent("英雄详情界面",显示英雄详情界面);
       ObserverModuleManager.S.UnRegisterEvent("显示装备功法弹窗",显示装备功法弹窗);
       ObserverModuleManager.S.UnRegisterEvent("刷新英雄卡片功法",升星刷新);
@@ -130,8 +131,17 @@ public class HeroWindow : MonoBehaviour
       功法装备弹窗.heroType = (HeroType)obj[0];
       功法装备弹窗.gameObject.SetActive(true);
    }
+
+   public void 显示英雄界面(object[] obj)
+   {
+      英雄详情界面.当前heroType = (HeroType)obj[0];
+      英雄详情界面.gameObject.SetActive(true);
+      ObserverModuleManager.S.SendEvent("任务英雄界面",(int)obj[0]);
+   }
+   
    private void Start()
    {
+      ObserverModuleManager.S.RegisterEvent("显示英雄界面",显示英雄界面);
       ObserverModuleManager.S.RegisterEvent("英雄详情界面",显示英雄详情界面);
       ObserverModuleManager.S.RegisterEvent("显示装备功法弹窗",显示装备功法弹窗);
       ObserverModuleManager.S.RegisterEvent("刷新英雄卡片功法",升星刷新);

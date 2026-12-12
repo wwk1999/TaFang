@@ -90,6 +90,8 @@ public class 土地item : MonoBehaviour
       当前土地.增产肥料 = QualityType.None;
       当前土地.延时肥料 = QualityType.None;
       当前土地.异化肥料 = QualityType.None;
+      // 收获完成：这块地允许自动补种；铲除不会走这里
+      当前土地.可自动种植 = true;
       SetItem();
       if (收获协程 != null) StopCoroutine(收获协程);
       收获协程 = StartCoroutine(播放收获动画());
@@ -137,6 +139,8 @@ public class 土地item : MonoBehaviour
             当前土地.增产肥料 = QualityType.None;
             当前土地.异化肥料 = QualityType.None;
             当前土地.延时肥料 = QualityType.None;
+            // 手动铲除：不允许自动补种，避免玩家刚清掉就被自动种回去
+            当前土地.可自动种植 = false;
             ObserverModuleManager.S.SendEvent("SendUIToast", "铲除成功");
             GetComponentInParent<灵植园界面>().刷新土地();
             return;
@@ -163,6 +167,8 @@ public class 土地item : MonoBehaviour
             当前土地.当前time = 0;
             当前土地.所需time = 灵植园Config.灵植成熟时间Dic[当前选择灵植];
             当前土地.变异 = false;
+            // 手动播种同样清掉自动补种标记，收获后才会重新置位
+            当前土地.可自动种植 = false;
             ObserverModuleManager.S.SendEvent("SendUIToast", "播种成功");
             PlayerData.S.任务完成字典[任务Type.种植一个灵植] = true;
             ObserverModuleManager.S.SendEvent("刷新任务栏");

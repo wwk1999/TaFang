@@ -73,6 +73,8 @@ public class 土地
     public QualityType 增产肥料;
     public QualityType 延时肥料;
     public QualityType 异化肥料;
+    /// <summary>收获后为 true，表示这块地允许自动补种；手动铲除时为 false，不参与自动种植</summary>
+    public bool 可自动种植;
 }
 
 public enum 肥料Type

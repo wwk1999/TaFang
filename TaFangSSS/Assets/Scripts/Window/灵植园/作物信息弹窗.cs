@@ -15,10 +15,12 @@ public class 作物信息弹窗 : MonoBehaviour
     public TextMeshProUGUI 好感度;
     public TextMeshProUGUI 服用次数;
     public TextMeshProUGUI 服用效果;
+    public TextMeshProUGUI tip1;
+    public TextMeshProUGUI tip2;
 
     [NonSerialized] public 灵植Type 灵植Tyep;
     [NonSerialized] public bool 是否变异;
-
+    [NonSerialized] public bool 显示Tip=true;
     /// <summary>
     /// 打开弹窗
     /// </summary>
@@ -39,6 +41,16 @@ public class 作物信息弹窗 : MonoBehaviour
 
     public void SetItem()
     {
+        if (显示Tip)
+        {
+            tip1.gameObject.SetActive(true); 
+            tip2.gameObject.SetActive(true); 
+        }
+        else
+        {
+            tip1.gameObject.SetActive(false); 
+            tip2.gameObject.SetActive(false); 
+        }
         if (灵植Tyep == 灵植Type.None) return;
 
         QualityType 品质 = 灵植园Config.灵植品质Dic[灵植Tyep];

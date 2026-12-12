@@ -161,8 +161,15 @@ public class 英雄详情界面 : MonoBehaviour
         神通icon.sprite = ResourcesConfig.Get英雄神通icon(当前heroType);
     }
 
+    public void 任务英雄界面(object[] obj)
+    {
+        int value = (int)obj[0];
+        显示类型 = (英雄详情界面显示类型)value;
+        刷新界面();
+    }
     private void Start()
     {
+        ObserverModuleManager.S.RegisterEvent("任务英雄界面",任务英雄界面);
         详情Button1.onClick.AddListener(() =>
         {
             详情界面.SetActive(true);
@@ -455,6 +462,7 @@ public class 英雄详情界面 : MonoBehaviour
 
     private void OnDestroy()
     {
+        ObserverModuleManager.S.UnRegisterEvent("任务英雄界面",任务英雄界面);
         ObserverModuleManager.S.UnRegisterEvent("右键装备法器",右键装备法器);
         ObserverModuleManager.S.UnRegisterEvent("装备排序点击",装备排序点击);
         ObserverModuleManager.S.UnRegisterEvent("刷新英雄详情界面",刷新英雄详情界面);

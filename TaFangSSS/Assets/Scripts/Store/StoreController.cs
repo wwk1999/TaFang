@@ -485,11 +485,41 @@ public class StoreController : XSingleton<StoreController>
     }
     public void 灵植生长()
     {
+        bool 自动种植开启 = PlayerData.S.自动种植灵植 != 灵植Type.None;
+        bool 有自动收获 = false;
+        bool 种子不足 = false;
+        bool 催生肥不足 = false;
+        bool 增产肥不足 = false;
+        bool 异化肥不足 = false;
+        bool 延时肥不足 = false;
+
         foreach (var item in PlayerData.S.灵植土地列表)
         {
             var 土地 = item.Value;
+            if (土地.土地Type == 土地Type.未解锁) continue;
+
+            // 开启自动种植后：成熟作物先自动收获，随后同一轮立即补种
+            if (自动种植开启 && 土地.植物成长阶段Type == 植物成长阶段Type.成熟)
+            {
+                自动收获(土地);
+                有自动收获 = true;
+            }
+
+            // 空土地先尝试自动种植，再尝试自动施肥（只在播种阶段生效）
+            if (土地.灵植Type == 灵植Type.None)
+            {
+                if (自动种植开启 && 土地.可自动种植 &&
+                    (!PlayerData.S.种子Dic.TryGetValue(PlayerData.S.自动种植灵植, out int 种子数量) || 种子数量 <= 0))
+                {
+                    种子不足 = true;
+                }
+                自动种植(土地, true);
+            }
+
             if (土地.灵植Type == 灵植Type.None) continue;
             if (土地.植物成长阶段Type == 植物成长阶段Type.成熟) continue;
+
+            自动施肥(土地, ref 催生肥不足, ref 增产肥不足, ref 异化肥不足, ref 延时肥不足);
 
             float 生长速度 = 1f;
             if (土地.提速肥料 != QualityType.None)
@@ -530,6 +560,184 @@ public class StoreController : XSingleton<StoreController>
             }
         }
         ObserverModuleManager.S.SendEvent("刷新灵植园");
+        if (有自动收获)
+        {
+            ObserverModuleManager.S.SendEvent("刷新任务栏");
+            ObserverModuleManager.S.SendEvent("Set青石");
+        }
+        提示不足(ref 种子不足, ref 已提示种子不足, "自动种植种子不足");
+        提示不足(ref 催生肥不足, ref 已提示催生肥不足, "自动种植" + 灵植园Config.多语言肥料名[肥料Type.提速] + "不足");
+        提示不足(ref 增产肥不足, ref 已提示增产肥不足, "自动种植" + 灵植园Config.多语言肥料名[肥料Type.增产] + "不足");
+        提示不足(ref 异化肥不足, ref 已提示异化肥不足, "自动种植" + 灵植园Config.多语言肥料名[肥料Type.异化] + "不足");
+        提示不足(ref 延时肥不足, ref 已提示延时肥不足, "自动种植" + 灵植园Config.多语言肥料名[肥料Type.延时] + "不足");
+    }
+
+    // 缺口：每种缺口只在"首次缺"时提示一次，补足后自动复位，避免每秒重复弹窗
+    private static bool 已提示种子不足;
+    private static bool 已提示催生肥不足;
+    private static bool 已提示增产肥不足;
+    private static bool 已提示异化肥不足;
+    private static bool 已提示延时肥不足;
+
+    private static void 提示不足(ref bool 不足, ref bool 已提示, string 文案)
+    {
+        if (!不足)
+        {
+            已提示 = false;
+            return;
+        }
+        if (已提示) return;
+        已提示 = true;
+        ObserverModuleManager.S.SendEvent("SendUIToast", 文案);
+    }
+
+    /// <summary>自动收获：结算与手动收获一致（青石/经验/普通或变异收获），只跳过表现层</summary>
+    private static void 自动收获(土地 土地)
+    {
+        float 青石 = 灵植园Config.灵植收获青石Dic[土地.灵植Type];
+        float 经验 = 灵植园Config.灵植收获经验Dic[土地.灵植Type];
+        float 产量 = 灵植园Config.灵植产量Dic[土地.灵植Type];
+        var 土地数值 = 灵植园Config.土地数值[土地.土地Type];
+        if (土地.增产肥料 != QualityType.None)
+        {
+            产量 *= 1 + 灵植园Config.增产肥料数值[土地.增产肥料] / 100f;
+        }
+        if (土地.延时肥料 != QualityType.None)
+        {
+            产量 *= 1 + 灵植园Config.延时肥料数值[土地.延时肥料];
+            经验 *= 1 + 灵植园Config.延时肥料数值[土地.延时肥料];
+        }
+        // 土地加成与肥料加成为不同乘区
+        产量 *= 1 + 土地数值.增产 / 100f;
+        青石 *= 1 + 土地数值.青石加成 / 100f;
+        经验 *= 1 + 土地数值.经验加成 / 100f;
+
+        PlayerData.S.青石 += 青石;
+        PlayerData.S.灵植园经验 += 经验;
+        if (PlayerData.S.灵植园经验 >= 灵植园Config.灵植园等级经验[PlayerData.S.灵植园等级])
+        {
+            PlayerData.S.灵植园经验 -= 灵植园Config.灵植园等级经验[PlayerData.S.灵植园等级];
+            PlayerData.S.灵植园等级++;
+        }
+        if (土地.变异)
+        {
+            PlayerData.S.变异收获Dic[土地.灵植Type] += (int)产量;
+            PlayerData.S.任务完成字典[任务Type.收获一次变异灵植] = true;
+        }
+        else
+        {
+            PlayerData.S.普通收获Dic[土地.灵植Type] += (int)产量;
+            PlayerData.S.任务完成字典[任务Type.收获一次] = true;
+        }
+
+        土地.灵植Type = 灵植Type.None;
+        土地.植物成长阶段Type = 植物成长阶段Type.None;
+        土地.变异 = false;
+        土地.当前time = 0;
+        土地.所需time = 9999999;
+        土地.提速肥料 = QualityType.None;
+        土地.增产肥料 = QualityType.None;
+        土地.延时肥料 = QualityType.None;
+        土地.异化肥料 = QualityType.None;
+        // 自动收获后的地允许自动补种，形成"收获→补种"循环
+        土地.可自动种植 = true;
+    }
+
+    /// <summary>空土地自动播种：种子不足则不种。仅成熟收获后的土地才参与（手动铲除的地不补种）</summary>
+    private static bool 自动种植(土地 土地, bool 仅成熟后)
+    {
+        if (仅成熟后 && !土地.可自动种植) return false;
+
+        var 种子 = PlayerData.S.自动种植灵植;
+        if (种子 == 灵植Type.None) return false;
+        if (!PlayerData.S.种子Dic.TryGetValue(种子, out int 数量) || 数量 <= 0) return false;
+
+        PlayerData.S.种子Dic[种子] = 数量 - 1;
+        土地.灵植Type = 种子;
+        土地.植物成长阶段Type = 植物成长阶段Type.播种;
+        土地.当前time = 0;
+        土地.所需time = 灵植园Config.灵植成熟时间Dic[种子];
+        土地.变异 = false;
+        土地.可自动种植 = false;
+        return true;
+    }
+
+    /// <summary>一键自动种植：给所有空土地种上自动种植的灵植，种子不足立即停止。</summary>
+    /// <param name="空地数量">遍历到的空土地数量，用于区分"没地可种"和"种子不足"</param>
+    /// <returns>实际种植数量</returns>
+    public int 一键自动种植(out int 空地数量)
+    {
+        int 已种数量 = 0;
+        空地数量 = 0;
+        foreach (var item in PlayerData.S.灵植土地列表)
+        {
+            var 土地 = item.Value;
+            if (土地.土地Type == 土地Type.未解锁) continue;
+            if (土地.灵植Type != 灵植Type.None) continue;
+
+            空地数量++;
+            var 种子 = PlayerData.S.自动种植灵植;
+            if (种子 == 灵植Type.None) return 已种数量;
+            if (!PlayerData.S.种子Dic.TryGetValue(种子, out int 数量) || 数量 <= 0) return 已种数量;
+
+            // 手动触发一键种植：不受"仅成熟后"限制，空土地直接补种
+            自动种植(土地, false);
+            已种数量++;
+        }
+        return 已种数量;
+    }
+
+    /// <summary>自动施肥：只在播种阶段补施尚未施加的肥料；对应肥料不足时置位对应标记</summary>
+    private static void 自动施肥(土地 土地, ref bool 催生肥不足, ref bool 增产肥不足, ref bool 异化肥不足, ref bool 延时肥不足)
+    {
+        if (土地.植物成长阶段Type != 植物成长阶段Type.播种) return;
+        催生肥不足 |= 自动施一种肥料(土地, 肥料Type.提速, PlayerData.S.自动种植催生肥品质);
+        增产肥不足 |= 自动施一种肥料(土地, 肥料Type.增产, PlayerData.S.自动种植增产肥品质);
+        异化肥不足 |= 自动施一种肥料(土地, 肥料Type.异化, PlayerData.S.自动种植异化肥品质);
+        延时肥不足 |= 自动施一种肥料(土地, 肥料Type.延时, PlayerData.S.自动种植延时肥品质);
+    }
+
+    /// <summary>施一种自动肥料；返回是否因库存不足而未能施肥</summary>
+    private static bool 自动施一种肥料(土地 土地, 肥料Type 肥料, QualityType 品质)
+    {
+        if (品质 == QualityType.None) return false;
+        switch (肥料)
+        {
+            case 肥料Type.提速:
+                if (土地.提速肥料 != QualityType.None) return false;
+                break;
+            case 肥料Type.增产:
+                if (土地.增产肥料 != QualityType.None) return false;
+                break;
+            case 肥料Type.异化:
+                if (土地.异化肥料 != QualityType.None) return false;
+                break;
+            case 肥料Type.延时:
+                if (土地.延时肥料 != QualityType.None) return false;
+                break;
+        }
+
+        int 库存 = PlayerData.S.Get肥料数量(肥料, 品质);
+        if (库存 <= 0) return true;
+        PlayerData.S.Set肥料数量(肥料, 品质, 库存 - 1);
+
+        switch (肥料)
+        {
+            case 肥料Type.提速:
+                土地.提速肥料 = 品质;
+                break;
+            case 肥料Type.增产:
+                土地.增产肥料 = 品质;
+                break;
+            case 肥料Type.异化:
+                土地.异化肥料 = 品质;
+                break;
+            case 肥料Type.延时:
+                土地.延时肥料 = 品质;
+                土地.所需time *= 1 + 灵植园Config.延时肥料数值[品质];
+                break;
+        }
+        return false;
     }
 
     public void 增加道场资源()

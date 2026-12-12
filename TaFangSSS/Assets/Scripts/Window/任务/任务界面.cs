@@ -160,10 +160,14 @@ public class 任务界面 : MonoBehaviour
                 break;
             
             case 任务Type.打造一件法器:
-                任务Config.添加任务(任务Type.装备一件法器);
-                任务Config.添加任务(任务Type.领主装备强化);
+                ObserverModuleManager.S.SendEvent("跳转炼器室",6);
                 break;
-
+            case 任务Type.装备一件法器:
+                ObserverModuleManager.S.SendEvent("跳转英雄界面",1);
+                break;
+            case 任务Type.领主装备洗练:
+                ObserverModuleManager.S.SendEvent("领主强化",1);
+                break;
             case 任务Type.领主装备强化:
                 任务Config.添加任务(任务Type.领主装备洗练);
                 break;

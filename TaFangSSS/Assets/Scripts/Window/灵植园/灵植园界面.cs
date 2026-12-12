@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public class 灵植园界面 : MonoBehaviour
 {
+    public Button 自动种植Button;
+    public GameObject 自动种植界面;
     public Button 详情Button;
     public GameObject 详情界面;
     public TextMeshProUGUI 等级;
@@ -43,6 +45,10 @@ public class 灵植园界面 : MonoBehaviour
     {
         ObserverModuleManager.S.RegisterEvent("Set青石", Set青石);
         ObserverModuleManager.S.RegisterEvent("刷新灵植园", 灵植生长刷新);
+        自动种植Button.onClick.AddListener(() =>
+        {
+              自动种植界面.gameObject.SetActive(true);
+        });
         详情Button.onClick.AddListener(() =>
         {
             详情界面.gameObject.SetActive(true);

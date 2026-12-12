@@ -32,7 +32,17 @@ public class 自动种植灵植item : MonoBehaviour
    private void Start()
    {
       ObserverModuleManager.S.RegisterEvent("自动种植灵植点击",自动种植灵植点击);
-      PlayerData.S.自动种植灵植 = 灵植Type;
-      ObserverModuleManager.S.SendEvent("自动种植灵植点击");
+      btn.onClick.AddListener(() =>
+      {
+         if (灵植Type == PlayerData.S.自动种植灵植)
+         {
+            PlayerData.S.自动种植灵植 = 灵植Type.None;
+         }
+         else
+         {
+            PlayerData.S.自动种植灵植 = 灵植Type;
+         }
+          ObserverModuleManager.S.SendEvent("自动种植灵植点击");
+      });
    }
 }

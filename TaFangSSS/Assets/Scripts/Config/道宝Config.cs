@@ -254,7 +254,7 @@ public class 道宝Config
     public static float 羁绊伤害减免 => Get羁绊Level(羁绊Type.圣德光辉) * 2;
     public static float 羁绊最终伤害 => Get羁绊Level(羁绊Type.菩提风火) * 2;
     
-    public static float 羁绊灵气 => Get羁绊Level(羁绊Type.开天辟地) * 1;
+    public static float 羁绊灵气 => Get羁绊Level(羁绊Type.开天辟地) * 10;
     public static float 羁绊功德 => Get羁绊Level(羁绊Type.诛仙剑阵) * 1;
     
     public static float 羁绊寻宝速度=> Get羁绊Level(羁绊Type.混沌归元) * 1;
@@ -321,7 +321,7 @@ public class 道宝Config
         { 羁绊Type.造化乾坤, new 语言Key(){ 简体中文="每级提供3%暴击率", 繁体中文="每級提供3%暴擊率", 英文="Provides 3% critical hit chance per level", 日文="レベルごとに会心発生率+3%", 韩文="레벨당 치명타 확률 3% 증가", 泰文="เพิ่มอัตราคริติคอล 3% ต่อเลเวล" } },
         { 羁绊Type.菩提风火, new 语言Key(){ 简体中文="每级提供3%最终伤害增幅", 繁体中文="每級提供3%最終傷害增幅", 英文="Provides a 3% final damage bonus per level", 日文="レベルごとに最終ダメージ+3%", 韩文="레벨당 최종 데미지 3% 증가", 泰文="เพิ่มความเสียหายสุดท้าย 3% ต่อเลเวล" } },
         { 羁绊Type.诛仙剑阵, new 语言Key(){ 简体中文="每级增加主线关卡5%功德数量", 繁体中文="每級增加主線關卡5%功德數量", 英文="Increases merit gained in main stages by 5% per level", 日文="レベルごとにメインステージの功徳獲得量+5%", 韩文="레벨당 메인 스테이지 공덕 획득량 5% 증가", 泰文="เพิ่มจำนวนคุณงามที่ได้จากด่านหลัก 5% ต่อเลเวล" } },
-        { 羁绊Type.开天辟地, new 语言Key(){ 简体中文="每级增加主线关卡5%灵气数量", 繁体中文="每級增加主線關卡5%靈氣數量", 英文="Increases spiritual energy gained in main stages by 5% per level", 日文="レベルごとにメインステージの霊気獲得量+5%", 韩文="레벨당 메인 스테이지 영기 획득량 5% 증가", 泰文="เพิ่มจำนวนพลังวิญญาณที่ได้จากด่านหลัก 5% ต่อเลเวล" } },
+        { 羁绊Type.开天辟地, new 语言Key(){ 简体中文="每级增加10%跟脚", 繁体中文="每級增加主線關卡5%靈氣數量", 英文="Increases spiritual energy gained in main stages by 5% per level", 日文="レベルごとにメインステージの霊気獲得量+5%", 韩文="레벨당 메인 스테이지 영기 획득량 5% 증가", 泰文="เพิ่มจำนวนพลังวิญญาณที่ได้จากด่านหลัก 5% ต่อเลเวล" } },
         { 羁绊Type.混沌归元, new 语言Key(){ 简体中文="每级增加秘境关卡5%寻宝速度", 繁体中文="每級增加秘境關卡5%尋寶速度", 英文="Increases treasure-hunting speed in secret realms by 5% per level", 日文="レベルごとに秘境ステージの宝物探索速度+5%", 韩文="레벨당 비경 스테이지 아이템 탐색 속도 5% 증가", 泰文="เพิ่มความเร็วค้นหาสมบัติในด่านดินแดนลับ 5% ต่อเลเวล" } },
     };
 
@@ -542,7 +542,7 @@ public class 道宝Config
                     道宝Type.盘古幡,
                     道宝Type.混沌钟,
                 },
-                效果描述 = "每级增加主线关卡5%灵气数量"
+                效果描述 = "每级增加10%跟脚"
             }
         },
         // ==================== 混沌级 ====================

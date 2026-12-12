@@ -159,8 +159,21 @@ public class 炼器界面 : MonoBehaviour
         Show();
     }
 
+    public void 显示炼器界面(object[] obj)
+    {
+        int value = (int)obj[0];
+        显示类型 = value;
+        Show();
+    }
+
+    private void OnDestroy()
+    {
+        ObserverModuleManager.S.UnRegisterEvent("显示炼器界面",显示炼器界面);
+    }
+
     private void Start()
     {
+        ObserverModuleManager.S.RegisterEvent("显示炼器界面",显示炼器界面);
         详情Button.onClick.AddListener(() =>
         {
             详情界面.SetActive(true);

@@ -69,8 +69,8 @@ public class 人物属性弹窗 : MonoBehaviour
         首领怪.text = Mathf.RoundToInt(属性.首领伤害增幅 * 100f - 100) + "%";
         伤害减免.text = Mathf.RoundToInt(属性.伤害减免 * 100f) + "%";
         最终伤害.text = Mathf.RoundToInt(属性.最终伤害增幅 * 100f - 100) + "%";
-        灵气.text=道宝Config.羁绊灵气+"%";
-        功德.text=道宝Config.羁绊功德+"%";
+        灵气.text=属性config.灵植总属性.灵气增幅.ToString("F1")+"%";
+        功德.text=(道宝Config.羁绊功德+属性config.灵植总属性.功德增幅).ToString("F1")+"%";
         寻宝.text=道宝Config.羁绊寻宝速度+"%";
     }
 }

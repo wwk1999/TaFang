@@ -161,7 +161,8 @@ public class JingJieConfig : MonoBehaviour
             }
         }
         value*=(1+赌坊Config.Get藏品总跟脚倍数加成() / 100f);
-        value *= 天外天Config.秘宝总跟脚;
+        value*= 天外天Config.秘宝总跟脚;
+        value*=(1+道宝Config.羁绊功德/100f);
         return value;
     }
     public static Dictionary<JingJieType, float> 每年秒数Dic = new Dictionary<JingJieType, float>()
