@@ -61,7 +61,10 @@ public class 符文熔炼所有弹窗 : MonoBehaviour
         }
         for (int i = 0; i < 新符文数; i++)
         {
-            list.Add(符文之地Config.Get品质符文(品质));
+            // Get品质符文 会受仙子加成影响把 .quality 升级，必须按符文实际品质入桶，
+            // 否则 .quality 与所在分桶不一致，附魔/洗练等按 quality 定位的逻辑会找不到它。
+            var 新符文 = 符文之地Config.Get品质符文(品质);
+            PlayerData.S.Get符文List(新符文.quality).Add(新符文);
         }
         return 新符文数;
     }

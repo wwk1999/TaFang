@@ -342,10 +342,9 @@ public class 符文附魔panel : MonoBehaviour
                 return;
             }
             // 只能附魔背包里的符文，身上已装备的符文不能再次作为材料
-            var 背包 = PlayerData.S.Get符文List(HeroWindowController.S.当前符文附魔符文.quality);
-            if (背包 == null || !背包.Contains(HeroWindowController.S.当前符文附魔符文))
+            if (!PlayerData.S.背包包含符文(HeroWindowController.S.当前符文附魔符文))
             {
-                ObserverModuleManager.S.SendEvent("SendUIToast","请从背包中选择附魔符文");
+                ObserverModuleManager.S.SendEvent("SendUIToast","该符文已装备在法器上，请从未装备的符文中选择");
                 return;
             }
             符文确认附魔弹窗.gameObject.SetActive(true);

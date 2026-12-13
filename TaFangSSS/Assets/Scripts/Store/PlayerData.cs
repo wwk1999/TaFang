@@ -1088,6 +1088,66 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
              + 符文宇品List.Count + 符文宙品List.Count + 符文洪品List.Count + 符文荒品List.Count;
     }
 
+    /// <summary>
+    /// 背包（全部品质分桶）中是否包含该符文。
+    /// 不按符文自身 quality 直接定位分桶，避免 quality 与实际所在列表不一致时误判为"不在背包"。
+    /// </summary>
+    public bool 背包包含符文(符文 rune)
+    {
+        if (rune == null) return false;
+        for (int q = 1; q <= 8; q++)
+        {
+            var list = Get符文List((QualityType)q);
+            if (list != null && list.Contains(rune)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>从背包（任意品质分桶）移除该符文，成功返回 true。</summary>
+    public bool 从背包移除符文(符文 rune)
+    {
+        if (rune == null) return false;
+        for (int q = 1; q <= 8; q++)
+        {
+            var list = Get符文List((QualityType)q);
+            if (list != null && list.Remove(rune)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// 清理背包中已镶嵌在法器上的符文，返回清理数量。
+    /// 历史存档里装备过的符文可能仍残留在背包列表中，导致背包重复显示、还能被再次当材料消耗。
+    /// </summary>
+    public int 清理已装备的符文()
+    {
+        var 已装备 = new HashSet<符文>();
+        void 收集(法器 法)
+        {
+            if (法 != null && 法.符文 != null && 法.符文.type != 符文Type.None) 已装备.Add(法.符文);
+        }
+
+        foreach (var 法 in 法器列表) 收集(法);
+        foreach (var hero in HeroDataDic.Values)
+        {
+            if (hero == null) continue;
+            收集(hero.武器);
+            收集(hero.衣服);
+            收集(hero.头盔);
+            收集(hero.鞋子);
+        }
+        if (已装备.Count == 0) return 0;
+
+        int 清理数量 = 0;
+        for (int q = 1; q <= 8; q++)
+        {
+            var list = Get符文List((QualityType)q);
+            if (list == null) continue;
+            清理数量 += list.RemoveAll(r => r != null && 已装备.Contains(r));
+        }
+        return 清理数量;
+    }
+
     
     // 按需写入的空字典：key 格式 {英雄}_{丹药Type}_{品质}_{N}阶，缺省即为未服用（0 次），
     // 不再全量预生成 英雄×类型×品质×阶段 的 0 值条目，节省存档体积

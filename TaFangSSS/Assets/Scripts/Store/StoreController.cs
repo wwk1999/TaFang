@@ -1632,6 +1632,8 @@ public class StoreController : XSingleton<StoreController>
             if (data?.Player == null) return false;
             StoreData = data;
             StoreData.Player.ApplyToRuntime(PlayerData.S);
+            // 历史存档修复：已镶嵌在法器上的符文可能残留在背包列表中，读档时一次性清掉
+            PlayerData.S.清理已装备的符文();
             // 以读到的存档作为“道龄只增不减”的基线
             上次存盘道龄年 = data.Player.道龄年;
             上次存盘道龄S = data.Player.道龄S;
