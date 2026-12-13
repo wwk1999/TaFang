@@ -40,12 +40,21 @@ public class 领主府 : MonoBehaviour
    public RectTransform 玄铁RectTransform;
    public RectTransform 玉髓RectTransform;
    public RectTransform 功德RectTransform;
+   
+   public RectTransform 矿石数量RectTransform;
+   public RectTransform 玄铁数量RectTransform;
+   public RectTransform 玉髓数量RectTransform;
+   public RectTransform 功德数量RectTransform;
 
    public GameObject 建筑panel;
    public TextMeshProUGUI 矿石速度;
    public TextMeshProUGUI 玄铁速度;
    public TextMeshProUGUI 玉髓速度;
    public TextMeshProUGUI 功德速度;
+   public TextMeshProUGUI 矿石数量;
+   public TextMeshProUGUI 玄铁数量;
+   public TextMeshProUGUI 玉髓数量;
+   public TextMeshProUGUI 功德数量;
    public GameObject 建筑列表;
    public TextMeshProUGUI 建筑名;
    public Image icon;
@@ -447,6 +456,11 @@ public class 领主府 : MonoBehaviour
       玉髓速度.text = PlayerData.S.格式化数字(道场Config.Get玉髓速度());
       功德速度.text = PlayerData.S.格式化数字(道场Config.Get功德速度());
 
+      矿石数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.矿石]);
+      玄铁数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.玄铁]);
+      玉髓数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.玉髓]);
+      功德数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.功德]);
+
       // TMP 设置 text 后 preferredWidth 不会立即更新（要等它自己的解析周期），
       // 直接 ForceRebuild 读到的是旧度量——这就是"进去布局乱、隐藏再显示才好"的根源。
       // ForceMeshUpdate 强制 TMP 当场完成解析，布局重建才能读到正确尺寸
@@ -460,6 +474,10 @@ public class 领主府 : MonoBehaviour
       LayoutRebuilder.ForceRebuildLayoutImmediate(玉髓RectTransform);
       LayoutRebuilder.ForceRebuildLayoutImmediate(功德RectTransform);
 
+      LayoutRebuilder.ForceRebuildLayoutImmediate(矿石数量RectTransform);
+      LayoutRebuilder.ForceRebuildLayoutImmediate(玄铁数量RectTransform);
+      LayoutRebuilder.ForceRebuildLayoutImmediate(玉髓数量RectTransform);
+      LayoutRebuilder.ForceRebuildLayoutImmediate(功德数量RectTransform);
       StartCoroutine(延迟重建道场布局());
    }
 
@@ -472,7 +490,13 @@ public class 领主府 : MonoBehaviour
       LayoutRebuilder.ForceRebuildLayoutImmediate(玄铁RectTransform);
       LayoutRebuilder.ForceRebuildLayoutImmediate(玉髓RectTransform);
       LayoutRebuilder.ForceRebuildLayoutImmediate(功德RectTransform);
+      
+      LayoutRebuilder.ForceRebuildLayoutImmediate(矿石数量RectTransform);
+      LayoutRebuilder.ForceRebuildLayoutImmediate(玄铁数量RectTransform);
+      LayoutRebuilder.ForceRebuildLayoutImmediate(玉髓数量RectTransform);
+      LayoutRebuilder.ForceRebuildLayoutImmediate(功德数量RectTransform);
    }
+   
    public void Show建筑面板()
    {
       Show道场信息();
@@ -615,6 +639,11 @@ public class 领主府 : MonoBehaviour
       {
          gameObject.SetActive(false);
       }
+      矿石数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.矿石]);
+      玄铁数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.玄铁]);
+      玉髓数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.玉髓]);
+      功德数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.功德]);
+
    }
 
    public void Show升级效果()

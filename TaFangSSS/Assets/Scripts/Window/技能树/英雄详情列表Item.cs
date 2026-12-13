@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 public class 英雄详情列表Item : MonoBehaviour
 {
+    public GameObject 上阵中;
     public Button bg;
     public Image image;
     public TextMeshProUGUI name;
@@ -28,6 +29,15 @@ public class 英雄详情列表Item : MonoBehaviour
 
     public void SetItem()
     {
+        bool flag = false;
+        foreach (var item in PlayerData.S.出战英雄List[PlayerData.S.当前出战编队-1])
+        {
+            if (item == HeroType)
+            {
+                flag = true;
+            }
+        }
+        上阵中.gameObject.SetActive(flag);
         bg.image.sprite=ResourcesConfig.Get英雄背景框(HeroConfig.HeroQualityDic[HeroType]);
         image.sprite=ResourcesConfig.GetHeroSprite(HeroType);
         name.text = HeroConfig.多语言HeroNameDic[HeroType];
