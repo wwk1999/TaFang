@@ -210,7 +210,8 @@ public class PlayerData : XSingleton<PlayerData>
         return qualityType == QualityType.洪品 ? "红品" : qualityType.ToString();
     }
     
-    
+    public bool 锁体质=false;
+
     public bool 消耗传道次数=true;
     public bool 传道所有=false;
 

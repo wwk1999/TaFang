@@ -561,10 +561,21 @@ public class 体质Config
         { QualityType.洪品, 30 },
         { QualityType.荒品, 100 },
     };
-
-    public static QualityType Get轮回体质品质(BigDouble 跟脚)
+    
+    public static Dictionary<QualityType, int> 锁体质轮回石数量Dic = new Dictionary<QualityType, int>()
     {
+        { QualityType.黄品, 0 },
+        { QualityType.地品, 10 },
+        { QualityType.宇品, 20 },
+        { QualityType.洪品, 50 },
+        { QualityType.荒品, 150 },
+    };
+
+        public static List<float> Get轮回体质列表()
+        { 
+            BigDouble 跟脚 = JingJieConfig.跟脚;
         List<float> list = null;
+        int 阶数 = PlayerData.S.Get数字阶数(JingJieConfig.跟脚);
         if (跟脚 < 10)
         {
             list = new List<float>(){80,20,0,0,0};
@@ -580,52 +591,193 @@ public class 体质Config
             list = new List<float>(){0,70,30,0,0};
         }else if (跟脚 < 100000)
         {
-            list = new List<float>(){0,45,50,5,0};
+            list = new List<float>(){0,55,40,0,0};
         }else if (跟脚 < 1000000)
         {
-            list = new List<float>(){0,30,60,10,0};
+            list = new List<float>(){0,50,50,0,0};
         }else if (跟脚 < 10000000)
         {
-            list = new List<float>(){0,0,80,20,0};
+            list = new List<float>(){0,45,55,0,0};
         }else if (跟脚 < 100000000)
         {
-            list = new List<float>(){0,0,70,30,0};
+            list = new List<float>(){0,35,60,5,0};
         }
         else if (跟脚 < 1000000000)
         {
-            list = new List<float>(){0,0,57,40,3};
+            list = new List<float>(){0,28,65,7,0};
         }
         else if (跟脚 < 10000000000)
         {
-            list = new List<float>(){0,0,45,50,5};
+            list = new List<float>(){0,20,70,10,0};
         }
         else if (跟脚 < 100000000000)
         {
-            list = new List<float>(){0,0,32,60,8};
+            list = new List<float>(){0,13,75,12,0};
         }
         else if (跟脚 < 1000000000000)
         {
-            list = new List<float>(){0,0,20,70,10};
+            list = new List<float>(){0,5,80,15,0};
         }
         else if (跟脚 < 10000000000000)
         {
-            list = new List<float>(){0,0,10,78,12};
+            list = new List<float>(){0,0,82,18,0};
         }
-        else if (跟脚 < 100000000000000)
+        else if (阶数 < 4)
         {
-            list = new List<float>(){0,0,6,80,14};
+            list = new List<float>(){0,0,78,20,2};
         }
-        else if (跟脚 < 1000000000000000)
+        else if (阶数 < 5)
         {
-            list = new List<float>(){0,0,4,80,16};
+            list = new List<float>(){0,0,65,30,5};
         }
-        else if (跟脚 < 10000000000000000)
+        else if (阶数 < 6)
         {
-            list = new List<float>(){0,0,2,80,18};
+            list = new List<float>(){0,0,52,40,8};
+        }
+        else if (阶数 < 7)
+        {
+            list = new List<float>(){0,0,40,50,10};
+        }
+        else if (阶数 < 8)
+        {
+            list = new List<float>(){0,0,28,60,12};
+        }
+        else if (阶数 < 9)
+        {
+            list = new List<float>(){0,0,15,70,15};
+        }
+        else if (阶数 < 10)
+        {
+            list = new List<float>(){0,0,3,80,17};
+        }
+        else if (阶数 < 11)
+        {
+            list = new List<float>(){0,0,0,80,20};
+        }
+        else if (阶数 < 12)
+        {
+            list = new List<float>(){0,0,0,78,22};
+        }
+        else if (阶数 < 13)
+        {
+            list = new List<float>(){0,0,62,75,25};
+        }
+        else if (阶数 < 14)
+        {
+            list = new List<float>(){0,0,0,73,27};
+        }
+        else if (阶数 < 15)
+        {
+            list = new List<float>(){0,0,0,70,30};
         }
         else
         {
+            list = new List<float>(){0,0,0,70,30};
+        }
+        return list;
+    }
+
+    public static QualityType Get轮回体质品质(BigDouble 跟脚)
+    {
+        List<float> list = null;
+        int 阶数 = PlayerData.S.Get数字阶数(JingJieConfig.跟脚);
+        if (跟脚 < 10)
+        {
+            list = new List<float>(){80,20,0,0,0};
+        }else if (跟脚 < 100)
+        {
+            list = new List<float>(){50,50,0,0,0};
+        }
+        else if (跟脚 < 1000)
+        {
+            list = new List<float>(){25,60,15,0,0};
+        }else if (跟脚 < 10000)
+        {
+            list = new List<float>(){0,70,30,0,0};
+        }else if (跟脚 < 100000)
+        {
+            list = new List<float>(){0,55,40,0,0};
+        }else if (跟脚 < 1000000)
+        {
+            list = new List<float>(){0,50,50,0,0};
+        }else if (跟脚 < 10000000)
+        {
+            list = new List<float>(){0,45,55,0,0};
+        }else if (跟脚 < 100000000)
+        {
+            list = new List<float>(){0,35,60,5,0};
+        }
+        else if (跟脚 < 1000000000)
+        {
+            list = new List<float>(){0,28,65,7,0};
+        }
+        else if (跟脚 < 10000000000)
+        {
+            list = new List<float>(){0,20,70,10,0};
+        }
+        else if (跟脚 < 100000000000)
+        {
+            list = new List<float>(){0,13,75,12,0};
+        }
+        else if (跟脚 < 1000000000000)
+        {
+            list = new List<float>(){0,5,80,15,0};
+        }
+        else if (跟脚 < 10000000000000)
+        {
+            list = new List<float>(){0,0,82,18,0};
+        }
+        else if (阶数 < 4)
+        {
+            list = new List<float>(){0,0,78,20,2};
+        }
+        else if (阶数 < 5)
+        {
+            list = new List<float>(){0,0,65,30,5};
+        }
+        else if (阶数 < 6)
+        {
+            list = new List<float>(){0,0,52,40,8};
+        }
+        else if (阶数 < 7)
+        {
+            list = new List<float>(){0,0,40,50,10};
+        }
+        else if (阶数 < 8)
+        {
+            list = new List<float>(){0,0,28,60,12};
+        }
+        else if (阶数 < 9)
+        {
+            list = new List<float>(){0,0,15,70,15};
+        }
+        else if (阶数 < 10)
+        {
+            list = new List<float>(){0,0,3,80,17};
+        }
+        else if (阶数 < 11)
+        {
             list = new List<float>(){0,0,0,80,20};
+        }
+        else if (阶数 < 12)
+        {
+            list = new List<float>(){0,0,0,78,22};
+        }
+        else if (阶数 < 13)
+        {
+            list = new List<float>(){0,0,62,75,25};
+        }
+        else if (阶数 < 14)
+        {
+            list = new List<float>(){0,0,0,73,27};
+        }
+        else if (阶数 < 15)
+        {
+            list = new List<float>(){0,0,0,70,30};
+        }
+        else
+        {
+            list = new List<float>(){0,0,0,70,30};
         }
 
         var random = Random.Range(0, 100f);
