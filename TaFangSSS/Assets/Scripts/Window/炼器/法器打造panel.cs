@@ -37,7 +37,7 @@ public class 法器打造panel : MonoBehaviour
     
     private const int 每页数量 = 40;
     private int 页数num = 1;
-    private int 打造数量 = 0;
+    private int 打造数量 = 1;
     public void Show左Panel()
     {
         Set法器类型Button();

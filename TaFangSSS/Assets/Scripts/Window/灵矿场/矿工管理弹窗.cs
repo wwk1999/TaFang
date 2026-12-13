@@ -6,8 +6,12 @@ using UnityEngine.UI;
 
 public class 矿工管理弹窗 : MonoBehaviour
 {
+    public Button 一键穿戴Button;
+    public Button 一键卸下Button;
+
     public Button 升星Button;
     public Button 解雇Button;
+   
 
     public TextMeshProUGUI 矿工升星碎片;
     public TextMeshProUGUI 矿工分解碎片;
@@ -45,6 +49,7 @@ public class 矿工管理弹窗 : MonoBehaviour
     [NonSerialized] public 矿工 当前矿工;
     [NonSerialized] public 矿工装备 当前选择矿工装备;
 
+   
     private void OnEnable()
     {
         矿工碎片.text = PlayerData.S.格式化数字(PlayerData.S.矿工碎片);
@@ -143,6 +148,15 @@ public class 矿工管理弹窗 : MonoBehaviour
             ObserverModuleManager.S.SendEvent("矿工解雇");
             ObserverModuleManager.S.SendEvent("SendUIToast","解雇成功");
         });
+
+        if (一键卸下Button != null)
+        {
+            一键卸下Button.onClick.AddListener(一键卸下所有装备);
+        }
+        if (一键穿戴Button != null)
+        {
+            一键穿戴Button.onClick.AddListener(一键穿戴所有装备);
+        }
     }
 
     private void OnDestroy()
@@ -385,6 +399,106 @@ public class 矿工管理弹窗 : MonoBehaviour
         {
             界面.Show开采信息();
         }
+    }
+
+    private static readonly 矿工装备Type[] 全部装备类型 =
+    {
+        矿工装备Type.罗盘, 矿工装备Type.稿子, 矿工装备Type.衣服, 矿工装备Type.护手,
+    };
+
+    /// <summary>
+    /// 一键卸下所有矿工的装备，装备仍保留在已获得装备列表中。
+    /// </summary>
+    public void 一键卸下所有装备()
+    {
+        foreach (var miner in PlayerData.S.矿工列表)
+        {
+            if (miner == null) continue;
+            foreach (var type in 全部装备类型)
+            {
+                var 装备 = Get装备(miner, type);
+                if (装备 == null) continue;
+                Set装备(miner, type, null);
+                装备.矿工 = null;
+            }
+        }
+
+        当前选择矿工装备 = null;
+        刷新界面();
+        刷新开采信息();
+    }
+
+    /// <summary>
+    /// 一键穿戴所有装备：矿工按 品质 &gt; 阶数 &gt; 星级 &gt; 等级 从高到低优先；
+    /// 已佩戴的部位不换，只补空部位；装备按四维属性总和从高到低分配，某部位装备用完即停止。
+    /// </summary>
+    public void 一键穿戴所有装备()
+    {
+        // 矿工优先级：品质高 > 阶数高 > 星级高 > 等级高
+        var 矿工顺序 = new List<矿工>(PlayerData.S.矿工列表);
+        矿工顺序.RemoveAll(miner => miner == null);
+        矿工顺序.Sort((a, b) =>
+        {
+            int 比较 = b.QualityType.CompareTo(a.QualityType);
+            if (比较 != 0) return 比较;
+            比较 = b.阶数.CompareTo(a.阶数);
+            if (比较 != 0) return 比较;
+            比较 = b.星级.CompareTo(a.星级);
+            if (比较 != 0) return 比较;
+            return b.等级.CompareTo(a.等级);
+        });
+
+        // 未佩戴的装备按部位分组，组内按四维总和从高到低排序
+        var 待穿装备 = new Dictionary<矿工装备Type, List<矿工装备>>();
+        var 待穿索引 = new Dictionary<矿工装备Type, int>();
+        foreach (var type in 全部装备类型)
+        {
+            待穿装备[type] = new List<矿工装备>();
+            待穿索引[type] = 0;
+        }
+
+        foreach (var 装备 in PlayerData.S.矿工装备列表)
+        {
+            if (装备 == null || 装备.矿工 != null) continue;
+            if (!待穿装备.TryGetValue(装备.矿工装备Type, out var list)) continue;
+            list.Add(装备);
+        }
+
+        foreach (var list in 待穿装备.Values)
+        {
+            list.Sort((a, b) =>
+            {
+                int 比较 = 四维属性总和(b).CompareTo(四维属性总和(a));
+                if (比较 != 0) return 比较;
+                比较 = b.QualityType.CompareTo(a.QualityType);
+                return 比较 != 0 ? 比较 : b.阶数.CompareTo(a.阶数);
+            });
+        }
+
+        foreach (var miner in 矿工顺序)
+        {
+            foreach (var type in 全部装备类型)
+            {
+                if (Get装备(miner, type) != null) continue; // 已佩戴的部位不换
+                var list = 待穿装备[type];
+                int 索引 = 待穿索引[type];
+                if (索引 >= list.Count) continue;           // 该部位装备用完，跳过
+                待穿索引[type] = 索引 + 1;
+                var 装备 = list[索引];
+                Set装备(miner, type, 装备);
+                装备.矿工 = miner;
+            }
+        }
+
+        当前选择矿工装备 = null;
+        刷新界面();
+        刷新开采信息();
+    }
+
+    private static float 四维属性总和(矿工装备 装备)
+    {
+        if (装备 == null || 装备.基础四维 == null) return 0f;
+        return 装备.基础四维.挖掘速度 + 装备.基础四维.固定收益 + 装备.基础四维.挖宝时间 + 装备.基础四维.成长速度;
     }
 
     private static 矿工装备 Get装备(矿工 miner, 矿工装备Type type)

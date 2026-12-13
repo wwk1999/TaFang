@@ -136,6 +136,7 @@ public class 宝物弹窗 : MonoBehaviour
     public void 升级宝物格子(object[] obj)
     {
         宝物碎片.text = PlayerData.S.格式化数字(PlayerData.S.宝物碎片);
+        Show全局效果();
     }
 
     public void 当前佩戴宝物卸下(object[] obj)
