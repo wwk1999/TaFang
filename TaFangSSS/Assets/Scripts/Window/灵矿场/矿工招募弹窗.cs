@@ -27,8 +27,23 @@ public class 矿工招募弹窗 : MonoBehaviour
     public Button 招募十次;
     public Button 招募百次;
     
+    public Button 自动解雇白;
+    public Button 自动解雇蓝;
+    public Button 自动解雇橙;
+    public Button 自动解雇红;
+    public Button 自动解雇彩;
+
+    public void Show自动解雇()
+    {
+        自动解雇白.image.sprite = PlayerData.S.自动解雇白 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动解雇蓝.image.sprite = PlayerData.S.自动解雇蓝 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动解雇橙.image.sprite = PlayerData.S.自动解雇橙 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动解雇红.image.sprite = PlayerData.S.自动解雇红 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动解雇彩.image.sprite = PlayerData.S.自动解雇彩 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+    }
     private void OnEnable()
     {
+        Show自动解雇();
         if (PlayerData.S.当前招募矿工列表 == null || PlayerData.S.当前招募矿工列表.Count == 0)
         {
             灵矿场Config.刷新招募列表(1);
@@ -64,6 +79,32 @@ public class 矿工招募弹窗 : MonoBehaviour
         ObserverModuleManager.S.RegisterEvent("矿工列表item点击",矿工列表item点击);
 
         ObserverModuleManager.S.RegisterEvent("矿工招募",矿工招募);
+        自动解雇白.onClick.AddListener(() =>
+        {
+            PlayerData.S.自动解雇白 = !PlayerData.S.自动解雇白;
+            Show自动解雇();
+        });
+        自动解雇蓝.onClick.AddListener(() =>
+        {
+            PlayerData.S.自动解雇蓝 = !PlayerData.S.自动解雇蓝;
+            Show自动解雇();
+        });
+        自动解雇橙.onClick.AddListener(() =>
+        {
+            PlayerData.S.自动解雇橙 = !PlayerData.S.自动解雇橙;
+            Show自动解雇();
+        });
+        自动解雇红.onClick.AddListener(() =>
+        {
+            PlayerData.S.自动解雇红 = !PlayerData.S.自动解雇红;
+            Show自动解雇();
+        });
+        自动解雇彩.onClick.AddListener(() =>
+        {
+            PlayerData.S.自动解雇彩 = !PlayerData.S.自动解雇彩;
+            Show自动解雇();
+        });
+        
         招募十次.onClick.AddListener(() =>
         {
             刷新招募十次();
