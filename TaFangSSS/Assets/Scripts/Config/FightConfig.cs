@@ -5,11 +5,11 @@ public class FightConfig
 {
     public static Dictionary<int, Vector2> 人物位置Dic = new Dictionary<int, Vector2>()
     {
-        { 1, new Vector2(0.53f, 3.6f) },
-        { 2, new Vector2(0.53f, 1.8f) },
-        { 3, new Vector2(0.53f, 0) },
-        { 4, new Vector2(0.53f, -1.8f) },
-        { 5, new Vector2(0.53f, -3.6f) },
+        { 1, new Vector2(0.46f, 3.6f) },
+        { 2, new Vector2(0.46f, 1.8f) },
+        { 3, new Vector2(0.46f, 0) },
+        { 4, new Vector2(0.46f, -1.8f) },
+        { 5, new Vector2(0.46f, -3.6f) },
     };
 
     public static Dictionary<MonsterType, float> 怪物攻击距离Dic = new Dictionary<MonsterType, float>()

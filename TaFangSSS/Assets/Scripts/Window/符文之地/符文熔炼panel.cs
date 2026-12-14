@@ -188,18 +188,23 @@ public class 符文熔炼panel : MonoBehaviour
                 return;
             }
 
+            // 4个符文必须是相同品质；产出为该品质的随机符文（不参与仙子掉落加成升品）
             QualityType qualityType = HeroWindowController.S.符文熔炼选择1.quality;
-            qualityType = (QualityType)Math.Min((int)qualityType, (int)HeroWindowController.S.符文熔炼选择2.quality);
-            qualityType = (QualityType)Math.Min((int)qualityType, (int)HeroWindowController.S.符文熔炼选择3.quality);
-            qualityType = (QualityType)Math.Min((int)qualityType, (int)HeroWindowController.S.符文熔炼选择4.quality);
-            符文 符文 = 符文之地Config.Get品质符文(qualityType);
+            if (HeroWindowController.S.符文熔炼选择2.quality != qualityType ||
+                HeroWindowController.S.符文熔炼选择3.quality != qualityType ||
+                HeroWindowController.S.符文熔炼选择4.quality != qualityType)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast","请选择4个相同品质的符文");
+                return;
+            }
+            符文 符文 = 符文之地Config.Get品质符文(qualityType, false);
             PlayerData.S.Get符文List(符文.quality).Add(符文);
 
             HeroWindowController.S.熔炼后符文 = 符文;
-            PlayerData.S.Get符文List(HeroWindowController.S.符文熔炼选择1.quality).Remove(HeroWindowController.S.符文熔炼选择1);
-            PlayerData.S.Get符文List(HeroWindowController.S.符文熔炼选择2.quality).Remove(HeroWindowController.S.符文熔炼选择2);
-            PlayerData.S.Get符文List(HeroWindowController.S.符文熔炼选择3.quality).Remove(HeroWindowController.S.符文熔炼选择3);
-            PlayerData.S.Get符文List(HeroWindowController.S.符文熔炼选择4.quality).Remove(HeroWindowController.S.符文熔炼选择4);
+            PlayerData.S.从背包移除符文(HeroWindowController.S.符文熔炼选择1);
+            PlayerData.S.从背包移除符文(HeroWindowController.S.符文熔炼选择2);
+            PlayerData.S.从背包移除符文(HeroWindowController.S.符文熔炼选择3);
+            PlayerData.S.从背包移除符文(HeroWindowController.S.符文熔炼选择4);
             HeroWindowController.S.符文熔炼选择1 = null;
             HeroWindowController.S.符文熔炼选择2 = null;
             HeroWindowController.S.符文熔炼选择3 = null;

@@ -257,9 +257,9 @@ public class 符文之地Config
         return quality;
     }
 
-    public static 符文 Get品质符文(QualityType quality)
+    public static 符文 Get品质符文(QualityType quality, bool 应用掉落加成 = true)
     {
-        quality = 应用仙子掉落加成(quality);
+        if (应用掉落加成) quality = 应用仙子掉落加成(quality);
         符文 符文 = new 符文();
         符文.quality = quality;
         符文.type = (符文Type)Random.Range(1, Enum.GetValues(typeof(符文Type)).Length);

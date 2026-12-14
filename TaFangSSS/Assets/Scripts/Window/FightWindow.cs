@@ -9,6 +9,7 @@ using UnityEngine.UI;
 
 public class FightWindow : MonoBehaviour
 {
+    public TextMeshProUGUI 关卡名;
     public GameObject 层数;
     public TextMeshProUGUI 层数count;
     public 失败弹窗 失败弹窗;
@@ -16,10 +17,8 @@ public class FightWindow : MonoBehaviour
     public 胜利弹窗 胜利弹窗;
     public Button 返回道场;
     public GameObject 丹药content;
-    public RectTransform 神通能量trans;
-    public TextMeshProUGUI 神通能量当前值;
-    public TextMeshProUGUI 神通能量最大值;
-    public Image 神通能量Image;
+    public TextMeshProUGUI 神通能量值;
+    public Slider 神通能量Slider;
     public GameObject 对话框;
     public TextMeshProUGUI 对话框Text;
     public Button 引导Button;
@@ -28,13 +27,14 @@ public class FightWindow : MonoBehaviour
     public Button 设置Button;
     public Button exitButton;
     public Button 倍速Button1;
-    public TextMeshProUGUI 倍速Text1;
     public Button 倍速Button2;
-    public TextMeshProUGUI 倍速Text2;
     public Button 倍速Button3;
-    public TextMeshProUGUI 倍速Text3;
     public Button 倍速Button4;
-    public TextMeshProUGUI 倍速Text4;
+    public GameObject 倍速选中1;
+    public GameObject 倍速选中2;
+    public GameObject 倍速选中3;
+    public GameObject 倍速选中4;
+
     public Slider 关卡进度Slider;
     public TextMeshProUGUI 进度Text;
     public Animator 首领出现Animator;
@@ -51,44 +51,44 @@ public class FightWindow : MonoBehaviour
         {
             case 1:
                 倍速Button1.image.sprite = ResourcesConfig.倍速按钮亮;
-                倍速Text1.colorGradientPreset = ResourcesConfig.纯黄TMP;
                 倍速Button2.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text2.colorGradientPreset = ResourcesConfig.黄TMP;
                 倍速Button3.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text3.colorGradientPreset = ResourcesConfig.黄TMP;
                 倍速Button4.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text4.colorGradientPreset = ResourcesConfig.黄TMP;
+                倍速选中1.SetActive(true); 
+                倍速选中2.SetActive(false); 
+                倍速选中3.SetActive(false); 
+                倍速选中4.SetActive(false); 
                 break;
             case 2f:
                 倍速Button2.image.sprite = ResourcesConfig.倍速按钮亮;
-                倍速Text2.colorGradientPreset = ResourcesConfig.纯黄TMP;
                 倍速Button1.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text1.colorGradientPreset = ResourcesConfig.黄TMP;
                 倍速Button3.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text3.colorGradientPreset = ResourcesConfig.黄TMP;
                 倍速Button4.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text4.colorGradientPreset = ResourcesConfig.黄TMP;
+                倍速选中1.SetActive(false); 
+                倍速选中2.SetActive(true); 
+                倍速选中3.SetActive(false); 
+                倍速选中4.SetActive(false); 
                 break;
             case 3:
                 倍速Button3.image.sprite = ResourcesConfig.倍速按钮亮;
-                倍速Text3.colorGradientPreset = ResourcesConfig.纯黄TMP;
                 倍速Button2.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text2.colorGradientPreset = ResourcesConfig.黄TMP;
                 倍速Button1.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text1.colorGradientPreset = ResourcesConfig.黄TMP;
                 倍速Button4.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text4.colorGradientPreset = ResourcesConfig.黄TMP;
+                倍速选中1.SetActive(false); 
+                倍速选中2.SetActive(false); 
+                倍速选中3.SetActive(true); 
+                倍速选中4.SetActive(false); 
                 break;
             
             case 4f:
                 倍速Button4.image.sprite = ResourcesConfig.倍速按钮亮;
-                倍速Text4.colorGradientPreset = ResourcesConfig.纯黄TMP;
                 倍速Button2.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text2.colorGradientPreset = ResourcesConfig.黄TMP;
                 倍速Button1.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text1.colorGradientPreset = ResourcesConfig.黄TMP;
                 倍速Button3.image.sprite = ResourcesConfig.倍速按钮暗;
-                倍速Text3.colorGradientPreset = ResourcesConfig.黄TMP;
+                倍速选中1.SetActive(false); 
+                倍速选中2.SetActive(false); 
+                倍速选中3.SetActive(false); 
+                倍速选中4.SetActive(true); 
                 break;
         }
     }
@@ -141,12 +141,29 @@ public class FightWindow : MonoBehaviour
         引导mask.gameObject.SetActive(true);
     }
 
+    private void Start()
+    {
+        switch (LevelConfig.当前关卡类型)
+        {
+            case 关卡类型.洞天秘境:
+                关卡名.text = "洞天福地";
+                break;
+            case 关卡类型.符文之地:
+                关卡名.text = "符文之地";
+                break;
+            case 关卡类型.远古遗迹:
+                关卡名.text = "远古遗迹";
+                break;
+            case 关卡类型.主线关卡:
+                关卡名.text = LevelConfig.Get多语言主线关卡名(LevelConfig.当前主线关卡Type);
+                break;
+        }
+    }
+
     public void Set神通进度条()
     {
-        LayoutRebuilder.ForceRebuildLayoutImmediate(神通能量trans);
-        神通能量当前值.text = FightController.S.当前神通能量.ToString();
-        神通能量最大值.text = 属性config.总属性.神通最大值.ToString();
-        神通能量Image.fillAmount = FightController.S.当前神通能量/属性config.总属性.神通最大值;
+        神通能量值.text = (int)FightController.S.当前神通能量+"/"+(int)属性config.总属性.神通最大值;
+        神通能量Slider.value = FightController.S.当前神通能量/属性config.总属性.神通最大值;
     }
 
     private void Update()

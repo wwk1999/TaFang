@@ -378,7 +378,26 @@ public class 符文附魔panel : MonoBehaviour
     {
         if (HeroWindowController.S.当前符文附魔符文 == null)
         {
-            符文Content.gameObject.SetActive(false);
+            if (HeroWindowController.S.当前符文附魔法器.符文 != null)
+            {
+                符文Content.gameObject.SetActive(true);
+                符文名.text = 符文Config.多语言符文名Dic[HeroWindowController.S.当前符文附魔法器.符文.type];
+                符文名.colorGradientPreset = ResourcesConfig.Get品质TMP(HeroWindowController.S.当前符文附魔法器.符文.quality);
+                符文效果.text = 符文Config.Get多语言符文描述(HeroWindowController.S.当前符文附魔法器.符文.type);
+                if (HeroWindowController.S.当前符文附魔法器.符文.type == 符文Type.击杀怪物获得神通能量)
+                {
+                    符文数值.text = HeroWindowController.S.当前符文附魔法器.符文.count.ToString("F2");
+                }
+                else
+                {
+                    符文数值.text = HeroWindowController.S.当前符文附魔法器.符文.count.ToString("F1")+"%";
+                }
+            }
+            else
+            {
+              符文Content.gameObject.SetActive(false);  
+            }
+            
         }
         else
         {

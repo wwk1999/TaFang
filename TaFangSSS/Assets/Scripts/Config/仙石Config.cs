@@ -233,7 +233,7 @@ public class 仙石Config
         { 15, new List<float>() { 10000, 10000, 10000, 10000, 2600, 1200, 200, 10 } },
         { 16, new List<float>() { 10000, 10000, 10000, 10000, 3000, 1600, 300, 20 } },
     };
-    public static List<float> 仙石品质倍数List = new List<float>() { 1, 1.5f, 2, 3, 5, 8, 12, 20 };
+    public static List<float> 仙石品质倍数List = new List<float>() { 1, 1.5f, 2, 4, 10, 100, 1000, 10000 };
 
     public static List<float> 仙石分解品质倍数List = new List<float>() { 1, 1.5f, 2, 3, 5, 8, 12, 20 };
 

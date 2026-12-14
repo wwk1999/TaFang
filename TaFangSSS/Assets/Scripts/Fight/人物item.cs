@@ -8,6 +8,17 @@ using Random = UnityEngine.Random;
 
 public class 人物item : MonoBehaviour
 {
+    public GameObject 墨痕1;
+    public GameObject 墨痕2;
+    public GameObject 墨痕3;
+    public GameObject 墨痕4;
+    public GameObject 墨痕5;
+
+    public GameObject 阴影1;
+    public GameObject 阴影2;
+    public GameObject 阴影3;
+    public GameObject 阴影4;
+    public GameObject 阴影5;
     public GameObject 女娲神通obj;
     [NonSerialized]public float 女娲神通time;
     public Transform 后羿神通trans;
@@ -812,8 +823,23 @@ public class 人物item : MonoBehaviour
         });
     }
 
+    public void Set阴影()
+    {
+        阴影1.gameObject.SetActive(index==1);
+        阴影2.gameObject.SetActive(index==2);
+        阴影3.gameObject.SetActive(index==3);
+        阴影4.gameObject.SetActive(index==4);
+        阴影5.gameObject.SetActive(index==5);
+        
+        墨痕1.gameObject.SetActive(index==1);
+        墨痕2.gameObject.SetActive(index==2);
+        墨痕3.gameObject.SetActive(index==3);
+        墨痕4.gameObject.SetActive(index==4);
+        墨痕5.gameObject.SetActive(index==5);
+    }
     public void SetItem()
     {
+        Set阴影();
         image.sprite = ResourcesConfig.Get英雄平台Sprite(heroType);
         float scale = HeroConfig.攻击范围Dic[HeroConfig.HeroZhiYeDic[heroType].zhiYeType];
         if (HeroConfig.HeroZhiYeDic[heroType].zhiYeType == ZhiYeType.战士 &&

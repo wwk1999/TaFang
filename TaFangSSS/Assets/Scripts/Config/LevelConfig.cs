@@ -145,7 +145,6 @@ public class LevelConfig : MonoBehaviour
         主线关卡掉落.法器材料阶数 = Get主线法器仙石阶数(主线关卡Type,层数);
         主线关卡掉落.法器材料数量 = Get主线法器材料数量(主线关卡Type,层数);
         主线关卡掉落.仙石掉落阶数 = Get主线法器仙石阶数(主线关卡Type,层数);
-        主线关卡掉落.仙石掉落阶数 = Get主线法器仙石阶数(主线关卡Type,层数);
         主线关卡掉落.仙石掉落数量 = Get主线关卡仙石数量();
         主线关卡掉落.轮回石数量 = Get主线关卡轮回石(主线关卡Type,层数);
         主线关卡掉落.气运 = Get主线关卡气运(主线关卡Type,层数);
@@ -1562,7 +1561,7 @@ public static Dictionary<洞天关卡Item, SmallLevelInfo> 洞天LevelInfos = ne
  }
  public static int Get主线关卡仙石数量()
  {
-     return 2;
+     return 1;
  }
 
  public static float Get主线关卡招募卷数量()

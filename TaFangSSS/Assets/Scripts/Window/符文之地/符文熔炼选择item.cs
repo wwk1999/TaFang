@@ -22,6 +22,14 @@ public class 符文熔炼选择item : MonoBehaviour
             {
                 return;
             }
+            // 熔炼必须是4个相同品质的符文，已选过符文时禁止再选其它品质
+            var 已选符文 = HeroWindowController.S.符文熔炼选择1 ?? HeroWindowController.S.符文熔炼选择2
+                        ?? HeroWindowController.S.符文熔炼选择3 ?? HeroWindowController.S.符文熔炼选择4;
+            if (已选符文 != null && 已选符文.quality != 符文.quality)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast", "只能选择相同品质的符文");
+                return;
+            }
             if (HeroWindowController.S.符文熔炼选择1 == null)
             {
                 HeroWindowController.S.符文熔炼选择1 = 符文;

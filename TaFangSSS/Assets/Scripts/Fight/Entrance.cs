@@ -12,9 +12,9 @@ public class Entrance : MonoBehaviour
 {
    public GameObject 人物Parent;
    public Animator 围栏Animator;
-   public Slider 血条Slider;
+   public Image 上血条;
+   public Image 下血条;
    public TextMeshProUGUI 当前血量;
-   public TextMeshProUGUI 最大血量;
    public RectTransform 护盾;
    public GameObject fightWindow;
 
@@ -22,10 +22,12 @@ public class Entrance : MonoBehaviour
    {
        // 后台挂机时血条不可见，跳过字符串格式化分配
        if (!FightController.表现层激活) return;
-       当前血量.text=PlayerData.S.格式化数字(FightController.S.城墙当前生命值); 
-       最大血量.text= PlayerData.S.格式化数字(城墙Config.Get城墙最大生命值());
-       血条Slider.maxValue = 城墙Config.Get城墙最大生命值();
-       血条Slider.value = (float)FightController.S.城墙当前生命值;
+       当前血量.text="城墙血量·"+PlayerData.S.格式化数字(FightController.S.城墙当前生命值); 
+       float 血量比例=(float)FightController.S.城墙当前生命值/城墙Config.Get城墙最大生命值();
+       float 上血条比例 = Mathf.Max(0,2*(血量比例-0.5f));
+       float 下血条比例 = Mathf.Min(1,2*血量比例);
+       上血条.fillAmount = 上血条比例;
+       下血条.fillAmount = 下血条比例;
        护盾.offsetMin = new Vector2((float)FightController.S.Get护盾Left(),护盾.offsetMin.y);
        护盾.offsetMax = new Vector2((float)-FightController.S.Get护盾Right(),护盾.offsetMax.y);
    }

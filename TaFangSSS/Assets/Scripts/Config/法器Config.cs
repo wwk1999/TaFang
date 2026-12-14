@@ -271,11 +271,11 @@ public class 法器Config
         { QualityType.黄品 ,1},
         { QualityType.玄品 ,1.5f},
         { QualityType.地品 ,2},
-        { QualityType.天品 ,3},
-        { QualityType.宇品 ,5},
-        { QualityType.宙品 ,10},
-        { QualityType.洪品 ,100},
-        { QualityType.荒品 ,1000},
+        { QualityType.天品 ,4},
+        { QualityType.宇品 ,10},
+        { QualityType.宙品 ,100},
+        { QualityType.洪品 ,1000},
+        { QualityType.荒品 ,10000},
     };
 
     public static Dictionary<法器类型, string> 法器类型String = new Dictionary<法器类型, string>()
