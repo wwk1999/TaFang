@@ -116,6 +116,8 @@ public class 灵兽
 }
 public class 灵兽坊Config
 {
+    // 孵化出荒品的基础概率（%），仙子加成按乘区放大
+    public static float 孵化荒品基础概率 = 1f;
     public static float 默认分解黄品数量=10000;
     public static float 默认分解玄品数量=20000;
     public static float 默认分解地品数量=50000;
@@ -159,10 +161,6 @@ public class 灵兽坊Config
         灵兽 灵兽 = new 灵兽();
         灵兽.灵兽Type = a.灵兽Type;
         灵兽.QualityType = 灵兽品质[灵兽.灵兽Type];
-        if (Random.Range(0f, 100f) < 属性config.仙子总属性.灵兽蛋荒品概率增加)
-        {
-            灵兽.QualityType = QualityType.荒品;
-        }
         灵兽.元素Type = 灵兽元素[灵兽.灵兽Type];
         int 性别random = Random.Range(0, 2);
         if (性别random == 1)
