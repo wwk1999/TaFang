@@ -206,6 +206,20 @@ public class MainWindow : MonoBehaviour
         玉髓.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.玉髓]);
         轮回次数.text=PlayerData.S.格式化数字(PlayerData.S.轮回次数);
 
+        if (PlayerData.S.历史最高境界 >= JingJieType.玄仙 && !PlayerData.S.是否加入愿望单)
+        {
+            愿望单提示Text.text = "玄仙以上加入愿望单掉宝率+20%";
+            愿望单提示.gameObject.SetActive(true);
+        }
+        else  if (PlayerData.S.历史最高境界 >= JingJieType.大乘 && !PlayerData.S.是否加入愿望单)
+        {
+            愿望单提示Text.text = "都大乘了,麻烦加下愿望单呗,感谢！";
+            愿望单提示.gameObject.SetActive(true);
+        }
+        else
+        {
+            愿望单提示.gameObject.SetActive(false);
+        }
     }
 
     // 切回后台挂机的战斗场景；战斗场景未加载（不在战斗中）返回 false
@@ -239,21 +253,7 @@ public class MainWindow : MonoBehaviour
             新手攻略.gameObject.SetActive(true);
             PlayerData.S.是否第一次游戏 = false;
         }
-
-        if (PlayerData.S.历史最高境界 >= JingJieType.玄仙 && !PlayerData.S.是否加入愿望单)
-        {
-            愿望单提示Text.text = "玄仙以上加入愿望单掉宝率+20%";
-            愿望单提示.gameObject.SetActive(true);
-        }
-        else  if (PlayerData.S.历史最高境界 >= JingJieType.大乘 && !PlayerData.S.是否加入愿望单)
-        {
-            愿望单提示Text.text = "都大乘了,麻烦加下愿望单呗,感谢！";
-            愿望单提示.gameObject.SetActive(true);
-        }
-        else
-        {
-            愿望单提示.gameObject.SetActive(false);
-        }
+        
         Show道场和地图();
         Show主页();
         InitWindow();
@@ -670,6 +670,7 @@ public class MainWindow : MonoBehaviour
             {
                 GameObject obj = Instantiate(Resources.Load("Prefabs/Window/反馈窗口"), canvas.transform) as GameObject;
                 obj.transform.SetAsLastSibling();
+                更多菜单.gameObject.SetActive(false);
                 WindowController.强制刷新画布排序(obj);
             });
         }
@@ -718,6 +719,7 @@ public class MainWindow : MonoBehaviour
         新手攻略Button.onClick.AddListener(() =>
         {
             新手攻略.gameObject.SetActive(true);
+            更多菜单.gameObject.SetActive(false);
         });
         地图布局.padding.left=Math.Min(0,(-1920*((int)PlayerData.S.主页地图Type-1)));
         当前Left=Math.Min(0,(-1920*((int)PlayerData.S.主页地图Type-1)));
@@ -756,6 +758,7 @@ public class MainWindow : MonoBehaviour
                 string 导出目录 = System.IO.Path.GetDirectoryName(导出路径);
                 Application.OpenURL("file:///" + 导出目录.Replace("\\", "/"));
                 ObserverModuleManager.S.SendEvent("SendUIToast", "存档已导出到桌面");
+                更多菜单.gameObject.SetActive(false);
             }
             catch (Exception)
             {
@@ -776,6 +779,7 @@ public class MainWindow : MonoBehaviour
         {
             PlayerData.S.是否加入愿望单 = true;
             Application.OpenURL("https://store.steampowered.com/app/5074040/");
+            更多菜单.gameObject.SetActive(false);
         });
         返回战斗按钮.onClick.AddListener(() =>
         {
@@ -843,6 +847,7 @@ public class MainWindow : MonoBehaviour
         {
             GameObject obj=Instantiate(Resources.Load("Prefabs/Window/设置界面"),canvas.transform)as GameObject;
             obj.transform.SetAsLastSibling();
+            更多菜单.gameObject.SetActive(false);
             WindowController.强制刷新画布排序(obj);
         });
         紫霄宫传道Button.onClick.AddListener(() =>
