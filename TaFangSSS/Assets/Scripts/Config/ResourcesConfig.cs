@@ -9,6 +9,9 @@ using Random = UnityEngine.Random;
 
 public class ResourcesConfig : MonoBehaviour
 {
+	public static Sprite 主线任务;
+	public static Sprite 支线任务;
+	
 	public static Sprite 灵矿场锁;
 	public static Sprite 灵矿场解锁;
 
@@ -9281,6 +9284,9 @@ public static Sprite 缚霞流光绫藏品;
 	public static IEnumerator InitAsync(System.Action<float> onProgress)
 	{
 		const float totalItems = 2586f;
+		主线任务=Resources.Load<Sprite>("Sprite/道场/主线");
+		支线任务=Resources.Load<Sprite>("Sprite/道场/支线");
+
 		灵矿场锁=Resources.Load<Sprite>("Sprite/灵矿场/锁");
 		灵矿场解锁=Resources.Load<Sprite>("Sprite/灵矿场/解锁");
 		

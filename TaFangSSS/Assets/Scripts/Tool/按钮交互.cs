@@ -10,6 +10,8 @@ public class 按钮交互 : MonoBehaviour,IPointerDownHandler,IPointerEnterHandl
 {
     [NonSerialized]public float 按钮进入scale = 1.1f;
     [NonSerialized]public float 按钮点击scale = 1.2f;
+    public bool 是否放大=true;
+
     public Sprite 进入图片;
     public Sprite 离开图片;
 
@@ -20,6 +22,7 @@ public class 按钮交互 : MonoBehaviour,IPointerDownHandler,IPointerEnterHandl
     public void OnPointerDown(PointerEventData eventData)
     {
         ObserverModuleManager.S.SendEvent("播放音效",音效Type.按钮点击);
+        if (!是否放大)return;
         Sequence mySequence = DOTween.Sequence();
         mySequence.Append(transform.DOScale(按钮点击scale, 0.1f)).SetEase(Ease.InBack);
         mySequence.Append(transform.DOScale(按钮进入scale, 0.1f)).SetEase(Ease.OutBack);
@@ -43,7 +46,10 @@ public class 按钮交互 : MonoBehaviour,IPointerDownHandler,IPointerEnterHandl
             标签亮.gameObject.SetActive(true);
         }
         ObserverModuleManager.S.SendEvent("播放音效",音效Type.按钮进入);
-        transform.DOScale(按钮进入scale, 0.1f).SetEase(Ease.InBack);
+        if (是否放大)
+        {
+            transform.DOScale(按钮进入scale, 0.1f).SetEase(Ease.InBack);
+        }
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -61,6 +67,10 @@ public class 按钮交互 : MonoBehaviour,IPointerDownHandler,IPointerEnterHandl
             标签暗.gameObject.SetActive(true);
             标签亮.gameObject.SetActive(false);
         }
-        transform.DOScale(1f, 0.1f).SetEase(Ease.OutBack);
+
+        if (是否放大)
+        {
+            transform.DOScale(1f, 0.1f).SetEase(Ease.OutBack);
+        }
     }
 }

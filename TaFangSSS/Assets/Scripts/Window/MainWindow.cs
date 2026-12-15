@@ -22,6 +22,8 @@ public enum 主页地图Type
 }
 public class MainWindow : MonoBehaviour
 {
+    public Button 更多菜单关闭Button;
+
     public Button 时间加速Button;
     public GameObject 时间加速窗口;
     public GameObject 须弥宫窗口;
@@ -81,6 +83,8 @@ public class MainWindow : MonoBehaviour
     public Button 符文之地按钮;
     public 符文之地窗口 符文之地窗口;
     public Button 设置按钮;
+    public Button 游戏设置按钮;
+    public GameObject 更多菜单;
     public Canvas canvas;
     public 紫霄宫传道窗口 紫霄宫传道窗口;
     public Button 紫霄宫传道Button;
@@ -101,6 +105,7 @@ public class MainWindow : MonoBehaviour
     public TextMeshProUGUI 玉髓;
 
     public Button 招募卷Debug;
+    public Button 招募按钮;
     public Button 英雄按钮;
     public Button 储物袋按钮;
     public Button 经验值Debug;
@@ -110,6 +115,10 @@ public class MainWindow : MonoBehaviour
     public Button 坊市Button;
     public Button 炼丹Button;
     public Button 任务Button;
+    public Button 坊市按钮;
+    public Button 道侣按钮;
+    public Button 炼丹按钮;
+
     public GameObject 坊市窗口;
     
 
@@ -180,8 +189,8 @@ public class MainWindow : MonoBehaviour
         血海收获弹窗.gameObject.SetActive(血海list.Count>0);
         var 世界树list = PlayerData.S.获取世界树所有道具();
         世界树收获弹窗.gameObject.SetActive(世界树list.Count>0);
-        道龄剩余时间.text = 多语言Config.Get多语言(41)+":"+ (int)(属性config.每年秒数 - PlayerData.S.道龄S) + "S";
-        道龄所需时间.text = "("+多语言Config.Get多语言(42)+"：" + 属性config.每年秒数.ToString("F1") + "S)";
+        道龄剩余时间.text = ((int)(属性config.每年秒数 - PlayerData.S.道龄S)).ToString();
+        道龄所需时间.text =  属性config.每年秒数.ToString("F1");
         道龄.text = PlayerData.S.道龄年 + "年";
         Name.text = PlayerData.S.Name;
         JingJie.text=JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界];
@@ -584,7 +593,6 @@ public class MainWindow : MonoBehaviour
 
     public void 设置秘境点击像素()
     {
-        洪荒世界按钮.image.alphaHitTestMinimumThreshold = 0.1f;
         返回道场按钮.image.alphaHitTestMinimumThreshold = 0.1f;
         内世界按钮.image.alphaHitTestMinimumThreshold = 0.1f;
         诸天战场按钮.image.alphaHitTestMinimumThreshold = 0.1f;
@@ -665,6 +673,10 @@ public class MainWindow : MonoBehaviour
                 WindowController.强制刷新画布排序(obj);
             });
         }
+        更多菜单关闭Button.onClick.AddListener(() =>
+        {
+            更多菜单.gameObject.SetActive(false);
+        });
         时间加速Button.onClick.AddListener(() =>
         {
             时间加速窗口.gameObject.SetActive(true);
@@ -784,6 +796,10 @@ public class MainWindow : MonoBehaviour
         {
             激活窗口(坊市窗口);
         });
+        坊市按钮.onClick.AddListener(() =>
+        {
+            激活窗口(坊市窗口);
+        });
         远古遗迹按钮.onClick.AddListener(() =>
         {
             主线关卡Type 关卡限制 = LevelConfig.秘境解锁Dic[秘境type.远古遗迹];
@@ -819,8 +835,11 @@ public class MainWindow : MonoBehaviour
             HeroWindowController.S.当前显示关卡类型 = 当前显示关卡类型.符文之地;
             激活窗口(符文之地窗口);
         });
-        
         设置按钮.onClick.AddListener(() =>
+        {
+            激活窗口(更多菜单);
+        });
+        游戏设置按钮.onClick.AddListener(() =>
         {
             GameObject obj=Instantiate(Resources.Load("Prefabs/Window/设置界面"),canvas.transform)as GameObject;
             obj.transform.SetAsLastSibling();
@@ -919,10 +938,18 @@ public class MainWindow : MonoBehaviour
         });
         任务Button.onClick.AddListener(() =>
         {
-            HeroWindowController.S.当前显示任务Type = 任务Type.None;
-            WindowController.S.打开窗口(WindowController.S.任务Window);
+            //HeroWindowController.S.当前显示任务Type = 任务Type.None;
+            //WindowController.S.打开窗口(WindowController.S.任务Window);
         });
         炼丹Button.onClick.AddListener(() =>
+        {
+            WindowController.S.打开窗口(WindowController.S.炼丹Window);
+        });
+        道侣按钮.onClick.AddListener(() =>
+        {
+            WindowController.S.打开窗口(WindowController.S.仙女阁Window);
+        });
+        炼丹按钮.onClick.AddListener(() =>
         {
             WindowController.S.打开窗口(WindowController.S.炼丹Window);
         });
@@ -1031,6 +1058,10 @@ public class MainWindow : MonoBehaviour
         英雄按钮.onClick.AddListener(() =>
         {
             WindowController.S.打开窗口(WindowController.S.英雄Window);
+        });
+        招募按钮.onClick.AddListener(() =>
+        {
+            WindowController.S.打开窗口(WindowController.S.招募Window);
         });
         招募卷Debug.onClick.AddListener(() =>
         {
