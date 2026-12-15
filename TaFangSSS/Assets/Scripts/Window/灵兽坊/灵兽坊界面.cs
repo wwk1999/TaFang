@@ -1157,24 +1157,31 @@ public class 灵兽坊界面 : MonoBehaviour
         }
     }
 
-    /// <summary>按灵兽蛋概率表抽一次品质，落在尾段时回退黄品</summary>
+    /// <summary>按灵兽蛋概率表抽一次品质；荒品权重受仙子「灵兽蛋荒品概率增加」乘区放大</summary>
     private static QualityType 抽灵兽品质()
     {
         QualityType qualityType = QualityType.None;
-        float random = Random.Range(0, 10000f);
-        float count = 0;
-        int index = 0;
-        foreach (var item in 灵兽坊Config.灵兽蛋概率)
+        // +100% 表示荒品权重 ×2，其余品质权重不变
+        float 荒品权重倍数 = Mathf.Max(0f, 1f + 属性config.仙子总属性.灵兽蛋荒品概率增加 / 100f);
+        var 概率表 = 灵兽坊Config.灵兽蛋概率;
+        // 先算放大后的总权重，随机上限跟着走，保证翻倍真的生效
+        float 总权重 = 0f;
+        for (int i = 0; i < 概率表.Count; i++)
         {
-            count += item;
+            总权重 += (QualityType)(i + 1) == QualityType.荒品 ? 概率表[i] * 荒品权重倍数 : 概率表[i];
+        }
+        float random = Random.Range(0, 总权重);
+        float count = 0;
+        for (int i = 0; i < 概率表.Count; i++)
+        {
+            count += (QualityType)(i + 1) == QualityType.荒品 ? 概率表[i] * 荒品权重倍数 : 概率表[i];
             if (random <= count)
             {
-                qualityType = (QualityType)(index + 1);
+                qualityType = (QualityType)(i + 1);
                 break;
             }
-            index++;
         }
-        // 概率表总和不足 10000 时，尾段随机值回退为最低品质黄品
+        // 概率表总和不足总权重时，尾段随机值回退为最低品质黄品
         if (qualityType == QualityType.None)
         {
             qualityType = QualityType.黄品;

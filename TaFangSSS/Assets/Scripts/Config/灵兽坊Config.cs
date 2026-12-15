@@ -116,8 +116,6 @@ public class 灵兽
 }
 public class 灵兽坊Config
 {
-    // 孵化出荒品的基础概率（%），仙子加成按乘区放大
-    public static float 孵化荒品基础概率 = 1f;
     public static float 默认分解黄品数量=10000;
     public static float 默认分解玄品数量=20000;
     public static float 默认分解地品数量=50000;

@@ -96,7 +96,6 @@ public class MainWindow : MonoBehaviour
     public TextMeshProUGUI JingJie;
     public Slider JingJieSlider;
     public TextMeshProUGUI CurrentExp;
-    public TextMeshProUGUI MaxExp;
     public TextMeshProUGUI LingQi;
     public TextMeshProUGUI 灵石;
     public TextMeshProUGUI GongDe;
@@ -196,8 +195,7 @@ public class MainWindow : MonoBehaviour
         JingJie.text=JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界];
         JingJieSlider.maxValue=JingJieConfig.升级需要年数Dic[PlayerData.S.当前轮回境界]*JingJieConfig.每年基础修为;
         JingJieSlider.value = PlayerData.S.Exp;
-        CurrentExp.text=((int)PlayerData.S.Exp).ToString();
-        MaxExp.text=(JingJieConfig.升级需要年数Dic[PlayerData.S.当前轮回境界]*JingJieConfig.每年基础修为).ToString();
+        CurrentExp.text=((int)PlayerData.S.Exp).ToString()+"/"+(JingJieConfig.升级需要年数Dic[PlayerData.S.当前轮回境界]*JingJieConfig.每年基础修为).ToString();
         LingQi.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
         灵石.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵石]);
         GongDe.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.功德]);
