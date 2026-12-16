@@ -22,6 +22,12 @@ public enum 主页地图Type
 }
 public class MainWindow : MonoBehaviour
 {
+    public Button 主页加入愿望单按钮;
+
+    public Button 意见反馈按钮;
+    public Button 导出存档按钮;
+    public Button 新手攻略按钮;
+
     public Button 更多菜单关闭Button;
 
     public Button 时间加速Button;
@@ -195,7 +201,7 @@ public class MainWindow : MonoBehaviour
         JingJie.text=JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界];
         JingJieSlider.maxValue=JingJieConfig.升级需要年数Dic[PlayerData.S.当前轮回境界]*JingJieConfig.每年基础修为;
         JingJieSlider.value = PlayerData.S.Exp;
-        CurrentExp.text=((int)PlayerData.S.Exp).ToString()+"/"+(JingJieConfig.升级需要年数Dic[PlayerData.S.当前轮回境界]*JingJieConfig.每年基础修为).ToString();
+        CurrentExp.text=(PlayerData.S.Exp).ToString("F0")+"/"+(JingJieConfig.升级需要年数Dic[PlayerData.S.当前轮回境界]*JingJieConfig.每年基础修为).ToString();
         LingQi.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
         灵石.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵石]);
         GongDe.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.功德]);
@@ -662,6 +668,37 @@ public class MainWindow : MonoBehaviour
         {
             任务Config.添加任务(任务Type.花果山);
         }
+        主页加入愿望单按钮.onClick.AddListener(() =>
+        {
+            PlayerData.S.是否加入愿望单 = true;
+            Application.OpenURL("https://store.steampowered.com/app/5074040/");
+        });
+        意见反馈按钮.onClick.AddListener(() =>
+        {
+            GameObject obj = Instantiate(Resources.Load("Prefabs/Window/反馈窗口"), canvas.transform) as GameObject;
+            obj.transform.SetAsLastSibling();
+            更多菜单.gameObject.SetActive(false);
+            WindowController.强制刷新画布排序(obj);
+        });
+        新手攻略按钮.onClick.AddListener(() =>
+        {
+            新手攻略.gameObject.SetActive(true);
+        });
+        导出存档按钮.onClick.AddListener(() =>
+        {
+            try
+            {
+                string 导出路径 = StoreController.S.导出存档();
+                // IL2CPP 不支持 System.Diagnostics.Process，用 OpenURL 打开桌面文件夹
+                string 导出目录 = System.IO.Path.GetDirectoryName(导出路径);
+                Application.OpenURL("file:///" + 导出目录.Replace("\\", "/"));
+                ObserverModuleManager.S.SendEvent("SendUIToast", "存档已导出到桌面");
+            }
+            catch (Exception)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast", "导出存档失败");
+            }
+        });
         if (反馈Button != null)
         {
             反馈Button.onClick.AddListener(() =>
@@ -800,6 +837,11 @@ public class MainWindow : MonoBehaviour
         });
         坊市按钮.onClick.AddListener(() =>
         {
+            if (PlayerData.S.历史最高境界 < JingJieType.金丹)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast","未解锁");
+                return;
+            }
             激活窗口(坊市窗口);
         });
         远古遗迹按钮.onClick.AddListener(() =>
@@ -941,8 +983,8 @@ public class MainWindow : MonoBehaviour
         });
         任务Button.onClick.AddListener(() =>
         {
-            //HeroWindowController.S.当前显示任务Type = 任务Type.None;
-            //WindowController.S.打开窗口(WindowController.S.任务Window);
+            HeroWindowController.S.当前显示任务Type = 任务Type.None;
+            WindowController.S.打开窗口(WindowController.S.任务Window);
         });
         炼丹Button.onClick.AddListener(() =>
         {
@@ -950,10 +992,20 @@ public class MainWindow : MonoBehaviour
         });
         道侣按钮.onClick.AddListener(() =>
         {
+            if (PlayerData.S.历史最高境界 < 道场Config.建筑解锁字典[建筑Type.仙女阁])
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast","未解锁");
+                return;
+            }
             WindowController.S.打开窗口(WindowController.S.仙女阁Window);
         });
         炼丹按钮.onClick.AddListener(() =>
         {
+            if (PlayerData.S.历史最高境界 < 道场Config.建筑解锁字典[建筑Type.炼丹室])
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast","未解锁");
+                return;
+            }
             WindowController.S.打开窗口(WindowController.S.炼丹Window);
         });
         主线关卡Debug.onClick.AddListener(() =>
@@ -1064,6 +1116,11 @@ public class MainWindow : MonoBehaviour
         });
         招募按钮.onClick.AddListener(() =>
         {
+            if (PlayerData.S.历史最高境界 < 道场Config.建筑解锁字典[建筑Type.聚贤阁])
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast","未解锁");
+                return;
+            }
             WindowController.S.打开窗口(WindowController.S.招募Window);
         });
         招募卷Debug.onClick.AddListener(() =>
@@ -1179,6 +1236,10 @@ public class MainWindow : MonoBehaviour
     private void OnEnable()
     {
         Init();
+        意见反馈按钮.image.alphaHitTestMinimumThreshold = 0.1f;
+        新手攻略按钮.image.alphaHitTestMinimumThreshold = 0.1f;
+        导出存档按钮.image.alphaHitTestMinimumThreshold = 0.1f;
+
         // 每次从战斗返回 UI 都重新计时，避免把进入战斗前的时间算进无操作时长
         最后操作时间 = Time.unscaledTime;
         上次鼠标位置 = Input.mousePosition;

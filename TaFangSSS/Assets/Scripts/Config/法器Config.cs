@@ -1282,7 +1282,14 @@ public class 法器Config
         }
         for (int i = 0; i < qualities.Length; i++)
         {
-            if (random < 概率表[阈值索引[i]]) return qualities[i];
+            if (i == 0)
+            {
+                if (random < 概率表[阈值索引[i]]*(1f+属性config.仙子总属性.加荒品打造概率/100f)) return qualities[i];
+            }
+            else
+            {
+                if (random < 概率表[阈值索引[i]]) return qualities[i];
+            }
         }
         return QualityType.黄品;
     }

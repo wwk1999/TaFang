@@ -11,7 +11,6 @@ public class 主线关卡地图item : MonoBehaviour
     public Button image;
     public GameObject 标签;
 
-    public TextMeshProUGUI name;
     public 主线关卡Type 主线关卡Type;
 
     public void 切换语言(object[] obj)
@@ -21,7 +20,7 @@ public class 主线关卡地图item : MonoBehaviour
 
     public void 切换语言()
     {
-        name.text = (int)主线关卡Type+"."+LevelConfig.Get多语言主线关卡名(主线关卡Type);
+        //name.text = (int)主线关卡Type+"."+LevelConfig.Get多语言主线关卡名(主线关卡Type);
     }
 
     private void OnDestroy()
@@ -58,7 +57,7 @@ public class 主线关卡地图item : MonoBehaviour
         {
             标签.gameObject.SetActive(true);
             image.image.raycastTarget = true;
-            name.text = (int)主线关卡Type+"."+LevelConfig.Get多语言主线关卡名(主线关卡Type);
+            //name.text = (int)主线关卡Type+"."+LevelConfig.Get多语言主线关卡名(主线关卡Type);
         }
     }
 }

@@ -52,28 +52,25 @@ public class WindowController : XSingleton<WindowController>
    }
 
    /// <summary>
-   /// 必须跨帧：同帧内 +N 再改回，帧末 sortingOrder 最终值未变，
-   /// UGUI 会跳过全局排序重建（之前几轮修复偶发无效的根因）。
-   /// 跨帧后新值至少被渲染一帧，全局排序列表一定重建。
+   /// 强制 UGUI 重建全局画布排序。
+   /// additive 双场景并存/SetActive 切换后，Overlay Canvas 的全局排序缓存可能不重建
+   /// （Game视图层级错误、Scene视图正常）。
+   /// 用 Canvas.ForceUpdateCanvases() 替代之前的 +1/-1 协程 hack：
+   /// +1/-1 会永久改变 sortingOrder 属性值（快照恢复依赖两帧间无其他协程并发改值，
+   /// 并发时恢复的是旧快照，累积偏移），ForceUpdateCanvases() 只更新 UGUI 内部
+   /// 渲染排序缓存，不碰任何 Canvas.sortingOrder 属性，从根上消除偏移风险。
    /// </summary>
    public static void 强制刷新画布排序(GameObject window)
    {
       if (window == null) return;
-      // 弹窗类节点通常不自带 Canvas（继承父窗口的），往父级找到实际承载它的画布
-      var canvas = window.GetComponentInParent<Canvas>();
-      if (canvas == null || canvas.renderMode != RenderMode.ScreenSpaceOverlay) return;
-      // 用 WindowController 做协程宿主（DontDestroyOnLoad），避免窗口被关闭时协程中断
-      S.StartCoroutine(延迟刷新画布排序协程(canvas));
+      // 先激活再等一帧：窗口未激活时其 Canvas 不在 UGUI 全局列表里，ForceUpdate 无效
+      S.StartCoroutine(延迟ForceUpdate());
    }
 
-   private static IEnumerator 延迟刷新画布排序协程(Canvas canvas)
+   private static IEnumerator 延迟ForceUpdate()
    {
-      // 等一帧：让本帧激活/注册的 Canvas 完成 UGUI 注册
+      // 等一帧：让本帧 SetActive/Instantiate 的 Canvas 完成 UGUI 注册
       yield return null;
-      if (canvas == null) yield break;
-      int order = canvas.sortingOrder;
-      canvas.sortingOrder = order + 1;   // 新值持续到下一帧渲染 → 强制 UGUI 重建全局排序
-      yield return null;                 // 让新值真实渲染一帧
-      if (canvas != null) canvas.sortingOrder = order;  // 恢复原值（同样会触发一次重排）
+      Canvas.ForceUpdateCanvases();  // 官方 API，强制所有 Canvas 重新计算渲染排序
    }
 }

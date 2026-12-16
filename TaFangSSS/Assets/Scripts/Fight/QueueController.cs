@@ -273,19 +273,10 @@ public class QueueController:XSingleton<QueueController>
         // 等两帧：第1帧新场景 Awake/Start 完成，第2帧确保 Instantiate 的窗口 Canvas 全部注册
         yield return null;
         yield return null;
-        // 必须跨帧：同帧内 +1 再改回，帧末最终值未变，UGUI 会跳过全局排序重建
-        var canvases = FindObjectsOfType<Canvas>();
-        foreach (var c in canvases)
-        {
-            if (c == null) continue;
-            c.sortingOrder = c.sortingOrder + 1;
-        }
-        yield return null; // 让新值真实渲染一帧，强制 UGUI 重建全局排序
-        foreach (var c in canvases)
-        {
-            if (c == null) continue;
-            c.sortingOrder = c.sortingOrder - 1;
-        }
+        // 用 Canvas.ForceUpdateCanvases() 替代之前的批量 +1/-1 hack：
+        // FindObjectsOfType 跨两帧 +1/-1 会导致漏减、sortingOrder 永久偏移，
+        // ForceUpdateCanvases 不碰任何 sortingOrder 属性，只更新 UGUI 内部排序缓存
+        Canvas.ForceUpdateCanvases();
     }
 
     

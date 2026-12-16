@@ -1111,10 +1111,6 @@ public class StoreController : XSingleton<StoreController>
                 法器打造Item 当前打造 = PlayerData.S.打造List[0];
                 // 材料在加入打造队列时已扣除；品质在打造完成时随机赋予
                 QualityType 成品品质 = 法器Config.Random品质(当前打造.阶数);
-                if (Random.Range(0f, 100f) < 属性config.仙子总属性.加荒品打造概率)
-                {
-                    成品品质 = QualityType.荒品;
-                }
                 PlayerData.S.法器列表.Add(法器Config.Get坊市法器(当前打造.法器Type, 成品品质, 当前打造.阶数));
                 if (Random.Range(0f, 100f) < 属性config.仙子总属性.一炉双器概率)
                 {
