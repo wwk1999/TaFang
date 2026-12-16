@@ -34,7 +34,9 @@ namespace HongHuang.CloudBridge
             float u=1-Clamp((t-.795f)/.810f);
             MapZoom=1+.46f*u*u*(.75f+.25f*u);
             Bars=S(1.165f,1.515f); Signs=S(1.267f,1.68f);
-            float a=seconds<Cut?S(0,.138f):0;
+            // 道场定格层（0 遮底 + 6/7 道场图）的淡入淡出窗口。时间轴可正可反，两个方向共用这一段，
+            // 放宽到 .25 后结尾由定格画淡回真实界面更缓，开场定格也更软
+            float a=seconds<Cut?S(0,.25f):0;
             quads[0]=new CloudQuad(0,800,450,1870,1070,a);
             quads[1]=new CloudQuad(6,800-110*(1-h),450+68*(1-h),2800*h,1575f*h,a);
             quads[2]=new CloudQuad(7,800-110*(1-h),450+68*(1-h),1600*h,900*h,a);

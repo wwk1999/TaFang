@@ -34,6 +34,8 @@ namespace HongHuang.CloudBridge
         readonly CloudMotion motion=new CloudMotion();
         readonly CloudClock clock=new CloudClock();
         readonly RawImage[] clouds=new RawImage[20];
+        Image blocker;
+        bool refreshSort;
         RectTransform screen;
         Page page;
         bool enter,isSouth;
@@ -65,6 +67,7 @@ namespace HongHuang.CloudBridge
             barsAlpha=page.bars.alpha;signsAlpha=page.signs.alpha;
             clock.Start(enter,fast); Busy=true;
             screen.gameObject.SetActive(true);
+            if(blocker)blocker.raycastTarget=true;
             Draw();return true;
         }
         public void Cancel()
@@ -87,7 +90,7 @@ namespace HongHuang.CloudBridge
             var block=Child(screen,"BlockPointer");
             block.anchorMin=Vector2.zero;block.anchorMax=Vector2.one;block.sizeDelta=Vector2.zero;
             var input=block.gameObject.AddComponent<Image>();
-            input.color=Color.clear;input.raycastTarget=true;
+            input.color=Color.clear;input.raycastTarget=true;blocker=input;
             for(int i=0;i<clouds.Length;i++){
                 var item=Child(screen,"Cloud "+i).gameObject.AddComponent<RawImage>();
                 item.raycastTarget=false;item.enabled=false;clouds[i]=item;
@@ -109,6 +112,8 @@ namespace HongHuang.CloudBridge
                 // 遮挡已经至少绘制一帧。在此绑定新一洲的数据，不要再次开关根节点。
                 (enter?page.root:dojo).SetActive(true);
                 (enter?dojo:page.root).SetActive(false);
+                // 根节点换过一次，画布排序缓存可能还少一帧，遮罩退开前先重建
+                refreshSort=true;
                 try{Covered?.Invoke(enter,isSouth);}catch(Exception e){Debug.LogException(e,this);}
                 if(!Busy)return;
             }
@@ -141,13 +146,29 @@ namespace HongHuang.CloudBridge
             page.bars.alpha=motion.Bars*barsAlpha;page.signs.alpha=motion.Signs*signsAlpha;
         }
         void OnDisable(){if(Busy)Finish(clock.Committed);}
+
+        // 本帧渲染前重建一次全局画布排序。遮罩不再开关节点后本该用不上，
+        // 但道场建筑各自带 overrideSorting 子 Canvas，多一道保险不会闪帧
+        void LateUpdate()
+        {
+            if(!refreshSort)return;
+            refreshSort=false;
+            Canvas.ForceUpdateCanvases();
+        }
+
         void Finish(bool success)
         {
             Busy=false;ready=null;
             if(page.art){page.art.anchoredPosition=artPos;page.art.localScale=artScale;}
             if(page.bars)page.bars.alpha=barsAlpha;
             if(page.signs)page.signs.alpha=signsAlpha;
-            if(screen)screen.gameObject.SetActive(false);
+            // 遮罩只清内容、不关节点：开关这个 32000 层的 Canvas 会让 UGUI
+            // 全局画布排序少刷一帧，露出来的建筑子 Canvas 会闪一帧沉到底图后面
+            if(screen){
+                for(int i=0;i<clouds.Length;i++)if(clouds[i])clouds[i].enabled=false;
+                if(blocker)blocker.raycastTarget=false;
+                refreshSort=true;
+            }
             try{Finished?.Invoke(success);}catch(Exception e){Debug.LogException(e,this);}
         }
     }
