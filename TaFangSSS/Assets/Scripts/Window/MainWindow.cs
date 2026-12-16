@@ -1290,18 +1290,7 @@ public class MainWindow : MonoBehaviour
         {
             WindowController.S.打开窗口(WindowController.S.储物袋Window);
         }
-        if (Input.GetKeyDown(KeyCode.Y))
-        {
-            WindowController.S.打开窗口(WindowController.S.炼器Window);
-        }
-        if (Input.GetKeyDown(KeyCode.U))
-        {
-            WindowController.S.打开窗口(WindowController.S.炼丹Window);
-        }
-        if (Input.GetKeyDown(KeyCode.I))
-        {
-            激活窗口(坊市窗口);
-        }
+      
         if (Input.GetKeyDown(KeyCode.T))
         {
             WindowController.S.打开窗口(WindowController.S.道宝Window);
@@ -1312,7 +1301,7 @@ public class MainWindow : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.E))
         {
-            WindowController.S.打开窗口(WindowController.S.招募Window);
+            WindowController.S.打开窗口(WindowController.S.任务Window);
         }
         if (Input.GetKeyDown(KeyCode.R))
         {
