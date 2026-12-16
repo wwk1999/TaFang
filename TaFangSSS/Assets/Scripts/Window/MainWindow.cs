@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Config;
 using DG.Tweening;
+using HongHuang.CloudBridge;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -63,6 +64,14 @@ public class MainWindow : MonoBehaviour
     public GameObject 道场;
     public GameObject 地图;
     private bool 显示道场=false;
+
+    // 道场 ⇄ 选关地图的云雾转场（美术交接包 Assets/HongHuang/CloudBridge）
+    private CloudBridge 云雾转场;
+    private GameObject 云雾节点;
+    private static readonly string[] 云雾贴图名 =
+    {
+        "Cover", "MistA", "MistB", "MistC", "ScrollA", "ScrollB", "DojoEdge", "DojoLand"
+    };
 
     public RectTransform 地图布局RectTransform;
     public Button 左翻页Button;
@@ -175,6 +184,74 @@ public class MainWindow : MonoBehaviour
             左翻页Button.gameObject.SetActive(true);
         }
     }
+    // 转场节点必须独立于道场、地图，脚本会盖一层全屏云雾并临时拉远整页地图。
+    // 贴图从 Resources/CloudArt 直读，缺图返回 null，调用方退回原来的瞬切。
+    private CloudBridge 取云雾转场()
+    {
+        if (云雾转场 != null) return 云雾转场;
+        var 贴图 = new Texture2D[云雾贴图名.Length];
+        for (int i = 0; i < 云雾贴图名.Length; i++)
+        {
+            贴图[i] = Resources.Load<Texture2D>("CloudArt/" + 云雾贴图名[i]);
+            if (贴图[i] == null) return null;
+        }
+        云雾节点 = new GameObject("HH_CloudBridge");
+        云雾转场 = 云雾节点.AddComponent<CloudBridge>();
+        云雾转场.textures = 贴图;
+        云雾转场.dojo = 道场;
+        // 各洲共用同一个地图容器，art 在每次播放前指向当时显示的那一页
+        var 页 = new CloudBridge.Page
+        {
+            root = 地图,
+            bars = 取透明度组(左翻页Button.gameObject),
+            signs = 取透明度组(右翻页Button.gameObject)
+        };
+        云雾转场.east = 页;
+        云雾转场.south = new CloudBridge.Page { root = 地图, bars = 页.bars, signs = 页.signs };
+        // 云完全遮住时脚本已开关好道场与地图，这里只同步按钮显示，不再重复切根节点
+        云雾转场.Covered += (进入地图, 南洲) =>
+        {
+            显示道场 = !进入地图;
+            Show道场和地图();
+        };
+        return 云雾转场;
+    }
+
+    private static CanvasGroup 取透明度组(GameObject 节点)
+    {
+        var 组 = 节点.GetComponent<CanvasGroup>();
+        return 组 != null ? 组 : 节点.AddComponent<CanvasGroup>();
+    }
+
+    // 翻页后当前洲会变，地图缩放取景挂在整页上，播放前要换成当时显示的一页
+    private RectTransform 取当前地图页()
+    {
+        string 名;
+        switch (PlayerData.S.主页地图Type)
+        {
+            case 主页地图Type.东胜神州: 名 = "东胜神州"; break;
+            case 主页地图Type.南蟾部洲: 名 = "南蟾部洲"; break;
+            case 主页地图Type.西牛贺州: 名 = "西牛贺州"; break;
+            case 主页地图Type.北俱芦洲: 名 = "北俱芦洲"; break;
+            case 主页地图Type.天庭: 名 = "天庭"; break;
+            case 主页地图Type.天外天: 名 = "天外天"; break;
+            default: return null;
+        }
+        return 地图.transform.Find(名) as RectTransform;
+    }
+
+    // 返回 false 表示没播成（缺贴图、正在播、界面状态不符），调用方退回瞬切
+    private bool 播放云雾(bool 去地图)
+    {
+        var 转场 = 取云雾转场();
+        if (转场 == null || 转场.Busy) return false;
+        var 页 = 取当前地图页();
+        if (页 == null) return false;
+        转场.east.art = 页;
+        转场.south.art = 页;
+        return 转场.Play(去地图, false, false);
+    }
+
     public void Show主页()
     {
         Scene scene = SceneManager.GetSceneByName("FightScene");
@@ -490,6 +567,14 @@ public class MainWindow : MonoBehaviour
         ObserverModuleManager.S.UnRegisterEvent("显示三十三重天弹窗",显示三十三重天弹窗 );
         ObserverModuleManager.S.UnRegisterEvent("显示凌霄宝殿弹窗",显示凌霄宝殿弹窗 );
         ObserverModuleManager.S.UnRegisterEvent("显示主线关卡弹窗",显示主线关卡弹窗 );
+        // 转场节点建在场景根上，主界面销毁时要一并回收，避免残留全屏遮罩
+        if (云雾节点 != null) Destroy(云雾节点);
+    }
+
+    private void OnDisable()
+    {
+        // 被切走（如返回战斗）时正在播的云雾要收回，否则遮罩会留在战斗画面上
+        if (云雾转场 != null) 云雾转场.Cancel();
     }
     
     public void 显示三十三重天弹窗(object[] obj)
@@ -763,6 +848,7 @@ public class MainWindow : MonoBehaviour
         
         洪荒世界按钮.onClick.AddListener(() =>
         {
+            if (播放云雾(true)) return;
             显示道场 = false;
             Show道场和地图();
         });
@@ -773,6 +859,7 @@ public class MainWindow : MonoBehaviour
                 ObserverModuleManager.S.SendEvent("SendUIToast","通关花果山后解锁");
                 return;
             }
+            if (播放云雾(false)) return;
             显示道场 = true;
             Show道场和地图();
         });

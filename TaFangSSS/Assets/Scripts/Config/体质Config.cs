@@ -660,7 +660,7 @@ public class 体质Config
         }
         else if (阶数 < 13)
         {
-            list = new List<float>(){0,0,62,75,25};
+            list = new List<float>(){0,0,0,75,25};
         }
         else if (阶数 < 14)
         {
