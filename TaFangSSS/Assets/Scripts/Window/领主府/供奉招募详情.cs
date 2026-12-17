@@ -9,6 +9,9 @@ using UnityEngine.UI;
 
 public class 供奉招募详情 : MonoBehaviour
 {
+    public Button 包含所有Button;
+    public TextMeshProUGUI 包含所有Text;
+
     public Button exitButton;
     public Button maskButton;
     public Button 白;
@@ -64,6 +67,12 @@ public class 供奉招募详情 : MonoBehaviour
     private void Start()
     {
         ObserverModuleManager.S.RegisterEvent("刷新供奉招募界面",刷新供奉招募界面);
+        包含所有Button.onClick.AddListener(() =>
+        {
+            PlayerData.S.供奉招募词条包含所有 = !PlayerData.S.供奉招募词条包含所有;
+            包含所有Button.image.sprite = PlayerData.S.供奉招募词条包含所有 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+            包含所有Text.text = PlayerData.S.供奉招募词条包含所有 ? 多语言Config.Get多语言(683) : 多语言Config.Get多语言(684);
+        });
         exitButton.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
@@ -216,6 +225,8 @@ public class 供奉招募详情 : MonoBehaviour
 
     public void Show词条()
     {
+        包含所有Button.image.sprite = PlayerData.S.供奉招募词条包含所有 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        包含所有Text.text = PlayerData.S.供奉招募词条包含所有 ? 多语言Config.Get多语言(683) : 多语言Config.Get多语言(684);
         foreach (Transform item in 选择词条Content.transform)
         {
             Destroy(item.gameObject);

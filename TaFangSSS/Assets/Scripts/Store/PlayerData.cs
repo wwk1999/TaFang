@@ -541,6 +541,7 @@ public class PlayerData : XSingleton<PlayerData>
     /// <summary>仙女数据：仙子Type→仙女，解锁后好感度等级默认为1</summary>
     public Dictionary<仙子Type, 仙女> 仙女Dic = 阴阳殿Config.创建默认仙女Dic();
 
+    public bool 供奉招募词条包含所有 = true;
     public QualityType 供奉招募最低品质=QualityType.黄品;
 
     public float 供奉招募最低矿 = 0;

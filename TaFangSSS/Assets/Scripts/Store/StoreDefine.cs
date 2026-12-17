@@ -579,7 +579,8 @@ public List<任务Type> 当前任务列表 = new List<任务Type>();
         public List<供奉> 当前供奉列表=new List<供奉>();
         public List<供奉> 供奉申请列表=new List<供奉>();
         public List<供奉> 供奉保留列表=new List<供奉>();
-        
+        public bool 供奉招募词条包含所有 = true;
+
         public QualityType 供奉招募最低品质=QualityType.黄品;
 
         
@@ -2688,6 +2689,7 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void CopyFromRuntime(PlayerData runtime)
         {
+            供奉招募词条包含所有 = runtime.供奉招募词条包含所有;
             锁体质 = runtime.锁体质;
             当前语言 = runtime.当前语言;
             功德时间倍速Type = runtime.功德时间倍速Type;
@@ -2948,6 +2950,7 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void ApplyToRuntime(PlayerData runtime)
         {
+            runtime.供奉招募词条包含所有 = 供奉招募词条包含所有;
             runtime.锁体质 = 锁体质;
             runtime.当前语言 = 当前语言;
             runtime.功德时间倍速 = 功德时间倍速;
