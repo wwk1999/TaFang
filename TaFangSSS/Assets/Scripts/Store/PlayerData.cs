@@ -3084,14 +3084,14 @@ public QualityType 当前轮回造化丹药QualityType = QualityType.None;
             return 0;
         }
 
-        // 与 格式化数字 完全相同的定位公式（达到下一单位100倍才进位）：
-        // 单位"万"覆盖 100万~100亿、"亿"覆盖 100亿~100兆……保证阶数和显示单位永远一致
+        // 与 格式化数字 完全相同的定位公式（数值部分最多5位整数，超出就进下一单位）：
+        // 单位"万"覆盖 10万~10亿、"亿"覆盖 10亿~10兆……保证阶数和显示单位永远一致
         double e = BigDouble.Log10(num);
-        int k = (int)Math.Floor((e - 2) / 4);
+        int k = (int)Math.Floor((e - 1) / 4);
 
         if (k < 1)
         {
-            return 0;   // 小于100万：显示纯整数，没有单位
+            return 0;   // 小于10万：显示纯整数，没有单位
         }
 
         // 上限钳制：阶数拿去索引 大数名[k-1] 时不会越界（表铺到 10^3000，最大阶 750）
@@ -3099,6 +3099,11 @@ public QualityType 当前轮回造化丹药QualityType = QualityType.None;
         {
             k = 大数名.Length;
         }
+
+        // 与格式化数字相同的 Log10 精度兜底
+        BigDouble 商 = num / BigDouble.Pow10(4 * k);
+        if (商 >= 100000 && k < 大数名.Length) k++;
+        else if (商 < 10 && k > 1) k--;
         return k;
     }
     public string 格式化数字(double num)
@@ -3109,20 +3114,20 @@ public QualityType 当前轮回造化丹药QualityType = QualityType.None;
             return "-" + 格式化数字(Math.Abs(num));
         }
 
-        // 小于1万直接显示整数
-        if (num < 1000000)
+        // 小于10万直接显示整数（纯数字最长5位）
+        if (num < 100000)
         {
             return Math.Floor(num).ToString();
         }
 
         // O(1) 寻位（与 BigDouble 版同一套逻辑）：
-        // e = Log10 指数；与大数名[k-1]（10^(4k)）匹配需要商 >= 100，
-        // 即 e - 4k >= 2，取 k = (e-2)/4 向下取整，一步定位单位，替代线性扫描
+        // 数值部分最多5位整数，商达到 10^5 就进位，即 e - 4k < 5，
+        // 取 k = (e-1)/4 向下取整，一步定位单位，替代线性扫描
         double e = Math.Log10(num);
-        int k = (int)Math.Floor((e - 2) / 4);
+        int k = (int)Math.Floor((e - 1) / 4);
         if (k < 1)
         {
-            k = 1; // 100万 ~ 1亿：万
+            k = 1; // 10万 ~ 1亿：万
         }
         if (k > 大数名.Length)
         {
@@ -3130,9 +3135,21 @@ public QualityType 当前轮回造化丹药QualityType = QualityType.None;
             return num.ToString("E1");
         }
 
-        // 相邻单位严格 ×10^4，v 必在 [100, 100万) 内：取整保证无小数、无科学计数法
+        // 相邻单位严格 ×10^4，v 必在 [10, 10万) 内：取整保证无小数、无科学计数法
         double unitValue = Math.Pow(10, k * 4);
         long v = (long)Math.Floor(num / unitValue);
+
+        // Log10 在 10 的整数次幂上可能差 1ulp，兜底修正一档，确保数值部分不超过5位
+        if (v >= 100000 && k < 大数名.Length)
+        {
+            k++;
+            v = (long)Math.Floor(num / (unitValue *= 10000));
+        }
+        else if (v < 10 && k > 1)
+        {
+            k--;
+            v = (long)Math.Floor(num / (unitValue /= 10000));
+        }
         return v + 大数名[k - 1];
     }
 
@@ -3148,19 +3165,19 @@ public QualityType 当前轮回造化丹药QualityType = QualityType.None;
             return "-" + 格式化数字(BigDouble.Abs(num));
         }
 
-        // 小于100万直接显示整数（这个量级 double 完全装得下）
-        if (num < 1000000)
+        // 小于10万直接显示整数（这个量级 double 完全装得下）
+        if (num < 100000)
         {
             return Math.Floor((double)num).ToString();
         }
 
-        // e = 位数-1；与大数名[j]（10^(4(j+1))）匹配需要商 >= 100，
-        // 即 e - 4k >= 2（k = 单位指数/4），取 k = (e-2)/4 向下取整
+        // e = 位数-1；数值部分最多5位整数，商达到 10^5 就进位，
+        // 即 e - 4k < 5（k = 单位指数/4），取 k = (e-1)/4 向下取整
         double e = BigDouble.Log10(num);
-        int k = (int)Math.Floor((e - 2) / 4);
+        int k = (int)Math.Floor((e - 1) / 4);
         if (k < 1)
         {
-            k = 1; // 100万 ~ 1亿：万
+            k = 1; // 10万 ~ 1亿：万
         }
         if (k > 大数名.Length)
         {
@@ -3170,6 +3187,19 @@ public QualityType 当前轮回造化丹药QualityType = QualityType.None;
 
         BigDouble unit = BigDouble.Pow10(4 * k);
         double v = Math.Floor((double)(num / unit));
+
+        // Log10 在 10 的整数次幂上可能差 1ulp，兜底修正一档，确保数值部分不超过5位
+        if (v >= 100000)
+        {
+            if (k >= 大数名.Length) return num.ToString();
+            unit = BigDouble.Pow10(4 * ++k);
+            v = Math.Floor((double)(num / unit));
+        }
+        else if (v < 10 && k > 1)
+        {
+            unit = BigDouble.Pow10(4 * --k);
+            v = Math.Floor((double)(num / unit));
+        }
         return v + 大数名[k - 1];
     }
 

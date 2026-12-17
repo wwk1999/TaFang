@@ -40,6 +40,13 @@ public class 矿工装备背包item : MonoBehaviour
         ObserverModuleManager.S.RegisterEvent("矿工装备背包Item点击", 矿工装备背包Item点击);
         bg.onClick.AddListener(() =>
         {
+            // Shift+左键分解，普通左键佩戴
+            if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+            {
+                ObserverModuleManager.S.SendEvent("分解矿工装备", 矿工装备);
+                return;
+            }
+
             ObserverModuleManager.S.SendEvent("佩戴矿工装备", 矿工装备);
             ObserverModuleManager.S.SendEvent("矿工装备背包Item点击", 矿工装备);
         });

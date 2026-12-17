@@ -84,6 +84,7 @@ public class 矿工管理弹窗 : MonoBehaviour
         ObserverModuleManager.S.RegisterEvent("矿工装备背包Item点击", 矿工装备背包Item点击);
         ObserverModuleManager.S.RegisterEvent("佩戴矿工装备", 佩戴矿工装备);
         ObserverModuleManager.S.RegisterEvent("卸下矿工装备", 卸下矿工装备);
+        ObserverModuleManager.S.RegisterEvent("分解矿工装备", 分解矿工装备);
 
         分解Button.onClick.AddListener(() =>
         {
@@ -178,6 +179,7 @@ public class 矿工管理弹窗 : MonoBehaviour
         ObserverModuleManager.S.UnRegisterEvent("矿工装备背包Item点击", 矿工装备背包Item点击);
         ObserverModuleManager.S.UnRegisterEvent("佩戴矿工装备", 佩戴矿工装备);
         ObserverModuleManager.S.UnRegisterEvent("卸下矿工装备", 卸下矿工装备);
+        ObserverModuleManager.S.UnRegisterEvent("分解矿工装备", 分解矿工装备);
     }
 
     public void 刷新界面()
@@ -402,6 +404,48 @@ public class 矿工管理弹窗 : MonoBehaviour
             Show背包();
             刷新开采信息();
         }
+    }
+
+    public void 分解矿工装备(object[] obj)
+    {
+        分解装备(obj[0] as 矿工装备);
+    }
+
+    /// <summary>
+    /// 单件分解：先从矿工身上卸下，再从已获得装备列表移除并返还矿工粉尘。
+    /// </summary>
+    public void 分解装备(矿工装备 装备)
+    {
+        if (装备 == null || 装备.矿工装备Type == 矿工装备Type.None) return;
+        if (!PlayerData.S.矿工装备列表.Contains(装备)) return;
+        if (装备.锁)
+        {
+            ObserverModuleManager.S.SendEvent("SendUIToast", "装备已锁定，无法分解");
+            return;
+        }
+
+        // 先卸下：清空所有佩戴该装备的矿工对应部位，避免矿工仍引用已分解的装备
+        foreach (var miner in PlayerData.S.矿工列表)
+        {
+            if (miner == null) continue;
+            if (Get装备(miner, 装备.矿工装备Type) != 装备) continue;
+            Set装备(miner, 装备.矿工装备Type, null);
+        }
+        装备.矿工 = null;
+
+        float 粉尘 = 灵矿场Config.Get装备分解粉尘(装备.阶数, 装备.QualityType);
+        PlayerData.S.矿工装备列表.Remove(装备);
+        PlayerData.S.矿工粉尘 += 粉尘;
+
+        if (当前选择矿工装备 == 装备) 当前选择矿工装备 = null;
+
+        Show当前装备();
+        Show矿工信息();
+        Show背包();
+        刷新开采信息();
+        ObserverModuleManager.S.SendEvent("刷新矿工背包");
+        ObserverModuleManager.S.SendEvent("SendUIToast",
+            $"分解装备 x1，获得矿工粉尘 {PlayerData.S.格式化数字((int)粉尘)}");
     }
 
     private void 刷新开采信息()
