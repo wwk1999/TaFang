@@ -185,6 +185,8 @@ public class 矿工装备分解弹窗 : MonoBehaviour
         PlayerData.S.矿工粉尘 += 总粉尘;
 
         ObserverModuleManager.S.SendEvent("刷新矿工背包");
+        ObserverModuleManager.S.SendEvent("刷新矿工管理弹窗");
+
         ObserverModuleManager.S.SendEvent("SendUIToast",
             $"分解装备 x{装备数}，获得矿工粉尘 {PlayerData.S.格式化数字((int)总粉尘)}");
 

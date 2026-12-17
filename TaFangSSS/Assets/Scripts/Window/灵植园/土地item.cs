@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public class 土地item : MonoBehaviour
 {
+   public TextMeshProUGUI name;
+
    public Button 土地Image;
    public GameObject 植物;
    public Image 幼苗;
@@ -252,6 +254,11 @@ public class 土地item : MonoBehaviour
       收获动画.gameObject.SetActive(false);
       土地Image.image.alphaHitTestMinimumThreshold = 0.3f;
       土地 土地 = PlayerData.S.灵植土地列表[index];
+      if (土地.灵植Type != 灵植Type.None)
+      {
+         name.text = 灵植园Config.多语言灵植名[土地.灵植Type];
+         name.colorGradientPreset=ResourcesConfig.Get品质TMP(灵植园Config.灵植品质Dic[土地.灵植Type]);
+      }
       if (土地.土地Type == 土地Type.未解锁)
       {
          土地Image.image.sprite = ResourcesConfig.土地禁用;

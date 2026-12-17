@@ -1526,19 +1526,19 @@ public static Dictionary<洞天关卡Item, SmallLevelInfo> 洞天LevelInfos = ne
              }
          }else if (主线关卡Type == 主线关卡Type.须弥宫)
          {
-             value = 9+层数/1000;
+             value = 10+层数/500;
          }else if (主线关卡Type == 主线关卡Type.娲皇宫)
          {
-             value = 10+层数/1000;
+             value = 11+层数/500;
          }else if (主线关卡Type == 主线关卡Type.碧游宫)
          {
-             value = 11+层数/1000;
+             value = 12+层数/500;
          }else if (主线关卡Type == 主线关卡Type.玉虚宫)
          {
-             value = 12+层数/1000;
+             value = 13+层数/500;
          }else if (主线关卡Type == 主线关卡Type.八景宫)
          {
-             value = 13+层数/1000;
+             value = 14+层数/500;
          }
      }
 

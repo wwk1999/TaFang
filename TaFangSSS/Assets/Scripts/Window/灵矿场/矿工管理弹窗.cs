@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 public class 矿工管理弹窗 : MonoBehaviour
 {
+    public GameObject 矿工装备分解弹窗;
+    public Button 分解Button;
     public Button 一键穿戴Button;
     public Button 一键卸下Button;
 
@@ -70,14 +72,23 @@ public class 矿工管理弹窗 : MonoBehaviour
         矿工改名弹窗.gameObject.SetActive(true);
     }
 
+    public void 刷新矿工管理弹窗(object[] obj)
+    {
+        Show背包();
+    }
     private void Start()
     {
+        ObserverModuleManager.S.RegisterEvent("刷新矿工管理弹窗",刷新矿工管理弹窗);
         ObserverModuleManager.S.RegisterEvent("显示矿工改名弹窗",显示矿工改名弹窗);
         ObserverModuleManager.S.RegisterEvent("矿工管理Item点击", 矿工管理Item点击);
         ObserverModuleManager.S.RegisterEvent("矿工装备背包Item点击", 矿工装备背包Item点击);
         ObserverModuleManager.S.RegisterEvent("佩戴矿工装备", 佩戴矿工装备);
         ObserverModuleManager.S.RegisterEvent("卸下矿工装备", 卸下矿工装备);
 
+        分解Button.onClick.AddListener(() =>
+        {
+            矿工装备分解弹窗.gameObject.SetActive(true);
+        });
         exitButton.onClick.AddListener(() => gameObject.SetActive(false));
         maskButton.onClick.AddListener(() => gameObject.SetActive(false));
         全部Button.onClick.AddListener(() => Set筛选(矿工装备Type.None));
@@ -161,6 +172,7 @@ public class 矿工管理弹窗 : MonoBehaviour
 
     private void OnDestroy()
     {
+        ObserverModuleManager.S.UnRegisterEvent("刷新矿工管理弹窗",刷新矿工管理弹窗);
         ObserverModuleManager.S.UnRegisterEvent("显示矿工改名弹窗",显示矿工改名弹窗);
         ObserverModuleManager.S.UnRegisterEvent("矿工管理Item点击", 矿工管理Item点击);
         ObserverModuleManager.S.UnRegisterEvent("矿工装备背包Item点击", 矿工装备背包Item点击);
