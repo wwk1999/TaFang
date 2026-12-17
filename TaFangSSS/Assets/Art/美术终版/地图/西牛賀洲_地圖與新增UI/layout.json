@@ -1,0 +1,1382 @@
+{
+  "canvas": [
+    2560,
+    1440
+  ],
+  "origin": "top-left",
+  "rectFormat": "x,y,width,height",
+  "stateOrder": [
+    "常态",
+    "预选",
+    "选中",
+    "按下"
+  ],
+  "oldRootFromMapDir": "東勝神州_双版对照/旧绢道场版/游戏素材/",
+  "oldManifest": "@old/layout.json",
+  "reuse": "沿用旧包的 shade、basic、buttons、panels。跳过 basic 中整张旧洲名，改挂当前 title。",
+  "maps": [
+    {
+      "id": "xi",
+      "titleText": "西牛賀洲",
+      "title": {
+        "file": "新增UI/西牛賀洲/洲名/西牛賀洲.png",
+        "rect": [
+          1096,
+          24,
+          304,
+          80
+        ]
+      },
+      "terrain": [
+        {
+          "file": "青绿地图/西牛賀洲/00_山河全景.png",
+          "rect": [
+            0,
+            0,
+            2560,
+            1440
+          ]
+        }
+      ],
+      "deco": [],
+      "items": [
+        {
+          "id": "pingdingshan",
+          "name": "平頂山",
+          "prefix": "九",
+          "kind": "stage",
+          "rect": [
+            218,
+            387,
+            603,
+            411
+          ],
+          "fx": [
+            null,
+            "新增UI/西牛賀洲/場景交互/預選淺金/平頂山.png",
+            null,
+            "新增UI/西牛賀洲/場景交互/按下/平頂山.png"
+          ],
+          "hitPoint": [
+            435,
+            664
+          ],
+          "hit": "新增UI/西牛賀洲/場景交互/點擊遮罩/平頂山.png",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  186,
+                  451,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  201,
+                  500,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/九.png",
+                "tint": "#6C4827",
+                "rect": [
+                  203,
+                  466,
+                  38,
+                  33
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/平頂山.png",
+                "tint": "#19322A",
+                "rect": [
+                  202,
+                  514,
+                  40,
+                  137
+                ]
+              },
+              "hitRect": [
+                188,
+                453,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  186,
+                  451,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  201,
+                  500,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/九.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  203,
+                  466,
+                  38,
+                  33
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/平頂山.png",
+                "tint": "#982F1D",
+                "rect": [
+                  202,
+                  514,
+                  40,
+                  137
+                ]
+              },
+              "hitRect": [
+                188,
+                453,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  186,
+                  451,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  201,
+                  500,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/九.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  203,
+                  466,
+                  38,
+                  33
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/平頂山.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  202,
+                  514,
+                  40,
+                  137
+                ]
+              },
+              "hitRect": [
+                188,
+                453,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  186,
+                  453,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  201,
+                  502,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/九.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  203,
+                  468,
+                  38,
+                  33
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/平頂山.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  202,
+                  516,
+                  40,
+                  137
+                ]
+              },
+              "hitRect": [
+                188,
+                455,
+                70,
+                229
+              ]
+            }
+          ]
+        },
+        {
+          "id": "huoyanshan",
+          "name": "火焰山",
+          "prefix": "十",
+          "kind": "stage",
+          "rect": [
+            852,
+            454,
+            768,
+            608
+          ],
+          "fx": [
+            null,
+            "新增UI/西牛賀洲/場景交互/預選淺金/火焰山.png",
+            null,
+            "新增UI/西牛賀洲/場景交互/按下/火焰山.png"
+          ],
+          "hitPoint": [
+            1215,
+            770
+          ],
+          "hit": "新增UI/西牛賀洲/場景交互/點擊遮罩/火焰山.png",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  843,
+                  576,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  858,
+                  625,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十.png",
+                "tint": "#6C4827",
+                "rect": [
+                  862,
+                  591,
+                  34,
+                  33
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/火焰山.png",
+                "tint": "#19322A",
+                "rect": [
+                  856,
+                  639,
+                  46,
+                  137
+                ]
+              },
+              "hitRect": [
+                845,
+                578,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  843,
+                  576,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  858,
+                  625,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  862,
+                  591,
+                  34,
+                  33
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/火焰山.png",
+                "tint": "#982F1D",
+                "rect": [
+                  856,
+                  639,
+                  46,
+                  137
+                ]
+              },
+              "hitRect": [
+                845,
+                578,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  843,
+                  576,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  858,
+                  625,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  862,
+                  591,
+                  34,
+                  33
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/火焰山.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  856,
+                  639,
+                  46,
+                  137
+                ]
+              },
+              "hitRect": [
+                845,
+                578,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  843,
+                  578,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  858,
+                  627,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  862,
+                  593,
+                  34,
+                  33
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/火焰山.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  856,
+                  641,
+                  46,
+                  137
+                ]
+              },
+              "hitRect": [
+                845,
+                580,
+                70,
+                229
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bajiaodong",
+          "name": "芭蕉洞",
+          "prefix": "十一",
+          "kind": "stage",
+          "rect": [
+            1658,
+            908,
+            497,
+            432
+          ],
+          "fx": [
+            null,
+            "新增UI/西牛賀洲/場景交互/預選淺金/芭蕉洞.png",
+            null,
+            "新增UI/西牛賀洲/場景交互/按下/芭蕉洞.png"
+          ],
+          "hitPoint": [
+            1905,
+            1153
+          ],
+          "hit": "新增UI/西牛賀洲/場景交互/點擊遮罩/芭蕉洞.png",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  1606,
+                  948,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1621,
+                  997,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十一.png",
+                "tint": "#6C4827",
+                "rect": [
+                  1618,
+                  968,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/芭蕉洞.png",
+                "tint": "#19322A",
+                "rect": [
+                  1622,
+                  1012,
+                  40,
+                  136
+                ]
+              },
+              "hitRect": [
+                1608,
+                950,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  1606,
+                  948,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1621,
+                  997,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十一.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  1618,
+                  968,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/芭蕉洞.png",
+                "tint": "#982F1D",
+                "rect": [
+                  1622,
+                  1012,
+                  40,
+                  136
+                ]
+              },
+              "hitRect": [
+                1608,
+                950,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  1606,
+                  948,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1621,
+                  997,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十一.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  1618,
+                  968,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/芭蕉洞.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  1622,
+                  1012,
+                  40,
+                  136
+                ]
+              },
+              "hitRect": [
+                1608,
+                950,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  1606,
+                  950,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1621,
+                  999,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十一.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  1618,
+                  970,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/芭蕉洞.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  1622,
+                  1014,
+                  40,
+                  136
+                ]
+              },
+              "hitRect": [
+                1608,
+                952,
+                70,
+                229
+              ]
+            }
+          ]
+        },
+        {
+          "id": "liushahe",
+          "name": "流沙河",
+          "prefix": "十二",
+          "kind": "stage",
+          "rect": [
+            1875,
+            307,
+            685,
+            889
+          ],
+          "fx": [
+            null,
+            "新增UI/西牛賀洲/場景交互/預選淺金/流沙河.png",
+            null,
+            "新增UI/西牛賀洲/場景交互/按下/流沙河.png"
+          ],
+          "hitPoint": [
+            2033,
+            806
+          ],
+          "hit": "新增UI/西牛賀洲/場景交互/點擊遮罩/流沙河.png",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  2010,
+                  341,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  2025,
+                  390,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十二.png",
+                "tint": "#6C4827",
+                "rect": [
+                  2022,
+                  361,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/流沙河.png",
+                "tint": "#19322A",
+                "rect": [
+                  2022,
+                  405,
+                  48,
+                  136
+                ]
+              },
+              "hitRect": [
+                2012,
+                343,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  2010,
+                  341,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  2025,
+                  390,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十二.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  2022,
+                  361,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/流沙河.png",
+                "tint": "#982F1D",
+                "rect": [
+                  2022,
+                  405,
+                  48,
+                  136
+                ]
+              },
+              "hitRect": [
+                2012,
+                343,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  2010,
+                  341,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  2025,
+                  390,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十二.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  2022,
+                  361,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/流沙河.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  2022,
+                  405,
+                  48,
+                  136
+                ]
+              },
+              "hitRect": [
+                2012,
+                343,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  2010,
+                  343,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  2025,
+                  392,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/西牛賀洲/序號/十二.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  2022,
+                  363,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/流沙河.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  2022,
+                  407,
+                  48,
+                  136
+                ]
+              },
+              "hitRect": [
+                2012,
+                345,
+                70,
+                229
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shijieshu",
+          "name": "世界樹",
+          "prefix": "祕境",
+          "kind": "secret",
+          "rect": [
+            1414,
+            121,
+            543,
+            517
+          ],
+          "fx": [
+            null,
+            "新增UI/西牛賀洲/場景交互/預選淺金/世界樹.png",
+            null,
+            "新增UI/西牛賀洲/場景交互/按下/世界樹.png"
+          ],
+          "hitPoint": [
+            1682,
+            380
+          ],
+          "hit": "新增UI/西牛賀洲/場景交互/點擊遮罩/世界樹.png",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/三字_常态.png",
+                "rect": [
+                  1323,
+                  241,
+                  93,
+                  263
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1338,
+                  295,
+                  62,
+                  14
+                ],
+                "tint": "#D3B77F"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1338,
+                  268,
+                  62,
+                  31
+                ],
+                "tint": "#D3B77F"
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/世界樹.png",
+                "tint": "#F7DEB0",
+                "rect": [
+                  1345,
+                  318,
+                  48,
+                  144
+                ]
+              },
+              "hitRect": [
+                1325,
+                243,
+                89,
+                259
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/三字_预选.png",
+                "rect": [
+                  1321,
+                  231,
+                  97,
+                  275
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1337,
+                  288,
+                  65,
+                  14
+                ],
+                "tint": "#FFE3A3"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1337,
+                  259,
+                  65,
+                  33
+                ],
+                "tint": "#FFE3A3"
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/世界樹.png",
+                "tint": "#FFF3CA",
+                "rect": [
+                  1344,
+                  312,
+                  50,
+                  150
+                ]
+              },
+              "hitRect": [
+                1323,
+                233,
+                93,
+                271
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/三字_选中.png",
+                "rect": [
+                  1323,
+                  241,
+                  93,
+                  263
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1338,
+                  295,
+                  62,
+                  14
+                ],
+                "tint": "#FCE2AC"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1338,
+                  268,
+                  62,
+                  31
+                ],
+                "tint": "#FCE2AC"
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/世界樹.png",
+                "tint": "#FFF9DF",
+                "rect": [
+                  1345,
+                  318,
+                  48,
+                  144
+                ]
+              },
+              "hitRect": [
+                1325,
+                243,
+                89,
+                259
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/三字_按下.png",
+                "rect": [
+                  1323,
+                  243,
+                  93,
+                  263
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1338,
+                  297,
+                  62,
+                  14
+                ],
+                "tint": "#EAB776"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1338,
+                  270,
+                  62,
+                  31
+                ],
+                "tint": "#EAB776"
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/世界樹.png",
+                "tint": "#FFE7BC",
+                "rect": [
+                  1345,
+                  320,
+                  48,
+                  144
+                ]
+              },
+              "hitRect": [
+                1325,
+                245,
+                89,
+                259
+              ]
+            }
+          ]
+        },
+        {
+          "id": "yuanguyiji",
+          "name": "遠古遺跡",
+          "prefix": "祕境",
+          "kind": "secret",
+          "rect": [
+            441,
+            899,
+            515,
+            406
+          ],
+          "fx": [
+            null,
+            "新增UI/西牛賀洲/場景交互/預選淺金/遠古遺跡.png",
+            null,
+            "新增UI/西牛賀洲/場景交互/按下/遠古遺跡.png"
+          ],
+          "hitPoint": [
+            727,
+            1025
+          ],
+          "hit": "新增UI/西牛賀洲/場景交互/點擊遮罩/遠古遺跡.png",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/四字_常态.png",
+                "rect": [
+                  378,
+                  916,
+                  93,
+                  315
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  393,
+                  970,
+                  62,
+                  14
+                ],
+                "tint": "#D3B77F"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  393,
+                  943,
+                  62,
+                  31
+                ],
+                "tint": "#D3B77F"
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/遠古遺跡.png",
+                "tint": "#F7DEB0",
+                "rect": [
+                  403,
+                  989,
+                  42,
+                  200
+                ]
+              },
+              "hitRect": [
+                380,
+                918,
+                89,
+                311
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/四字_预选.png",
+                "rect": [
+                  376,
+                  905,
+                  97,
+                  329
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  392,
+                  962,
+                  65,
+                  14
+                ],
+                "tint": "#FFE3A3"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  392,
+                  933,
+                  65,
+                  33
+                ],
+                "tint": "#FFE3A3"
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/遠古遺跡.png",
+                "tint": "#FFF3CA",
+                "rect": [
+                  402,
+                  982,
+                  44,
+                  209
+                ]
+              },
+              "hitRect": [
+                378,
+                907,
+                93,
+                325
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/四字_选中.png",
+                "rect": [
+                  378,
+                  916,
+                  93,
+                  315
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  393,
+                  970,
+                  62,
+                  14
+                ],
+                "tint": "#FCE2AC"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  393,
+                  943,
+                  62,
+                  31
+                ],
+                "tint": "#FCE2AC"
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/遠古遺跡.png",
+                "tint": "#FFF9DF",
+                "rect": [
+                  403,
+                  989,
+                  42,
+                  200
+                ]
+              },
+              "hitRect": [
+                380,
+                918,
+                89,
+                311
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/四字_按下.png",
+                "rect": [
+                  378,
+                  918,
+                  93,
+                  315
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  393,
+                  972,
+                  62,
+                  14
+                ],
+                "tint": "#EAB776"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  393,
+                  945,
+                  62,
+                  31
+                ],
+                "tint": "#EAB776"
+              },
+              "name": {
+                "file": "新增UI/西牛賀洲/地標文字/遠古遺跡.png",
+                "tint": "#FFE7BC",
+                "rect": [
+                  403,
+                  991,
+                  42,
+                  200
+                ]
+              },
+              "hitRect": [
+                380,
+                920,
+                89,
+                311
+              ]
+            }
+          ]
+        }
+      ],
+      "hitOrder": [
+        "pingdingshan",
+        "huoyanshan",
+        "bajiaodong",
+        "liushahe",
+        "shijieshu",
+        "yuanguyiji"
+      ]
+    }
+  ],
+  "sharedRootFromMapDir": "青绿水墨_两洲UI/程序交接/",
+  "sharedManifest": "@shared/layout.json"
+}
