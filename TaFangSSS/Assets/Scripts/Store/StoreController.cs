@@ -417,9 +417,15 @@ public class StoreController : XSingleton<StoreController>
                 continue;
             }
 
-            // 按类型和数量匹配全部已选词条；供奉可拥有额外词条，未选择时不做限制
-            if (!PlayerData.S.供奉招募词条List.GroupBy(词条 => 词条).All(组 =>
-                    item.特性list.Count(特性 => 特性.供奉特性Type == 组.Key) >= 组.Count()))
+            // 词条匹配：包含所有时按类型和数量全部命中；包含任一时命中任意一个已选词条即可；未选择时不做限制
+            var 已选词条 = PlayerData.S.供奉招募词条List;
+            bool 词条匹配 = 已选词条.Count == 0 ||
+                            (PlayerData.S.供奉招募词条包含所有
+                                ? 已选词条.GroupBy(词条 => 词条).All(组 =>
+                                    item.特性list.Count(特性 => 特性.供奉特性Type == 组.Key) >= 组.Count())
+                                : 已选词条.Any(词条 =>
+                                    item.特性list.Any(特性 => 特性.供奉特性Type == 词条)));
+            if (!词条匹配)
             {
                 continue;
             }

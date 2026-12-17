@@ -1509,16 +1509,20 @@ public static Dictionary<洞天关卡Item, SmallLevelInfo> 洞天LevelInfos = ne
              if (战斗混沌虚空层数 < 150)
              {
                  value = 6;
-             }else if (战斗混沌虚空层数 < 500)
+             }else if (战斗混沌虚空层数 < 400)
              {
                  value = 7;
-             }else if (战斗混沌虚空层数 < 1000)
+             }else if (战斗混沌虚空层数 < 700)
              {
                  value = 8;
              }
+             else if (战斗混沌虚空层数 < 1000)
+             {
+                 value = 9;
+             }
              else
              {
-                 value = 9 + (战斗混沌虚空层数 - 1000) / 1000;
+                 value = 10 + (战斗混沌虚空层数 - 1000) / 500;
              }
          }else if (主线关卡Type == 主线关卡Type.须弥宫)
          {
