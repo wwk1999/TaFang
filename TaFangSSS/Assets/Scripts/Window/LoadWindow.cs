@@ -65,6 +65,7 @@ public class LoadWindow : MonoBehaviour
         // 3. 预热对象池
         yield return StartCoroutine(PreloadAllPools());
 
+        Debug.Log("[诊断] 场景加载完成，激活 FightScene 前 frame=" + Time.frameCount);
         // 4. 允许激活，并等待场景真正加载完成
         async.allowSceneActivation = true;
 
@@ -72,6 +73,7 @@ public class LoadWindow : MonoBehaviour
         {
             yield return null;
         }
+        Debug.Log("[诊断] FightScene 激活完成 frame=" + Time.frameCount);
 
         // 5. 此时场景已加载完成，可以安全设置激活场景
         Scene fightScene = SceneManager.GetSceneByName("FightScene");
@@ -79,6 +81,7 @@ public class LoadWindow : MonoBehaviour
         {
             SceneManager.SetActiveScene(fightScene);
         }
+        Debug.Log("[诊断] SetActiveScene(FightScene) 完成 frame=" + Time.frameCount);
 
         // 6. 任务已完成：卸载 LoadScene 自身，避免多次进战斗后叠加出多份 LoadWindow。
         //    对象池都挂在 DontDestroyOnLoad 的 QueueController 下，不受场景卸载影响；

@@ -23,13 +23,31 @@ public class Entrance : MonoBehaviour
        // 后台挂机时血条不可见，跳过字符串格式化分配
        if (!FightController.表现层激活) return;
        当前血量.text="城墙血量·"+PlayerData.S.格式化数字(FightController.S.城墙当前生命值); 
-       float 血量比例=(float)FightController.S.城墙当前生命值/城墙Config.Get城墙最大生命值();
+       Debug.Log("[诊断] 血条文本 len=" + 当前血量.text.Length + " text=" + 当前血量.text);
+       // 血条比例走 BigDouble 域计算，避免当前生命值/最大生命值各自转 float 后双双溢出成
+       // Infinity（Infinity/Infinity=NaN 写进 fillAmount 会让打包版在 UI 合批时闪退）
+       float 血量比例=FightController.S.城墙血量比例();
+       // 兜底：比例已由 城墙血量比例() 用 BigDouble 计算并 Clamp01，这里防非有限值穿透到
+       // fillAmount（NaN/Infinity 会让 UI 合批生成脏网格，打包版在原生层按非法长度申请内存闪退）
+       // 编辑器对这些脏数据容忍度高，只有打包版会崩
+       if (float.IsNaN(血量比例)) 血量比例 = 1f;
+       血量比例 = Mathf.Clamp01(血量比例);
        float 上血条比例 = Mathf.Max(0,2*(血量比例-0.5f));
        float 下血条比例 = Mathf.Min(1,2*血量比例);
        上血条.fillAmount = 上血条比例;
        下血条.fillAmount = 下血条比例;
-       护盾.offsetMin = new Vector2((float)FightController.S.Get护盾Left(),护盾.offsetMin.y);
-       护盾.offsetMax = new Vector2((float)-FightController.S.Get护盾Right(),护盾.offsetMax.y);
+       // 护盾偏移做范围收敛：血量/护盾比例异常时曾算出 6.3e29 的宽度，RectTransform
+       // 拿到这种巨大尺寸后 UI 合批按巨大坐标计算会溢出成非法长度，打包版直接闪退
+       float 护盾Left = (float)FightController.S.Get护盾Left();
+       float 护盾Right = (float)FightController.S.Get护盾Right();
+       if (float.IsNaN(护盾Left)) 护盾Left = 0;
+       if (float.IsNaN(护盾Right)) 护盾Right = 0;
+       护盾Left = Mathf.Clamp(护盾Left, 0f, 147.6f);
+       护盾Right = Mathf.Clamp(护盾Right, 0f, 147.6f);
+       护盾.offsetMin = new Vector2(护盾Left,护盾.offsetMin.y);
+       护盾.offsetMax = new Vector2(-护盾Right,护盾.offsetMax.y);
+       Debug.Log("[诊断] Set血条 血量比例=" + 血量比例 + " 上=" + 上血条比例 + " 下=" + 下血条比例
+           + " 护盾L=" + 护盾Left + " 护盾R=" + 护盾Right);
    }
    public void 围栏受击(object[] obj)
    {
@@ -56,7 +74,7 @@ public class Entrance : MonoBehaviour
       BigDouble damage = (BigDouble)obj[0];
       damage -=城墙Config.Get城墙防御();
       属性config.领主总属性 属性 = new 属性config.领主总属性();
-      float 城墙血量比例 = (float)FightController.S.城墙当前生命值 / 城墙Config.Get城墙最大生命值();
+      float 城墙血量比例 = FightController.S.城墙血量比例();
       if (城墙血量比例 < 城墙Config.Get低血量伤害减免血量值()/ 100f)
       {
           damage *= (1f / (1f+城墙Config.低血量伤害减免值 / 100f));
@@ -137,6 +155,7 @@ public class Entrance : MonoBehaviour
    }
    private void Start()
    {
+      Debug.Log("[诊断] Entrance.Start 开始 frame=" + Time.frameCount + " activeScene=" + SceneManager.GetActiveScene().name);
       // FightScene 激活后 Entrance.Start 会先于 LoadWindow 的 SetActiveScene 执行，
       // 此时 new 出来的战斗对象（FightController 单例、怪物、伤害数字等）会落在
       // LoadScene/UIScene 下，随场景卸载一起销毁，导致战斗数据丢失。这里先切到本场景。
@@ -144,6 +163,10 @@ public class Entrance : MonoBehaviour
       {
          SceneManager.SetActiveScene(gameObject.scene);
       }
+      Debug.Log("[诊断] Entrance 切场景完成 frame=" + Time.frameCount);
+      // 补齐中文动态字体的空图集页：TMP 写满当前页会滚到下一页，撞上资源里残留的
+      // 空槽（第 30 页）就会往空引用贴图写字，打包版直接闪退
+      字体图集修复.检查并修复();
       // 30fps 节流在部分机器上受光标位置影响，叠加 3 倍速后造成移动速度不一致；统一 60
       Application.targetFrameRate = 60;
       ObserverModuleManager.S.RegisterEvent("显示FightWindow",显示FightWindow);
@@ -151,7 +174,9 @@ public class Entrance : MonoBehaviour
       ObserverModuleManager.S.RegisterEvent("设置护盾",设置护盾);
       ObserverModuleManager.S.RegisterEvent("刷新城墙血条",刷新城墙血条);
       地图Type type = Get地图Type();
+      Debug.Log("[诊断] Entrance 设置地图 前 frame=" + Time.frameCount);
       ObserverModuleManager.S.SendEvent("设置地图",type);
+      Debug.Log("[诊断] Entrance 设置地图 后 frame=" + Time.frameCount);
       // 进战斗前特效/对象池预热时可能已经在 LoadScene 里创建过 FightController，
       // LoadScene 卸载会把它连同 InitRenWu 写入的英雄数据一起销毁（对象池第二次进战斗
       // 已预热、不会再提前创建，所以只有本局首次复现）。这里在写数据前把它挪进战斗场景。
@@ -160,14 +185,20 @@ public class Entrance : MonoBehaviour
       {
          SceneManager.MoveGameObjectToScene(fightController.gameObject, gameObject.scene);
       }
+      Debug.Log("[诊断] Entrance InitRenWu 前 frame=" + Time.frameCount);
       InitRenWu();
+      Debug.Log("[诊断] Entrance InitRenWu 后 frame=" + Time.frameCount);
       // 首次进游戏 FightController.Awake 可能早于属性总表就绪，最大生命值被缓存成 0，
       // 这里在属性就绪后的战斗开场重新校准一次，避免血条显示 0/最大值
       FightController.S.初始化城墙生命值();
+      Debug.Log("[诊断] Entrance Set血条 前 frame=" + Time.frameCount);
       Set血条();
+      Debug.Log("[诊断] Entrance Set血条 后 frame=" + Time.frameCount);
       Init伤害面板();
+      Debug.Log("[诊断] Entrance Init伤害面板 后 frame=" + Time.frameCount);
       Set倍速();
       Canvas.ForceUpdateCanvases();
+      Debug.Log("[诊断] Entrance.Start 结束 frame=" + Time.frameCount);
    }
 
    public void Set倍速()

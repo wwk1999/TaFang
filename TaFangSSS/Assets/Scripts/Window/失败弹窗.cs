@@ -17,28 +17,14 @@ public class 失败弹窗 : MonoBehaviour
     {
         // 失败重开是原地重置（"关卡重置"），不重走 LoadScene 预热——场上活怪必须回池。
         // 以前只 SetActive(false) 不入队：每次失败把池漏掉当时场上的全部活怪（失败时场上怪最多），
-        // 连败几场后池=0，不出怪也没怪打墙，战斗死锁在"不赢不败"的中间态
-        foreach (var monster in FightController.S.当前怪物Set.ToList())
-        {
-            if (monster == null || monster.isDead) continue;   // 已死的 Die finally 已回池
-            monster.isDead = true;   // 与 Die 互斥：飞行中的弹幕再调 Hurt/Die 不会重复入队
-            switch (MonsterConfig.MonsterTypeDic[monster.MonsterTypeName])
-            {
-                case MonsterType.Normal: QueueController.S.普通怪Queue.Enqueue(monster as 普通怪); break;
-                case MonsterType.Elite: QueueController.S.精英怪Queue.Enqueue(monster as 精英怪); break;
-                case MonsterType.Boss: QueueController.S.首领怪Queue.Enqueue(monster as 首领怪); break;
-            }
-            for (int i = 1; i <= 7; i++)
-            {
-                FightController.S.Monster分区Dic[i].Remove(monster);
-            }
-            monster.gameObject.SetActive(false);
-        }
-        FightController.S.当前怪物Set.Clear();
+        // 连败几场后池=0，不出怪也没怪打墙，战斗死锁在"不赢不败"的中间态。
+        // 回池逻辑与"退出战斗"共用一份，避免两处写法不一致
+        QueueController.S.回收活怪();
     }
 
     private void OnEnable()
     {
+        已触发重开 = false;
         刷新战斗丹药();
         重复挑战Time = 0;
         ObserverModuleManager.S.SendEvent("停止元始音效");
@@ -91,22 +77,41 @@ public class 失败弹窗 : MonoBehaviour
         {
             重复挑战Time += Time.unscaledDeltaTime;
             战斗Text.text = "重复挑战:" + (int)(2f - 重复挑战Time);
-            if (2f - 重复挑战Time < 0)
+            if (2f - 重复挑战Time < 0 && !已触发重开)
             {
+                已触发重开 = true;
                 // 失败时 Entrance 把 timeScale 冻结为 0，自动重开必须先恢复，
                 // 否则重置后 deltaTime 恒为 0，怪物不动、不刷怪，像死机
                 Time.timeScale = PlayerData.S.关卡倍速;
+                Debug.Log("[诊断] 失败弹窗 倒计时结束，开始原地重置 frame=" + Time.frameCount);
+                // 重开前补齐字体空图集页，避免重开后 TMP 补字撞上空槽（打包版闪退）
+                字体图集修复.检查并修复();
                 清空怪物();
+                Debug.Log("[诊断] 失败弹窗 清空怪物 完成 frame=" + Time.frameCount);
                 ObserverModuleManager.S.SendEvent("关卡重置");
-                gameObject.SetActive(false);
+                Debug.Log("[诊断] 失败弹窗 关卡重置 完成 frame=" + Time.frameCount);
+                // 临时诊断：把"隐藏弹窗"推迟一帧，用来区分崩溃是发生在
+                // 血条/文本重建这一帧，还是隐藏弹窗触发的下一帧重建
+                StartCoroutine(诊断延迟隐藏());
             }
         }
+    }
+
+    private bool 已触发重开;
+
+    private IEnumerator 诊断延迟隐藏()
+    {
+        yield return null;
+        Debug.Log("[诊断] 隐藏弹窗前 frame=" + Time.frameCount);
+        gameObject.SetActive(false);
+        Debug.Log("[诊断] 隐藏弹窗后 frame=" + Time.frameCount);
     }
 
     private void Start()
     {
         ExitButtn.onClick.AddListener(() =>
         {
+            Debug.Log("[诊断] 失败弹窗 点击退出 frame=" + Time.frameCount);
             Time.timeScale = 1;
             清空怪物();
             // 卸载战斗场景并切回还活着的 UIScene（Single 重载会销毁 WindowController/MainWindow，画布排序必乱）
@@ -115,10 +120,13 @@ public class 失败弹窗 : MonoBehaviour
         });
         AgainButtn.onClick.AddListener(() =>
         {
-            Time.timeScale = 1;
+            // 与自动重复挑战保持一致：原地重置。
+            // 不能再走"重开战斗"（卸载场景 + Resources.UnloadUnusedAssets 重载），
+            // 打包版会在卸载时销毁中文动态字体与图集，新场景补字时原生层崩溃闪退。
+            Time.timeScale = PlayerData.S.关卡倍速;
             清空怪物();
-            // 卸载战斗场景后 additive 重走 LoadScene→FightScene 流程，常驻 UIScene 不动
-            QueueController.S.重开战斗();
+            ObserverModuleManager.S.SendEvent("关卡重置");
+            gameObject.SetActive(false);
         });
     }
 }

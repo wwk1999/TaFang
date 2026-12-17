@@ -58,9 +58,13 @@ public class 伤害数字 : MonoBehaviour
     {
         _tween?.Kill();
         _tween = null;
+        在池中 = true;
         QueueController.S.伤害数字Queue.Enqueue(this);
         gameObject.SetActive(false);
     }
+
+    // 是否已回池：避免"被外部直接停用"和 Hide() 两条路径重复入队
+    [NonSerialized] public bool 在池中;
 
     private void OnDisable()
     {

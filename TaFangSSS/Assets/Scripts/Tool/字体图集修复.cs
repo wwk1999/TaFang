@@ -50,39 +50,29 @@ public static class 字体图集修复
         var textures = font.atlasTextures;
         if (textures == null || textures.Length == 0) return;
 
-        bool 有空槽 = false;
-        for (int i = 0; i < textures.Length; i++)
-        {
-            if (textures[i] == null)
-            {
-                有空槽 = true;
-                break;
-            }
-        }
-
-        // 没有空槽：只登记保护引用，避免之后的 UnloadUnusedAssets 再销毁图集
-        if (!有空槽)
-        {
-            加保护(font);
-            return;
-        }
-
-        // 当前正在写的图集页是空槽，TMP 补字必然抛 MissingReferenceException；
-        // 而只是尾部多出来的空槽（例如主字体 29~31 槽）不影响使用，不能乱重建
+        // 关键：TMP 动态补字只往"当前页"写，写满后自动滚到下一页。只要下一页是空槽
+        //（资源里残留的空图集槽，例如主字体第 30 页），补字就会访问空引用贴图：
+        // 编辑器抛 MissingReferenceException 还能继续，打包版会在原生层按非法长度申请内存直接闪退。
+        // 所以空槽必须全部补上，不能只补"当前页"那一个。
         int 当前页 = Mathf.Min(font.atlasTextureCount - 1, textures.Length - 1);
-        if (当前页 < 0 || textures[当前页] != null || !已重建.Add(font.GetInstanceID()))
-        {
-            加保护(font);
-            return;
-        }
+        bool 当前页是空槽 = 当前页 >= 0 && textures[当前页] == null;
 
-        // 1) 先用可写的空白贴图补上被销毁的槽位，否则 TMP 补字/清理图集会再次访问空引用
+        // 1) 先用可写的空白贴图补上所有空槽位
+        bool 补过空槽 = false;
         for (int i = 0; i < textures.Length; i++)
         {
             if (textures[i] != null) continue;
             textures[i] = 新建空白图集(font);
+            补过空槽 = true;
         }
-        font.atlasTextures = textures;
+        if (补过空槽) font.atlasTextures = textures;
+
+        // 当前页原本不是空槽：各页字形都在，只登记保护引用即可，不要乱重建
+        if (!当前页是空槽 || !已重建.Add(font.GetInstanceID()))
+        {
+            加保护(font);
+            return;
+        }
 
         // 没有源字体或不是动态字体时无法重新烘焙，只能补空槽，避免把已有字形清空
         bool 可重建 = font.atlasPopulationMode == AtlasPopulationMode.Dynamic && font.sourceFontFile != null;

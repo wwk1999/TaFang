@@ -306,10 +306,45 @@ public class FightController : XSingleton<FightController>
         ObserverModuleManager.S.SendEvent("刷新伤害面板",value);
     }
 
+    /// <summary>
+    /// 城墙血量比例（0~1）。当前生命值是 BigDouble，如果先各自转 float 再相除，
+    /// 后期数值双双溢出成 Infinity，Infinity/Infinity 会得到 NaN，写进 fillAmount /
+    /// RectTransform 后 UI 合批生成 NaN 顶点，打包版在原生层按非法长度申请内存直接闪退。
+    /// 这里保持在 BigDouble 域内相除，只在结果上转 float。
+    /// </summary>
+    public float 城墙血量比例()
+    {
+        if (缓存城墙最大生命值 <= 0) return 0f;
+        float value = (float)(double)(城墙当前生命值 / 缓存城墙最大生命值);
+        if (float.IsNaN(value)) return 0f;
+        return Mathf.Clamp01(value);
+    }
+
+    // 血量/护盾比例统一收敛到 [0,1]：缓存最大生命值为 0 或数值异常时，
+    // BigDouble 相除会算出天文数字（实测出现过 6.3e29），写进 RectTransform 后
+    // UI 合批按巨大坐标计算会溢出成非法长度，打包版直接闪退
+    private double 城墙血量占比()
+    {
+        if (缓存城墙最大生命值 <= 0) return 1;
+        double value = (double)(城墙当前生命值 / 缓存城墙最大生命值);
+        if (double.IsNaN(value)) return 1;
+        if (value < 0) return 0;
+        if (value > 1) return 1;
+        return value;
+    }
+
+    private float 城墙护盾占比()
+    {
+        if (缓存城墙最大生命值 <= 0) return 0;
+        float value = (float)(城墙护盾值 / 缓存城墙最大生命值);
+        if (float.IsNaN(value) || value < 0) return 0;
+        return Mathf.Clamp01(value);
+    }
+
     public double Get护盾Left()
     {
-        double 血量value = (double)(城墙当前生命值 / 缓存城墙最大生命值);
-        float 护盾比例= (float)(城墙护盾值 / 缓存城墙最大生命值);
+        double 血量value = 城墙血量占比();
+        float 护盾比例 = 城墙护盾占比();
         if (护盾比例 >= 1)
         {
             return 0;
@@ -326,8 +361,8 @@ public class FightController : XSingleton<FightController>
     
     public double Get护盾Right()
     {
-        double 血量value = (double)(城墙当前生命值 / 缓存城墙最大生命值);
-        float 护盾比例= (float)(城墙护盾值 / 缓存城墙最大生命值);
+        double 血量value = 城墙血量占比();
+        float 护盾比例 = 城墙护盾占比();
         if (护盾比例 >= 1)
         {
             return 0;
@@ -1981,12 +2016,16 @@ public class FightController : XSingleton<FightController>
         // 原地重开（重复挑战）不会重载 FightScene，血条不会走 Entrance.Start 初始化，
         // 必须主动通知刷新，否则血条仍停在上一次战斗结束时的血量
         ObserverModuleManager.S.SendEvent("刷新城墙血条");
+        // 临时诊断：原地重置后连续几帧打印帧首/画布刷新，定位崩溃发生在哪一步
+        QueueController.诊断剩余帧 = 6;
+        Debug.Log("[诊断] 重置场景 结束 frame=" + Time.frameCount);
     }
 
     public void CreateNormalMonster()
     {
         // 对象池耗尽（怪未及时回收等）时跳过本次生成，避免每帧抛异常
         if (QueueController.S.普通怪Queue.Count == 0) return;
+        if (QueueController.诊断剩余帧 > 0) Debug.Log("[诊断] CreateNormalMonster 开始 frame=" + Time.frameCount);
         float x = 10f;
         float y = Random.Range(-4f, 4f);
         var monster=QueueController.S.普通怪Queue.Dequeue();
@@ -2010,7 +2049,9 @@ public class FightController : XSingleton<FightController>
         }
         int random=Random.Range(0,2);
         monster.MonsterTypeName = list[random];
+        if (QueueController.诊断剩余帧 > 0) Debug.Log("[诊断] 激活怪物 前 frame=" + Time.frameCount + " type=" + monster.MonsterTypeName);
         monster.gameObject.SetActive(true);
+        if (QueueController.诊断剩余帧 > 0) Debug.Log("[诊断] 激活怪物 后 frame=" + Time.frameCount);
     }
     
     public void CreateEliteMonster()
@@ -2090,6 +2131,7 @@ public class FightController : XSingleton<FightController>
 
     protected override void Awake()
     {
+        Debug.Log("[诊断] FightController.Awake 开始 frame=" + Time.frameCount + " scene=" + gameObject.scene.name);
         // XSingleton.S 在找不到实例时会自动 new GameObject，战斗对象的 DOTween 延迟回调等
         // 可能在回到 UIScene 后误访问 FightController.S，从而在 UIScene 里凭空创建一个
         // FightController（会刷怪、弹伤害数字，且下次进战斗变成双实例、残留旧怪）。
@@ -2144,6 +2186,7 @@ public class FightController : XSingleton<FightController>
         ObserverModuleManager.S.RegisterEvent("关卡重置",重置关卡);
 
         ObserverModuleManager.S.RegisterEvent("刷新主页面",游戏时长);
+        Debug.Log("[诊断] FightController.Awake 结束 frame=" + Time.frameCount);
     }
 
     public void 重置关卡(object[] obj)
@@ -2290,6 +2333,7 @@ public class FightController : XSingleton<FightController>
     // 后台挂机时连 格式化数字 的分配都不会产生
     public void Show伤害数字(BigDouble 最终伤害, YuanSuType yuanSuType,Vector2 pos,bool is回血=false,bool is暴击=false)
     {
+        if (QueueController.诊断剩余帧 > 0) Debug.Log("[诊断] Show伤害数字 frame=" + Time.frameCount + " 伤害=" + 最终伤害 + " 回血=" + is回血);
         // 后台挂机时跳过伤害数字，避免海量字符串格式化造成托管堆碎片化
         if (!表现层激活) return;
         if (QueueController.S.伤害数字Queue.Count == 0) return;
@@ -2301,6 +2345,7 @@ public class FightController : XSingleton<FightController>
         if (_伤害数字本帧数量 >= _每帧伤害数字上限) return;
         _伤害数字本帧数量++;
         var item=QueueController.S.伤害数字Queue.Dequeue();
+        item.在池中 = false;
         item.text = PlayerData.S.格式化数字(最终伤害);
         item.is回血 = is回血;
         item.is暴击 = is暴击;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Config;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -134,6 +135,82 @@ public class QueueController:XSingleton<QueueController>
         // 叠加 3 倍速后造成怪物移动速度不一致；60fps 消除该差异
         Application.targetFrameRate = 60;
         DontDestroyOnLoad(gameObject);
+        // 临时诊断：画布刷新阶段探针（定位崩溃后整段删除）
+        Canvas.willRenderCanvases += 诊断画布刷新;
+    }
+
+    // 临时诊断：原地重置后统计剩余帧，逐帧打印阶段，定位崩溃发生在 Update 前/后还是画布刷新阶段
+    public static int 诊断剩余帧 = 0;
+
+    private void 诊断画布刷新()
+    {
+        if (诊断剩余帧 <= 0) return;
+        Debug.Log("[诊断] 画布刷新 frame=" + Time.frameCount + " 剩=" + 诊断剩余帧);
+        // 找出会污染 UI 合批的脏数据：非法 Rect / 非法缩放 / 超长文本 / 字体图集丢失
+        int graphicCount = 0, tmpCount = 0;
+        foreach (var g in FindObjectsOfType<UnityEngine.UI.Graphic>(true))
+        {
+            graphicCount++;
+            Rect r = g.rectTransform.rect;
+            Vector3 p = g.rectTransform.position;
+            Vector3 s = g.rectTransform.lossyScale;
+            bool bad = float.IsNaN(r.width) || float.IsNaN(r.height) || float.IsInfinity(r.width) ||
+                       float.IsInfinity(r.height) || float.IsNaN(p.x) || float.IsNaN(p.y) ||
+                       float.IsNaN(s.x) || float.IsNaN(s.y) || s.x == 0f || s.y == 0f ||
+                       Mathf.Abs(r.width) > 200000f || Mathf.Abs(r.height) > 200000f;
+            if (bad)
+            {
+                string extra = "";
+                var img = g as UnityEngine.UI.Image;
+                if (img != null) extra = " fill=" + img.fillAmount + " type=" + img.type;
+                Debug.LogWarning("[诊断] 非法UI: " + g.name + " w=" + r.width + " h=" + r.height +
+                    " pos=" + p + " scale=" + s + extra);
+            }
+        }
+        bool 已报图集缺失 = false;
+        foreach (var t in FindObjectsOfType<TMPro.TMP_Text>(true))
+        {
+            tmpCount++;
+            int meshVerts = t.mesh != null ? t.mesh.vertexCount : -1;
+            if ((t.text != null && t.text.Length > 200) || meshVerts > 20000 ||
+                (t.textInfo != null && t.textInfo.characterCount > 2000))
+            {
+                string head = t.text != null && t.text.Length > 40 ? t.text.Substring(0, 40) : t.text;
+                Debug.LogWarning("[诊断] 异常文本: " + t.name + " len=" + (t.text != null ? t.text.Length : -1) +
+                    " chars=" + (t.textInfo != null ? t.textInfo.characterCount : -1) +
+                    " verts=" + meshVerts + " 开头=" + head);
+            }
+            if (!已报图集缺失 && t.font != null && t.font.atlasTextures != null)
+            {
+                for (int i = 0; i < t.font.atlasTextures.Length; i++)
+                {
+                    if (t.font.atlasTextures[i] == null)
+                    {
+                        Debug.LogWarning("[诊断] 字体图集丢失: " + t.name + " 字体=" + t.font.name + " 第" + i + "页");
+                        已报图集缺失 = true;
+                        break;
+                    }
+                }
+            }
+        }
+        Debug.Log("[诊断] 统计 Graphic=" + graphicCount + " TMP=" + tmpCount + " timeScale=" + Time.timeScale);
+    }
+
+    private void Update()
+    {
+        if (诊断剩余帧 > 0)
+        {
+            诊断剩余帧--;
+            Debug.Log("[诊断] Update 帧首 frame=" + Time.frameCount + " 剩=" + 诊断剩余帧);
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (诊断剩余帧 > 0)
+        {
+            Debug.Log("[诊断] LateUpdate 帧尾 frame=" + Time.frameCount + " 剩=" + 诊断剩余帧);
+        }
     }
 
     /// <summary>
@@ -144,19 +221,146 @@ public class QueueController:XSingleton<QueueController>
     /// </summary>
     public void 回收所有战斗对象()
     {
-        // 直接挂在 QueueController 下的池化对象全部停用（伤害数字Canvas根节点除外，它本身不是战斗逻辑）
-        for (int i = 0; i < transform.childCount; i++)
+        // 先把场上活怪回池：只停用的话它们永远回不到队列，下次 Init 按队列数量补齐时
+        // 又会 new 一批，越打越多（实测 Graphics 堆到 3.9 万、TMP 文本 1.2 万）
+        回收活怪();
+        // 仍在播放/飞行中的池化对象：必须走各自统一的回池入口，而不是直接停用。
+        // 这些特效的"回池"都写在播放结束回调里（Spine 事件结束 / 序列结束 / Invoke / 协程），
+        // 被外部停用后回调不会再触发，对象永远回不到队列；而 Init 只按队列数量补齐，
+        // 于是每轮战斗都再 new 一批，越打越多（Spine 特效泄漏）。
+        // 没有统一回池入口的少数特效（陨石等）直接销毁，由下一轮预热按需补建，总量始终有界。
+        // 注意：未激活的对象已在各自队列里，必须保留
+        Scene 战斗场景 = SceneManager.GetSceneByName("FightScene");
+        bool 可以回池 = 战斗场景.IsValid() && 战斗场景.isLoaded;
+        for (int i = transform.childCount - 1; i >= 0; i--)
         {
             var child = transform.GetChild(i);
             if (child == _伤害数字CanvasRoot) continue;
-            child.gameObject.SetActive(false);
+            var go = child.gameObject;
+            if (!go.activeSelf) continue;
+            var 怪 = go.GetComponent<MonsterBase>();
+            if (怪 != null && 怪.Collider2D != null) MonsterColliderDic.Remove(怪.Collider2D);
+            if (可以回池 && 回池特效(go)) continue;
+            if (是池化战斗对象(go)) Destroy(go);
+            else go.SetActive(false);   // 主页秘境item / 藏品百科item 等常驻 UI，只停用
         }
         // 伤害数字/黑暗印记爆炸挂在 Canvas 根节点下，停用时保持 Canvas 根节点本身 active
         if (_伤害数字CanvasRoot != null)
         {
             for (int i = 0; i < _伤害数字CanvasRoot.childCount; i++)
-                _伤害数字CanvasRoot.GetChild(i).gameObject.SetActive(false);
+            {
+                var child = _伤害数字CanvasRoot.GetChild(i);
+                if (!child.gameObject.activeSelf) continue;
+                // 激活中的伤害数字/印记爆炸是"借出未回池"的：直接停用会让它们的
+                // DOTween.OnComplete / Invoke 永远不触发，也就永远不入队，必须走各自 Hide() 回池
+                var 数字 = child.GetComponent<伤害数字>();
+                if (数字 != null)
+                {
+                    数字.Hide();
+                    continue;
+                }
+                var 爆炸 = child.GetComponent<黑暗印记爆炸>();
+                if (爆炸 != null)
+                {
+                    爆炸.Hide();
+                    continue;
+                }
+                child.gameObject.SetActive(false);
+            }
         }
+    }
+
+    /// <summary>
+    /// 让"仍在播放/飞行中"的特效走各自统一的回池入口，返回 true 表示已回池。
+    /// 这些特效原本只在播放结束回调里回池，被外部直接停用就会永远滞留在场景里。
+    /// </summary>
+    private bool 回池特效(GameObject go)
+    {
+        // 怪物死亡特效（普通/精英/首领共用 Spine纯显示一次）
+        var 死亡 = go.GetComponent<Spine纯显示一次>();
+        if (死亡 != null)
+        {
+            FightController.S.Spine纯显示一次Hide(死亡, 死亡.特效Type, go);
+            return true;
+        }
+        // 弹幕命中 Peng 特效
+        var peng = go.GetComponent<序列纯显示一次>();
+        if (peng != null)
+        {
+            FightController.S.序列纯显示一次Hide(peng, peng.pengType, go);
+            return true;
+        }
+        // 魔法弹本体
+        var 魔法弹 = go.GetComponent<普通魔法弹带peng>();
+        if (魔法弹 != null)
+        {
+            FightController.S.普通魔法弹Hide(魔法弹, 魔法弹.Type, go);
+            return true;
+        }
+        // 序列类技能（落雷/冰龙/神通等）与冰符类的 Hide() 内部依赖成员引用（Obj/obj 未被赋值），
+        // 直接调用会空引用，统一交给下面的销毁兜底
+
+        // 持续伤害技能（冰旋风）
+        var 循环 = go.GetComponent<循环伤害技能>();
+        if (循环 != null)
+        {
+            循环.Hide();
+            return true;
+        }
+        // 石敢当锤子
+        var 锤子 = go.GetComponent<石敢当锤子>();
+        if (锤子 != null)
+        {
+            锤子.Hide();
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// 是否是"战斗期间才借出"的池化对象（怪物 / 攻击特效 / 死亡特效）。
+    /// 注意 主页秘境item、藏品百科item 这类常驻 UI 也在 QueueController 下，不能算进来。
+    /// </summary>
+    private static bool 是池化战斗对象(GameObject go)
+    {
+        return go.GetComponent<MonsterBase>() != null ||
+               go.GetComponent<Spine纯显示一次>() != null ||
+               go.GetComponent<序列纯显示一次>() != null ||
+               go.GetComponent<普通魔法弹带peng>() != null ||
+               go.GetComponent<序列一次伤害技能>() != null ||
+               go.GetComponent<冰符>() != null ||
+               go.GetComponent<循环伤害技能>() != null ||
+               go.GetComponent<Spine一次伤害>() != null ||
+               go.GetComponent<石敢当锤子>() != null;
+    }
+
+    /// <summary>
+    /// 把场上还活着的怪物回池（与 MonsterBase.Die 的回收逻辑一致，但不做击杀/胜利判定）。
+    /// 失败原地重开、退出战斗都要调，否则"借出未回池"的怪会一直留在场景里当垃圾占内存。
+    /// </summary>
+    public void 回收活怪()
+    {
+        // 不在战斗场景时直接返回：避免 FightController.S 找不到实例又凭空 new 一个挂到 UIScene 上
+        Scene fightScene = SceneManager.GetSceneByName("FightScene");
+        if (!fightScene.IsValid() || !fightScene.isLoaded) return;
+        var 控制器 = FightController.S;
+        foreach (var monster in 控制器.当前怪物Set.ToList())
+        {
+            if (monster == null || monster.isDead) continue;
+            monster.isDead = true;   // 与 Die 互斥：飞行中的弹幕再调 Hurt/Die 不会重复入队
+            switch (MonsterConfig.MonsterTypeDic[monster.MonsterTypeName])
+            {
+                case MonsterType.Normal: 普通怪Queue.Enqueue(monster as 普通怪); break;
+                case MonsterType.Elite: 精英怪Queue.Enqueue(monster as 精英怪); break;
+                case MonsterType.Boss: 首领怪Queue.Enqueue(monster as 首领怪); break;
+            }
+            for (int i = 1; i <= 7; i++)
+            {
+                控制器.Monster分区Dic[i].Remove(monster);
+            }
+            monster.gameObject.SetActive(false);
+        }
+        控制器.当前怪物Set.Clear();
     }
 
     /// <summary>
@@ -210,9 +414,16 @@ public class QueueController:XSingleton<QueueController>
         {
             yield return null;
         }
+        Debug.Log("[诊断] 重开战斗 卸载场景完成 frame=" + Time.frameCount);
+        // 先保护字体：Player 里 UnloadUnusedAssets 会真的销毁已无人引用的中文动态字体
+        //（含多页图集），之后新战斗场景渲染中文时 TMP 拿到已销毁字体，会在原生层算出
+        // 非法长度（负数）去分配内存，直接崩溃闪退。字体图集修复只能在卸载后补空槽，
+        // 救不回被销毁的字体资源，所以保护必须放在卸载之前。
+        字体图集修复.检查并修复();
         // 同"退出战斗回道场"：卸载场景后释放它引用的原生资源，防止重开循环累积
         yield return Resources.UnloadUnusedAssets();
         字体图集修复.检查并修复();
+        Debug.Log("[诊断] 重开战斗 卸载未使用资源完成 frame=" + Time.frameCount);
         // additive 重新走加载流程，LoadWindow.Start 会自动加载新 FightScene 并切换 active scene
         var load = SceneManager.LoadSceneAsync("LoadScene", LoadSceneMode.Additive);
         while (load != null && !load.isDone)
@@ -250,11 +461,16 @@ public class QueueController:XSingleton<QueueController>
         {
             yield return null;
         }
+        Debug.Log("[诊断] 退出战斗 卸载场景完成 frame=" + Time.frameCount);
+        // 卸载前先登记字体与图集的托管引用，避免 Player 里把中文动态字体一起销毁
+        //（销毁后 TMP 补字走原生路径会崩溃，详见"重开战斗协程"里的说明）
+        字体图集修复.检查并修复();
         // 场景卸载不会自动释放它引用的原生资源（纹理/材质/动画等），
         // 每次往返战斗会累积一套场景资源导致内存只涨不降，必须手动卸载未使用资源
         yield return Resources.UnloadUnusedAssets();
         // 卸载未使用资源可能连带销毁 TMP 图集贴图，立即检查修复，避免之后补字报错
         字体图集修复.检查并修复();
+        Debug.Log("[诊断] 退出战斗 卸载未使用资源完成 frame=" + Time.frameCount);
         Scene uiScene = SceneManager.GetSceneByName("UIScene");
         if (uiScene.IsValid() && uiScene.isLoaded)
         {
