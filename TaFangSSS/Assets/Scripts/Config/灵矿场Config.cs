@@ -485,10 +485,15 @@ public class 灵矿场Config
     /// <summary>全局汇总宝物效果：按当前语言输出，数值口径与 Get总宝物效果 一致。</summary>
     public static string Get多语言总宝物效果(宝物Type 宝物Type)
     {
+        return Get多语言总宝物效果(宝物Type, 当前总宝物属性);
+    }
+
+    public static string Get多语言总宝物效果(宝物Type 宝物Type, 宝物属性 属性)
+    {
         if (宝物Type == 宝物Type.None) return string.Empty;
         if (!宝物效果模板.TryGetValue(宝物Type, out var 模板)) return string.Empty;
 
-        string 数值 = ((int)Get总宝物数值(宝物Type, 当前总宝物属性)).ToString();
+        string 数值 = ((int)Get总宝物数值(宝物Type, 属性)).ToString();
         return string.Format(取多语言(模板), 数值);
     }
 
@@ -1158,10 +1163,11 @@ public static void 矿工挖宝()
         PlayerData.S.Set宝箱数量(宝箱品质.普通, PlayerData.S.Get宝箱数量(宝箱品质.普通)+1);
     }
 }
-public static 宝物属性 Get当前宝物属性()
+public static 宝物属性 Get宝物属性(Dictionary<int, 宝物> 宝物列表)
 {
     宝物属性 宝物属性 = new 宝物属性();
-    foreach (var item in PlayerData.S.当前宝物)
+    if (宝物列表 == null) return 宝物属性;
+    foreach (var item in 宝物列表)
     {
         if (item.Value != null && item.Value.宝物Type != 宝物Type.None)
         {
@@ -1224,6 +1230,12 @@ public static 宝物属性 Get当前宝物属性()
 
     return 宝物属性;
 }
+
+public static 宝物属性 Get当前宝物属性()
+{
+    return Get宝物属性(PlayerData.S.当前宝物);
+}
+
 public static string Get矿工名称(矿工类型 矿工类型)
 {
     if (矿工类型 != 矿工类型.秀灵矿工)

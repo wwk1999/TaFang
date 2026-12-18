@@ -37,6 +37,8 @@ public class 宝物弹窗 : MonoBehaviour
         QualityType1= QualityType.None;
         宝物碎片.text = PlayerData.S.格式化数字(PlayerData.S.宝物碎片);
         宝物信息Obj.SetActive(false);
+        卸下当前方案的所有宝物();
+        佩戴当前方案的宝物();
         Show当前佩戴宝物();
         Show宝物背包();
         Show全局效果();
@@ -49,11 +51,13 @@ public class 宝物弹窗 : MonoBehaviour
             Destroy(item.gameObject);
         }
 
+        var 宝物列表 = 获取当前方案宝物() ?? PlayerData.S.当前宝物;
         for (int i = 1; i <= 10; i++)
         {
             var 宝物 = Instantiate(Resources.Load("Prefabs/Window/灵矿场/当前佩戴宝物Item"), 当前佩戴obj.transform)
                 .GetComponent<当前佩戴宝物Item>();
             宝物.index = i;
+            宝物.宝物数据 = 宝物列表;
             宝物.SetItem();
         }
     }
@@ -108,17 +112,19 @@ public class 宝物弹窗 : MonoBehaviour
             Destroy(item.gameObject);
         }
 
-        var 总属性 = 灵矿场Config.当前总宝物属性;
+        var 宝物列表 = 获取当前方案宝物() ?? PlayerData.S.当前宝物;
+        var 总属性 = 灵矿场Config.Get宝物属性(宝物列表);
         int 类型数 = Enum.GetValues(typeof(宝物Type)).Length;
         for (int i = 1; i < 类型数; i++)
         {
             var 宝物类型 = (宝物Type)i;
-            // 只展示当前实际生效（数值不为 0）的全局效果
+            // 只展示当前方案中数值不为 0 的全局效果
             if (Mathf.Approximately(灵矿场Config.Get总宝物数值(宝物类型, 总属性), 0f)) continue;
 
             var item = Instantiate(Resources.Load("Prefabs/Window/灵矿场/全局效果item"), 全局效果obj.transform)
                 .GetComponent<全局效果item>();
             item.宝物Type = 宝物类型;
+            item.属性 = 总属性;
             item.SetItem();
         }
     }
@@ -153,30 +159,96 @@ public class 宝物弹窗 : MonoBehaviour
 
     public void 卸下当前方案的所有宝物()
     {
-        Dictionary<int, 宝物> 宝物列表 = null;
-        switch (PlayerData.S.当前宝物方案)
+        var 宝物列表 = 获取当前方案宝物();
+        if (宝物列表 == null) return;
+
+        // foreach 直接遍历 Dictionary 时拿到的是 KeyValuePair，Value 只读，
+        // 不能写 item.Value = null；这里先复制 key，再通过索引器改值。
+        foreach (var key in new List<int>(宝物列表.Keys))
         {
-            case 1:
-                宝物列表 = PlayerData.S.方案一宝物;
-                break;
-            case 2:
-                宝物列表 = PlayerData.S.方案二宝物;
-                break;
-            case 3:
-                宝物列表 = PlayerData.S.方案三宝物;
-                break;
-            case 4:
-                宝物列表 = PlayerData.S.方案四宝物;
-                break;
-        }
-        foreach (var item in 宝物列表)
-        {
-            if (item.Value != null)
+            var 宝物 = 宝物列表[key];
+            if (宝物 == null) continue;
+
+            int 数量 = PlayerData.S.Get宝物数量(宝物.宝物Type, 宝物.QualityType);
+            PlayerData.S.Set宝物数量(宝物.宝物Type, 宝物.QualityType, 数量 + 1);
+            宝物列表[key] = null;
+
+            // 当前佩戴的就是这件宝物时同步清空，避免背包和佩戴栏同时存在
+            if (PlayerData.S.当前宝物.TryGetValue(key, out var 当前宝物) &&
+                当前宝物 != null &&
+                当前宝物.宝物Type == 宝物.宝物Type &&
+                当前宝物.QualityType == 宝物.QualityType)
             {
-                PlayerData.S.Set宝物数量(item.Value.宝物Type, item.Value.QualityType,PlayerData.S.Get宝物数量(item.Value.宝物Type, item.Value.QualityType)+1);
-                item.Value = null;
+                PlayerData.S.当前宝物[key] = null;
             }
         }
+
+        Show当前佩戴宝物();
+        Show宝物背包();
+        Show全局效果();
+    }
+
+    private static Dictionary<int, 宝物> 获取当前方案宝物()
+    {
+        switch (PlayerData.S.当前宝物方案)
+        {
+            case 1: return PlayerData.S.方案一宝物;
+            case 2: return PlayerData.S.方案二宝物;
+            case 3: return PlayerData.S.方案三宝物;
+            case 4: return PlayerData.S.方案四宝物;
+            default: return null;
+        }
+    }
+
+    public void 佩戴当前方案的宝物()
+    {
+        var 宝物列表 = 获取当前方案宝物();
+        if (宝物列表 == null) return;
+
+        int 已解锁槽位数 = Math.Min(10, 灵矿场Config.宝物佩戴上限配置[PlayerData.S.矿洞宝物佩戴上限].个数);
+        bool 有宝物不足 = false;
+
+        foreach (var key in new List<int>(宝物列表.Keys))
+        {
+            if (key < 1 || key > 已解锁槽位数) continue;
+
+            var 宝物 = 宝物列表[key];
+            if (宝物 == null || 宝物.宝物Type == 宝物Type.None || 宝物.QualityType == QualityType.None) continue;
+
+            PlayerData.S.当前宝物.TryGetValue(key, out var 当前宝物);
+            // 该槽位已经是同一件宝物，不重复扣背包
+            if (当前宝物 != null && 当前宝物.宝物Type == 宝物.宝物Type && 当前宝物.QualityType == 宝物.QualityType)
+            {
+                continue;
+            }
+
+            int 数量 = PlayerData.S.Get宝物数量(宝物.宝物Type, 宝物.QualityType);
+            if (数量 <= 0)
+            {
+                有宝物不足 = true;
+                continue;
+            }
+
+            // 槽位原有宝物先放回背包，避免被直接覆盖丢失
+            if (当前宝物 != null)
+            {
+                int 原数量 = PlayerData.S.Get宝物数量(当前宝物.宝物Type, 当前宝物.QualityType);
+                PlayerData.S.Set宝物数量(当前宝物.宝物Type, 当前宝物.QualityType, 原数量 + 1);
+            }
+
+            PlayerData.S.Set宝物数量(宝物.宝物Type, 宝物.QualityType, 数量 - 1);
+            PlayerData.S.当前宝物[key] = new 宝物()
+            {
+                宝物Type = 宝物.宝物Type,
+                QualityType = 宝物.QualityType,
+            };
+        }
+
+        if (有宝物不足)
+        {
+            ObserverModuleManager.S.SendEvent("SendUIToast", "宝物数量不足");
+        }
+        
     }
     private void Start()
     {
@@ -185,7 +257,43 @@ public class 宝物弹窗 : MonoBehaviour
         ObserverModuleManager.S.RegisterEvent("宝物背包item点击",宝物背包item点击);
         方案一Button.onClick.AddListener(() =>
         {
+            if (PlayerData.S.当前宝物方案 == 1) return;
+            卸下当前方案的所有宝物();
             PlayerData.S.当前宝物方案 = 1;
+            佩戴当前方案的宝物();
+            Show当前佩戴宝物();
+            Show全局效果();
+            Show宝物背包();
+        });
+        
+        方案二Button.onClick.AddListener(() =>
+        {
+            if (PlayerData.S.当前宝物方案 == 2) return;
+            卸下当前方案的所有宝物();
+            PlayerData.S.当前宝物方案 = 2;
+            佩戴当前方案的宝物();
+            Show当前佩戴宝物();
+            Show全局效果();
+            Show宝物背包();
+        });
+        
+        方案三Button.onClick.AddListener(() =>
+        {
+            if (PlayerData.S.当前宝物方案 == 3) return;
+            卸下当前方案的所有宝物();
+            PlayerData.S.当前宝物方案 = 3;
+            佩戴当前方案的宝物();
+            Show当前佩戴宝物();
+            Show全局效果();
+            Show宝物背包();
+        });
+        
+        方案四Button.onClick.AddListener(() =>
+        {
+            if (PlayerData.S.当前宝物方案 == 4) return;
+            卸下当前方案的所有宝物();
+            PlayerData.S.当前宝物方案 = 4;
+            佩戴当前方案的宝物();
             Show当前佩戴宝物();
             Show全局效果();
             Show宝物背包();

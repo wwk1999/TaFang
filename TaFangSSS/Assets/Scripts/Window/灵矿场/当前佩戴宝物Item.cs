@@ -18,9 +18,14 @@ public class 当前佩戴宝物Item : MonoBehaviour
    public TextMeshProUGUI 强化count;
 
    [NonSerialized] public int index;
+   [NonSerialized] public Dictionary<int, 宝物> 宝物数据;
 
    public void SetItem()
    {
+      var 数据 = 宝物数据 ?? PlayerData.S.当前宝物;
+      宝物 当前宝物 = null;
+      if (数据 != null) 数据.TryGetValue(index, out 当前宝物);
+
       if (index > 灵矿场Config.宝物佩戴上限配置[PlayerData.S.矿洞宝物佩戴上限].个数)
       {
          锁.gameObject.SetActive(true);
@@ -37,7 +42,7 @@ public class 当前佩戴宝物Item : MonoBehaviour
          强化button.gameObject.SetActive(true);
          等级.gameObject.SetActive(true);
          等级.text="LV."+PlayerData.S.宝物佩戴格子等级[index];
-         if (PlayerData.S.当前宝物[index] == null)
+         if (当前宝物 == null)
          {
             nameobj.gameObject.SetActive(false);
             icon.gameObject.SetActive(false);
@@ -47,8 +52,8 @@ public class 当前佩戴宝物Item : MonoBehaviour
          {
             nameobj.gameObject.SetActive(true);
             icon.gameObject.SetActive(true);
-            宝物Type 宝物Type = PlayerData.S.当前宝物[index].宝物Type;
-            QualityType qualityType = PlayerData.S.当前宝物[index].QualityType;
+            宝物Type 宝物Type = 当前宝物.宝物Type;
+            QualityType qualityType = 当前宝物.QualityType;
             name.text = 灵矿场Config.多语言宝物名[宝物Type];
             bg.image.sprite=ResourcesConfig.Get灵植背包格子(qualityType);
             icon.sprite = ResourcesConfig.Get宝物Sprite(宝物Type);
