@@ -158,6 +158,33 @@ public class PlayerData : XSingleton<PlayerData>
         { 1, null },{ 2, null },{ 3, null },{ 4, null },{ 5, null },{ 6, null },{ 7, null },{ 8, null },{ 9, null },{ 10, null },
     };
 
+    public string 宝物方案一名 = "方案一";
+    public string 宝物方案二名 = "方案二";
+    public string 宝物方案三名 = "方案三";
+    public string 宝物方案四名 = "方案四";
+
+    public bool 宝物兼容 = false;
+    public int 当前宝物方案 = 1;
+    public Dictionary<int, 宝物> 方案一宝物 = new Dictionary<int, 宝物>()
+    {
+        { 1, null },{ 2, null },{ 3, null },{ 4, null },{ 5, null },{ 6, null },{ 7, null },{ 8, null },{ 9, null },{ 10, null },
+    };
+    
+    public Dictionary<int, 宝物> 方案二宝物 = new Dictionary<int, 宝物>()
+    {
+        { 1, null },{ 2, null },{ 3, null },{ 4, null },{ 5, null },{ 6, null },{ 7, null },{ 8, null },{ 9, null },{ 10, null },
+    };
+    
+    public Dictionary<int, 宝物> 方案三宝物 = new Dictionary<int, 宝物>()
+    {
+        { 1, null },{ 2, null },{ 3, null },{ 4, null },{ 5, null },{ 6, null },{ 7, null },{ 8, null },{ 9, null },{ 10, null },
+    };
+    
+    public Dictionary<int, 宝物> 方案四宝物 = new Dictionary<int, 宝物>()
+    {
+        { 1, null },{ 2, null },{ 3, null },{ 4, null },{ 5, null },{ 6, null },{ 7, null },{ 8, null },{ 9, null },{ 10, null },
+    };
+
     public Dictionary<string, int> 宝物列表 = new Dictionary<string, int>()
     {
         // ---- 通用类 ----

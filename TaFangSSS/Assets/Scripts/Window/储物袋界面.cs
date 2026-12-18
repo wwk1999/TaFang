@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Config;
 using TMPro;
 using Unity.VisualScripting;
@@ -50,6 +51,7 @@ public class 储物袋界面 : MonoBehaviour
    public Button 分解Btn;
    public Button 法器整理Btn;
    public Button 仙石整理Btn;
+   public Button 一键服用Btn;
 
    public Button 合成Btn;
    public Button 熔炼Btn;
@@ -360,6 +362,7 @@ public class 储物袋界面 : MonoBehaviour
       {
          详情GameObject.gameObject.SetActive(true);
       });
+      一键服用Btn.onClick.AddListener(一键服用根基丹药);
       合成Btn.onClick.AddListener(() =>
       {
          灵物合成弹窗.gameObject.SetActive(true);
@@ -609,12 +612,86 @@ public class 储物袋界面 : MonoBehaviour
       Show仙石();
    }
 
+   private const int 根基丹药单英雄上限 = 5;
+
+   private void 一键服用根基丹药()
+   {
+      var 丹药Dic = PlayerData.S?.丹药Dic;
+      if (丹药Dic == null || 丹药Dic.Count == 0)
+      {
+         ObserverModuleManager.S.SendEvent("SendUIToast", "没有可服用的根基丹药");
+         return;
+      }
+
+      int 服用总数 = 0;
+      // 遍历 key 副本，循环内会修改同 key 的数量，不新增/删除 key
+      foreach (var key in 丹药Dic.Keys.ToList())
+      {
+         int 原库存 = 丹药Dic.TryGetValue(key, out int 库存) ? 库存 : 0;
+         if (原库存 <= 0) continue;
+         if (!TryParse丹药Key(key, out var type, out var quality, out int 阶段)) continue;
+         if (!丹药Config.丹药类型Dic.TryGetValue(type, out var 大类) || 大类 != 丹药类型.根基丹药) continue;
+         if (!丹药Config.丹药元素类型Dic.TryGetValue(type, out var 元素)) 元素 = YuanSuType.None;
+
+         foreach (var hero in HeroConfig.HeroNameDic.Keys)
+         {
+            if (hero == HeroType.None || !PlayerData.S.HeroDataDic.ContainsKey(hero)) continue;
+            // 元素专属根基丹只给对应元素英雄；暴击/最终伤害等 None 类给所有英雄
+            if (元素 != YuanSuType.None)
+            {
+               if (!HeroConfig.HeroZhiYeDic.TryGetValue(hero, out var 职业) || 职业.yuanSuType != 元素) continue;
+            }
+
+            int 已服用 = PlayerData.S.Get英雄根基丹药服用(hero, type, quality, 阶段);
+            int 可服用 = 根基丹药单英雄上限 - 已服用;
+            if (可服用 <= 0) continue;
+            int 本次 = Math.Min(可服用, 库存);
+            if (本次 <= 0) break;
+
+            PlayerData.S.Set英雄根基丹药服用(hero, type, quality, 已服用 + 本次, 阶段);
+            库存 -= 本次;
+            服用总数 += 本次;
+            if (库存 <= 0) break;
+         }
+
+         if (库存 != 原库存)
+         {
+            PlayerData.S.Set丹药数量(type, quality, 库存, 阶段);
+         }
+      }
+
+      if (服用总数 > 0)
+      {
+         ObserverModuleManager.S.SendEvent("刷新背包");
+         ObserverModuleManager.S.SendEvent("SendUIToast", $"服用根基丹药成功，共服用{服用总数}颗");
+      }
+      else
+      {
+         ObserverModuleManager.S.SendEvent("SendUIToast", "没有可服用的根基丹药");
+      }
+   }
+
+   private static bool TryParse丹药Key(string key, out 丹药Type type, out QualityType quality, out int 阶段)
+   {
+      type = 丹药Type.None;
+      quality = QualityType.None;
+      阶段 = 1;
+      var parts = key.Split('_');
+      if (parts.Length != 3) return false;
+      if (!Enum.TryParse(parts[0], out type) || type == 丹药Type.None) return false;
+      if (!Enum.TryParse(parts[1], out quality) || quality == QualityType.None) return false;
+      string 阶段文本 = parts[2];
+      if (阶段文本.EndsWith("阶")) 阶段文本 = 阶段文本.Substring(0, 阶段文本.Length - 1);
+      return int.TryParse(阶段文本, out 阶段) && 阶段 > 0;
+   }
+
    public void Show丹药()
    {
       法器整理Btn.gameObject.SetActive(false);
       仙石整理Btn.gameObject.SetActive(false);
       分解Btn.gameObject.SetActive(true);
       合成Btn.gameObject.SetActive(false);
+      一键服用Btn.gameObject.SetActive(true);
       熔炼Btn.gameObject.SetActive(false);
       功法Btn.image.sprite = ResourcesConfig.按钮暗;
       灵物Btn.image.sprite = ResourcesConfig.按钮暗;
@@ -659,6 +736,7 @@ public class 储物袋界面 : MonoBehaviour
    {
       分解Btn.gameObject.SetActive(false);
       合成Btn.gameObject.SetActive(false);
+      一键服用Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
       法器整理Btn.gameObject.SetActive(false);
       仙石整理Btn.gameObject.SetActive(false);
@@ -811,6 +889,7 @@ public class 储物袋界面 : MonoBehaviour
    {
       分解Btn.gameObject.SetActive(false);
       合成Btn.gameObject.SetActive(false);
+      一键服用Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
       法器整理Btn.gameObject.SetActive(false);
       仙石整理Btn.gameObject.SetActive(false);
@@ -848,6 +927,7 @@ public class 储物袋界面 : MonoBehaviour
    {
       分解Btn.gameObject.SetActive(false);
       合成Btn.gameObject.SetActive(false);
+      一键服用Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
       法器整理Btn.gameObject.SetActive(false);
       仙石整理Btn.gameObject.SetActive(false);
@@ -933,6 +1013,7 @@ public class 储物袋界面 : MonoBehaviour
    {
       分解Btn.gameObject.SetActive(false);
       合成Btn.gameObject.SetActive(true);
+      一键服用Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
       法器整理Btn.gameObject.SetActive(false);
       仙石整理Btn.gameObject.SetActive(false);
@@ -984,6 +1065,7 @@ public class 储物袋界面 : MonoBehaviour
    {
       分解Btn.gameObject.SetActive(true);
       合成Btn.gameObject.SetActive(false);
+      一键服用Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(true);
       法器整理Btn.gameObject.SetActive(false);
       仙石整理Btn.gameObject.SetActive(false);
@@ -1046,6 +1128,7 @@ public class 储物袋界面 : MonoBehaviour
    {
       分解Btn.gameObject.SetActive(true);
       合成Btn.gameObject.SetActive(false);
+      一键服用Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
       法器整理Btn.gameObject.SetActive(false);
       仙石整理Btn.gameObject.SetActive(true);
@@ -1076,6 +1159,7 @@ public class 储物袋界面 : MonoBehaviour
    {
       分解Btn.gameObject.SetActive(true);
       合成Btn.gameObject.SetActive(false);
+      一键服用Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
       法器整理Btn.gameObject.SetActive(true);
       仙石整理Btn.gameObject.SetActive(false);
@@ -1107,6 +1191,7 @@ public class 储物袋界面 : MonoBehaviour
    {
       分解Btn.gameObject.SetActive(false);
       合成Btn.gameObject.SetActive(false);
+      一键服用Btn.gameObject.SetActive(false);
       熔炼Btn.gameObject.SetActive(false);
       法器整理Btn.gameObject.SetActive(false);
       仙石整理Btn.gameObject.SetActive(false);

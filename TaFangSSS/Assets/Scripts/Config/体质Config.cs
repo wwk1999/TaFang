@@ -173,7 +173,7 @@ public class 体质Config
         { 体质Type.丹药道体 ,new 体质总属性(){丹药效果 = 200,炼丹经验加成 = 500,炼丹速度 = 500}},
         { 体质Type.寻宝道体 ,new 体质总属性(){掉宝率 = 300}},
         { 体质Type.长生道体 ,new 体质总属性(){每道年增加伤害 = 10}},
-        { 体质Type.轮回道体 ,new 体质总属性(){轮回系数 = 1,轮回次数加伤害 = 100}},
+        { 体质Type.轮回道体 ,new 体质总属性(){轮回系数 = 0.8f,轮回次数加伤害 = 100}},
         { 体质Type.时间道体 ,new 体质总属性(){时间流速加成 = 200}},
 
     };
@@ -565,10 +565,10 @@ public class 体质Config
     public static Dictionary<QualityType, int> 锁体质轮回石数量Dic = new Dictionary<QualityType, int>()
     {
         { QualityType.黄品, 0 },
-        { QualityType.地品, 10 },
-        { QualityType.宇品, 20 },
-        { QualityType.洪品, 50 },
-        { QualityType.荒品, 150 },
+        { QualityType.地品, 15 },
+        { QualityType.宇品, 30 },
+        { QualityType.洪品, 80 },
+        { QualityType.荒品, 200 },
     };
 
         public static List<float> Get轮回体质列表()

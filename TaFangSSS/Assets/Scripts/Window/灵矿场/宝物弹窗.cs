@@ -9,6 +9,11 @@ using UnityEngine.UI;
 
 public class 宝物弹窗 : MonoBehaviour
 {
+    public Button 方案一Button;
+    public Button 方案二Button;
+    public Button 方案三Button;
+    public Button 方案四Button;
+
     public Button 详情Button;
     public Button exitbutton;
     public Button maskButton;
@@ -145,11 +150,46 @@ public class 宝物弹窗 : MonoBehaviour
         Show宝物背包();
         Show全局效果();
     }
+
+    public void 卸下当前方案的所有宝物()
+    {
+        Dictionary<int, 宝物> 宝物列表 = null;
+        switch (PlayerData.S.当前宝物方案)
+        {
+            case 1:
+                宝物列表 = PlayerData.S.方案一宝物;
+                break;
+            case 2:
+                宝物列表 = PlayerData.S.方案二宝物;
+                break;
+            case 3:
+                宝物列表 = PlayerData.S.方案三宝物;
+                break;
+            case 4:
+                宝物列表 = PlayerData.S.方案四宝物;
+                break;
+        }
+        foreach (var item in 宝物列表)
+        {
+            if (item.Value != null)
+            {
+                PlayerData.S.Set宝物数量(item.Value.宝物Type, item.Value.QualityType,PlayerData.S.Get宝物数量(item.Value.宝物Type, item.Value.QualityType)+1);
+                item.Value = null;
+            }
+        }
+    }
     private void Start()
     {
         ObserverModuleManager.S.RegisterEvent("当前佩戴宝物卸下",当前佩戴宝物卸下);
         ObserverModuleManager.S.RegisterEvent("升级宝物格子",升级宝物格子);
         ObserverModuleManager.S.RegisterEvent("宝物背包item点击",宝物背包item点击);
+        方案一Button.onClick.AddListener(() =>
+        {
+            PlayerData.S.当前宝物方案 = 1;
+            Show当前佩戴宝物();
+            Show全局效果();
+            Show宝物背包();
+        });
         exitbutton.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);

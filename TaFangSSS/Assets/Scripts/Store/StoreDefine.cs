@@ -130,6 +130,32 @@ public class StoreDefine : XSingleton<StoreController>
     {
         { 1, null },{ 2, null },{ 3, null },{ 4, null },{ 5, null },{ 6, null },{ 7, null },{ 8, null },{ 9, null },{ 10, null },
     };
+    
+    public int 当前宝物方案 = 1;
+    public bool 宝物兼容 = false;
+    public string 宝物方案一名 = "方案一";
+    public string 宝物方案二名 = "方案二";
+    public string 宝物方案三名 = "方案三";
+    public string 宝物方案四名 = "方案四";
+    public Dictionary<int, 宝物> 方案一宝物 = new Dictionary<int, 宝物>()
+    {
+        { 1, null },{ 2, null },{ 3, null },{ 4, null },{ 5, null },{ 6, null },{ 7, null },{ 8, null },{ 9, null },{ 10, null },
+    };
+    
+    public Dictionary<int, 宝物> 方案二宝物 = new Dictionary<int, 宝物>()
+    {
+        { 1, null },{ 2, null },{ 3, null },{ 4, null },{ 5, null },{ 6, null },{ 7, null },{ 8, null },{ 9, null },{ 10, null },
+    };
+    
+    public Dictionary<int, 宝物> 方案三宝物 = new Dictionary<int, 宝物>()
+    {
+        { 1, null },{ 2, null },{ 3, null },{ 4, null },{ 5, null },{ 6, null },{ 7, null },{ 8, null },{ 9, null },{ 10, null },
+    };
+    
+    public Dictionary<int, 宝物> 方案四宝物 = new Dictionary<int, 宝物>()
+    {
+        { 1, null },{ 2, null },{ 3, null },{ 4, null },{ 5, null },{ 6, null },{ 7, null },{ 8, null },{ 9, null },{ 10, null },
+    };
 
     public Dictionary<string, int> 宝物列表 = new Dictionary<string, int>()
     {
@@ -2725,6 +2751,17 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             是否首次进入灵矿场 = runtime.是否首次进入灵矿场;
             是否首次进入游戏 = runtime.是否首次进入游戏;
             是否首次进入英雄界面 = runtime.是否首次进入英雄界面;
+            当前宝物方案 = runtime.当前宝物方案;
+            宝物兼容 = runtime.宝物兼容;
+            宝物方案一名 = runtime.宝物方案一名;
+            宝物方案二名 = runtime.宝物方案二名;
+            宝物方案三名 = runtime.宝物方案三名;
+            宝物方案四名 = runtime.宝物方案四名;
+
+            方案一宝物 = runtime.方案一宝物;
+            方案二宝物 = runtime.方案二宝物;
+            方案三宝物 = runtime.方案三宝物;
+            方案四宝物 = runtime.方案四宝物;
             宝物佩戴格子等级 = runtime.宝物佩戴格子等级;
             自动招募白 = runtime.自动招募白;
             自动招募蓝 = runtime.自动招募蓝;
@@ -3026,6 +3063,16 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             runtime.灵矿Dic = 灵矿Dic;
             runtime.当前宝物 = 当前宝物;
             runtime.宝物列表 = 宝物列表;
+            runtime.宝物兼容 = 宝物兼容;
+            runtime.宝物方案一名 = 宝物方案一名;
+            runtime.宝物方案二名 = 宝物方案二名;
+            runtime.宝物方案三名 = 宝物方案三名;
+            runtime.宝物方案四名 = 宝物方案四名;
+            runtime.当前宝物方案 = 当前宝物方案;
+            runtime.方案一宝物 = 方案一宝物;
+            runtime.方案二宝物 = 方案二宝物;
+            runtime.方案三宝物 = 方案三宝物;
+            runtime.方案四宝物 = 方案四宝物;
             runtime.矿工装备列表 = 矿工装备列表;
             runtime.宝箱Dic = 宝箱Dic;
             
@@ -3040,6 +3087,14 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             // 读档自愈：旧版本分解符文时按int累加会溢出成负数，这里把负的符箓兜底归零
             if (runtime.PropListDic.TryGetValue(PropType.符箓, out float 符箓数) && 符箓数 < 0)
                 runtime.PropListDic[PropType.符箓] = 0;
+            if (!宝物兼容)
+            {
+                for (int i = 0; i < 10; i++)
+                {
+                    方案一宝物[i] = 当前宝物[i];
+                }
+                宝物兼容 = true;
+            }
             runtime.HeroDataDic = HeroDataDic;
             runtime.出战英雄List = 出战英雄List;
             runtime.编队名List = 编队名List;
