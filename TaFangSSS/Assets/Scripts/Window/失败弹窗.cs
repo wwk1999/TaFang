@@ -13,6 +13,38 @@ public class 失败弹窗 : MonoBehaviour
     public Button ExitButtn;
     private float 重复挑战Time = 0;
     public TextMeshProUGUI 战斗Text;
+    public TextMeshProUGUI 关卡名Text;
+    public TextMeshProUGUI 层数Text;
+    public GameObject 层数组;
+    private void 刷新结算标题()
+    {
+        if (关卡名Text == null) return;
+        string 关卡名 = "";
+        switch (LevelConfig.当前关卡类型)
+        {
+            case 关卡类型.主线关卡:
+                关卡名 = LevelConfig.Get多语言主线关卡名(LevelConfig.当前主线关卡Type);
+                break;
+            case 关卡类型.洞天秘境:
+                关卡名 = "洞天福地";
+                break;
+            case 关卡类型.远古遗迹:
+                关卡名 = "远古遗迹";
+                break;
+            case 关卡类型.符文之地:
+                关卡名 = "符文之地";
+                break;
+        }
+        关卡名Text.text = 关卡名;
+        bool 显示层数 = LevelConfig.当前关卡类型 == 关卡类型.主线关卡 &&
+                        LevelConfig.当前主线关卡Type == 主线关卡Type.混沌虚空;
+        if (层数组 != null) 层数组.SetActive(显示层数);
+        var rt = 关卡名Text.rectTransform;
+        rt.sizeDelta = new Vector2(显示层数 ? 148f : 300f, rt.sizeDelta.y);
+        rt.anchoredPosition = new Vector2(显示层数 ? 1186f : 1280f, rt.anchoredPosition.y);
+        if (层数Text != null) 层数Text.text = 显示层数 ? LevelConfig.战斗混沌虚空层数.ToString() : "";
+    }
+
     public void 清空怪物()
     {
         // 失败重开是原地重置（"关卡重置"），不重走 LoadScene 预热——场上活怪必须回池。
@@ -24,14 +56,16 @@ public class 失败弹窗 : MonoBehaviour
 
     private void OnEnable()
     {
+        transform.SetAsLastSibling();
         已触发重开 = false;
         刷新战斗丹药();
+        刷新结算标题();
         重复挑战Time = 0;
         ObserverModuleManager.S.SendEvent("停止元始音效");
         // 与胜利弹窗一致：未开重复挑战时按钮显示"再战一次"，开启时由 Update 显示倒计时
         if (PlayerData.S.重复挑战 == false)
         {
-            战斗Text.text = "再战一次";
+            战斗Text.text = "0";
         }
     }
     
@@ -76,7 +110,7 @@ public class 失败弹窗 : MonoBehaviour
         if (PlayerData.S.重复挑战)
         {
             重复挑战Time += Time.unscaledDeltaTime;
-            战斗Text.text = "重复挑战:" + (int)(2f - 重复挑战Time);
+            战斗Text.text = ((int)(2f - 重复挑战Time)).ToString();
             if (2f - 重复挑战Time < 0 && !已触发重开)
             {
                 已触发重开 = true;

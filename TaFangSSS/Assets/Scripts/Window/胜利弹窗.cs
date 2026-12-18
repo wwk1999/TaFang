@@ -14,6 +14,9 @@ public class 胜利弹窗 : MonoBehaviour
     public Button AgainButtn;
     public Button ExitButtn;
     public TextMeshProUGUI 战斗Text;
+    public TextMeshProUGUI 关卡名Text;
+    public TextMeshProUGUI 层数Text;
+    public GameObject 层数组;
 
     private float 重复挑战Time = 0;
 
@@ -39,7 +42,7 @@ public class 胜利弹窗 : MonoBehaviour
         if (PlayerData.S.重复挑战)
         {
             重复挑战Time += Time.unscaledDeltaTime;
-            战斗Text.text = (PlayerData.S.是否自动下一关 ? "自动下一关:" : "重复挑战:") + (int)(2f - 重复挑战Time);
+            战斗Text.text = ((int)(2f - 重复挑战Time)).ToString();
             if (2f - 重复挑战Time < 0)
             {
                // 勾选自动下一关时，先把当前战斗层数推进一层再原地重置
@@ -119,14 +122,16 @@ public class 胜利弹窗 : MonoBehaviour
 
     private void OnEnable()
     {
+        transform.SetAsLastSibling();
         刷新战斗丹药();
+        刷新结算标题();
         ObserverModuleManager.S.SendEvent("停止元始音效");
         //ObserverModuleManager.S.SendEvent("播放音效", 音效Type.成功);
         
         重复挑战Time = 0;
         if (PlayerData.S.重复挑战 == false)
         {
-            战斗Text.text = "再战一次";
+            战斗Text.text = "0";
         }
 
         foreach (Transform item in Content.transform)
@@ -160,6 +165,35 @@ public class 胜利弹窗 : MonoBehaviour
         {
             StoreController.S.SaveStoreData();
         }
+    }
+
+    private void 刷新结算标题()
+    {
+        if (关卡名Text == null) return;
+        string 关卡名 = "";
+        switch (LevelConfig.当前关卡类型)
+        {
+            case 关卡类型.主线关卡:
+                关卡名 = LevelConfig.Get多语言主线关卡名(LevelConfig.当前主线关卡Type);
+                break;
+            case 关卡类型.洞天秘境:
+                关卡名 = "洞天福地";
+                break;
+            case 关卡类型.远古遗迹:
+                关卡名 = "远古遗迹";
+                break;
+            case 关卡类型.符文之地:
+                关卡名 = "符文之地";
+                break;
+        }
+        关卡名Text.text = 关卡名;
+        bool 显示层数 = LevelConfig.当前关卡类型 == 关卡类型.主线关卡 &&
+                        LevelConfig.当前主线关卡Type == 主线关卡Type.混沌虚空;
+        if (层数组 != null) 层数组.SetActive(显示层数);
+        var rt = 关卡名Text.rectTransform;
+        rt.sizeDelta = new Vector2(显示层数 ? 148f : 300f, rt.sizeDelta.y);
+        rt.anchoredPosition = new Vector2(显示层数 ? 1186f : 1280f, rt.anchoredPosition.y);
+        if (层数Text != null) 层数Text.text = 显示层数 ? LevelConfig.战斗混沌虚空层数.ToString() : "";
     }
 
     public void 洞天关卡结算()
