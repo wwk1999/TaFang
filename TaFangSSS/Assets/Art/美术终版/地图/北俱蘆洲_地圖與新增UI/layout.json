@@ -1,0 +1,938 @@
+{
+  "canvas": [
+    2560,
+    1440
+  ],
+  "origin": "top-left",
+  "rectFormat": "x,y,width,height",
+  "stateOrder": [
+    "常态",
+    "预选",
+    "选中",
+    "按下"
+  ],
+  "oldRootFromMapDir": "東勝神州_双版对照/旧绢道场版/游戏素材/",
+  "oldManifest": "@old/layout.json",
+  "reuse": "沿用旧包的 shade、basic、buttons、panels。跳过 basic 中整张旧洲名，改挂当前 title。",
+  "maps": [
+    {
+      "id": "bei",
+      "titleText": "北俱蘆洲",
+      "title": {
+        "file": "新增UI/北俱蘆洲/洲名/北俱蘆洲.png",
+        "rect": [
+          1096,
+          24,
+          304,
+          80
+        ]
+      },
+      "terrain": [
+        {
+          "file": "青绿地图/北俱蘆洲/00_山河全景.png",
+          "rect": [
+            0,
+            0,
+            2560,
+            1440
+          ]
+        }
+      ],
+      "deco": [],
+      "items": [
+        {
+          "id": "shituoling",
+          "name": "獅駝嶺",
+          "kind": "stage",
+          "prefix": "十三",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  653,
+                  737,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  668,
+                  786,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十三.png",
+                "tint": "#6C4827",
+                "rect": [
+                  665,
+                  757,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/獅駝嶺.png",
+                "tint": "#19322A",
+                "rect": [
+                  666,
+                  799,
+                  46,
+                  142
+                ]
+              },
+              "hitRect": [
+                655,
+                739,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  653,
+                  737,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  668,
+                  786,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十三.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  665,
+                  757,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/獅駝嶺.png",
+                "tint": "#982F1D",
+                "rect": [
+                  666,
+                  799,
+                  46,
+                  142
+                ]
+              },
+              "hitRect": [
+                655,
+                739,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  653,
+                  737,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  668,
+                  786,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十三.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  665,
+                  757,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/獅駝嶺.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  666,
+                  799,
+                  46,
+                  142
+                ]
+              },
+              "hitRect": [
+                655,
+                739,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  653,
+                  739,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  668,
+                  788,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十三.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  665,
+                  759,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/獅駝嶺.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  666,
+                  801,
+                  46,
+                  142
+                ]
+              },
+              "hitRect": [
+                655,
+                741,
+                70,
+                229
+              ]
+            }
+          ],
+          "rect": [
+            656,
+            566,
+            938,
+            630
+          ],
+          "fx": [
+            null,
+            "新增UI/北俱蘆洲/場景交互/預選淺金/獅駝嶺.png",
+            null,
+            "新增UI/北俱蘆洲/場景交互/按下/獅駝嶺.png"
+          ],
+          "hitPoint": [
+            1126,
+            840
+          ],
+          "hit": "新增UI/北俱蘆洲/場景交互/點擊遮罩/獅駝嶺.png"
+        },
+        {
+          "id": "tongtianhe",
+          "name": "通天河",
+          "kind": "stage",
+          "prefix": "十四",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  352,
+                  501,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  367,
+                  550,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十四.png",
+                "tint": "#6C4827",
+                "rect": [
+                  364,
+                  521,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/通天河.png",
+                "tint": "#19322A",
+                "rect": [
+                  364,
+                  564,
+                  48,
+                  137
+                ]
+              },
+              "hitRect": [
+                354,
+                503,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  352,
+                  501,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  367,
+                  550,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十四.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  364,
+                  521,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/通天河.png",
+                "tint": "#982F1D",
+                "rect": [
+                  364,
+                  564,
+                  48,
+                  137
+                ]
+              },
+              "hitRect": [
+                354,
+                503,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  352,
+                  501,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  367,
+                  550,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十四.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  364,
+                  521,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/通天河.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  364,
+                  564,
+                  48,
+                  137
+                ]
+              },
+              "hitRect": [
+                354,
+                503,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  352,
+                  503,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  367,
+                  552,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十四.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  364,
+                  523,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/通天河.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  364,
+                  566,
+                  48,
+                  137
+                ]
+              },
+              "hitRect": [
+                354,
+                505,
+                70,
+                229
+              ]
+            }
+          ],
+          "rect": [
+            35,
+            278,
+            1037,
+            1024
+          ],
+          "fx": [
+            null,
+            "新增UI/北俱蘆洲/場景交互/預選淺金/通天河.png",
+            null,
+            "新增UI/北俱蘆洲/場景交互/按下/通天河.png"
+          ],
+          "hitPoint": [
+            389,
+            910
+          ],
+          "hit": "新增UI/北俱蘆洲/場景交互/點擊遮罩/通天河.png"
+        },
+        {
+          "id": "mingfu",
+          "name": "冥府",
+          "kind": "stage",
+          "prefix": "十五",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "新增UI/共用名簽/關卡/二字_常态.png",
+                "rect": [
+                  1838,
+                  413,
+                  74,
+                  185
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1853,
+                  462,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十五.png",
+                "tint": "#6C4827",
+                "rect": [
+                  1850,
+                  433,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/冥府.png",
+                "tint": "#19322A",
+                "rect": [
+                  1853,
+                  476,
+                  42,
+                  92
+                ]
+              },
+              "hitRect": [
+                1840,
+                415,
+                70,
+                181
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "新增UI/共用名簽/關卡/二字_预选.png",
+                "rect": [
+                  1838,
+                  413,
+                  74,
+                  185
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1853,
+                  462,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十五.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  1850,
+                  433,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/冥府.png",
+                "tint": "#982F1D",
+                "rect": [
+                  1853,
+                  476,
+                  42,
+                  92
+                ]
+              },
+              "hitRect": [
+                1840,
+                415,
+                70,
+                181
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "新增UI/共用名簽/關卡/二字_选中.png",
+                "rect": [
+                  1838,
+                  413,
+                  74,
+                  185
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1853,
+                  462,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十五.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  1850,
+                  433,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/冥府.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  1853,
+                  476,
+                  42,
+                  92
+                ]
+              },
+              "hitRect": [
+                1840,
+                415,
+                70,
+                181
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "新增UI/共用名簽/關卡/二字_按下.png",
+                "rect": [
+                  1838,
+                  415,
+                  74,
+                  185
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1853,
+                  464,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/北俱蘆洲/序號/十五.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  1850,
+                  435,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/冥府.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  1853,
+                  478,
+                  42,
+                  92
+                ]
+              },
+              "hitRect": [
+                1840,
+                417,
+                70,
+                181
+              ]
+            }
+          ],
+          "rect": [
+            1270,
+            266,
+            651,
+            541
+          ],
+          "fx": [
+            null,
+            "新增UI/北俱蘆洲/場景交互/預選淺金/冥府.png",
+            null,
+            "新增UI/北俱蘆洲/場景交互/按下/冥府.png"
+          ],
+          "hitPoint": [
+            1611,
+            544
+          ],
+          "hit": "新增UI/北俱蘆洲/場景交互/點擊遮罩/冥府.png"
+        },
+        {
+          "id": "fuwenzhidi",
+          "name": "符文之地",
+          "kind": "secret",
+          "prefix": "祕境",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/四字_常态.png",
+                "rect": [
+                  1672,
+                  761,
+                  93,
+                  315
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1687,
+                  815,
+                  62,
+                  14
+                ],
+                "tint": "#D3B77F"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1687,
+                  788,
+                  62,
+                  31
+                ],
+                "tint": "#D3B77F"
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/符文之地.png",
+                "tint": "#F7DEB0",
+                "rect": [
+                  1695,
+                  834,
+                  46,
+                  197
+                ]
+              },
+              "hitRect": [
+                1674,
+                763,
+                89,
+                311
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/四字_预选.png",
+                "rect": [
+                  1670,
+                  750,
+                  97,
+                  329
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1686,
+                  807,
+                  65,
+                  14
+                ],
+                "tint": "#FFE3A3"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1686,
+                  778,
+                  65,
+                  33
+                ],
+                "tint": "#FFE3A3"
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/符文之地.png",
+                "tint": "#FFF3CA",
+                "rect": [
+                  1694,
+                  827,
+                  48,
+                  205
+                ]
+              },
+              "hitRect": [
+                1672,
+                752,
+                93,
+                325
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/四字_选中.png",
+                "rect": [
+                  1672,
+                  761,
+                  93,
+                  315
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1687,
+                  815,
+                  62,
+                  14
+                ],
+                "tint": "#FCE2AC"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1687,
+                  788,
+                  62,
+                  31
+                ],
+                "tint": "#FCE2AC"
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/符文之地.png",
+                "tint": "#FFF9DF",
+                "rect": [
+                  1695,
+                  834,
+                  46,
+                  197
+                ]
+              },
+              "hitRect": [
+                1674,
+                763,
+                89,
+                311
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/祕境/四字_按下.png",
+                "rect": [
+                  1672,
+                  763,
+                  93,
+                  315
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1687,
+                  817,
+                  62,
+                  14
+                ],
+                "tint": "#EAB776"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1687,
+                  790,
+                  62,
+                  31
+                ],
+                "tint": "#EAB776"
+              },
+              "name": {
+                "file": "新增UI/北俱蘆洲/地標文字/符文之地.png",
+                "tint": "#FFE7BC",
+                "rect": [
+                  1695,
+                  836,
+                  46,
+                  197
+                ]
+              },
+              "hitRect": [
+                1674,
+                765,
+                89,
+                311
+              ]
+            }
+          ],
+          "rect": [
+            1664,
+            589,
+            598,
+            616
+          ],
+          "fx": [
+            null,
+            "新增UI/北俱蘆洲/場景交互/預選淺金/符文之地.png",
+            null,
+            "新增UI/北俱蘆洲/場景交互/按下/符文之地.png"
+          ],
+          "hitPoint": [
+            2026,
+            760
+          ],
+          "hit": "新增UI/北俱蘆洲/場景交互/點擊遮罩/符文之地.png"
+        }
+      ],
+      "hitOrder": [
+        "shituoling",
+        "tongtianhe",
+        "mingfu",
+        "fuwenzhidi"
+      ]
+    }
+  ],
+  "sharedRootFromMapDir": "青绿水墨_两洲UI/程序交接/",
+  "sharedManifest": "@shared/layout.json"
+}

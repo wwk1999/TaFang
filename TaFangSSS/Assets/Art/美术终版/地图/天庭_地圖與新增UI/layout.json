@@ -1,0 +1,2065 @@
+{
+  "canvas": [
+    2560,
+    1440
+  ],
+  "origin": "top-left",
+  "rectFormat": "x,y,width,height",
+  "stateOrder": [
+    "常态",
+    "预选",
+    "选中",
+    "按下"
+  ],
+  "oldRootFromMapDir": "東勝神州_双版对照/旧绢道场版/游戏素材/",
+  "oldManifest": "@old/layout.json",
+  "reuse": "沿用旧包的 shade、basic、buttons、panels。跳过 basic 中整张旧洲名，改挂当前 title，标题装饰按 headerShifts 修正横坐标。",
+  "maps": [
+    {
+      "id": "tian",
+      "titleText": "天庭",
+      "title": {
+        "file": "新增UI/天庭/洲名/天庭.png",
+        "rect": [
+          1170,
+          24,
+          174,
+          80
+        ]
+      },
+      "headerShifts": {
+        "洪荒印底": -53,
+        "洪荒印文": -53,
+        "左饰线": 65,
+        "右饰线": -52
+      },
+      "items": [
+        {
+          "name": "南天門",
+          "id": "nantianmen",
+          "prefix": "十六",
+          "kind": "stage",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  969,
+                  963,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  984,
+                  1012,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十六.png",
+                "tint": "#6C4827",
+                "rect": [
+                  981,
+                  983,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/南天門.png",
+                "tint": "#19322A",
+                "rect": [
+                  983,
+                  1027,
+                  44,
+                  139
+                ]
+              },
+              "hitRect": [
+                971,
+                965,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  969,
+                  963,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  984,
+                  1012,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十六.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  981,
+                  983,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/南天門.png",
+                "tint": "#982F1D",
+                "rect": [
+                  983,
+                  1027,
+                  44,
+                  139
+                ]
+              },
+              "hitRect": [
+                971,
+                965,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  969,
+                  963,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  984,
+                  1012,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十六.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  981,
+                  983,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/南天門.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  983,
+                  1027,
+                  44,
+                  139
+                ]
+              },
+              "hitRect": [
+                971,
+                965,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  969,
+                  965,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  984,
+                  1014,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十六.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  981,
+                  985,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/南天門.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  983,
+                  1029,
+                  44,
+                  139
+                ]
+              },
+              "hitRect": [
+                971,
+                967,
+                70,
+                229
+              ]
+            }
+          ],
+          "rect": [
+            988,
+            885,
+            508,
+            395
+          ],
+          "fx": [
+            null,
+            "新增UI/天庭/場景交互/預選淺金/南天門.png",
+            null,
+            "新增UI/天庭/場景交互/按下/南天門.png"
+          ],
+          "hitPoint": [
+            1253,
+            1017
+          ],
+          "hit": "新增UI/天庭/場景交互/點擊遮罩/南天門.png"
+        },
+        {
+          "name": "瑤池仙境",
+          "id": "yaochixianjing",
+          "prefix": "十七",
+          "kind": "stage",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/四字_常态.png",
+                "rect": [
+                  167,
+                  619,
+                  74,
+                  281
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  182,
+                  668,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十七.png",
+                "tint": "#6C4827",
+                "rect": [
+                  179,
+                  639,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/瑤池仙境.png",
+                "tint": "#19322A",
+                "rect": [
+                  181,
+                  683,
+                  44,
+                  189
+                ]
+              },
+              "hitRect": [
+                169,
+                621,
+                70,
+                277
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/四字_预选.png",
+                "rect": [
+                  167,
+                  619,
+                  74,
+                  281
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  182,
+                  668,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十七.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  179,
+                  639,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/瑤池仙境.png",
+                "tint": "#982F1D",
+                "rect": [
+                  181,
+                  683,
+                  44,
+                  189
+                ]
+              },
+              "hitRect": [
+                169,
+                621,
+                70,
+                277
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/四字_选中.png",
+                "rect": [
+                  167,
+                  619,
+                  74,
+                  281
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  182,
+                  668,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十七.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  179,
+                  639,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/瑤池仙境.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  181,
+                  683,
+                  44,
+                  189
+                ]
+              },
+              "hitRect": [
+                169,
+                621,
+                70,
+                277
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/四字_按下.png",
+                "rect": [
+                  167,
+                  621,
+                  74,
+                  281
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  182,
+                  670,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十七.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  179,
+                  641,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/瑤池仙境.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  181,
+                  685,
+                  44,
+                  189
+                ]
+              },
+              "hitRect": [
+                169,
+                623,
+                70,
+                277
+              ]
+            }
+          ],
+          "rect": [
+            212,
+            624,
+            612,
+            364
+          ],
+          "fx": [
+            null,
+            "新增UI/天庭/場景交互/預選淺金/瑤池仙境.png",
+            null,
+            "新增UI/天庭/場景交互/按下/瑤池仙境.png"
+          ],
+          "hitPoint": [
+            523,
+            802
+          ],
+          "hit": "新增UI/天庭/場景交互/點擊遮罩/瑤池仙境.png"
+        },
+        {
+          "name": "斬妖臺",
+          "id": "zhanyaotai",
+          "prefix": "十八",
+          "kind": "stage",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  2093,
+                  955,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  2108,
+                  1004,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十八.png",
+                "tint": "#6C4827",
+                "rect": [
+                  2105,
+                  975,
+                  51,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/斬妖臺.png",
+                "tint": "#19322A",
+                "rect": [
+                  2105,
+                  1018,
+                  48,
+                  141
+                ]
+              },
+              "hitRect": [
+                2095,
+                957,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  2093,
+                  955,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  2108,
+                  1004,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十八.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  2105,
+                  975,
+                  51,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/斬妖臺.png",
+                "tint": "#982F1D",
+                "rect": [
+                  2105,
+                  1018,
+                  48,
+                  141
+                ]
+              },
+              "hitRect": [
+                2095,
+                957,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  2093,
+                  955,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  2108,
+                  1004,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十八.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  2105,
+                  975,
+                  51,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/斬妖臺.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  2105,
+                  1018,
+                  48,
+                  141
+                ]
+              },
+              "hitRect": [
+                2095,
+                957,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  2093,
+                  957,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  2108,
+                  1006,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十八.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  2105,
+                  977,
+                  51,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/斬妖臺.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  2105,
+                  1020,
+                  48,
+                  141
+                ]
+              },
+              "hitRect": [
+                2095,
+                959,
+                70,
+                229
+              ]
+            }
+          ],
+          "rect": [
+            1552,
+            811,
+            516,
+            457
+          ],
+          "fx": [
+            null,
+            "新增UI/天庭/場景交互/預選淺金/斬妖臺.png",
+            null,
+            "新增UI/天庭/場景交互/按下/斬妖臺.png"
+          ],
+          "hitPoint": [
+            1817,
+            928
+          ],
+          "hit": "新增UI/天庭/場景交互/點擊遮罩/斬妖臺.png"
+        },
+        {
+          "name": "御馬監",
+          "id": "yumajian",
+          "prefix": "十九",
+          "kind": "stage",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  287,
+                  959,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  302,
+                  1008,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十九.png",
+                "tint": "#6C4827",
+                "rect": [
+                  299,
+                  979,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/御馬監.png",
+                "tint": "#19322A",
+                "rect": [
+                  301,
+                  1021,
+                  44,
+                  142
+                ]
+              },
+              "hitRect": [
+                289,
+                961,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  287,
+                  959,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  302,
+                  1008,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十九.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  299,
+                  979,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/御馬監.png",
+                "tint": "#982F1D",
+                "rect": [
+                  301,
+                  1021,
+                  44,
+                  142
+                ]
+              },
+              "hitRect": [
+                289,
+                961,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  287,
+                  959,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  302,
+                  1008,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十九.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  299,
+                  979,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/御馬監.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  301,
+                  1021,
+                  44,
+                  142
+                ]
+              },
+              "hitRect": [
+                289,
+                961,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  287,
+                  961,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  302,
+                  1010,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/十九.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  299,
+                  981,
+                  49,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/御馬監.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  301,
+                  1023,
+                  44,
+                  142
+                ]
+              },
+              "hitRect": [
+                289,
+                963,
+                70,
+                229
+              ]
+            }
+          ],
+          "rect": [
+            347,
+            900,
+            629,
+            340
+          ],
+          "fx": [
+            null,
+            "新增UI/天庭/場景交互/預選淺金/御馬監.png",
+            null,
+            "新增UI/天庭/場景交互/按下/御馬監.png"
+          ],
+          "hitPoint": [
+            718,
+            1004
+          ],
+          "hit": "新增UI/天庭/場景交互/點擊遮罩/御馬監.png"
+        },
+        {
+          "name": "蟠桃園",
+          "id": "pantaoyuan",
+          "prefix": "二十",
+          "kind": "stage",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  1281,
+                  625,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1296,
+                  674,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十.png",
+                "tint": "#6C4827",
+                "rect": [
+                  1293,
+                  645,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/蟠桃園.png",
+                "tint": "#19322A",
+                "rect": [
+                  1293,
+                  689,
+                  48,
+                  139
+                ]
+              },
+              "hitRect": [
+                1283,
+                627,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  1281,
+                  625,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1296,
+                  674,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  1293,
+                  645,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/蟠桃園.png",
+                "tint": "#982F1D",
+                "rect": [
+                  1293,
+                  689,
+                  48,
+                  139
+                ]
+              },
+              "hitRect": [
+                1283,
+                627,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  1281,
+                  625,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1296,
+                  674,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  1293,
+                  645,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/蟠桃園.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  1293,
+                  689,
+                  48,
+                  139
+                ]
+              },
+              "hitRect": [
+                1283,
+                627,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  1281,
+                  627,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1296,
+                  676,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  1293,
+                  647,
+                  48,
+                  24
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/蟠桃園.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  1293,
+                  691,
+                  48,
+                  139
+                ]
+              },
+              "hitRect": [
+                1283,
+                629,
+                70,
+                229
+              ]
+            }
+          ],
+          "rect": [
+            766,
+            574,
+            498,
+            325
+          ],
+          "fx": [
+            null,
+            "新增UI/天庭/場景交互/預選淺金/蟠桃園.png",
+            null,
+            "新增UI/天庭/場景交互/按下/蟠桃園.png"
+          ],
+          "hitPoint": [
+            1008,
+            709
+          ],
+          "hit": "新增UI/天庭/場景交互/點擊遮罩/蟠桃園.png"
+        },
+        {
+          "name": "兜率宮",
+          "id": "doushuaigong",
+          "prefix": "二十一",
+          "kind": "stage",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  263,
+                  317,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  278,
+                  366,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十一.png",
+                "tint": "#6C4827",
+                "rect": [
+                  271,
+                  339,
+                  57,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/兜率宮.png",
+                "tint": "#19322A",
+                "rect": [
+                  278,
+                  379,
+                  42,
+                  140
+                ]
+              },
+              "hitRect": [
+                265,
+                319,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  263,
+                  317,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  278,
+                  366,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十一.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  271,
+                  339,
+                  57,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/兜率宮.png",
+                "tint": "#982F1D",
+                "rect": [
+                  278,
+                  379,
+                  42,
+                  140
+                ]
+              },
+              "hitRect": [
+                265,
+                319,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  263,
+                  317,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  278,
+                  366,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十一.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  271,
+                  339,
+                  57,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/兜率宮.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  278,
+                  379,
+                  42,
+                  140
+                ]
+              },
+              "hitRect": [
+                265,
+                319,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  263,
+                  319,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  278,
+                  368,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十一.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  271,
+                  341,
+                  57,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/兜率宮.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  278,
+                  381,
+                  42,
+                  140
+                ]
+              },
+              "hitRect": [
+                265,
+                321,
+                70,
+                229
+              ]
+            }
+          ],
+          "rect": [
+            297,
+            402,
+            476,
+            286
+          ],
+          "fx": [
+            null,
+            "新增UI/天庭/場景交互/預選淺金/兜率宮.png",
+            null,
+            "新增UI/天庭/場景交互/按下/兜率宮.png"
+          ],
+          "hitPoint": [
+            654,
+            533
+          ],
+          "hit": "新增UI/天庭/場景交互/點擊遮罩/兜率宮.png"
+        },
+        {
+          "name": "紫微宮",
+          "id": "ziweigong",
+          "prefix": "二十二",
+          "kind": "stage",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  1663,
+                  689,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1678,
+                  738,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十二.png",
+                "tint": "#6C4827",
+                "rect": [
+                  1671,
+                  711,
+                  56,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/紫微宮.png",
+                "tint": "#19322A",
+                "rect": [
+                  1675,
+                  751,
+                  48,
+                  140
+                ]
+              },
+              "hitRect": [
+                1665,
+                691,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  1663,
+                  689,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1678,
+                  738,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十二.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  1671,
+                  711,
+                  56,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/紫微宮.png",
+                "tint": "#982F1D",
+                "rect": [
+                  1675,
+                  751,
+                  48,
+                  140
+                ]
+              },
+              "hitRect": [
+                1665,
+                691,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  1663,
+                  689,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1678,
+                  738,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十二.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  1671,
+                  711,
+                  56,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/紫微宮.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  1675,
+                  751,
+                  48,
+                  140
+                ]
+              },
+              "hitRect": [
+                1665,
+                691,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  1663,
+                  691,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  1678,
+                  740,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十二.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  1671,
+                  713,
+                  56,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/紫微宮.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  1675,
+                  753,
+                  48,
+                  140
+                ]
+              },
+              "hitRect": [
+                1665,
+                693,
+                70,
+                229
+              ]
+            }
+          ],
+          "rect": [
+            1317,
+            592,
+            361,
+            377
+          ],
+          "fx": [
+            null,
+            "新增UI/天庭/場景交互/預選淺金/紫微宮.png",
+            null,
+            "新增UI/天庭/場景交互/按下/紫微宮.png"
+          ],
+          "hitPoint": [
+            1508,
+            747
+          ],
+          "hit": "新增UI/天庭/場景交互/點擊遮罩/紫微宮.png"
+        },
+        {
+          "name": "昊天殿",
+          "id": "haotiandian",
+          "prefix": "二十三",
+          "kind": "stage",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_常态.png",
+                "rect": [
+                  877,
+                  263,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  892,
+                  312,
+                  42,
+                  12
+                ],
+                "tint": "#755E3D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十三.png",
+                "tint": "#6C4827",
+                "rect": [
+                  885,
+                  285,
+                  57,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/昊天殿.png",
+                "tint": "#19322A",
+                "rect": [
+                  889,
+                  325,
+                  48,
+                  138
+                ]
+              },
+              "hitRect": [
+                879,
+                265,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_预选.png",
+                "rect": [
+                  877,
+                  263,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  892,
+                  312,
+                  42,
+                  12
+                ],
+                "tint": "#AA542D"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十三.png",
+                "tint": "#9B3A22",
+                "rect": [
+                  885,
+                  285,
+                  57,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/昊天殿.png",
+                "tint": "#982F1D",
+                "rect": [
+                  889,
+                  325,
+                  48,
+                  138
+                ]
+              },
+              "hitRect": [
+                879,
+                265,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_选中.png",
+                "rect": [
+                  877,
+                  263,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  892,
+                  312,
+                  42,
+                  12
+                ],
+                "tint": "#F9D79B"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十三.png",
+                "tint": "#FFE6B1",
+                "rect": [
+                  885,
+                  285,
+                  57,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/昊天殿.png",
+                "tint": "#FFF6DF",
+                "rect": [
+                  889,
+                  325,
+                  48,
+                  138
+                ]
+              },
+              "hitRect": [
+                879,
+                265,
+                70,
+                229
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "@shared/新增UI/共用名簽/關卡/三字_按下.png",
+                "rect": [
+                  877,
+                  265,
+                  74,
+                  233
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/關卡/分隔紋.png",
+                "rect": [
+                  892,
+                  314,
+                  42,
+                  12
+                ],
+                "tint": "#E6AE62"
+              },
+              "prefix": {
+                "file": "新增UI/天庭/序號/二十三.png",
+                "tint": "#F8D99B",
+                "rect": [
+                  885,
+                  287,
+                  57,
+                  20
+                ]
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/昊天殿.png",
+                "tint": "#FFE5B7",
+                "rect": [
+                  889,
+                  327,
+                  48,
+                  138
+                ]
+              },
+              "hitRect": [
+                879,
+                267,
+                70,
+                229
+              ]
+            }
+          ],
+          "rect": [
+            912,
+            274,
+            642,
+            357
+          ],
+          "fx": [
+            null,
+            "新增UI/天庭/場景交互/預選淺金/昊天殿.png",
+            null,
+            "新增UI/天庭/場景交互/按下/昊天殿.png"
+          ],
+          "hitPoint": [
+            1227,
+            428
+          ],
+          "hit": "新增UI/天庭/場景交互/點擊遮罩/昊天殿.png"
+        },
+        {
+          "name": "三十三重天",
+          "id": "sanshisan",
+          "prefix": "祕境",
+          "kind": "secret",
+          "states": [
+            {
+              "state": "常态",
+              "frame": {
+                "file": "新增UI/共用名簽/祕境/五字_常态.png",
+                "rect": [
+                  1609,
+                  266,
+                  93,
+                  367
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1624,
+                  320,
+                  62,
+                  14
+                ],
+                "tint": "#D3B77F"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1624,
+                  293,
+                  62,
+                  31
+                ],
+                "tint": "#D3B77F"
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/三十三重天.png",
+                "tint": "#F7DEB0",
+                "rect": [
+                  1632,
+                  345,
+                  46,
+                  245
+                ]
+              },
+              "hitRect": [
+                1611,
+                268,
+                89,
+                363
+              ]
+            },
+            {
+              "state": "预选",
+              "frame": {
+                "file": "新增UI/共用名簽/祕境/五字_预选.png",
+                "rect": [
+                  1607,
+                  254,
+                  97,
+                  383
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1623,
+                  311,
+                  65,
+                  14
+                ],
+                "tint": "#FFE3A3"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1623,
+                  282,
+                  65,
+                  33
+                ],
+                "tint": "#FFE3A3"
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/三十三重天.png",
+                "tint": "#FFF3CA",
+                "rect": [
+                  1631,
+                  337,
+                  48,
+                  256
+                ]
+              },
+              "hitRect": [
+                1609,
+                256,
+                93,
+                379
+              ]
+            },
+            {
+              "state": "选中",
+              "frame": {
+                "file": "新增UI/共用名簽/祕境/五字_选中.png",
+                "rect": [
+                  1609,
+                  266,
+                  93,
+                  367
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1624,
+                  320,
+                  62,
+                  14
+                ],
+                "tint": "#FCE2AC"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1624,
+                  293,
+                  62,
+                  31
+                ],
+                "tint": "#FCE2AC"
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/三十三重天.png",
+                "tint": "#FFF9DF",
+                "rect": [
+                  1632,
+                  345,
+                  46,
+                  245
+                ]
+              },
+              "hitRect": [
+                1611,
+                268,
+                89,
+                363
+              ]
+            },
+            {
+              "state": "按下",
+              "frame": {
+                "file": "新增UI/共用名簽/祕境/五字_按下.png",
+                "rect": [
+                  1609,
+                  268,
+                  93,
+                  367
+                ],
+                "tint": "#ffffff"
+              },
+              "divider": {
+                "file": "@shared/新增UI/共用名簽/祕境/分隔紋.png",
+                "rect": [
+                  1624,
+                  322,
+                  62,
+                  14
+                ],
+                "tint": "#EAB776"
+              },
+              "prefix": {
+                "file": "@shared/新增UI/共用名簽/祕境/祕境.png",
+                "rect": [
+                  1624,
+                  295,
+                  62,
+                  31
+                ],
+                "tint": "#EAB776"
+              },
+              "name": {
+                "file": "新增UI/天庭/地標文字/三十三重天.png",
+                "tint": "#FFE7BC",
+                "rect": [
+                  1632,
+                  347,
+                  46,
+                  245
+                ]
+              },
+              "hitRect": [
+                1611,
+                270,
+                89,
+                363
+              ]
+            }
+          ],
+          "rect": [
+            1684,
+            197,
+            473,
+            658
+          ],
+          "fx": [
+            null,
+            "新增UI/天庭/場景交互/預選淺金/三十三重天.png",
+            null,
+            "新增UI/天庭/場景交互/按下/三十三重天.png"
+          ],
+          "hitPoint": [
+            1932,
+            501
+          ],
+          "hit": "新增UI/天庭/場景交互/點擊遮罩/三十三重天.png"
+        }
+      ],
+      "deco": [
+        {
+          "file": "@old/01_本次新增/实装/08_云鹤与海名/飞鹤.png",
+          "rect": [
+            606,
+            224,
+            185,
+            96
+          ]
+        }
+      ],
+      "terrain": [
+        {
+          "file": "青绿地图/天庭/00_山河全景.png",
+          "rect": [
+            0,
+            0,
+            2560,
+            1440
+          ]
+        }
+      ],
+      "hitOrder": [
+        "nantianmen",
+        "yaochixianjing",
+        "zhanyaotai",
+        "yumajian",
+        "pantaoyuan",
+        "doushuaigong",
+        "ziweigong",
+        "haotiandian",
+        "sanshisan"
+      ],
+      "initialSelectedId": "haotiandian"
+    }
+  ],
+  "sharedRootFromMapDir": "青绿水墨_两洲UI/程序交接/",
+  "sharedManifest": "@shared/layout.json"
+}
