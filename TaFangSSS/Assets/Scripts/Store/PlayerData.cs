@@ -244,8 +244,7 @@ public class PlayerData : XSingleton<PlayerData>
 
     public bool 是否第一次游戏=true;
 
-    public bool 元素人人为我开关=true;
-    public bool 职业人人为我开关=true;
+    public bool 显示伤害数字=true;
 
     public bool 是否自动下一关=true;
     public int 坊市等级 = 1;

@@ -282,10 +282,7 @@ public class 属性config
          float 雷电伤害 = 纯雷电伤害增幅-1f;
          float 黑暗伤害 = 纯黑暗伤害增幅-1f;
          float 火焰伤害 = 纯火焰伤害增幅-1f;
-          if (_神物.元素我为人人 > 0)
-          {
-               物理伤害+=物理穿透
-          }
+         
          /* if (_神物.元素我为人人!=0)
           {
                switch (最小元素)
@@ -559,6 +556,8 @@ public class 属性config
     public float 暴击伤害 => Get暴击伤害();
     public BigDouble 总攻击力=>Get境界攻击力()*(1f+_装备.装备总攻击力增幅)*(1f+仙子总属性.攻击力/100f);
     public float 二次暴击 => _神物.二次暴击;
+    // 神物「噬灵珠」：每点元素穿透转化为对应元素伤害
+    public bool 元素穿透溢出 => _神物.元素人人为我 > 0;
     public float 轮回次数加伤 => (1+_神物.轮回次数加伤)*(1f+体质Config.当前体质总属性.轮回次数加伤害/100f)-1;
     public float 轮回系数 => (1+_神物.轮回系数*100f+体质Config.当前体质总属性.轮回系数+天外天Config.秘宝总轮回系数)/100f;
     public float 时间流速加快 => (1+_神物.时间流速加快)*(1+体质Config.当前体质总属性.时间流速加成/100f) *(1+ 灵植总属性.时间流速/100f)*(1+仙子总属性.时间流速/100f)*PlayerData.S.功德时间倍速-1;
@@ -589,12 +588,6 @@ public class 属性config
     public float 冰霜伤害增幅 => Get元素伤害增幅(YuanSuType.冰);
     public float 雷电伤害增幅 => Get元素伤害增幅(YuanSuType.电);
     public float 黑暗伤害增幅 => Get元素伤害增幅(YuanSuType.黑暗);
-    
-    public float 领主物理元素穿透=>
-    public float 领主黑暗元素穿透=>
-    public float 领主雷电元素穿透=>
-    public float 领主火焰元素穿透=>
-    public float 领主冰霜元素穿透=>
 
     public float 普通怪伤害增幅 => _装备.普通怪伤害增幅 ;
     public float 精英怪伤害增幅 => _装备.精英怪伤害增幅 ;
@@ -710,6 +703,10 @@ public class 属性config
           }
           结果.元素增幅 = (元素倍率 - 1f) * 100f;
           结果.元素穿透 = 法器穿透 + 仙子总属性.元素穿透;
+          if (总属性.元素穿透溢出)
+          {
+               结果.元素增幅 += 结果.元素穿透 * 10;
+          }
 
           // 职业增幅：总属性已含体质/装备/道宝/神物/灵植（底层纯职业乘区已加体质）
           结果.职业增幅 = (总属性.Get职业伤害增幅(职业元素.zhiYeType) - 1f) * 100f;

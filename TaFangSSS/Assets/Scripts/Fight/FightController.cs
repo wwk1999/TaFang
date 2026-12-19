@@ -2335,7 +2335,7 @@ public class FightController : XSingleton<FightController>
     {
         if (QueueController.诊断剩余帧 > 0) Debug.Log("[诊断] Show伤害数字 frame=" + Time.frameCount + " 伤害=" + 最终伤害 + " 回血=" + is回血);
         // 后台挂机时跳过伤害数字，避免海量字符串格式化造成托管堆碎片化
-        if (!表现层激活) return;
+        if (!表现层激活||!PlayerData.S.显示伤害数字) return;
         if (QueueController.S.伤害数字Queue.Count == 0) return;
         if (_伤害数字帧标记 != Time.frameCount)
         {

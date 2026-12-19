@@ -9,8 +9,7 @@ using UnityEngine.UI;
 public class 设置界面 : MonoBehaviour
 {
    public Button 结束游戏;
-   public Button 元素人人为我;
-   public Button 职业人人为我;
+   public Button 显示伤害数字;
 
    public Button maskButton;
    public Button exitButton;
@@ -31,22 +30,15 @@ public class 设置界面 : MonoBehaviour
          窗口模式Toggle.image.sprite = ResourcesConfig.toggle暗;
       }
       
-      if (PlayerData.S.元素人人为我开关)
+      if (PlayerData.S.显示伤害数字)
       {
-         元素人人为我.image.sprite = ResourcesConfig.toggle亮;
+         显示伤害数字.image.sprite = ResourcesConfig.toggle亮;
       }
       else
       {
-         元素人人为我.image.sprite = ResourcesConfig.toggle暗;
+         显示伤害数字.image.sprite = ResourcesConfig.toggle暗;
       }
-      if (PlayerData.S.职业人人为我开关)
-      {
-         职业人人为我.image.sprite = ResourcesConfig.toggle亮;
-      }
-      else
-      {
-         职业人人为我.image.sprite = ResourcesConfig.toggle暗;
-      }
+      
    }
   
    public void Start()
@@ -63,14 +55,9 @@ public class 设置界面 : MonoBehaviour
          StoreController.S.等待后台保存完成(5f);
          Application.Quit();
       });
-      元素人人为我.onClick.AddListener(() =>
+      显示伤害数字.onClick.AddListener(() =>
       {
-         PlayerData.S.元素人人为我开关 = !PlayerData.S.元素人人为我开关;
-         Set开关();
-      });
-      职业人人为我.onClick.AddListener(() =>
-      {
-         PlayerData.S.职业人人为我开关 = !PlayerData.S.职业人人为我开关;
+         PlayerData.S.显示伤害数字 = !PlayerData.S.显示伤害数字;
          Set开关();
       });
       BGMSlider.value = PlayerData.S.BGM音量;
