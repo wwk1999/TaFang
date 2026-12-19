@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -12,6 +13,8 @@ public class 镶嵌仙石item : MonoBehaviour,IPointerExitHandler,IPointerEnterH
    public Image bg;
    public Image icon;
    public TextMeshProUGUI name;
+   public TextMeshProUGUI 阶数;
+
    private Vector3 MousePos;
    private float 按压需要时间 = 0.05f;
    private float 按压当前时间 = 0;
@@ -57,6 +60,7 @@ public class 镶嵌仙石item : MonoBehaviour,IPointerExitHandler,IPointerEnterH
    
    public void SetItem()
    {
+      阶数.text = 多语言Config.Get多语言阶数(仙石.阶数);
       bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(仙石.quality);
       icon.sprite=ResourcesConfig.Get仙石Sprite(仙石.type,仙石.阶数);
       name.text=仙石Config.Get多语言仙石Name(仙石.type);

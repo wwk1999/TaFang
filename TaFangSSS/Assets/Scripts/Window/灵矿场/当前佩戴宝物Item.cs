@@ -22,7 +22,7 @@ public class 当前佩戴宝物Item : MonoBehaviour
 
    public void SetItem()
    {
-      var 数据 = 宝物数据 ?? PlayerData.S.当前宝物;
+      var 数据 = 宝物数据;
       宝物 当前宝物 = null;
       if (数据 != null) 数据.TryGetValue(index, out 当前宝物);
 

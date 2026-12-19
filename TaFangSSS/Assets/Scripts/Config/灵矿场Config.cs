@@ -1231,9 +1231,20 @@ public static 宝物属性 Get宝物属性(Dictionary<int, 宝物> 宝物列表)
     return 宝物属性;
 }
 
+public static Dictionary<int, 宝物> Get当前宝物方案()
+{
+    switch (PlayerData.S.当前宝物方案)
+    {
+        case 2: return PlayerData.S.方案二宝物;
+        case 3: return PlayerData.S.方案三宝物;
+        case 4: return PlayerData.S.方案四宝物;
+        default: return PlayerData.S.方案一宝物;
+    }
+}
+
 public static 宝物属性 Get当前宝物属性()
 {
-    return Get宝物属性(PlayerData.S.当前宝物);
+    return Get宝物属性(Get当前宝物方案());
 }
 
 public static string Get矿工名称(矿工类型 矿工类型)

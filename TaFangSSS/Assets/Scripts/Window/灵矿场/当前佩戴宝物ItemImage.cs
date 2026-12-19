@@ -15,7 +15,7 @@ public class 当前佩戴宝物ItemImage :  GridImageBase
     private Dictionary<int, 宝物> 获取数据()
     {
         if (当前佩戴宝物Item == null) return null;
-        return 当前佩戴宝物Item.宝物数据 ?? PlayerData.S.当前宝物;
+        return 当前佩戴宝物Item.宝物数据;
     }
 
     private 宝物 获取宝物()
@@ -43,8 +43,11 @@ public class 当前佩戴宝物ItemImage :  GridImageBase
         var 数据 = 获取数据();
         var 宝物 = 获取宝物();
         if (数据 == null || 宝物 == null) return;
-        数据[当前佩戴宝物Item.index] = null;
-        PlayerData.S.Set宝物数量(宝物.宝物Type, 宝物.QualityType, PlayerData.S.Get宝物数量(宝物.宝物Type, 宝物.QualityType) + 1);
+
+        int index = 当前佩戴宝物Item.index;
+        数据[index] = null;
+        PlayerData.S.Set宝物数量(宝物.宝物Type, 宝物.QualityType,
+            PlayerData.S.Get宝物数量(宝物.宝物Type, 宝物.QualityType) + 1);
         ObserverModuleManager.S.SendEvent("当前佩戴宝物卸下");
     }
 }

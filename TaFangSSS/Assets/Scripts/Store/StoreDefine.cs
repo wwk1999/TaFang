@@ -1978,11 +1978,11 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             { 神物Type.最终伤害, false },
             { 神物Type.冷却缩减, false },
             { 神物Type.全元素增伤, false },
-            { 神物Type.元素人人为我, false },
+            { 神物Type.元素穿透溢出, false },
             { 神物Type.元素我为人人, false },
             { 神物Type.全职业增伤, false },
             { 神物Type.职业我为人人, false },
-            { 神物Type.职业人人为我, false },
+            { 神物Type.暴击率溢出, false },
             { 神物Type.暴击爆伤, false },
             { 神物Type.二次暴击, false },
             { 神物Type.轮回次数加伤, false },
@@ -2985,8 +2985,48 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             矿工碎片 = runtime.矿工碎片;
         }
 
+        private void 修复宝物方案数据()
+        {
+            if (当前宝物 == null) 当前宝物 = new Dictionary<int, 宝物>();
+            if (方案一宝物 == null) 方案一宝物 = new Dictionary<int, 宝物>();
+            if (方案二宝物 == null) 方案二宝物 = new Dictionary<int, 宝物>();
+            if (方案三宝物 == null) 方案三宝物 = new Dictionary<int, 宝物>();
+            if (方案四宝物 == null) 方案四宝物 = new Dictionary<int, 宝物>();
+
+            for (int i = 1; i <= 10; i++)
+            {
+                if (!当前宝物.ContainsKey(i)) 当前宝物[i] = null;
+                if (!方案一宝物.ContainsKey(i)) 方案一宝物[i] = null;
+                if (!方案二宝物.ContainsKey(i)) 方案二宝物[i] = null;
+                if (!方案三宝物.ContainsKey(i)) 方案三宝物[i] = null;
+                if (!方案四宝物.ContainsKey(i)) 方案四宝物[i] = null;
+            }
+
+            if (当前宝物方案 < 1 || 当前宝物方案 > 4) 当前宝物方案 = 1;
+
+            // 旧存档只有 当前宝物，没有多方案字段；方案一为空时把当前佩戴迁到方案一
+            // 不能只看 宝物兼容：中途可能因为卸下/异常存盘把方案一清空，但兼容标记已经是 true
+            bool 方案一为空 = true;
+            bool 当前有宝物 = false;
+            for (int i = 1; i <= 10; i++)
+            {
+                if (方案一宝物[i] != null) 方案一为空 = false;
+                if (当前宝物[i] != null) 当前有宝物 = true;
+            }
+
+            if (!宝物兼容 || (方案一为空 && 当前有宝物))
+            {
+                for (int i = 1; i <= 10; i++)
+                {
+                    方案一宝物[i] = 当前宝物[i];
+                }
+                宝物兼容 = true;
+            }
+        }
+
         public void ApplyToRuntime(PlayerData runtime)
         {
+            修复宝物方案数据();
             runtime.供奉招募词条包含所有 = 供奉招募词条包含所有;
             runtime.锁体质 = 锁体质;
             runtime.当前语言 = 当前语言;
@@ -3087,14 +3127,6 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             // 读档自愈：旧版本分解符文时按int累加会溢出成负数，这里把负的符箓兜底归零
             if (runtime.PropListDic.TryGetValue(PropType.符箓, out float 符箓数) && 符箓数 < 0)
                 runtime.PropListDic[PropType.符箓] = 0;
-            if (!宝物兼容)
-            {
-                for (int i = 0; i < 10; i++)
-                {
-                    方案一宝物[i] = 当前宝物[i];
-                }
-                宝物兼容 = true;
-            }
             runtime.HeroDataDic = HeroDataDic;
             runtime.出战英雄List = 出战英雄List;
             runtime.编队名List = 编队名List;

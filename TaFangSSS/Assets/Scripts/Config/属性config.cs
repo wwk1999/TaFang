@@ -90,14 +90,14 @@ public class 属性config
           public float 最终伤害 => Get神物数值(神物Type.最终伤害);
           public float 冷却缩减 => Get神物数值(神物Type.冷却缩减);
           public float 全元素增伤 => Get神物数值(神物Type.全元素增伤);
-          public float 元素人人为我 => Get神物数值(神物Type.元素人人为我);
+          public float 元素人人为我 => Get神物数值(神物Type.元素穿透溢出);
           public float 元素我为人人 => Get神物数值(神物Type.元素我为人人);
           public float 全职业增伤 => Get神物数值(神物Type.全职业增伤);
           public float 暴击爆伤 => Get神物数值(神物Type.暴击爆伤);
           public float 二次暴击 => Get神物数值(神物Type.二次暴击);
           public float 轮回次数加伤 => Get神物数值(神物Type.轮回次数加伤);
           public float 职业我为人人 => Get神物数值(神物Type.职业我为人人);
-          public float 职业人人为我 => Get神物数值(神物Type.职业人人为我);
+          public float 职业人人为我 => Get神物数值(神物Type.暴击率溢出);
           public float 轮回系数 => Get神物数值(神物Type.轮回系数);
           public float 时间流速加快 => Get神物数值(神物Type.时间流速加快);
 
@@ -339,7 +339,7 @@ public class 属性config
                max = 雷电伤害;
           }
 
-          if (_神物.元素我为人人!=0)
+         /* if (_神物.元素我为人人!=0)
           {
                switch (最小元素)
                {
@@ -374,9 +374,9 @@ public class 属性config
                          黑暗伤害 += 物理伤害;
                          break;
                }
-          }
+          }*/
 
-          if (_神物.元素人人为我 != 0&&PlayerData.S.元素人人为我开关)
+          /*if (_神物.元素人人为我 != 0&&PlayerData.S.元素人人为我开关)
           {
                switch (最大元素)
                {
@@ -416,7 +416,7 @@ public class 属性config
                          雷电伤害 = 0;
                          break;
                }
-          }
+          }*/
 
           switch (yuanSuType)
           {
@@ -501,7 +501,7 @@ public class 属性config
                max = 辅助伤害;
           }
 
-          if (_神物.职业我为人人!=0)
+         /* if (_神物.职业我为人人!=0)
           {
                switch (最小职业)
                {
@@ -536,8 +536,9 @@ public class 属性config
                          法师伤害 += 射手伤害;
                          break;
                }
-          }
+          }*/
 
+          /*
           if (_神物.职业人人为我 != 0&&PlayerData.S.职业人人为我开关)
           {
                switch (最大职业)
@@ -578,7 +579,7 @@ public class 属性config
                          辅助伤害 = 0;
                          break;
                }
-          }
+          }*/
 
           switch (zhiYeType)
           {
@@ -596,9 +597,19 @@ public class 属性config
 
           return 0;
     }
-    
-    
-    public float 暴击伤害 => 200 *(1+_神物.暴击爆伤)*(1+体质Config.当前体质总属性.暴击伤害/100f) * (1+灵植总属性.暴击伤害/100f) * (1+仙子总属性.暴击伤害/100f)*天外天Config.秘宝总暴击伤害;
+    public float 暴击率 => _装备.暴击率+_道宝.暴击率+灵植总属性.暴击率/100f+_神物.暴击爆伤+仙子总属性.暴击率/100f+天外天Config.秘宝总暴击率;
+
+    public static float Get暴击伤害()
+    {
+         float value = 200 * (1 + _神物.暴击爆伤) * (1 + 体质Config.当前体质总属性.暴击伤害 / 100f) * (1 + 灵植总属性.暴击伤害 / 100f) *
+                       (1 + 仙子总属性.暴击伤害 / 100f) * 天外天Config.秘宝总暴击伤害;
+         if (_神物.职业人人为我)
+         {
+              value += 暴击率 * 10;
+         }
+         return value;
+    }
+    public float 暴击伤害 => Get暴击伤害();
     public BigDouble 总攻击力=>Get境界攻击力()*(1f+_装备.装备总攻击力增幅)*(1f+仙子总属性.攻击力/100f);
     public float 二次暴击 => _神物.二次暴击;
     public float 轮回次数加伤 => (1+_神物.轮回次数加伤)*(1f+体质Config.当前体质总属性.轮回次数加伤害/100f)-1;
@@ -635,7 +646,6 @@ public class 属性config
     public float 精英怪伤害增幅 => _装备.精英怪伤害增幅 ;
     public float 首领伤害增幅 => _装备.首领伤害增幅 ;
     public float 城墙血量增幅 => _装备.城墙血量增幅*(1f+灵植总属性.城墙生命值/100f); // 装备的是血量增幅
-    public float 暴击率 => _装备.暴击率+_道宝.暴击率+灵植总属性.暴击率/100f+_神物.暴击爆伤+仙子总属性.暴击率/100f+天外天Config.秘宝总暴击率;
     public float 英雄冷却缩减 => 0+_神物.冷却缩减;
     public float 最终伤害增幅 => (1f+_装备.最终伤害)*(1f+_道宝.最终伤害)*(1f+_神物.最终伤害)*(1f+体质Config.当前体质总属性.最终伤害/100f)*(1f+灵植总属性.最终伤害/100f)*(1f+Get众仙总增幅()/100f)*(1f+仙子总属性.最终伤害/100f)*(1f+赌坊Config.Get藏品总最终伤害加成()/100f)*天外天Config.秘宝总最终伤害;
     public float 伤害减免 => 1-(1-_道宝.伤害减免)*(1-城墙Config.伤害减免/100f);
