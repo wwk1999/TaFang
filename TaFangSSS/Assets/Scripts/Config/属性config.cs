@@ -282,63 +282,10 @@ public class 属性config
          float 雷电伤害 = 纯雷电伤害增幅-1f;
          float 黑暗伤害 = 纯黑暗伤害增幅-1f;
          float 火焰伤害 = 纯火焰伤害增幅-1f;
-         YuanSuType 最小元素 = YuanSuType.None;
-         YuanSuType 最大元素 = YuanSuType.None;
-          float min=float.MaxValue;
-          float max=float.MinValue;
-          if (物理伤害 <= 冰霜伤害 && 物理伤害 <= 火焰伤害 && 物理伤害 <= 黑暗伤害 && 物理伤害 <= 雷电伤害)
+          if (_神物.元素我为人人 > 0)
           {
-               最小元素 = YuanSuType.物理;
-               min = 物理伤害;
+               物理伤害+=物理穿透
           }
-          if (冰霜伤害 <= 物理伤害 && 冰霜伤害 <= 火焰伤害 && 冰霜伤害 <= 黑暗伤害 && 冰霜伤害 <= 雷电伤害)
-          {
-               最小元素 = YuanSuType.冰;
-               min = 冰霜伤害;
-          }
-          if (火焰伤害 <= 冰霜伤害 && 火焰伤害 <= 物理伤害 && 火焰伤害 <= 黑暗伤害 && 火焰伤害 <= 雷电伤害)
-          {
-               最小元素 = YuanSuType.火;
-               min = 火焰伤害;
-          }
-          if (黑暗伤害 <= 冰霜伤害 && 黑暗伤害 <= 火焰伤害 && 黑暗伤害 <= 物理伤害 && 黑暗伤害 <= 雷电伤害)
-          {
-               最小元素 = YuanSuType.黑暗;
-               min = 黑暗伤害;
-          }
-          if (雷电伤害 <= 冰霜伤害 && 雷电伤害 <= 火焰伤害 && 雷电伤害 <= 黑暗伤害 && 雷电伤害 <= 物理伤害)
-          {
-               最小元素 = YuanSuType.电;
-               min = 雷电伤害;
-          }
-          
-          
-          if (物理伤害 >= 冰霜伤害 && 物理伤害 >= 火焰伤害 && 物理伤害 >= 黑暗伤害 && 物理伤害 >= 雷电伤害)
-          {
-               最大元素 = YuanSuType.物理;
-               max = 物理伤害;
-          }
-          if (冰霜伤害 >= 物理伤害 && 冰霜伤害 >= 火焰伤害 && 冰霜伤害 >= 黑暗伤害 && 冰霜伤害 >= 雷电伤害)
-          {
-               最大元素 = YuanSuType.冰;
-               max = 冰霜伤害;
-          }
-          if (火焰伤害 >= 冰霜伤害 && 火焰伤害 >= 物理伤害 && 火焰伤害 >= 黑暗伤害 && 火焰伤害 >= 雷电伤害)
-          {
-               最大元素 = YuanSuType.火;
-               max = 火焰伤害;
-          }
-          if (黑暗伤害 >= 冰霜伤害 && 黑暗伤害 >= 火焰伤害 && 黑暗伤害 >= 物理伤害 && 黑暗伤害 >= 雷电伤害)
-          {
-               最大元素 = YuanSuType.黑暗;
-               max = 黑暗伤害;
-          }
-          if (雷电伤害 >= 冰霜伤害 && 雷电伤害 >= 火焰伤害 && 雷电伤害 >= 黑暗伤害 && 雷电伤害 >= 物理伤害)
-          {
-               最大元素 = YuanSuType.电;
-               max = 雷电伤害;
-          }
-
          /* if (_神物.元素我为人人!=0)
           {
                switch (最小元素)
@@ -599,11 +546,11 @@ public class 属性config
     }
     public float 暴击率 => _装备.暴击率+_道宝.暴击率+灵植总属性.暴击率/100f+_神物.暴击爆伤+仙子总属性.暴击率/100f+天外天Config.秘宝总暴击率;
 
-    public static float Get暴击伤害()
+    public float Get暴击伤害()
     {
          float value = 200 * (1 + _神物.暴击爆伤) * (1 + 体质Config.当前体质总属性.暴击伤害 / 100f) * (1 + 灵植总属性.暴击伤害 / 100f) *
                        (1 + 仙子总属性.暴击伤害 / 100f) * 天外天Config.秘宝总暴击伤害;
-         if (_神物.职业人人为我)
+         if (_神物.职业人人为我>0)
          {
               value += 暴击率 * 10;
          }
@@ -642,6 +589,13 @@ public class 属性config
     public float 冰霜伤害增幅 => Get元素伤害增幅(YuanSuType.冰);
     public float 雷电伤害增幅 => Get元素伤害增幅(YuanSuType.电);
     public float 黑暗伤害增幅 => Get元素伤害增幅(YuanSuType.黑暗);
+    
+    public float 领主物理元素穿透=>
+    public float 领主黑暗元素穿透=>
+    public float 领主雷电元素穿透=>
+    public float 领主火焰元素穿透=>
+    public float 领主冰霜元素穿透=>
+
     public float 普通怪伤害增幅 => _装备.普通怪伤害增幅 ;
     public float 精英怪伤害增幅 => _装备.精英怪伤害增幅 ;
     public float 首领伤害增幅 => _装备.首领伤害增幅 ;
