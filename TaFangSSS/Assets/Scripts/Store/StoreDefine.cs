@@ -16,6 +16,26 @@ public class StoreDefine : XSingleton<StoreController>
     {
         public bool 自动释放神通 = true;
         public bool 是否解锁破限 = false;
+        
+        public bool 法器打造自动分解白;
+        public bool 法器打造自动分解绿;
+        public bool 法器打造自动分解蓝;
+        public bool 法器打造自动分解紫;
+        public bool 法器打造自动分解橙;
+        public bool 法器打造自动分解粉;
+        public bool 法器打造自动分解红;
+        public bool 法器打造自动分解彩;
+    
+        public bool 矿工装备自动分解白;
+        public bool 矿工装备自动分解绿;
+        public bool 矿工装备自动分解蓝;
+        public bool 矿工装备自动分解紫;
+        public bool 矿工装备自动分解橙;
+        public bool 矿工装备自动分解粉;
+        public bool 矿工装备自动分解红;
+        public bool 矿工装备自动分解彩;
+        
+        
         public Dictionary<JingJieType, int> 破限次数 = new Dictionary<JingJieType, int>()
         {
             { JingJieType.练气 ,0},
@@ -2714,6 +2734,25 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public void CopyFromRuntime(PlayerData runtime)
         {
+            法器打造自动分解白 = runtime.法器打造自动分解白;
+            法器打造自动分解绿 = runtime.法器打造自动分解绿;
+            法器打造自动分解蓝 = runtime.法器打造自动分解蓝;
+            法器打造自动分解紫 = runtime.法器打造自动分解紫;
+            法器打造自动分解橙 = runtime.法器打造自动分解橙;
+            法器打造自动分解粉 = runtime.法器打造自动分解粉;
+            法器打造自动分解红 = runtime.法器打造自动分解红;
+            法器打造自动分解彩 = runtime.法器打造自动分解彩;
+
+            矿工装备自动分解白 = runtime.矿工装备自动分解白;
+            矿工装备自动分解绿 = runtime.矿工装备自动分解绿;
+            矿工装备自动分解蓝 = runtime.矿工装备自动分解蓝;
+            矿工装备自动分解紫 = runtime.矿工装备自动分解紫;
+            矿工装备自动分解橙 = runtime.矿工装备自动分解橙;
+            矿工装备自动分解粉 = runtime.矿工装备自动分解粉;
+            矿工装备自动分解红 = runtime.矿工装备自动分解红;
+            矿工装备自动分解彩 = runtime.矿工装备自动分解彩;
+            
+            
             供奉招募词条包含所有 = runtime.供奉招募词条包含所有;
             锁体质 = runtime.锁体质;
             当前语言 = runtime.当前语言;
@@ -3025,6 +3064,24 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
         public void ApplyToRuntime(PlayerData runtime)
         {
             修复宝物方案数据();
+            runtime.法器打造自动分解白 = 法器打造自动分解白;
+            runtime.法器打造自动分解绿 = 法器打造自动分解绿;
+            runtime.法器打造自动分解蓝 = 法器打造自动分解蓝;
+            runtime.法器打造自动分解紫 = 法器打造自动分解紫;
+            runtime.法器打造自动分解橙 = 法器打造自动分解橙;
+            runtime.法器打造自动分解粉 = 法器打造自动分解粉;
+            runtime.法器打造自动分解红 =法器打造自动分解红;
+            runtime.法器打造自动分解彩 = 法器打造自动分解彩;
+
+            runtime.矿工装备自动分解白 = 矿工装备自动分解白;
+            runtime.矿工装备自动分解绿 = 矿工装备自动分解绿;
+            runtime.矿工装备自动分解蓝 = 矿工装备自动分解蓝;
+            runtime.矿工装备自动分解紫 = 矿工装备自动分解紫;
+            runtime.矿工装备自动分解橙 =矿工装备自动分解橙;
+            runtime.矿工装备自动分解粉 = 矿工装备自动分解粉;
+            runtime.矿工装备自动分解红 = 矿工装备自动分解红;
+            runtime.矿工装备自动分解彩 = 矿工装备自动分解彩;
+            
             runtime.供奉招募词条包含所有 = 供奉招募词条包含所有;
             runtime.锁体质 = 锁体质;
             runtime.当前语言 = 当前语言;

@@ -1117,10 +1117,10 @@ public class StoreController : XSingleton<StoreController>
                 法器打造Item 当前打造 = PlayerData.S.打造List[0];
                 // 材料在加入打造队列时已扣除；品质在打造完成时随机赋予
                 QualityType 成品品质 = 法器Config.Random品质(当前打造.阶数);
-                PlayerData.S.法器列表.Add(法器Config.Get坊市法器(当前打造.法器Type, 成品品质, 当前打造.阶数));
+                获得打造法器(当前打造.法器Type, 成品品质, 当前打造.阶数);
                 if (Random.Range(0f, 100f) < 属性config.仙子总属性.一炉双器概率)
                 {
-                    PlayerData.S.法器列表.Add(法器Config.Get坊市法器(当前打造.法器Type, 成品品质, 当前打造.阶数));
+                    获得打造法器(当前打造.法器Type, 成品品质, 当前打造.阶数);
                 }
                 // 打造完成提示，并刷新背包法器列表
                 //ObserverModuleManager.S.SendEvent("SendUIToast", 法器Config.Get法器Name(当前打造.法器Type, 当前打造.阶数), 成品品质, 1);
@@ -1143,7 +1143,42 @@ public class StoreController : XSingleton<StoreController>
         }
         ObserverModuleManager.S.SendEvent("刷新法器打造区域");
     }
-    
+
+    /// <summary>
+    /// 打造产出一件法器：勾选了对应品质的自动分解则直接分解为法器粉尘，否则放入法器背包。
+    /// </summary>
+    private void 获得打造法器(法器Type 类型, QualityType 品质, int 阶数)
+    {
+        法器 成品 = 法器Config.Get坊市法器(类型, 品质, 阶数);
+        if (检查打造自动分解(品质))
+        {
+            PlayerData.S.PropListDic[PropType.法器粉尘] += 法器Config.Get法器分解粉尘(成品)
+                * (1f + 道场Config.供奉总属性.增加法器分解粉尘 / 100f)
+                * (1f + 属性config.仙子总属性.加分解粉尘 / 100f);
+            return;
+        }
+        PlayerData.S.法器列表.Add(成品);
+    }
+
+    /// <summary>
+    /// 检查该品质是否勾选了打造自动分解（白/绿/蓝/紫/橙/粉/红/彩 对应 黄品…荒品）。
+    /// </summary>
+    private bool 检查打造自动分解(QualityType 品质)
+    {
+        switch (品质)
+        {
+            case QualityType.黄品: return PlayerData.S.法器打造自动分解白;
+            case QualityType.玄品: return PlayerData.S.法器打造自动分解绿;
+            case QualityType.地品: return PlayerData.S.法器打造自动分解蓝;
+            case QualityType.天品: return PlayerData.S.法器打造自动分解紫;
+            case QualityType.宇品: return PlayerData.S.法器打造自动分解橙;
+            case QualityType.宙品: return PlayerData.S.法器打造自动分解粉;
+            case QualityType.洪品: return PlayerData.S.法器打造自动分解红;
+            case QualityType.荒品: return PlayerData.S.法器打造自动分解彩;
+            default: return false;
+        }
+    }
+
     public void 炼制丹药1()
     {
         if (PlayerData.S.丹药炼制List.Count > 0)

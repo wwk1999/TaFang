@@ -9,6 +9,15 @@ using UnityEngine.UI;
 
 public class 法器打造panel : MonoBehaviour
 {
+    public Button 自动分解白;
+    public Button 自动分解绿;
+    public Button 自动分解蓝;
+    public Button 自动分解紫;
+    public Button 自动分解橙;
+    public Button 自动分解粉;
+    public Button 自动分解红;
+    public Button 自动分解彩;
+
     public Button 武器Button;
     public Button 衣服Button;
     public Button 鞋子Button;
@@ -38,9 +47,22 @@ public class 法器打造panel : MonoBehaviour
     private const int 每页数量 = 40;
     private int 页数num = 1;
     private int 打造数量 = 1;
+
+    public void Show自动分解()
+    {
+        自动分解白.image.sprite = PlayerData.S.法器打造自动分解白 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动分解绿.image.sprite = PlayerData.S.法器打造自动分解绿 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动分解蓝.image.sprite = PlayerData.S.法器打造自动分解蓝 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动分解紫.image.sprite = PlayerData.S.法器打造自动分解紫 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动分解橙.image.sprite = PlayerData.S.法器打造自动分解橙 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动分解粉.image.sprite = PlayerData.S.法器打造自动分解粉 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动分解红.image.sprite = PlayerData.S.法器打造自动分解红 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动分解彩.image.sprite = PlayerData.S.法器打造自动分解彩 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+    }
     public void Show左Panel()
     {
         Set法器类型Button();
+        Show自动分解();
         foreach (Transform item in 背包.transform)
         {
             Destroy(item.gameObject);
@@ -217,6 +239,46 @@ public class 法器打造panel : MonoBehaviour
     {
         ObserverModuleManager.S.RegisterEvent("刷新法器打造区域",刷新法器打造区域);
         ObserverModuleManager.S.RegisterEvent("刷新法器打造Panel",刷新法器打造Panel);
+        自动分解白.onClick.AddListener(() =>
+        {
+            PlayerData.S.法器打造自动分解白 = !PlayerData.S.法器打造自动分解白;
+            Show自动分解();
+        });
+        自动分解紫.onClick.AddListener(() =>
+        {
+            PlayerData.S.法器打造自动分解紫 = !PlayerData.S.法器打造自动分解紫;
+            Show自动分解();
+        });
+        自动分解绿.onClick.AddListener(() =>
+        {
+            PlayerData.S.法器打造自动分解绿 = !PlayerData.S.法器打造自动分解绿;
+            Show自动分解();
+        });
+        自动分解蓝.onClick.AddListener(() =>
+        {
+            PlayerData.S.法器打造自动分解蓝 = !PlayerData.S.法器打造自动分解蓝;
+            Show自动分解();
+        });
+        自动分解橙.onClick.AddListener(() =>
+        {
+            PlayerData.S.法器打造自动分解橙 = !PlayerData.S.法器打造自动分解橙;
+            Show自动分解();
+        });
+        自动分解粉.onClick.AddListener(() =>
+        {
+            PlayerData.S.法器打造自动分解粉 = !PlayerData.S.法器打造自动分解粉;
+            Show自动分解();
+        });
+        自动分解红.onClick.AddListener(() =>
+        {
+            PlayerData.S.法器打造自动分解红 = !PlayerData.S.法器打造自动分解红;
+            Show自动分解();
+        });
+        自动分解彩.onClick.AddListener(() =>
+        {
+            PlayerData.S.法器打造自动分解彩 = !PlayerData.S.法器打造自动分解彩;
+            Show自动分解();
+        });
         武器Button.onClick.AddListener(() =>
         {
             HeroWindowController.S.法器打造法器类型 = 法器类型.武器;

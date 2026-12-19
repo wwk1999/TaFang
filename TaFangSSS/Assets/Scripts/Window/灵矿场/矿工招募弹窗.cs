@@ -142,7 +142,8 @@ public class 矿工招募弹窗 : MonoBehaviour
             return;
         }
         灵矿场Config.刷新招募列表(HeroWindowController.S.灵矿场当前招募阶数);
-        自动处理招募列表();
+        float 获得碎片 = 自动处理招募列表();
+        ShowToast自动解雇(获得碎片);
         Show招募列表();
         PlayerData.S.PropListDic[PropType.灵魂] -= 价格;
         矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
@@ -158,11 +159,13 @@ public class 矿工招募弹窗 : MonoBehaviour
             return;
         }
 
+        float 获得碎片 = 0;
         for (int i = 0; i < 10; i++)
         {
              灵矿场Config.刷新招募列表(HeroWindowController.S.灵矿场当前招募阶数);
-             自动处理招募列表();
+             获得碎片 += 自动处理招募列表();
         }
+        ShowToast自动解雇(获得碎片);
         Show招募列表();
         PlayerData.S.PropListDic[PropType.灵魂] -= 价格;
         矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
@@ -178,11 +181,13 @@ public class 矿工招募弹窗 : MonoBehaviour
             return;
         }
 
+        float 获得碎片 = 0;
         for (int i = 0; i < 100; i++)
         {
             灵矿场Config.刷新招募列表(HeroWindowController.S.灵矿场当前招募阶数);
-            自动处理招募列表();
+            获得碎片 += 自动处理招募列表();
         }
+        ShowToast自动解雇(获得碎片);
         Show招募列表();
         PlayerData.S.PropListDic[PropType.灵魂] -= 价格;
         矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
@@ -240,9 +245,11 @@ public class 矿工招募弹窗 : MonoBehaviour
     /// <summary>
     /// 处理当前招募列表：符合自动招募条件的直接招募；
     /// 不符合但勾选了对应品质自动解雇的，自动招募后立即解雇，把灵魂换成矿工碎片。
+    /// 返回本次自动解雇获得的矿工碎片总量。
     /// </summary>
-    private void 自动处理招募列表()
+    private float 自动处理招募列表()
     {
+        float 获得碎片 = 0;
         foreach (var item in PlayerData.S.当前招募矿工列表)
         {
             if (是否符合自动招募条件(item))
@@ -251,22 +258,35 @@ public class 矿工招募弹窗 : MonoBehaviour
             }
             else if (检查自动解雇开关(item.QualityType))
             {
-                自动招募并解雇(item);
+                获得碎片 += 自动招募并解雇(item);
             }
         }
+        return 获得碎片;
     }
 
     /// <summary>
     /// 自动招募后立即解雇：消耗灵魂招募该矿工，随即分解获得矿工碎片。
+    /// 返回本次获得的矿工碎片，未招募则返回0。
     /// </summary>
-    private void 自动招募并解雇(矿工 item)
+    private float 自动招募并解雇(矿工 item)
     {
         float 招募价格 = 灵矿场Config.Get矿工价格(item.阶数, item.QualityType);
-        if (PlayerData.S.PropListDic[PropType.灵魂] < 招募价格) return;
+        if (PlayerData.S.PropListDic[PropType.灵魂] < 招募价格) return 0;
 
         PlayerData.S.PropListDic[PropType.灵魂] -= 招募价格;
-        PlayerData.S.矿工碎片 += 灵矿场Config.Get矿工分解价格(item.阶数, item.QualityType);
+        float 获得碎片 = 灵矿场Config.Get矿工分解价格(item.阶数, item.QualityType);
+        PlayerData.S.矿工碎片 += 获得碎片;
         item.已被招募 = true;
+        return 获得碎片;
+    }
+
+    /// <summary>
+    /// 自动解雇产生了碎片时弹出提示。
+    /// </summary>
+    private void ShowToast自动解雇(float 获得碎片)
+    {
+        if (获得碎片 <= 0) return;
+        ObserverModuleManager.S.SendEvent("SendUIToast","自动解雇：获得矿工碎片" + PlayerData.S.格式化数字(获得碎片));
     }
 
     /// <summary>
