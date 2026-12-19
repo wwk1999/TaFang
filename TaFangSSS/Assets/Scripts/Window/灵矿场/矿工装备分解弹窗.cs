@@ -12,8 +12,13 @@ public class 矿工装备分解弹窗 : MonoBehaviour
     public Button[] 阶数Button = new Button[10];
     public Button 分解Button;
     public Button maskButton;
-   
+    public Button 矿工装备自动分解白;
+    public Button 矿工装备自动分解蓝;
+    public Button 矿工装备自动分解橙;
+    public Button 矿工装备自动分解红;
+    public Button 矿工装备自动分解彩;
 
+    
     private static readonly QualityType[] 品质映射 =
     {
         QualityType.黄品, QualityType.地品, QualityType.宇品, QualityType.洪品, QualityType.荒品
@@ -29,11 +34,21 @@ public class 矿工装备分解弹窗 : MonoBehaviour
     // 未勾选时勾选框 icon 的透明度（已不用，保留占位）
     private const float 未勾选透明度 = 0.35f;
 
+    public void Show矿工装备自动分解()
+    {
+        矿工装备自动分解白.image.sprite = PlayerData.S.矿工装备自动分解白 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
+        矿工装备自动分解蓝.image.sprite = PlayerData.S.矿工装备自动分解蓝 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
+        矿工装备自动分解橙.image.sprite = PlayerData.S.矿工装备自动分解橙 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
+        矿工装备自动分解红.image.sprite = PlayerData.S.矿工装备自动分解红 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
+        矿工装备自动分解彩.image.sprite = PlayerData.S.矿工装备自动分解彩 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
+    }
+
     private void OnEnable()
     {
         刷新Button显示名();
         从存档恢复筛选();
         刷新预估();
+        Show矿工装备自动分解();
     }
 
     private void Start()
@@ -48,6 +63,31 @@ public class 矿工装备分解弹窗 : MonoBehaviour
             int idx = i;
             阶数Button[i].onClick.AddListener(() => 阶数勾选翻转(idx));
         }
+        矿工装备自动分解白.onClick.AddListener(() =>
+        {
+            PlayerData.S.矿工装备自动分解白 = !PlayerData.S.矿工装备自动分解白;
+            Show矿工装备自动分解();
+        });
+        矿工装备自动分解彩.onClick.AddListener(() =>
+        {
+            PlayerData.S.矿工装备自动分解彩 = !PlayerData.S.矿工装备自动分解彩;
+            Show矿工装备自动分解();
+        });
+        矿工装备自动分解蓝.onClick.AddListener(() =>
+        {
+            PlayerData.S.矿工装备自动分解蓝 = !PlayerData.S.矿工装备自动分解蓝;
+            Show矿工装备自动分解();
+        });
+        矿工装备自动分解橙.onClick.AddListener(() =>
+        {
+            PlayerData.S.矿工装备自动分解橙 = !PlayerData.S.矿工装备自动分解橙;
+            Show矿工装备自动分解();
+        });
+        矿工装备自动分解红.onClick.AddListener(() =>
+        {
+            PlayerData.S.矿工装备自动分解红 = !PlayerData.S.矿工装备自动分解红;
+            Show矿工装备自动分解();
+        });
         分解Button.onClick.AddListener(执行分解);
         maskButton.onClick.AddListener(() =>
         {

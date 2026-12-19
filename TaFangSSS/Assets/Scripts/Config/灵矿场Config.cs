@@ -2756,11 +2756,11 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
         { 宝箱品质.至尊 ,new List<float>(){0,0,95.9f,4,0.1f}},
     };
 
-    public static (string 名称, QualityType 品质) 开宝箱(宝箱品质 品质, bool 刷新任务 = true)
+    public static (string 名称, QualityType 品质, 矿工装备 装备) 开宝箱(宝箱品质 品质, bool 刷新任务 = true)
     {
         if (PlayerData.S.Get宝箱数量(品质) <= 0)
         {
-            return (null, QualityType.黄品);
+            return (null, QualityType.黄品, null);
         }
 
         PlayerData.S.Set宝箱数量(品质, PlayerData.S.Get宝箱数量(品质) - 1);
@@ -2773,6 +2773,7 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
         int 阶数 = Mathf.Clamp((int)Get当前层(), 1, 10);
 
         string 名称 = string.Empty;
+        矿工装备 装备 = null;
         switch (物品类型)
         {
             case 宝箱物品Type.灵矿:
@@ -2780,7 +2781,7 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
                 名称 = 灵矿配置表[阶数].名称;
                 break;
             case 宝箱物品Type.装备:
-                var 装备 = 生成矿工装备(阶数, 物品品质);
+                装备 = 生成矿工装备(阶数, 物品品质);
                 PlayerData.S.矿工装备列表.Add(装备);
                 名称 = Get多语言装备名称(装备.矿工装备Type, 阶数);
                 break;
@@ -2794,7 +2795,7 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
         PlayerData.S.任务完成字典[任务Type.开宝箱] = true;
         // 批量开箱时由调用方统一刷新一次，避免每开一个箱子都重建一次任务栏
         if (刷新任务) ObserverModuleManager.S.SendEvent("刷新任务栏");
-        return (名称, 物品品质);
+        return (名称, 物品品质, 装备);
     }
 
     private static QualityType Roll宝箱物品品质(List<float> 概率)

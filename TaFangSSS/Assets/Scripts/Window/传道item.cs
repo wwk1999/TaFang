@@ -10,10 +10,23 @@ using Random = UnityEngine.Random;
 public class 传道item : MonoBehaviour
 {
     public Image bg;
-    public TextMeshProUGUI name;
+    public Image 题饰;
+    public Image 品阶图;
+    public Image 环;
     public Image icon;
+    public Image 边;
     public TextMeshProUGUI 功德count;
     public Button 传道Button;
+    // 八品卡面切图，索引 0~7 对应 黄、玄、地、天、宇、宙、洪、荒
+    public Sprite[] 卡底;
+    public Sprite[] 卡饰;
+    public Sprite[] 卡环;
+    public Sprite[] 卡边;
+    public Sprite[] 卡按钮;
+    public Sprite[] 卡预选;
+    public Sprite[] 卡按下;
+    public Sprite 卡禁用;
+    public Sprite[] 阶字;
     [NonSerialized]public QualityType qualityType;
     // 单次传道的次数上限：防止功德极大时一次传几亿次（循环卡死、功法数量int溢出）
     private const long 单次传道上限 = 10000;
@@ -128,19 +141,28 @@ public class 传道item : MonoBehaviour
     }
     public void SetItem()
     {
-        bg.sprite=ResourcesConfig.Get传道背景框(qualityType);
-        name.text=PropConfig.QualityNameDic[qualityType]+"传道";
-        name.colorGradientPreset=ResourcesConfig.Get品质TMP(qualityType);
-        icon.sprite=ResourcesConfig.Get传道icon(qualityType);
+        // 黄品=1 … 荒品=8，统一换算成切图索引 0~7
+        int 品序 = Mathf.Clamp((int)qualityType - 1, 0, 7);
+        bg.sprite = 卡底[品序];
+        题饰.sprite = 卡饰[品序];
+        品阶图.sprite = 阶字[品序];
+        环.sprite = 卡环[品序];
+        边.sprite = 卡边[品序];
+        icon.sprite = ResourcesConfig.Get传道icon(qualityType);
+        传道Button.image.sprite = 卡按钮[品序];
+        传道Button.spriteState = new SpriteState
+        {
+            highlightedSprite = 卡预选[品序],
+            pressedSprite = 卡按下[品序],
+            disabledSprite = 卡禁用,
+        };
         if (PlayerData.S.消耗传道次数)
         {
-           功德count.text=功法Config.Get传道消耗(qualityType).ToString(); 
+            功德count.text=功法Config.Get传道消耗(qualityType).ToString(); 
         }
         else
         {
             功德count.text=(功法Config.Get传道消耗(qualityType)*3).ToString(); 
         }
-        传道Button.image.sprite=ResourcesConfig.Get传道按钮(qualityType);
-       
     }
 }

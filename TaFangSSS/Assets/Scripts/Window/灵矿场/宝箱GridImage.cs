@@ -49,7 +49,18 @@ public class 宝箱GridImage : GridImageBase
     private void 开一个宝箱()
     {
         var r = 灵矿场Config.开宝箱(宝箱Grid.品质);
-        弹Toast(r.名称, r.品质);
+        float 粉尘 = 尝试自动分解(r.装备);
+        if (粉尘 > 0)
+        {
+            // 装备已被自动分解，改为提示粉尘收益
+            ObserverModuleManager.S.SendEvent("SendUIToast",
+                $"自动分解{r.名称}，获得矿工粉尘 {PlayerData.S.格式化数字((int)粉尘)}");
+            ObserverModuleManager.S.SendEvent("刷新矿工管理弹窗");
+        }
+        else
+        {
+            弹Toast(r.名称, r.品质);
+        }
         ObserverModuleManager.S.SendEvent("刷新矿工背包");
     }
 
@@ -58,6 +69,8 @@ public class 宝箱GridImage : GridImageBase
         正在一键开宝箱 = true;
         var 统计 = new Dictionary<(string 名称, QualityType 品质), int>();
         var 顺序 = new List<(string 名称, QualityType 品质)>();
+        float 分解粉尘 = 0;
+        int 分解件数 = 0;
         try
         {
             // 品质缓存为局部变量：格子销毁后不能再访问 宝箱Grid
@@ -70,6 +83,14 @@ public class 宝箱GridImage : GridImageBase
                 // 刷新任务交由循环结束后统一执行，避免逐箱重建任务栏造成卡顿
                 var r = 灵矿场Config.开宝箱(品质, false);
                 if (string.IsNullOrEmpty(r.名称)) continue;
+                // 勾选了该品质自动分解：直接分解，不计入装备Toast，只累计粉尘
+                float 粉尘 = 尝试自动分解(r.装备);
+                if (粉尘 > 0)
+                {
+                    分解粉尘 += 粉尘;
+                    分解件数++;
+                    continue;
+                }
                 var key = (r.名称, r.品质);
                 if (!统计.ContainsKey(key)) 顺序.Add(key);
                 统计.TryGetValue(key, out int c);
@@ -77,6 +98,7 @@ public class 宝箱GridImage : GridImageBase
             }
             ObserverModuleManager.S.SendEvent("刷新任务栏");
             ObserverModuleManager.S.SendEvent("刷新矿工背包");
+            if (分解件数 > 0) ObserverModuleManager.S.SendEvent("刷新矿工管理弹窗");
         }
         finally
         {
@@ -91,6 +113,35 @@ public class 宝箱GridImage : GridImageBase
             ObserverModuleManager.S.SendEvent("SendUIToast", key.名称, key.品质, 统计[key]);
             yield return new WaitForSeconds(0.1f);
         }
+        if (分解件数 > 0)
+        {
+            ObserverModuleManager.S.SendEvent("SendUIToast",
+                $"自动分解装备 x{分解件数}，获得矿工粉尘 {PlayerData.S.格式化数字((int)分解粉尘)}");
+        }
+    }
+
+    /// <summary>自动分解开关：白/蓝/橙/红/彩 依次对应 黄/地/宇/洪/荒 品</summary>
+    private static bool 已开启自动分解(QualityType 品质)
+    {
+        switch (品质)
+        {
+            case QualityType.黄品: return PlayerData.S.矿工装备自动分解白;
+            case QualityType.地品: return PlayerData.S.矿工装备自动分解蓝;
+            case QualityType.宇品: return PlayerData.S.矿工装备自动分解橙;
+            case QualityType.洪品: return PlayerData.S.矿工装备自动分解红;
+            case QualityType.荒品: return PlayerData.S.矿工装备自动分解彩;
+            default: return false;
+        }
+    }
+
+    /// <summary>刚开出的装备若品质已勾选自动分解，则移除并折算粉尘，返回获得的粉尘（0 表示未分解）</summary>
+    private static float 尝试自动分解(矿工装备 装备)
+    {
+        if (装备 == null || !已开启自动分解(装备.QualityType)) return 0;
+        if (!PlayerData.S.矿工装备列表.Remove(装备)) return 0;
+        float 粉尘 = 灵矿场Config.Get装备分解粉尘(装备.阶数, 装备.QualityType);
+        PlayerData.S.矿工粉尘 += 粉尘;
+        return 粉尘;
     }
 
     private void 弹Toast(string 名称, QualityType 品质)

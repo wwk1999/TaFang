@@ -1,0 +1,185 @@
+紫霄宫传道窗口 | comps=2 | rt=- | active=False | sprite=- | imgType=- | text=-
+  Canvas | comps=4 | rt=(1920.00, 1080.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(0.00, 0.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+    mask | comps=4 | rt=(1920.00, 1080.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=InputFieldBackground | imgType=Sliced | text=- | BUTTON
+    bg (1) | comps=3 | rt=(1315.05, 746.88) apos=(0.00, 0.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=关卡信息背景框 | imgType=Simple | text=-
+      bg | comps=3 | rt=(1154.98, 641.12) apos=(14.02, -27.79) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=背包背景框1 | imgType=Simple | text=-
+      title | comps=1 | rt=(431.16, 65.45) apos=(21.69, -57.00) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+        bg | comps=3 | rt=(431.16, 65.45) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=关卡信息标题 | imgType=Simple | text=-
+        Text (TMP) | comps=3 | rt=(267.89, 43.50) apos=(0.57, 3.25) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=紫霄宫
+      退出按钮 (1) | comps=1 | rt=(100.00, 100.00) apos=(-55.00, -55.00) anc=(1.00, 1.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+        bg | comps=3 | rt=(100.00, 100.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=退出按钮背景 | imgType=Simple | text=-
+        icon | comps=4 | rt=(51.09, 44.88) apos=(7.00, 4.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=退出按钮 | imgType=Simple | text=- | BUTTON
+      查看按钮 | comps=4 | rt=(31.05, 32.16) apos=(301.00, 316.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=查看按钮 | imgType=Simple | text=- | BUTTON
+      tip | comps=3 | rt=(203.68, 50.00) apos=(-228.09, -48.00) anc=(1.00, 1.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=当前剩余传道次数：
+      消耗传到次数toggle | comps=2 | rt=(88.97, 20.00) apos=(-326.00, 322.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=- | TOGGLE
+        Background | comps=3 | rt=(20.00, 20.00) apos=(10.00, -10.00) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=复选框 | imgType=Simple | text=-
+          Checkmark | comps=3 | rt=(20.00, 20.00) apos=(0.00, 0.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=勾 | imgType=Simple | text=-
+        Label | comps=3 | rt=(95.48, 17.00) apos=(31.48, -0.50) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=消耗传道次数
+        tip | comps=3 | rt=(258.57, 16.14) apos=(75.00, -20.90) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=（不消耗传道次数时消耗功德X3）
+      传道所有 | comps=2 | rt=(88.97, 20.00) apos=(-484.00, 322.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=- | TOGGLE
+        Background | comps=3 | rt=(20.00, 20.00) apos=(10.00, -10.00) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=复选框 | imgType=Simple | text=-
+          Checkmark | comps=3 | rt=(20.00, 20.00) apos=(0.00, 0.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=勾 | imgType=Simple | text=-
+        Label | comps=3 | rt=(65.42, 17.00) apos=(11.23, -0.50) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=传道所有
+      tip (1) | comps=3 | rt=(249.12, 32.67) apos=(-203.00, -69.34) anc=(1.00, 1.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=(每1道年获得1传道次数)
+      count | comps=3 | rt=(61.83, 50.00) apos=(-115.40, -48.60) anc=(1.00, 1.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=99
+      content | comps=3 | rt=(1056.92, 576.20) apos=(1.36, -27.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=- | GRID cell=(218.33, 280.00) sp=(61.20, 16.20) con=FixedColumnCount=4
+        传道item | comps=2 | rt=(218.33, 280.00) apos=(109.17, -140.00) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+          bg | comps=3 | rt=(218.33, 280.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=Sliced | text=-
+            name | comps=3 | rt=(200.00, 37.47) apos=(0.00, -37.83) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄品传道
+            icon | comps=3 | rt=(140.00, 113.00) apos=(0.00, 23.70) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=icon白 | imgType=Simple | text=-
+            传道button | comps=4 | rt=(605.00, 217.00) apos=(1.02, 42.00) anc=(0.50, 0.00)~(0.50, 0.00) pivot=(0.50, 0.50) | active=True | sprite=按钮白 | imgType=Simple | text=- | BUTTON
+            功德 | comps=1 | rt=(184.81, 33.73) apos=(2.18, -195.00) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(184.81, 33.73) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=横标签 | imgType=Simple | text=-
+              功德text | comps=3 | rt=(64.80, 33.74) apos=(-26.06, 0.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=功德：
+              count | comps=3 | rt=(91.92, 33.74) apos=(42.36, 0.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=90000000
+        突破item | comps=2 | rt=(218.33, 280.00) apos=(388.70, -140.00) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+          bg | comps=3 | rt=(218.33, 280.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=背景框橙 | imgType=Sliced | text=-
+            突破name | comps=3 | rt=(200.00, 37.47) apos=(0.00, -33.00) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄品突破
+            传道button | comps=4 | rt=(605.00, 218.01) apos=(1.02, 34.90) anc=(0.50, 0.00)~(0.50, 0.00) pivot=(0.50, 0.50) | active=True | sprite=红按钮 | imgType=Simple | text=- | BUTTON
+              Text (TMP) | comps=4 | rt=(605.00, 218.01) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=突破
+            功德 | comps=1 | rt=(174.17, 33.73) apos=(3.46, -207.30) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(174.17, 33.73) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=功德标签 | imgType=Simple | text=-
+              功德text | comps=4 | rt=(79.58, 29.80) apos=(-18.68, 0.79) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=功德：
+              count | comps=3 | rt=(77.98, 32.56) apos=(35.39, -0.59) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=9
+            name | comps=3 | rt=(185.59, 31.88) apos=(-2.25, -33.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=涅槃之莲
+            灵物 | comps=1 | rt=(100.00, 100.00) apos=(-2.30, 33.90) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(100.00, 100.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=橙 | imgType=Simple | text=-
+                icon | comps=3 | rt=(70.00, 70.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=元婴紫 | imgType=Simple | text=-
+                count | comps=3 | rt=(89.26, 27.51) apos=(0.17, 29.84) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=999
+        突破item (1) | comps=2 | rt=(218.33, 280.00) apos=(668.23, -140.00) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+          bg | comps=3 | rt=(218.33, 280.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=背景框橙 | imgType=Sliced | text=-
+            突破name | comps=3 | rt=(200.00, 37.47) apos=(0.00, -33.00) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄品突破
+            传道button | comps=4 | rt=(605.00, 218.01) apos=(1.02, 34.90) anc=(0.50, 0.00)~(0.50, 0.00) pivot=(0.50, 0.50) | active=True | sprite=红按钮 | imgType=Simple | text=- | BUTTON
+              Text (TMP) | comps=4 | rt=(605.00, 218.01) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=突破
+            功德 | comps=1 | rt=(174.17, 33.73) apos=(3.46, -207.30) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(174.17, 33.73) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=功德标签 | imgType=Simple | text=-
+              功德text | comps=4 | rt=(79.58, 29.80) apos=(-18.68, 0.79) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=功德：
+              count | comps=3 | rt=(77.98, 32.56) apos=(35.39, -0.59) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=9
+            name | comps=3 | rt=(185.59, 31.88) apos=(-2.25, -33.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=涅槃之莲
+            灵物 | comps=1 | rt=(100.00, 100.00) apos=(-2.30, 33.90) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(100.00, 100.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=橙 | imgType=Simple | text=-
+                icon | comps=3 | rt=(70.00, 70.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=元婴紫 | imgType=Simple | text=-
+                count | comps=3 | rt=(89.26, 27.51) apos=(0.17, 29.84) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=999
+        突破item (2) | comps=2 | rt=(218.33, 280.00) apos=(947.76, -140.00) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+          bg | comps=3 | rt=(218.33, 280.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=背景框橙 | imgType=Sliced | text=-
+            突破name | comps=3 | rt=(200.00, 37.47) apos=(0.00, -33.00) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄品突破
+            传道button | comps=4 | rt=(605.00, 218.01) apos=(1.02, 34.90) anc=(0.50, 0.00)~(0.50, 0.00) pivot=(0.50, 0.50) | active=True | sprite=红按钮 | imgType=Simple | text=- | BUTTON
+              Text (TMP) | comps=4 | rt=(605.00, 218.01) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=突破
+            功德 | comps=1 | rt=(174.17, 33.73) apos=(3.46, -207.30) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(174.17, 33.73) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=功德标签 | imgType=Simple | text=-
+              功德text | comps=4 | rt=(79.58, 29.80) apos=(-18.68, 0.79) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=功德：
+              count | comps=3 | rt=(77.98, 32.56) apos=(35.39, -0.59) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=9
+            name | comps=3 | rt=(185.59, 31.88) apos=(-2.25, -33.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=涅槃之莲
+            灵物 | comps=1 | rt=(100.00, 100.00) apos=(-2.30, 33.90) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(100.00, 100.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=橙 | imgType=Simple | text=-
+                icon | comps=3 | rt=(70.00, 70.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=元婴紫 | imgType=Simple | text=-
+                count | comps=3 | rt=(89.26, 27.51) apos=(0.17, 29.84) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=999
+        突破item (3) | comps=2 | rt=(218.33, 280.00) apos=(109.17, -436.20) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+          bg | comps=3 | rt=(218.33, 280.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=背景框橙 | imgType=Sliced | text=-
+            突破name | comps=3 | rt=(200.00, 37.47) apos=(0.00, -33.00) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄品突破
+            传道button | comps=4 | rt=(605.00, 218.01) apos=(1.02, 34.90) anc=(0.50, 0.00)~(0.50, 0.00) pivot=(0.50, 0.50) | active=True | sprite=红按钮 | imgType=Simple | text=- | BUTTON
+              Text (TMP) | comps=4 | rt=(605.00, 218.01) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=突破
+            功德 | comps=1 | rt=(174.17, 33.73) apos=(3.46, -207.30) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(174.17, 33.73) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=功德标签 | imgType=Simple | text=-
+              功德text | comps=4 | rt=(79.58, 29.80) apos=(-18.68, 0.79) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=功德：
+              count | comps=3 | rt=(77.98, 32.56) apos=(35.39, -0.59) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=9
+            name | comps=3 | rt=(185.59, 31.88) apos=(-2.25, -33.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=涅槃之莲
+            灵物 | comps=1 | rt=(100.00, 100.00) apos=(-2.30, 33.90) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(100.00, 100.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=橙 | imgType=Simple | text=-
+                icon | comps=3 | rt=(70.00, 70.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=元婴紫 | imgType=Simple | text=-
+                count | comps=3 | rt=(89.26, 27.51) apos=(0.17, 29.84) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=999
+        突破item (4) | comps=2 | rt=(218.33, 280.00) apos=(388.70, -436.20) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+          bg | comps=3 | rt=(218.33, 280.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=背景框橙 | imgType=Sliced | text=-
+            突破name | comps=3 | rt=(200.00, 37.47) apos=(0.00, -33.00) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄品突破
+            传道button | comps=4 | rt=(605.00, 218.01) apos=(1.02, 34.90) anc=(0.50, 0.00)~(0.50, 0.00) pivot=(0.50, 0.50) | active=True | sprite=红按钮 | imgType=Simple | text=- | BUTTON
+              Text (TMP) | comps=4 | rt=(605.00, 218.01) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=突破
+            功德 | comps=1 | rt=(174.17, 33.73) apos=(3.46, -207.30) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(174.17, 33.73) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=功德标签 | imgType=Simple | text=-
+              功德text | comps=4 | rt=(79.58, 29.80) apos=(-18.68, 0.79) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=功德：
+              count | comps=3 | rt=(77.98, 32.56) apos=(35.39, -0.59) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=9
+            name | comps=3 | rt=(185.59, 31.88) apos=(-2.25, -33.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=涅槃之莲
+            灵物 | comps=1 | rt=(100.00, 100.00) apos=(-2.30, 33.90) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(100.00, 100.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=橙 | imgType=Simple | text=-
+                icon | comps=3 | rt=(70.00, 70.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=元婴紫 | imgType=Simple | text=-
+                count | comps=3 | rt=(89.26, 27.51) apos=(0.17, 29.84) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=999
+        突破item (5) | comps=2 | rt=(218.33, 280.00) apos=(668.23, -436.20) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+          bg | comps=3 | rt=(218.33, 280.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=背景框橙 | imgType=Sliced | text=-
+            突破name | comps=3 | rt=(200.00, 37.47) apos=(0.00, -33.00) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄品突破
+            传道button | comps=4 | rt=(605.00, 218.01) apos=(1.02, 34.90) anc=(0.50, 0.00)~(0.50, 0.00) pivot=(0.50, 0.50) | active=True | sprite=红按钮 | imgType=Simple | text=- | BUTTON
+              Text (TMP) | comps=4 | rt=(605.00, 218.01) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=突破
+            功德 | comps=1 | rt=(174.17, 33.73) apos=(3.46, -207.30) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(174.17, 33.73) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=功德标签 | imgType=Simple | text=-
+              功德text | comps=4 | rt=(79.58, 29.80) apos=(-18.68, 0.79) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=功德：
+              count | comps=3 | rt=(77.98, 32.56) apos=(35.39, -0.59) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=9
+            name | comps=3 | rt=(185.59, 31.88) apos=(-2.25, -33.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=涅槃之莲
+            灵物 | comps=1 | rt=(100.00, 100.00) apos=(-2.30, 33.90) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(100.00, 100.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=橙 | imgType=Simple | text=-
+                icon | comps=3 | rt=(70.00, 70.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=元婴紫 | imgType=Simple | text=-
+                count | comps=3 | rt=(89.26, 27.51) apos=(0.17, 29.84) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=999
+        突破item (6) | comps=2 | rt=(218.33, 280.00) apos=(947.76, -436.20) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+          bg | comps=3 | rt=(218.33, 280.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=背景框橙 | imgType=Sliced | text=-
+            突破name | comps=3 | rt=(200.00, 37.47) apos=(0.00, -33.00) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄品突破
+            传道button | comps=4 | rt=(605.00, 218.01) apos=(1.02, 34.90) anc=(0.50, 0.00)~(0.50, 0.00) pivot=(0.50, 0.50) | active=True | sprite=红按钮 | imgType=Simple | text=- | BUTTON
+              Text (TMP) | comps=4 | rt=(605.00, 218.01) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=突破
+            功德 | comps=1 | rt=(174.17, 33.73) apos=(3.46, -207.30) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(174.17, 33.73) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=功德标签 | imgType=Simple | text=-
+              功德text | comps=4 | rt=(79.58, 29.80) apos=(-18.68, 0.79) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=功德：
+              count | comps=3 | rt=(77.98, 32.56) apos=(35.39, -0.59) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=9
+            name | comps=3 | rt=(185.59, 31.88) apos=(-2.25, -33.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=涅槃之莲
+            灵物 | comps=1 | rt=(100.00, 100.00) apos=(-2.30, 33.90) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+              bg | comps=3 | rt=(100.00, 100.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=橙 | imgType=Simple | text=-
+                icon | comps=3 | rt=(70.00, 70.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=元婴紫 | imgType=Simple | text=-
+                count | comps=3 | rt=(89.26, 27.51) apos=(0.17, 29.84) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=999
+    传道概率弹窗 | comps=3 | rt=(1920.00, 1080.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=False | sprite=- | imgType=- | text=-
+      mask | comps=4 | rt=(1920.00, 1080.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=UISprite | imgType=Sliced | text=- | BUTTON
+      弹窗 | comps=1 | rt=(470.07, 610.37) apos=(0.00, -44.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+        bg | comps=3 | rt=(470.07, 610.37) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=主线关卡背景框 | imgType=Sliced | text=-
+        title | comps=1 | rt=(396.36, 98.25) apos=(0.90, -61.82) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+          bg | comps=3 | rt=(396.36, 98.25) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=横幅标签 | imgType=Simple | text=-
+          name | comps=3 | rt=(290.67, 98.25) apos=(-2.83, 0.00) anc=(0.50, 0.50)~(0.50, 0.50) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=概率详情
+        选择 | comps=1 | rt=(372.74, 89.38) apos=(-0.31, -134.00) anc=(0.00, 1.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+          右箭头 | comps=4 | rt=(50.00, 50.00) apos=(-79.00, -0.50) anc=(1.00, 0.50)~(1.00, 0.50) pivot=(0.50, 0.50) | active=True | sprite=翻页箭头 | imgType=Simple | text=- | BUTTON
+          左箭头 | comps=4 | rt=(50.00, 50.00) apos=(80.00, -0.50) anc=(0.00, 0.50)~(0.00, 0.50) pivot=(0.50, 0.50) | active=True | sprite=翻页箭头 | imgType=Simple | text=- | BUTTON
+          境界 | comps=1 | rt=(163.74, 47.49) apos=(0.50, 1.50) anc=(0.50, 0.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+            bg | comps=3 | rt=(163.74, 49.46) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=境界背景框 | imgType=Simple | text=-
+            Text (TMP) | comps=3 | rt=(163.74, 39.33) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=练气
+        列表 | comps=4 | rt=(402.67, 394.15) apos=(-0.31, -367.00) anc=(0.50, 1.00)~(0.50, 1.00) pivot=(0.50, 0.50) | active=True | sprite=Background | imgType=Sliced | text=-
+          Viewport | comps=4 | rt=(402.67, 394.15) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.00, 1.00) | active=True | sprite=UIMask | imgType=Sliced | text=-
+            Content | comps=3 | rt=(402.00, 390.00) apos=(0.00, 0.00) anc=(0.00, 1.00)~(1.00, 1.00) pivot=(0.00, 1.00) | active=True | sprite=- | imgType=- | text=-
+              概率Item | comps=2 | rt=(402.00, 65.00) apos=(201.00, -32.50) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+                bg | comps=3 | rt=(402.00, 65.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=附加属性背景框 | imgType=Simple | text=-
+                  icon | comps=3 | rt=(111.50, 45.00) apos=(76.90, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=紫 | imgType=Simple | text=-
+                    Text (TMP) | comps=3 | rt=(66.47, 30.24) apos=(-0.75, 0.63) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄
+                  name | comps=3 | rt=(99.68, 46.00) apos=(182.49, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=史诗元神
+                  count | comps=3 | rt=(99.68, 46.00) apos=(-76.00, 0.00) anc=(1.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=12.9%
+              概率Item (1) | comps=2 | rt=(402.00, 65.00) apos=(201.00, -97.50) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+                bg | comps=3 | rt=(402.00, 65.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=附加属性背景框 | imgType=Simple | text=-
+                  icon | comps=3 | rt=(111.50, 45.00) apos=(76.90, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=紫 | imgType=Simple | text=-
+                    Text (TMP) | comps=3 | rt=(66.47, 30.24) apos=(-0.75, 0.63) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄
+                  name | comps=3 | rt=(99.68, 46.00) apos=(182.49, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=史诗元神
+                  count | comps=3 | rt=(99.68, 46.00) apos=(-76.00, 0.00) anc=(1.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=12.9%
+              概率Item (2) | comps=2 | rt=(402.00, 65.00) apos=(201.00, -162.50) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+                bg | comps=3 | rt=(402.00, 65.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=附加属性背景框 | imgType=Simple | text=-
+                  icon | comps=3 | rt=(111.50, 45.00) apos=(76.90, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=紫 | imgType=Simple | text=-
+                    Text (TMP) | comps=3 | rt=(66.47, 30.24) apos=(-0.75, 0.63) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄
+                  name | comps=3 | rt=(99.68, 46.00) apos=(182.49, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=史诗元神
+                  count | comps=3 | rt=(99.68, 46.00) apos=(-76.00, 0.00) anc=(1.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=12.9%
+              概率Item (3) | comps=2 | rt=(402.00, 65.00) apos=(201.00, -227.50) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+                bg | comps=3 | rt=(402.00, 65.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=附加属性背景框 | imgType=Simple | text=-
+                  icon | comps=3 | rt=(111.50, 45.00) apos=(76.90, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=紫 | imgType=Simple | text=-
+                    Text (TMP) | comps=3 | rt=(66.47, 30.24) apos=(-0.75, 0.63) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄
+                  name | comps=3 | rt=(99.68, 46.00) apos=(182.49, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=史诗元神
+                  count | comps=3 | rt=(99.68, 46.00) apos=(-76.00, 0.00) anc=(1.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=12.9%
+              概率Item (4) | comps=2 | rt=(402.00, 65.00) apos=(201.00, -292.50) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+                bg | comps=3 | rt=(402.00, 65.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=附加属性背景框 | imgType=Simple | text=-
+                  icon | comps=3 | rt=(111.50, 45.00) apos=(76.90, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=紫 | imgType=Simple | text=-
+                    Text (TMP) | comps=3 | rt=(66.47, 30.24) apos=(-0.75, 0.63) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄
+                  name | comps=3 | rt=(99.68, 46.00) apos=(182.49, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=史诗元神
+                  count | comps=3 | rt=(99.68, 46.00) apos=(-76.00, 0.00) anc=(1.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=12.9%
+              概率Item (5) | comps=2 | rt=(402.00, 65.00) apos=(201.00, -357.50) anc=(0.00, 1.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=-
+                bg | comps=3 | rt=(402.00, 65.00) apos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=附加属性背景框 | imgType=Simple | text=-
+                  icon | comps=3 | rt=(111.50, 45.00) apos=(76.90, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=紫 | imgType=Simple | text=-
+                    Text (TMP) | comps=3 | rt=(66.47, 30.24) apos=(-0.75, 0.63) anc=(0.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=黄
+                  name | comps=3 | rt=(99.68, 46.00) apos=(182.49, 0.00) anc=(0.00, 0.00)~(0.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=史诗元神
+                  count | comps=3 | rt=(99.68, 46.00) apos=(-76.00, 0.00) anc=(1.00, 0.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=- | imgType=- | text=12.9%
+        exitbutton | comps=4 | rt=(49.33, 46.38) apos=(-39.00, -39.00) anc=(1.00, 1.00)~(1.00, 1.00) pivot=(0.50, 0.50) | active=True | sprite=退出按钮 | imgType=Simple | text=- | BUTTON

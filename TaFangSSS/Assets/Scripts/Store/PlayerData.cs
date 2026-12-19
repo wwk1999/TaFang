@@ -25,7 +25,8 @@ public class PlayerData : XSingleton<PlayerData>
     }
 
     public 语言Type 当前语言 = 语言Type.简体中文;
-
+    
+    
     public bool 法器打造自动分解白;
     public bool 法器打造自动分解绿;
     public bool 法器打造自动分解蓝;
@@ -36,11 +37,8 @@ public class PlayerData : XSingleton<PlayerData>
     public bool 法器打造自动分解彩;
     
     public bool 矿工装备自动分解白;
-    public bool 矿工装备自动分解绿;
     public bool 矿工装备自动分解蓝;
-    public bool 矿工装备自动分解紫;
     public bool 矿工装备自动分解橙;
-    public bool 矿工装备自动分解粉;
     public bool 矿工装备自动分解红;
     public bool 矿工装备自动分解彩;
 

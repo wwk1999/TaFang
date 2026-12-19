@@ -27,11 +27,8 @@ public class StoreDefine : XSingleton<StoreController>
         public bool 法器打造自动分解彩;
     
         public bool 矿工装备自动分解白;
-        public bool 矿工装备自动分解绿;
         public bool 矿工装备自动分解蓝;
-        public bool 矿工装备自动分解紫;
         public bool 矿工装备自动分解橙;
-        public bool 矿工装备自动分解粉;
         public bool 矿工装备自动分解红;
         public bool 矿工装备自动分解彩;
         
@@ -2744,11 +2741,8 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             法器打造自动分解彩 = runtime.法器打造自动分解彩;
 
             矿工装备自动分解白 = runtime.矿工装备自动分解白;
-            矿工装备自动分解绿 = runtime.矿工装备自动分解绿;
             矿工装备自动分解蓝 = runtime.矿工装备自动分解蓝;
-            矿工装备自动分解紫 = runtime.矿工装备自动分解紫;
             矿工装备自动分解橙 = runtime.矿工装备自动分解橙;
-            矿工装备自动分解粉 = runtime.矿工装备自动分解粉;
             矿工装备自动分解红 = runtime.矿工装备自动分解红;
             矿工装备自动分解彩 = runtime.矿工装备自动分解彩;
             
@@ -3074,11 +3068,8 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             runtime.法器打造自动分解彩 = 法器打造自动分解彩;
 
             runtime.矿工装备自动分解白 = 矿工装备自动分解白;
-            runtime.矿工装备自动分解绿 = 矿工装备自动分解绿;
             runtime.矿工装备自动分解蓝 = 矿工装备自动分解蓝;
-            runtime.矿工装备自动分解紫 = 矿工装备自动分解紫;
             runtime.矿工装备自动分解橙 =矿工装备自动分解橙;
-            runtime.矿工装备自动分解粉 = 矿工装备自动分解粉;
             runtime.矿工装备自动分解红 = 矿工装备自动分解红;
             runtime.矿工装备自动分解彩 = 矿工装备自动分解彩;
             
