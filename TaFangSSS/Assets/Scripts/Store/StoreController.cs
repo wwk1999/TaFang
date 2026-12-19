@@ -227,7 +227,7 @@ public class StoreController : XSingleton<StoreController>
     public StoreDefine.StoreData GetStoreData()
     {
         var path = SavePath;
-        var json = File.ReadAllText(path);
+        var json = 修正旧版存档键名(File.ReadAllText(path));
         var settings = new JsonSerializerSettings
         {
             PreserveReferencesHandling = PreserveReferencesHandling.Objects,
@@ -1588,6 +1588,7 @@ public class StoreController : XSingleton<StoreController>
         }
 
         Debug.LogError($"[读档] 主档与备份档均加载失败，创建全新存档！主档存在={File.Exists(SavePath)}, 备份档存在={File.Exists(BakPath)}");
+        留存无法读取的存档();
         StoreData = new StoreDefine.StoreData();
         StoreData.Player.CopyFromRuntime(PlayerData.S);
         SaveStoreData(StoreData);
@@ -1616,6 +1617,52 @@ public class StoreController : XSingleton<StoreController>
     }
 
     /// <summary>
+    /// 历史存档键名迁移：神物Type 里有两个成员改过名，
+    /// 「元素人人为我」→「元素穿透溢出」、「职业人人为我」→「暴击率溢出」。
+    /// 旧档的 神物获得Dic 用枚举名当键，不改名会整档反序列化失败、被判损坏并被新档覆盖。
+    /// 替换串带冒号，所以「元素人人为我开关」这类普通字段不会被误伤。
+    /// </summary>
+    private static readonly Dictionary<string, string> 旧版存档键名映射 = new Dictionary<string, string>
+    {
+        { "\"元素人人为我\":", "\"元素穿透溢出\":" },
+        { "\"职业人人为我\":", "\"暴击率溢出\":" },
+    };
+
+    private static string 修正旧版存档键名(string json)
+    {
+        if (string.IsNullOrEmpty(json)) return json;
+        foreach (var kv in 旧版存档键名映射)
+        {
+            if (json.IndexOf(kv.Key, StringComparison.Ordinal) >= 0)
+            {
+                json = json.Replace(kv.Key, kv.Value);
+            }
+        }
+        return json;
+    }
+
+    /// <summary>
+    /// 读档彻底失败时，先把无法解析的主档/备份档原样留存一份，
+    /// 避免紧接着创建的新档把它们覆盖掉，玩家数据至少还能人工抢救。
+    /// </summary>
+    private void 留存无法读取的存档()
+    {
+        string 后缀 = ".无法读取_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
+        foreach (var path in new[] { SavePath, BakPath })
+        {
+            try
+            {
+                if (!File.Exists(path)) continue;
+                File.Copy(path, path + 后缀, true);
+            }
+            catch
+            {
+                // 留存失败不影响创建新档
+            }
+        }
+    }
+
+    /// <summary>
     /// 尝试从指定路径读档并应用到运行时；任何异常都不外抛，返回是否成功
     /// </summary>
     private bool TryLoad(string path)
@@ -1623,7 +1670,7 @@ public class StoreController : XSingleton<StoreController>
         if (!File.Exists(path)) return false;
         try
         {
-            var json = File.ReadAllText(path);
+            var json = 修正旧版存档键名(File.ReadAllText(path));
             if (string.IsNullOrWhiteSpace(json)) return false;
             var loadSettings = new JsonSerializerSettings
             {
