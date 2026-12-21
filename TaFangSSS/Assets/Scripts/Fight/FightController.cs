@@ -1978,17 +1978,33 @@ public class FightController : XSingleton<FightController>
         gameObject.SetActive(false);
     }
     /// <summary>
-    /// 战斗开场按当前配置重新校准城墙血量。
-    /// 首次进游戏时 FightController.Awake 可能早于属性总表/城墙道具数据就绪，
-    /// 缓存到的最大生命值是 0，血条就会显示 0/最大值，且之后属性就绪也不会回填。
+    /// 战斗开场快照：全局元素/职业乘区、体质总属性、城墙血量整场战斗不变，只抓一次。
+    /// 首次进游戏时 Awake 可能早于存档/属性总表就绪，抓到的就是未加成（乘区≈1、城墙血量 0）的快照，
+    /// 整场战斗都按这个低伤害结算，只有退出战斗销毁实例、重进才会重建。
+    /// 因此 Entrance.Start 在 InitRenWu 之后（数据已就绪）会再调一次覆盖。
     /// </summary>
-    public void 初始化城墙生命值()
+    public void 初始化战斗属性()
     {
-        float 最大生命值 = 城墙Config.Get城墙最大生命值();
-        if (最大生命值 <= 0) return;
-        缓存城墙最大生命值 = 最大生命值;
-        城墙当前生命值 = 最大生命值;
-        城墙护盾值 = (float)(城墙Config.开局护盾值 / 100f * 最大生命值);
+        当前神通能量 = 属性config.总属性.神通最大值;
+        物理伤害 = 属性config.总属性.物理伤害增幅;
+        冰霜伤害 = 属性config.总属性.冰霜伤害增幅;
+        火焰伤害 = 属性config.总属性.火焰伤害增幅;
+        雷电伤害 = 属性config.总属性.雷电伤害增幅;
+        黑暗伤害 = 属性config.总属性.黑暗伤害增幅;
+        射手伤害 = 属性config.总属性.射手增幅;
+        战士伤害 = 属性config.总属性.战士增幅;
+        控制伤害 = 属性config.总属性.控制增幅;
+        法师伤害 = 属性config.总属性.法师增幅;
+        // 城墙最大生命值/体质属性整场战斗不变，缓存一次供 Hurt 热路径直接读
+        缓存城墙最大生命值 = 城墙Config.Get城墙最大生命值();
+        缓存体质总属性 = 体质Config.当前体质总属性;
+        涅槃次数 = 城墙Config.涅槃次数;
+        // 数据未就绪时不要用 0 覆盖，等 Entrance.Start 用就绪数据再校准
+        if (缓存城墙最大生命值 > 0)
+        {
+            城墙当前生命值 = 缓存城墙最大生命值;
+            城墙护盾值 = (float)(城墙Config.开局护盾值 / 100f * 缓存城墙最大生命值);
+        }
     }
 
     public void 重置场景()
@@ -2150,6 +2166,9 @@ public class FightController : XSingleton<FightController>
             }
             else
             {
+                // Destroy 要到帧末才生效，同一帧后续 FightController.S 仍会拿到这个空壳实例
+                // （乘区全 0、缓存体质总属性为 null，受击链路会直接 NRE），先填一处最小可用值
+                缓存体质总属性 = 体质Config.当前体质总属性;
                 Destroy(gameObject);
                 return;
             }
@@ -2167,22 +2186,7 @@ public class FightController : XSingleton<FightController>
         表现层激活 = true;
         补齐英雄战斗数据();
         // 字段初始化器里不能调单例/Config(构造函数阶段禁止 FindObjectOfType),挪到 Awake
-        当前神通能量 = 属性config.总属性.神通最大值;
-        物理伤害 = 属性config.总属性.物理伤害增幅;
-        冰霜伤害 = 属性config.总属性.冰霜伤害增幅;
-        火焰伤害 = 属性config.总属性.火焰伤害增幅;
-        雷电伤害 = 属性config.总属性.雷电伤害增幅;
-        黑暗伤害 = 属性config.总属性.黑暗伤害增幅;
-        射手伤害 = 属性config.总属性.射手增幅;
-        战士伤害 = 属性config.总属性.战士增幅;
-        控制伤害 = 属性config.总属性.控制增幅;
-        法师伤害 = 属性config.总属性.法师增幅;
-        // 城墙最大生命值/体质属性整场战斗不变，缓存一次供 Hurt 热路径直接读
-        缓存城墙最大生命值 = 城墙Config.Get城墙最大生命值();
-        缓存体质总属性 = 体质Config.当前体质总属性;
-        城墙护盾值 = (float)(城墙Config.开局护盾值 / 100f * 缓存城墙最大生命值);
-        涅槃次数 = 城墙Config.涅槃次数;
-        城墙当前生命值 = 缓存城墙最大生命值;
+        初始化战斗属性();
         ObserverModuleManager.S.RegisterEvent("关卡重置",重置关卡);
 
         ObserverModuleManager.S.RegisterEvent("刷新主页面",游戏时长);

@@ -188,9 +188,10 @@ public class Entrance : MonoBehaviour
       Debug.Log("[诊断] Entrance InitRenWu 前 frame=" + Time.frameCount);
       InitRenWu();
       Debug.Log("[诊断] Entrance InitRenWu 后 frame=" + Time.frameCount);
-      // 首次进游戏 FightController.Awake 可能早于属性总表就绪，最大生命值被缓存成 0，
-      // 这里在属性就绪后的战斗开场重新校准一次，避免血条显示 0/最大值
-      FightController.S.初始化城墙生命值();
+      // 首次进游戏 FightController.Awake 可能早于属性总表就绪，那时抓的元素/职业乘区、体质、
+      // 城墙血量快照都是未加成值，整场战斗伤害会明显偏低。这里在数据就绪后重新抓一次覆盖，
+      // 否则同一场战斗内任何"返回道场再返回战斗"都修不回来，只能退出战斗销毁实例。
+      FightController.S.初始化战斗属性();
       Debug.Log("[诊断] Entrance Set血条 前 frame=" + Time.frameCount);
       Set血条();
       Debug.Log("[诊断] Entrance Set血条 后 frame=" + Time.frameCount);

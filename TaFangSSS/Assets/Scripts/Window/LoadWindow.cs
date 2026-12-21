@@ -36,11 +36,15 @@ public class LoadWindow : MonoBehaviour
         // 0. 先清掉内存里残留的战斗场景：从后台/未卸载状态直接开新战斗时，场上会同时存在
         //    两个同名 FightScene 和两个 FightController，InitRenWu 的数据会写进旧实例，
         //    等旧场景卸载后新实例字典全空，战斗里查英雄加成就会 KeyNotFoundException。
+        //    卸载前必须按"退出战斗"同一套逻辑回收池化战斗对象：它们挂在 DontDestroyOnLoad 的
+        //    QueueController 下，场景卸载带不走，上一局还活着的怪会继续打新一局的墙、
+        //    飞行中的特效也会串进来（这就是"返回道场→再次挑战"这一场异常难的原因）。
         for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
         {
             Scene 残留 = SceneManager.GetSceneAt(i);
             if (残留.name == "FightScene" && 残留.isLoaded)
             {
+                QueueController.G()?.回收所有战斗对象();
                 AsyncOperation 卸载 = SceneManager.UnloadSceneAsync(残留);
                 while (卸载 != null && !卸载.isDone)
                 {
