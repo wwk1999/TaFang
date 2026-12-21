@@ -40,9 +40,17 @@ public class StoreController : XSingleton<StoreController>
     private float 上次存盘道龄S = -1f;
     // 是否已成功读档：读档成功前禁止自动保存/退出覆盖，避免默认数据覆盖正常存档
     private bool 已成功读档 = false;
+    // 存档已删除：删档后禁止任何存盘，避免刚删掉又被自动保存写回来
+    private bool 禁止存盘 = false;
 
      public void SaveStoreData(StoreDefine.StoreData data = null)
     {
+        // 存档已被玩家删除：任何存盘（自动保存 / 设置变更 / 退出存盘）都不再落盘
+        if (禁止存盘)
+        {
+            Debug.LogWarning("[存盘] 存档已删除，跳过本次存盘");
+            return;
+        }
         try
         {
             // 关键：不管磁盘写盘是否繁忙，先把当前运行时数据同步到内存快照，
@@ -222,6 +230,68 @@ public class StoreController : XSingleton<StoreController>
     {
         var path1 = SavePath;
         return !File.Exists(path1);
+    }
+
+    /// <summary>
+    /// 删除本地存档：主档、备份档(.bak) 以及历次保存残留的临时文件。
+    /// 删前先关闭存盘并作废在途写盘任务，删后当前进程不会再把旧数据写回去。
+    /// 运行时数据无法原地重置，删档后应让玩家重新启动游戏，LoadStoreData 会按全新档处理。
+    /// </summary>
+    public bool 删除本地存档()
+    {
+        try
+        {
+            禁止存盘 = true;
+            // 同时置掉读档标记：退出存盘与自动保存都以它为准，避免退出时把旧进度写回来
+            已成功读档 = false;
+            Volatile.Write(ref 保存待补, 0);
+            // 代数自增让还没结束的旧写盘任务在完成前自行作废
+            Interlocked.Increment(ref 保存代数);
+            等待后台保存完成(3f);
+
+            int 删除数 = 0;
+            if (File.Exists(SavePath))
+            {
+                File.Delete(SavePath);
+                删除数++;
+            }
+            if (File.Exists(BakPath))
+            {
+                File.Delete(BakPath);
+                删除数++;
+            }
+
+            // 每次保存都会生成 <存档名>.<代数>.tmp，残留文件必须一起清掉
+            var 目录 = Path.GetDirectoryName(SavePath);
+            if (!string.IsNullOrEmpty(目录) && Directory.Exists(目录))
+            {
+                var 临时文件 = Directory.GetFiles(目录, Path.GetFileName(SavePath) + ".*.tmp");
+                foreach (var tmp in 临时文件)
+                {
+                    try
+                    {
+                        File.Delete(tmp);
+                        删除数++;
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.LogWarning("[删档] 临时文件删除失败: " + tmp + " " + e.Message);
+                    }
+                }
+            }
+
+            StoreData = null;
+            上次存盘道龄年 = -1;
+            上次存盘道龄S = -1f;
+            Debug.Log($"[删档] 本地存档已删除，共清理 {删除数} 个文件");
+            return true;
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("[删档失败] " + e);
+            禁止存盘 = false;
+            return false;
+        }
     }
 
     public StoreDefine.StoreData GetStoreData()

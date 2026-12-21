@@ -12,6 +12,8 @@ public class StartWindow : MonoBehaviour
    public Button StartBtn;
    public Button 设置Btn;
    public Button 退出Btn;
+   public Button 转世重修Button;
+   public GameObject 存档删除确认弹窗;
    public Button 加入愿望单Button;
    public Canvas canvas;
 
@@ -58,6 +60,10 @@ public class StartWindow : MonoBehaviour
       ObserverModuleManager.S.SendEvent("设置BGM音量");
       ObserverModuleManager.S.SendEvent("设置音效音量");
       ObserverModuleManager.S.SendEvent("播放BGM",true);
+      转世重修Button.onClick.AddListener(() =>
+      {
+         存档删除确认弹窗.gameObject.SetActive(true);
+      });
       加入愿望单Button.onClick.AddListener(() =>
       {
          PlayerData.S.是否加入愿望单 = true;
