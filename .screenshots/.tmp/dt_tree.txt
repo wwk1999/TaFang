@@ -1,0 +1,37 @@
+win found=True
+洞天秘境窗口 | comps=2 | rt=- | active=False | sprite=- | text=-
+  Canvas | comps=4 | rt=(1920.00, 1080.00) pos=(0.00, 0.00) anc=(0.00, 0.00)~(0.00, 0.00) | active=True | sprite=- | text=-
+    mask | comps=4 | rt=(1920.00, 1080.00) pos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) | active=True | sprite=InputFieldBackground | text=- | BTN
+    bg | comps=3 | rt=(1406.24, 746.88) pos=(28.00, -34.00) anc=(0.00, 0.00)~(1.00, 1.00) | active=True | sprite=关卡信息背景框 | text=-
+      列表 | comps=1 | rt=(460.85, 705.42) pos=(-436.11, -3.04) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=-
+        bg | comps=3 | rt=(446.09, 685.72) pos=(1.48, 1.97) anc=(0.00, 0.00)~(1.00, 1.00) | active=True | sprite=背包背景框1变体 | text=-
+        关卡列表 | comps=4 | rt=(411.15, 625.64) pos=(3.11, 9.04) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=Background | text=-
+      信息区域 | comps=1 | rt=(852.69, 665.15) pos=(237.42, -1.42) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=-
+        bg | comps=3 | rt=(852.69, 690.94) pos=(0.00, -1.21) anc=(0.00, 0.00)~(1.00, 1.00) | active=True | sprite=背包背景框1变体 | text=-
+        挑战按钮 | comps=5 | rt=(195.07, 54.97) pos=(-240.00, -289.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=红按钮 | text=- | BTN
+        神通配置 | comps=5 | rt=(195.07, 54.97) pos=(-4.00, -289.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=红按钮 | text=- | BTN
+        掉落概率 | comps=5 | rt=(195.07, 54.97) pos=(234.00, -289.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=红按钮 | text=- | BTN
+        关卡敌人 | comps=1 | rt=(497.55, 136.56) pos=(150.52, -284.00) anc=(0.50, 1.00)~(0.50, 1.00) | active=True | sprite=- | text=-
+        关卡掉落 | comps=1 | rt=(473.74, 140.88) pos=(138.61, -435.00) anc=(0.50, 1.00)~(0.50, 1.00) | active=True | sprite=- | text=-
+        凌霄宝殿title | comps=1 | rt=(544.17, 60.58) pos=(-230.42, 30.29) anc=(0.50, 1.00)~(0.50, 1.00) | active=True | sprite=- | text=-
+        图片 | comps=2 | rt=(235.90, 222.34) pos=(-249.34, 130.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=-
+        装饰 | comps=3 | rt=(56.95, 14.82) pos=(139.98, 223.22) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=装饰1 | text=-
+        关卡介绍 | comps=1 | rt=(497.55, 100.00) pos=(128.00, -98.00) anc=(0.50, 1.00)~(0.50, 1.00) | active=True | sprite=- | text=-
+        重复挑战复选框 | comps=2 | rt=(88.97, 20.00) pos=(-290.42, -238.58) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=- | TOG
+        境界 | comps=1 | rt=(291.84, 46.89) pos=(-251.00, 284.00) anc=(0.50, 0.00)~(0.50, 0.00) | active=True | sprite=- | text=-
+        难度 | comps=1 | rt=(402.67, 89.38) pos=(-27.42, -554.71) anc=(0.00, 1.00)~(1.00, 1.00) | active=True | sprite=- | text=-
+        丹药区域 | comps=1 | rt=(264.09, 100.00) pos=(-253.00, -128.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=-
+      退出按钮 (1) | comps=1 | rt=(100.00, 100.00) pos=(-59.00, -56.00) anc=(1.00, 1.00)~(1.00, 1.00) | active=True | sprite=- | text=-
+        bg | comps=3 | rt=(100.00, 100.00) pos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) | active=True | sprite=退出按钮背景 | text=-
+        icon | comps=4 | rt=(51.09, 44.88) pos=(7.00, 4.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=退出按钮 | text=- | BTN
+    洞天掉宝概率弹窗 | comps=3 | rt=(1920.00, 1080.00) pos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) | active=False | sprite=- | text=-
+      mask | comps=4 | rt=(1920.00, 1080.00) pos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) | active=True | sprite=UISprite | text=- | BTN
+      弹窗 (1) | comps=1 | rt=(521.04, 680.81) pos=(0.00, -48.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=-
+        bg | comps=3 | rt=(521.04, 680.81) pos=(0.00, 0.00) anc=(0.00, 0.00)~(1.00, 1.00) | active=True | sprite=背景框 | text=-
+        tip | comps=3 | rt=(460.54, 50.00) pos=(1.01, -302.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=体质,丹药,三十三重天层数掉宝加成乘区计算
+        列表 | comps=4 | rt=(402.67, 451.83) pos=(3.00, -38.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=Background | text=-
+        title | comps=3 | rt=(324.93, 41.10) pos=(-9.00, -42.23) anc=(0.50, 1.00)~(0.50, 1.00) | active=True | sprite=- | text=掉宝概率
+        体质 | comps=1 | rt=(150.73, 25.60) pos=(-119.00, 208.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=-
+        丹药 | comps=1 | rt=(150.73, 25.60) pos=(3.00, 208.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=-
+        三十三重天 | comps=1 | rt=(150.73, 25.60) pos=(116.00, 208.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=-
+        text | comps=3 | rt=(117.43, 50.00) pos=(-162.80, 243.00) anc=(0.50, 0.50)~(0.50, 0.50) | active=True | sprite=- | text=掉宝加成
