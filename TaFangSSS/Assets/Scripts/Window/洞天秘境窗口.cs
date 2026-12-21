@@ -25,9 +25,7 @@ public class 洞天秘境窗口 : MonoBehaviour
     public TextMeshProUGUI 境界要求;
     public Button left;
     public Button right;
-    public Image 难度图;
-    // 索引 0~7 对应 黄、玄、地、天、宇、宙、洪、荒
-    public Sprite[] 品阶图;
+    public TextMeshProUGUI 难度;
     public Button 挑战按钮;
     public Toggle 重复挑战;
     
@@ -125,7 +123,8 @@ public class 洞天秘境窗口 : MonoBehaviour
     public void ShowInfo()
     {
         境界要求.text=JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界];
-        难度图.sprite = 品阶图[Mathf.Clamp((int)LevelConfig.当前洞天QualityType - 1, 0, 7)];
+        难度.text = PropConfig.QualityNameDic[LevelConfig.当前洞天QualityType];
+        难度.colorGradientPreset = ResourcesConfig.Get品质TMP(LevelConfig.当前洞天QualityType);
         关卡名.text = JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界] + "境";
         foreach (Transform item in 敌人列表.transform)
         {
@@ -139,69 +138,31 @@ public class 洞天秘境窗口 : MonoBehaviour
 
         foreach (var item in LevelConfig.洞天MonsterDic[PlayerData.S.当前轮回境界])
         {
-            var 槽 = Instantiate(Resources.Load("Prefabs/Window/洞天方格槽"), 敌人列表.transform).GetComponent<洞天方格槽>();
-            槽.SetQuality(LevelConfig.当前洞天QualityType);
-            var MonsterItem = Instantiate(Resources.Load("Prefabs/Window/MonsterItem"), 槽.图标槽).GetComponent<MonsterItem>();
+            var MonsterItem=Instantiate(Resources.Load("Prefabs/Window/MonsterItem"),敌人列表.transform).GetComponent<MonsterItem>();
             MonsterItem.MonsterTypeName = item;
-            // 新方格已自带边底，隐藏旧怪物背景框，只保留图标
-            var 旧底 = MonsterItem.transform.Find("bg");
-            if (旧底 != null)
-            {
-                var 旧底图 = 旧底.GetComponent<Image>();
-                if (旧底图 != null) 旧底图.color = new Color(1, 1, 1, 0);
-                var 旧图标 = 旧底.Find("Image");
-                if (旧图标 != null)
-                {
-                    // 图标原本是拉伸锚点，改回中心锚点并压到方格内，避免超出边框
-                    var 图标rect = (RectTransform)旧图标;
-                    图标rect.anchorMin = 图标rect.anchorMax = new Vector2(0.5f, 0.5f);
-                    图标rect.pivot = new Vector2(0.5f, 0.5f);
-                    图标rect.anchoredPosition = Vector2.zero;
-                    图标rect.sizeDelta = new Vector2(60, 60);
-                }
-            }
             RectTransform trans = MonsterItem.gameObject.GetComponent<RectTransform>();
-            trans.sizeDelta = new Vector2(60, 60);
+            trans.sizeDelta = new Vector2(80, 80);
             MonsterItem.SetItem();
         }
-
-        var 槽0 = Instantiate(Resources.Load("Prefabs/Window/洞天方格槽"), 掉落列表.transform).GetComponent<洞天方格槽>();
-        槽0.SetQuality(LevelConfig.当前洞天QualityType);
-        var 灵魂item=Instantiate(Resources.Load("Prefabs/Window/洞天掉落Item"), 槽0.图标槽).GetComponent<洞天掉落Item>();
+        
+        var 灵魂item=Instantiate(Resources.Load("Prefabs/Window/洞天掉落Item"),掉落列表.transform).GetComponent<洞天掉落Item>();
         灵魂item.PropType = PropType.灵魂;
         灵魂item.QualityType = LevelConfig.当前洞天QualityType;
-        灵魂item.bg.color = new Color(1, 1, 1, 0);
+
         RectTransform trans2 = 灵魂item.gameObject.GetComponent<RectTransform>();
-        trans2.sizeDelta = new Vector2(60, 60);
+        trans2.sizeDelta = new Vector2(80, 80);
         灵魂item.SetItem();
         var list = 灵物突破Config.灵物基础掉落概率Dic[LevelConfig.当前洞天QualityType];
         for (int i = 0; i < list.Count; i++)
         {
             if (list[i] == 0) continue;
-            var 槽i = Instantiate(Resources.Load("Prefabs/Window/洞天方格槽"), 掉落列表.transform).GetComponent<洞天方格槽>();
-            槽i.SetQuality((QualityType)(i + 1));
-            var DiaoLuoItem=Instantiate(Resources.Load("Prefabs/Window/洞天掉落Item"), 槽i.图标槽).GetComponent<洞天掉落Item>();
+            var DiaoLuoItem=Instantiate(Resources.Load("Prefabs/Window/洞天掉落Item"),掉落列表.transform).GetComponent<洞天掉落Item>();
             DiaoLuoItem.QualityType = (QualityType)(i+1);
-            DiaoLuoItem.bg.color = new Color(1, 1, 1, 0);
-            RectTransform 掉落rect = DiaoLuoItem.gameObject.GetComponent<RectTransform>();
-            掉落rect.sizeDelta = new Vector2(60, 60);
             DiaoLuoItem.SetItem();
         }
     }
     public void Show关卡列表()
     {
-        // 兜底：预制体引用丢失时，直接取窗体下滚动视图的 Content
-        if (关卡列表 == null)
-        {
-            var 窗体 = transform.Find("Canvas/窗体");
-            if (窗体 != null)
-            {
-                var 滚动 = 窗体.GetComponentInChildren<ScrollRect>(true);
-                if (滚动 != null && 滚动.content != null) 关卡列表 = 滚动.content.gameObject;
-            }
-        }
-        if (关卡列表 == null) return;
-
         foreach (Transform item in 关卡列表.transform)
         {
             Destroy(item.gameObject);
