@@ -11,6 +11,7 @@ public class 附加属性item : MonoBehaviour
    public Image bg;
    public TextMeshProUGUI labeltext;
    public TextMeshProUGUI info;
+   public TextMeshProUGUI 数值;
    public Button Suo;
    public GameObject mask;
    public TextMeshProUGUI 无暇text;
@@ -45,10 +46,13 @@ public class 附加属性item : MonoBehaviour
          无暇text.gameObject.SetActive(无暇);
          无暇text.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
          mask.SetActive(false);
-         bg.sprite = ResourcesConfig.Get标签背景(QualityType);
          labeltext.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
          labeltext.text=PropConfig.QualityNameDic[QualityType];
-         info.text = EquipConfig.附加属性NameDic[附加属性Type]+"+"+PlayerData.S.装备附加属性Dic[EquipType][(int)(JieSuoQualityType - 2)].count+"%";
+         info.text = EquipConfig.附加属性NameDic[附加属性Type];
+         if (数值 != null)
+         {
+            数值.text = "+" + PlayerData.S.装备附加属性Dic[EquipType][(int)(JieSuoQualityType - 2)].count + "%";
+         }
          if (IsQiangHua)
          {
             Suo.gameObject.SetActive(false);

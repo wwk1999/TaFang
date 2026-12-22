@@ -17,8 +17,11 @@ public class 强化弹窗 : MonoBehaviour
    public Image image;
    public Button 强化Button;
    public Button 洗练Button;
-   public TextMeshProUGUI 强化TextMeshProUGUI;
-   public TextMeshProUGUI 洗练TextMeshProUGUI;
+   public Image 强化字Image;
+   public Image 洗练字Image;
+   public Sprite 模式按钮选中图;
+   public Sprite 模式按钮普通图;
+   public TextMeshProUGUI 品质text;
    public TextMeshProUGUI levelText;
    public TextMeshProUGUI 当前等级;
    public TextMeshProUGUI 无暇conut;
@@ -543,7 +546,6 @@ public class 强化弹窗 : MonoBehaviour
          概率Button.gameObject.SetActive(false);
          材料强化Button.gameObject.SetActive(true);
          材料洗练Button.gameObject.SetActive(false);
-         材料bg.sprite = ResourcesConfig.道具背景框蓝;
          所有灵石Count.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵石]);
          switch (equipType)
          {
@@ -631,7 +633,6 @@ public class 强化弹窗 : MonoBehaviour
          材料Name.text = PropConfig.Get多语言PropName(PropType.洗练石);
          材料强化Button.gameObject.SetActive(false);
          材料洗练Button.gameObject.SetActive(true);
-         材料bg.sprite = ResourcesConfig.道具背景框橙;
          材料image.sprite = ResourcesConfig.洗练石;
          当前数量.text = PlayerData.S.PropListDic[PropType.洗练石].ToString();
          所有灵石Count.text=PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵石]);
@@ -730,19 +731,24 @@ public class 强化弹窗 : MonoBehaviour
       EquipName.text=EquipConfig.EquipNameDic[equipType][(int)(EquipConfig.GetEquipQuality(equipType)-1)];
       image.sprite=ResourcesConfig.GetEquipSprite(equipType, EquipConfig.GetEquipQuality(equipType));
       levelText.text=PlayerData.S.EquipLevelDic[equipType].ToString();
+      if (品质text != null)
+      {
+         品质text.text=PropConfig.QualityNameDic[EquipConfig.GetEquipQuality(equipType)];
+         品质text.colorGradientPreset = ResourcesConfig.Get品质TMP(EquipConfig.GetEquipQuality(equipType));
+      }
       if (IsQiangHua)
       {
-         强化Button.image.sprite = ResourcesConfig.强化窗口按钮亮;
-         强化TextMeshProUGUI.colorGradientPreset = ResourcesConfig.高级招募TMP;
-         洗练Button.image.sprite = ResourcesConfig.强化窗口按钮暗;
-         洗练TextMeshProUGUI.colorGradientPreset = ResourcesConfig.灰色TMP;
+         强化Button.image.sprite = 模式按钮选中图;
+         洗练Button.image.sprite = 模式按钮普通图;
+         if (强化字Image != null) 强化字Image.color = Color.white;
+         if (洗练字Image != null) 洗练字Image.color = new Color(0.62f, 0.62f, 0.62f, 1f);
       }
       else
       {
-         强化Button.image.sprite = ResourcesConfig.强化窗口按钮暗;
-         强化TextMeshProUGUI.colorGradientPreset = ResourcesConfig.灰色TMP;
-         洗练Button.image.sprite = ResourcesConfig.强化窗口按钮亮;
-         洗练TextMeshProUGUI.colorGradientPreset = ResourcesConfig.高级招募TMP;
+         强化Button.image.sprite = 模式按钮普通图;
+         洗练Button.image.sprite = 模式按钮选中图;
+         if (强化字Image != null) 强化字Image.color = new Color(0.62f, 0.62f, 0.62f, 1f);
+         if (洗练字Image != null) 洗练字Image.color = Color.white;
       }
    }
    private void OnEnable()
