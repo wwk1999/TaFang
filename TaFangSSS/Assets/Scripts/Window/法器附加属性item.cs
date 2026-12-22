@@ -22,7 +22,7 @@ public class 法器附加属性item : MonoBehaviour
 
    public void SetItem()
    {
-       icon.sprite=ResourcesConfig.Get属性iconSprite((int)(法器附加属性Type-1));
+       if (icon != null) icon.sprite=ResourcesConfig.Get属性iconSprite((int)(法器附加属性Type-1));
       无暇text.gameObject.SetActive(无暇);
       无暇text.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
       // 词条只存基础值，品质倍率统一在此乘算展示，与Get法器属性保持同一数值口径
@@ -36,6 +36,6 @@ public class 法器附加属性item : MonoBehaviour
           倍率 = 品质倍率;
       }
       countText.text = (count * 倍率).ToString("F1")+"%";
-      text.text = 法器Config.法器附加属性多语言Desc[法器附加属性Type]+":";
+      text.text = 法器Config.法器附加属性多语言Desc[法器附加属性Type];
    }
 }

@@ -32,7 +32,7 @@ public class 法器信息仙石 : MonoBehaviour
 
         foreach (var item in 法器.仙石list)
         {
-            var 仙石=Instantiate(Resources.Load("Prefabs/Window/孔item"), content.transform).GetComponent<孔item>();
+            var 仙石=Instantiate(Resources.Load("Prefabs/Window/法器仙石孔item"), content.transform).GetComponent<孔item>();
             仙石.仙石 = item;
             仙石.SetItem();
         }
