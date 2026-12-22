@@ -37,11 +37,11 @@ public class 功法信息弹窗 : MonoBehaviour
         float 辅助值 = 功法Config.辅助功法升级奖励Dic[功法Config.功法TypeQualityDic[功法Type]] ;
         if (zhiYeType == ZhiYeType.辅助)
         {
-            每重加成.text = $"{多语言Config.Get多语言(152)}+<color=green>{辅助值}%</color>";
+            每重加成.text = $"{多语言Config.Get多语言(152)}+<color=#40564C>{辅助值}%</color>";
         }
         else
         {
-            每重加成.text = $"{多语言Config.Get多语言(153)}+<color=green>{最终伤害}%</color>";
+            每重加成.text = $"{多语言Config.Get多语言(153)}+<color=#40564C>{最终伤害}%</color>";
         }
     }
 }

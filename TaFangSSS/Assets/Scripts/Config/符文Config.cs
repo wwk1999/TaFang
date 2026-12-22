@@ -385,7 +385,7 @@ public class 符文Config
             文本 = 取多语言符文(key);
         if (string.IsNullOrEmpty(文本))
             文本 = 符文效果Dic.TryGetValue(符文Type, out var 原文) ? 原文 : "";
-        return string.Format(文本, "<color=green>" + 数值 + "</color>");
+        return string.Format(文本, "<color=#40564C>" + 数值 + "</color>");
     }
 
     public static string Get符文效果(符文Type 符文Type, float count)
@@ -394,7 +394,11 @@ public class 符文Config
         string 数值 = 符文Type == global::符文Type.击杀怪物获得神通能量
             ? count.ToString("F2")
             : count.ToString("F1") + "%";
-        return string.Format(Get符文描述(符文Type), "<color=green>" + 数值 + "</color>");
+        // 这里必须用带 {0} 的原文，不能用已去掉占位符的 Get符文描述
+        string 模板 = 符文效果Dic.TryGetValue(符文Type, out var 原文) ? 原文 : "";
+        if (string.IsNullOrEmpty(模板) || !模板.Contains("{0}"))
+            return 模板;
+        return string.Format(模板, "<color=#40564C>" + 数值 + "</color>");
     }
 
     /// <summary>取符文的纯文字描述（去掉数值占位符），供已单独显示数值的界面使用</summary>

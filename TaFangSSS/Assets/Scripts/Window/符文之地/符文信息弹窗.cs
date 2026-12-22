@@ -33,15 +33,19 @@ public class 符文信息弹窗 : MonoBehaviour
         name.text = 符文Config.多语言符文名Dic[符文.type];
         品质.text=多语言Config.Get多语言品质(符文.quality);
         品质.colorGradientPreset = ResourcesConfig.Get品质TMP(符文.quality);
-        效果.text=符文Config.Get多语言符文效果(符文.type,符文.count);
-        if (符文.type == 符文Type.击杀怪物获得神通能量)
-        {
-            数值.text = 符文.count.ToString("F2");
-        }
-        else
-        {
-            数值.text = 符文.count.ToString("F1")+"%";
-        }
+        // 数值直接以绿色嵌在描述句子里，不再单独显示在右下角
+        效果.text = 符文Config.Get多语言符文效果(符文.type, 符文.count);
+        数值.gameObject.SetActive(false);
+        Set高度();
+    }
+
+    // 描述行数随文案变化，窗口高度跟着自适应（120 为描述顶部偏移，30 为底部留给角花）
+    private void Set高度()
+    {
+        float 文本高 = Mathf.Max(效果.GetPreferredValues(效果.text, 296f, 0f).y, 20f);
+        var 效果rt = (RectTransform)效果.transform;
+        效果rt.sizeDelta = new Vector2(效果rt.sizeDelta.x, 文本高);
+        ((RectTransform)transform).sizeDelta = new Vector2(461f, Mathf.Clamp(120f + 文本高 + 30f, 205f, 340f));
     }
 }
 
