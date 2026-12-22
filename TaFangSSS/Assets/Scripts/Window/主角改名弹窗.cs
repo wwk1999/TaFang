@@ -10,6 +10,7 @@ public class 主角改名弹窗 : MonoBehaviour
     public Button 确认Button;
     public Button 取消Button;
     public Button maskButton;
+    public Button 关闭Button;
     public TMP_InputField input;
 
     private void Start()
@@ -19,6 +20,10 @@ public class 主角改名弹窗 : MonoBehaviour
             gameObject.SetActive(false);
         });
         maskButton.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+        关闭Button.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
         });

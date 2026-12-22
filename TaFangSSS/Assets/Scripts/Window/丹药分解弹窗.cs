@@ -20,6 +20,7 @@ public class 丹药分解弹窗 : MonoBehaviour
     public Toggle 荒Toggle;
     public Button 分解Button;
     public Button maskButton;
+    public Button 关闭Button;
 
     private bool 黄 = false;
     private bool 玄 = false;
@@ -86,6 +87,11 @@ public class 丹药分解弹窗 : MonoBehaviour
             gameObject.SetActive(false);
         });
 
+        关闭Button.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+
         分解Button.onClick.AddListener(() =>
         {
             // ToList() 先拍快照再遍历：循环体内的 Set丹药数量 会写丹药Dic，
@@ -133,5 +139,23 @@ public class 丹药分解弹窗 : MonoBehaviour
         宙Toggle.onValueChanged.AddListener(v => 宙 = v);
         洪Toggle.onValueChanged.AddListener(v => 洪 = v);
         荒Toggle.onValueChanged.AddListener(v => 荒 = v);
+
+        // 勾选态用美术的「选中框+对勾」整块显隐：Toggle 的 graphic 只控自身透明度，子节点不跟随
+        void 绑定勾选显隐(Toggle toggle)
+        {
+            Transform 选中 = toggle.transform.Find("选中");
+            if (选中 == null) return;
+            // Start 首次执行时 OnEnable 已经跑过（此时监听还没注册），先同步一次当前状态
+            选中.gameObject.SetActive(toggle.isOn);
+            toggle.onValueChanged.AddListener(v => 选中.gameObject.SetActive(v));
+        }
+        绑定勾选显隐(黄Toggle);
+        绑定勾选显隐(玄Toggle);
+        绑定勾选显隐(地Toggle);
+        绑定勾选显隐(天Toggle);
+        绑定勾选显隐(宇Toggle);
+        绑定勾选显隐(宙Toggle);
+        绑定勾选显隐(洪Toggle);
+        绑定勾选显隐(荒Toggle);
     }
 }
