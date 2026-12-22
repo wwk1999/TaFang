@@ -55,6 +55,8 @@ public class 领主府 : MonoBehaviour
    public TextMeshProUGUI 玄铁数量;
    public TextMeshProUGUI 玉髓数量;
    public TextMeshProUGUI 功德数量;
+   public TextMeshProUGUI 灵石数量;
+
    public GameObject 建筑列表;
    public TextMeshProUGUI 建筑名;
    public Image icon;
@@ -460,6 +462,7 @@ public class 领主府 : MonoBehaviour
       玄铁数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.玄铁]);
       玉髓数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.玉髓]);
       功德数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.功德]);
+      灵石数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵石]);
 
       // TMP 设置 text 后 preferredWidth 不会立即更新（要等它自己的解析周期），
       // 直接 ForceRebuild 读到的是旧度量——这就是"进去布局乱、隐藏再显示才好"的根源。
@@ -643,6 +646,7 @@ public class 领主府 : MonoBehaviour
       玄铁数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.玄铁]);
       玉髓数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.玉髓]);
       功德数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.功德]);
+      灵石数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵石]);
 
    }
 

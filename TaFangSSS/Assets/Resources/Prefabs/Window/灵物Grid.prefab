@@ -695,7 +695,7 @@ GameObject:
   - component: {fileID: 2812959644823856242}
   - component: {fileID: 5462515915644034216}
   - component: {fileID: 8150911363973021526}
-  - component: {fileID: 15548426152457604}
+  - component: {fileID: 4074566197957695747}
   m_Layer: 0
   m_Name: bg
   m_TagString: Untagged
@@ -808,7 +808,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &15548426152457604
+--- !u!114 &4074566197957695747
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -817,10 +817,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 5432312954632107227}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b075d36420c1c2488711988a5656f0d, type: 3}
+  m_Script: {fileID: 11500000, guid: c9a6e1e36f206ab4dbed3d9accde6976, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  popupPrefabPath: "Prefabs/Window/\u4ED9\u77F3\u4FE1\u606F\u5F39\u7A97"
-  popupOffset: {x: 0, y: 0}
-  destroyOnExit: 1
-  "\u4ED9\u77F3Grid": {fileID: 0}
+  bg: {fileID: 5462515915644034216}
+  icon: {fileID: 6441021819746532892}
+  name: {fileID: 2039936009396940496}
+  "\u5883\u754C": {fileID: 4578382371638637224}
+  count: {fileID: 5354308937809084830}
