@@ -18,6 +18,12 @@ public class 符文信息弹窗 : MonoBehaviour
 
     [NonSerialized] public 符文 符文;
 
+    // 保证弹窗完整显示在父级（Canvas）范围内
+    private void LateUpdate()
+    {
+        TipBoundsClamp.Clamp((RectTransform)transform);
+    }
+
     public void SetItem()
     {
         无暇.gameObject.SetActive(符文.无暇);
@@ -38,3 +44,4 @@ public class 符文信息弹窗 : MonoBehaviour
         }
     }
 }
+

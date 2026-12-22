@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -28,9 +28,14 @@ public class 遗迹掉落信息弹窗 : MonoBehaviour
       FollowMouse();
    }
 
+   // 保证弹窗完整显示在父级（Canvas）范围内
+   private void LateUpdate()
+   {
+      TipBoundsClamp.Clamp((RectTransform)transform);
+   }
+
    public void SetItem()
    {
-      bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType.宇品);
       if (神物Type == 神物Type.None)
       {
          icon.sprite = PropConfig.Get道具信息Sprite(type);
@@ -55,3 +60,4 @@ public class 遗迹掉落信息弹窗 : MonoBehaviour
       }
    }
 }
+

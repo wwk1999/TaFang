@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Net.Mime;
@@ -27,6 +27,12 @@ public class 丹药信息弹窗 : MonoBehaviour
     public TextMeshProUGUI tip;
     public TextMeshProUGUI 价格;
 
+    // 保证弹窗完整显示在父级（Canvas）范围内
+    private void LateUpdate()
+    {
+        TipBoundsClamp.Clamp((RectTransform)transform);
+    }
+
     [NonSerialized] public 丹药显示Type 丹药显示Type = 丹药显示Type.背包;
     public void SetItem()
     {
@@ -40,7 +46,7 @@ public class 丹药信息弹窗 : MonoBehaviour
                 }
                 else
                 {
-                   tip.text = 多语言Config.Get多语言(130); 
+                   tip.text = 多语言Config.Get多语言(695); 
                 }
                 break;
             case 丹药显示Type.战斗弹窗:
@@ -57,3 +63,4 @@ public class 丹药信息弹窗 : MonoBehaviour
         info.text = 丹药Config.Get多语言丹药Desc(丹药Type, QualityType, 阶段);
     }
 }
+

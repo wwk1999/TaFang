@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -23,6 +23,12 @@ public class 灵药信息弹窗 : MonoBehaviour
         品质.text = 多语言Config.Get多语言品质(QualityType);
     }
 
+    // 保证弹窗完整显示在父级（Canvas）范围内
+    private void LateUpdate()
+    {
+        TipBoundsClamp.Clamp((RectTransform)transform);
+    }
+
     /// <summary>切换语言后按当前语言重新取灵药名/品质</summary>
     public void 切换语言(object[] obj)
     {
@@ -40,3 +46,4 @@ public class 灵药信息弹窗 : MonoBehaviour
         ObserverModuleManager.S.UnRegisterEvent("切换语言", 切换语言);
     }
 }
+

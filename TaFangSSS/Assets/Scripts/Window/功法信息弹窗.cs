@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
@@ -16,6 +16,12 @@ public class 功法信息弹窗 : MonoBehaviour
     public TextMeshProUGUI 基础属性;
     public TextMeshProUGUI 每重加成;
     [NonSerialized] public 功法Type 功法Type;
+
+    // 保证弹窗完整显示在父级（Canvas）范围内
+    private void LateUpdate()
+    {
+        TipBoundsClamp.Clamp((RectTransform)transform);
+    }
 
     public void SetItem()
     {
@@ -39,3 +45,4 @@ public class 功法信息弹窗 : MonoBehaviour
         }
     }
 }
+
