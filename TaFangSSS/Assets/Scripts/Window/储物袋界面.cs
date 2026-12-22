@@ -569,6 +569,12 @@ public class 储物袋界面 : MonoBehaviour
    {
       Name.text = PlayerData.S.Name;
       显示类型 = 1;
+      int 最大页 = Get当前最大页数();
+      if (页数Num > 最大页)
+      {
+         页数Num = 最大页;
+      }
+      页数.text = 页数Num + "/" + 最大页;
       ShowProp();
       ShowEquip();
       Set经验SLider();
@@ -776,11 +782,17 @@ public class 储物袋界面 : MonoBehaviour
    public void 刷新背包()
    {
       Name.text = PlayerData.S.Name;
+      // 分页口径按当前分类各自的最大页数算；出售/分解后页数可能越界，先收敛再刷新
+      int 最大页 = Get当前最大页数();
+      if (页数Num > 最大页)
+      {
+         页数Num = 最大页;
+      }
+      页数.text = 页数Num + "/" + 最大页;
       switch (显示类型)
       {
          case 1:
             ShowProp();
-            页数.text = 页数Num+"/"+最大页数;
             break;
          case 3:
             Show功法();
@@ -807,6 +819,31 @@ public class 储物袋界面 : MonoBehaviour
             Show符文();
             break;
       }
+   }
+
+   // 当前分类的最大页数：神物不分页，固定按 1 页显示
+   public int Get当前最大页数()
+   {
+      switch (显示类型)
+      {
+         case 1:
+            return Mathf.Max(1, Get材料最大页数());
+         case 3:
+            return Mathf.Max(1, Get功法最大页数());
+         case 4:
+            return Mathf.Max(1, Get灵物最大页数());
+         case 5:
+            return Mathf.Max(1, Get法器最大页数());
+         case 6:
+            return Mathf.Max(1, Get仙石最大页数());
+         case 8:
+            return Mathf.Max(1, Get灵药最大页数());
+         case 9:
+            return Mathf.Max(1, Get丹药最大页数());
+         case 10:
+            return Mathf.Max(1, Get符文最大页数());
+      }
+      return 1;
    }
    // 材料+丹方总数算最大页数，与 ShowProp 的收集口径一致
    public int Get材料最大页数()
