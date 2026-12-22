@@ -137,11 +137,15 @@ public class BagGridImage : MonoBehaviour,IPointerClickHandler, IPointerEnterHan
             {
                 if (按下Shift)
                 {
-                    PlayerData.S.PropListDic[PropType.法器粉尘] += 法器Config.Get法器材料分解粉尘(
-                        PropConfig.GetProp阶数(BagGrid.propType)) * PlayerData.S.PropListDic[BagGrid.propType]
+                    int 分解数量 = Mathf.FloorToInt(PlayerData.S.PropListDic[BagGrid.propType]);
+                    float 获得粉尘 = 法器Config.Get法器材料分解粉尘(
+                        PropConfig.GetProp阶数(BagGrid.propType)) * 分解数量
                         * (1f + 道场Config.供奉总属性.增加法器分解粉尘 / 100f)
                         * (1f + 属性config.仙子总属性.加分解粉尘 / 100f);
+                    PlayerData.S.PropListDic[PropType.法器粉尘] += 获得粉尘;
                     PlayerData.S.PropListDic[BagGrid.propType] = 0;
+                    ObserverModuleManager.S.SendEvent("SendUIToast", PropConfig.Get多语言PropName(PropType.法器粉尘)
+                        , PropConfig.GetProp品质(PropType.法器粉尘), Mathf.Max(1, Mathf.RoundToInt(获得粉尘)));
                     ObserverModuleManager.S.SendEvent("刷新背包");
                 }
                 else

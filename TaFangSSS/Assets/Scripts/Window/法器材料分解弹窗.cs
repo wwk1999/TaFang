@@ -33,9 +33,10 @@ public class 法器材料分解弹窗 : MonoBehaviour
                 gameObject.SetActive(false);
                 return;
             }
-            PlayerData.S.PropListDic[PropType.法器粉尘] += 法器Config.Get法器材料分解粉尘(PropConfig.GetProp阶数(PropType)) * count*(1f+道场Config.供奉总属性.增加法器分解粉尘/100f)*(1f+属性config.仙子总属性.加分解粉尘/100f);
+            float 获得粉尘 = 法器Config.Get法器材料分解粉尘(PropConfig.GetProp阶数(PropType)) * count*(1f+道场Config.供奉总属性.增加法器分解粉尘/100f)*(1f+属性config.仙子总属性.加分解粉尘/100f);
+            PlayerData.S.PropListDic[PropType.法器粉尘] += 获得粉尘;
             PlayerData.S.PropListDic[PropType] -= count;
-            ObserverModuleManager.S.SendEvent("SendUIToast","分解成功");
+            ObserverModuleManager.S.SendEvent("SendUIToast",PropConfig.Get多语言PropName(PropType.法器粉尘),PropConfig.GetProp品质(PropType.法器粉尘),Mathf.Max(1,Mathf.RoundToInt(获得粉尘)));
             ObserverModuleManager.S.SendEvent("刷新背包");
 
             gameObject.SetActive(false);
