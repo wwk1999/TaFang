@@ -2432,21 +2432,30 @@ public static string Get装备介绍(矿工装备Type type, int 阶数)
 
     public static float Get矿工价格(int 阶数, QualityType qualityType)
     {
+        float 品质倍数;
         switch (qualityType)
         {
             case QualityType.黄品:
-                return 矿工基础招募价格[阶数] * 矿工品质价格倍数[0]/ (1 + 当前总宝物属性.招募价格 / 100f);
+                品质倍数 = 矿工品质价格倍数[0];
+                break;
             case QualityType.地品:
-                return 矿工基础招募价格[阶数] * 矿工品质价格倍数[1]/ (1 + 当前总宝物属性.招募价格 / 100f);
+                品质倍数 = 矿工品质价格倍数[1];
+                break;
             case QualityType.宇品:
-                return 矿工基础招募价格[阶数] * 矿工品质价格倍数[2]/ (1 + 当前总宝物属性.招募价格 / 100f);
+                品质倍数 = 矿工品质价格倍数[2];
+                break;
             case QualityType.洪品:
-                return 矿工基础招募价格[阶数] * 矿工品质价格倍数[3]/ (1 + 当前总宝物属性.招募价格 / 100f);
+                品质倍数 = 矿工品质价格倍数[3];
+                break;
             case QualityType.荒品:
-                return 矿工基础招募价格[阶数] * 矿工品质价格倍数[4];
+                品质倍数 = 矿工品质价格倍数[4];
+                break;
+            default:
+                return 0;
         }
 
-        return 0;
+        // 聚贤令（招募价格）对所有品质都要减价，原先荒品分支漏了这一段
+        return 矿工基础招募价格[阶数] * 品质倍数 / (1 + 当前总宝物属性.招募价格 / 100f);
     }
     public static List<float> 矿工品质价格倍数 = new List<float>() { 1, 2, 5, 15, 100 };
 

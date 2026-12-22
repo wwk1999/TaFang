@@ -72,7 +72,6 @@ public class 储物袋界面 : MonoBehaviour
 
    public TextMeshProUGUI 境界Name;
    public TextMeshProUGUI CurrentExp;
-   public TextMeshProUGUI MaxExp;
    public Slider ExpSlider;
    public GameObject 突破弹窗;
    private int 显示类型 = 1;//1是材料，3是功法
@@ -560,8 +559,7 @@ public class 储物袋界面 : MonoBehaviour
 
    public void Set经验SLider()
    {
-      CurrentExp.text = ((int)PlayerData.S.Exp).ToString();
-      MaxExp.text = (JingJieConfig.升级需要年数Dic[PlayerData.S.当前轮回境界]*JingJieConfig.每年基础修为).ToString();
+      CurrentExp.text = ((int)PlayerData.S.Exp)+"/"+(JingJieConfig.升级需要年数Dic[PlayerData.S.当前轮回境界]*JingJieConfig.每年基础修为);
       ExpSlider.value = PlayerData.S.Exp;
       ExpSlider.maxValue=JingJieConfig.升级需要年数Dic[PlayerData.S.当前轮回境界]*JingJieConfig.每年基础修为;
    }
@@ -777,12 +775,12 @@ public class 储物袋界面 : MonoBehaviour
 
    public void 刷新背包()
    {
-      页数.text = 页数Num.ToString();
       Name.text = PlayerData.S.Name;
       switch (显示类型)
       {
          case 1:
             ShowProp();
+            页数.text = 页数Num+"/"+最大页数;
             break;
          case 3:
             Show功法();
