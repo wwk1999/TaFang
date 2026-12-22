@@ -16,6 +16,7 @@ public class 服用辅助丹药弹窗 : MonoBehaviour
 
     public Slider 数量Slider;
     public Button 服用按钮;
+    public Button 关闭Button;
     private int count = 1;
 
     [NonSerialized] public 丹药Type 丹药Type;
@@ -67,6 +68,13 @@ public class 服用辅助丹药弹窗 : MonoBehaviour
         {
             gameObject.SetActive(false);
         });
+        if (关闭Button != null)
+        {
+            关闭Button.onClick.AddListener(() =>
+            {
+                gameObject.SetActive(false);
+            });
+        }
         数量Slider.wholeNumbers = true;
         数量Slider.minValue = 1;
         数量Slider.onValueChanged.AddListener(OnSliderValueChanged);

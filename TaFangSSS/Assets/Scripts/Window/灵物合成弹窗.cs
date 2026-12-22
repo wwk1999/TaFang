@@ -21,6 +21,7 @@ public class 灵物合成弹窗 : MonoBehaviour
     private bool 洪=false;
     public Button maskButton;
     public Button 合成Button;
+    public Button 关闭Button;
 
     public void SetToggle显示()
     {
@@ -106,6 +107,13 @@ public class 灵物合成弹窗 : MonoBehaviour
         {
             gameObject.SetActive(false);
         });
+        if (关闭Button != null)
+        {
+            关闭Button.onClick.AddListener(() =>
+            {
+                gameObject.SetActive(false);
+            });
+        }
         玄Toggle.onValueChanged.AddListener(delegate
         {
             玄=玄Toggle.isOn;
