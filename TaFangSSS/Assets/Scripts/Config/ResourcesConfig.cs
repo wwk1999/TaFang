@@ -19,6 +19,13 @@ public class ResourcesConfig : MonoBehaviour
 	public static Sprite 破限按钮亮;
 	public static Sprite 破限按钮暗;
 
+	// 储物袋 V12 新美术：突破卡底 / 灵果品质框 / 破限境界条（下标为 QualityType）
+	public static Sprite[] 突破卡底列表 = new Sprite[9];
+	public static Sprite[] 灵果品质框列表 = new Sprite[9];
+	public static Sprite[] 突破按钮底列表 = new Sprite[9];
+	public static Sprite 破限境界条亮;
+	public static Sprite 破限境界条暗;
+
 	
 	public static Sprite 灵矿场招募卡片白;
 	public static Sprite 灵矿场招募卡片蓝;
@@ -6554,6 +6561,24 @@ public static Sprite 缚霞流光绫藏品;
 		});
 	}
 
+	public static Sprite Get突破卡底(QualityType type)
+	{
+		int i = (int)type;
+		return (i > 0 && i < 突破卡底列表.Length) ? 突破卡底列表[i] : null;
+	}
+
+	public static Sprite Get灵果品质框(QualityType type)
+	{
+		int i = (int)type;
+		return (i > 0 && i < 灵果品质框列表.Length) ? 灵果品质框列表[i] : null;
+	}
+
+	public static Sprite Get突破按钮底(QualityType type)
+	{
+		int i = (int)type;
+		return (i > 0 && i < 突破按钮底列表.Length) ? 突破按钮底列表[i] : null;
+	}
+
 	public static Sprite Get传道按钮(QualityType type)
 	{
 		return (Sprite)(type switch
@@ -9292,6 +9317,16 @@ public static Sprite 缚霞流光绫藏品;
 		
 		破限按钮亮=Resources.LoadAll<Sprite>("Sprite/DaoJu/破限境界按钮")[0];
 		破限按钮暗=Resources.LoadAll<Sprite>("Sprite/DaoJu/破限境界按钮")[1];
+
+			破限境界条亮=Resources.Load<Sprite>("Sprite/储物袋新/境界条底_选中");
+			破限境界条暗=Resources.Load<Sprite>("Sprite/储物袋新/境界条底_普通");
+			string[] 储物袋新品质名 = { "", "黄品", "玄品", "地品", "天品", "宇品", "宙品", "洪品", "荒品" };
+			for (int i = 1; i < 储物袋新品质名.Length; i++)
+			{
+				突破卡底列表[i] = Resources.Load<Sprite>("Sprite/储物袋新/突破卡底_" + 储物袋新品质名[i]);
+				灵果品质框列表[i] = Resources.Load<Sprite>("Sprite/储物袋新/灵果品质框_" + 储物袋新品质名[i]);
+				突破按钮底列表[i] = Resources.Load<Sprite>("Sprite/储物袋新/突破按钮底_" + 储物袋新品质名[i]);
+			}
 
 		灵矿场招募卡片白=Resources.Load<Sprite>("Sprite/灵矿场/招募卡片白");
 		灵矿场招募卡片蓝=Resources.Load<Sprite>("Sprite/灵矿场/招募卡片蓝");

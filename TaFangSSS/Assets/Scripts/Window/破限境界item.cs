@@ -9,31 +9,27 @@ public class 破限境界item : MonoBehaviour
 {
     public Button bg;
     public TextMeshProUGUI name;
+    public GameObject 左纹饰;
+    public GameObject 右纹饰;
     [NonSerialized]public JingJieType jingJieType;
 
     public void SetItem()
     {
         name.text = JingJieConfig.JingJieNameDic[jingJieType];
-        if (HeroWindowController.S.破限弹窗境界 == jingJieType)
-        {
-            bg.image.sprite = ResourcesConfig.破限按钮亮;
-        }
-        else
-        {
-            bg.image.sprite = ResourcesConfig.破限按钮暗;
-        }
+        刷新选中态();
+    }
+
+    void 刷新选中态()
+    {
+        bool 选中 = HeroWindowController.S.破限弹窗境界 == jingJieType;
+        bg.image.sprite = 选中 ? ResourcesConfig.破限境界条亮 : ResourcesConfig.破限境界条暗;
+        if (左纹饰 != null) 左纹饰.SetActive(选中);
+        if (右纹饰 != null) 右纹饰.SetActive(选中);
     }
 
     public void 破限境界item点击(object[] obj)
     {
-        if (HeroWindowController.S.破限弹窗境界 == jingJieType)
-        {
-            bg.image.sprite = ResourcesConfig.破限按钮亮;
-        }
-        else
-        {
-            bg.image.sprite = ResourcesConfig.破限按钮暗;
-        }
+        刷新选中态();
     }
 
     private void OnDestroy()

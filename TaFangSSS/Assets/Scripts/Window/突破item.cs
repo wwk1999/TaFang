@@ -21,10 +21,11 @@ public class 突破item : MonoBehaviour
     public void SetItem()
     {
         count.text=PlayerData.S.Get灵物数量(PlayerData.S.当前轮回境界, quality).ToString();
-        背景框.sprite = ResourcesConfig.Get传道背景框(quality);
+        背景框.sprite = ResourcesConfig.Get突破卡底(quality);
         突破name.text = 多语言Config.Get多语言品质(quality) + 多语言Config.Get多语言(75);
         突破name.colorGradientPreset=ResourcesConfig.Get品质TMP(quality);
-        bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(quality);
+        bg.sprite = ResourcesConfig.Get灵果品质框(quality);
+        突破Button.image.sprite = ResourcesConfig.Get突破按钮底(quality);
         icon.sprite=ResourcesConfig.Get突破灵物(PlayerData.S.当前轮回境界, quality);
         灵物名.text = 灵物突破Config.Get多语言灵物(PlayerData.S.当前轮回境界);
         灵物名.colorGradientPreset=ResourcesConfig.Get品质TMP(quality);
