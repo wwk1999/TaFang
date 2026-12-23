@@ -4,10 +4,9 @@ using System.Collections.Generic;
 using Config;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class 功法Grid : MonoBehaviour, IPointerClickHandler
+public class 功法Grid : MonoBehaviour
 {
     public Image bg;
     public TextMeshProUGUI count;
@@ -15,15 +14,8 @@ public class 功法Grid : MonoBehaviour, IPointerClickHandler
     [NonSerialized] public 功法Type 功法Type;
     public TextMeshProUGUI name;
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        // 判断是否是右键
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            ObserverModuleManager.S.SendEvent("功法分解",功法Type);
-        }
-    }
-    
+    // 右键分解由 功法GridImage（和 bg 的光标目标同物体）转发，见 功法GridImage.OnPointerClick
+
     public void SetItem()
     {
         name.text = 功法Config.功法名Dic[功法Type];

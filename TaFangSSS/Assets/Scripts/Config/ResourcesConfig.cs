@@ -9,6 +9,16 @@ using Random = UnityEngine.Random;
 
 public class ResourcesConfig : MonoBehaviour
 {
+	public static Sprite 词条标签白;
+	public static Sprite 词条标签绿;
+	public static Sprite 词条标签蓝;
+	public static Sprite 词条标签紫;
+	public static Sprite 词条标签橙;
+	public static Sprite 词条标签粉;
+	public static Sprite 词条标签红;
+	public static Sprite 词条标签彩;
+
+	
 	public static Sprite 主线任务;
 	public static Sprite 支线任务;
 	
@@ -9301,6 +9311,29 @@ public static Sprite 缚霞流光绫藏品;
 		return sprites[阶数 - 1, qualityIndex];
 	}
 
+	public static Sprite Get词条标签(QualityType qualityType)
+	{
+		switch (qualityType)
+		{
+			case QualityType.黄品:
+				return 词条标签白;
+			case QualityType.玄品:
+				return 词条标签绿;
+			case QualityType.地品:
+				return 词条标签蓝;
+			case QualityType.天品:
+				return 词条标签紫;
+			case QualityType.宇品:
+				return 词条标签橙;
+			case QualityType.宙品:
+				return 词条标签粉;
+			case QualityType.洪品:
+				return 词条标签红;
+			case QualityType.荒品:
+				return 词条标签彩;
+		}
+		return 词条标签白;
+	}
 	/// <summary>
 	/// Chunked loading of all Resources assets: yields a frame every <c>chunk</c> load
 	/// statements and reports progress (0~1) via onProgress. Driven by StartLoadWindow
@@ -9309,6 +9342,16 @@ public static Sprite 缚霞流光绫藏品;
 	public static IEnumerator InitAsync(System.Action<float> onProgress)
 	{
 		const float totalItems = 2586f;
+		词条标签白=Resources.Load<Sprite>("Sprite/词条标签/白");
+		词条标签绿=Resources.Load<Sprite>("Sprite/词条标签/绿");
+		词条标签蓝=Resources.Load<Sprite>("Sprite/词条标签/蓝");
+		词条标签紫=Resources.Load<Sprite>("Sprite/词条标签/紫");
+		词条标签橙=Resources.Load<Sprite>("Sprite/词条标签/橙");
+		词条标签粉=Resources.Load<Sprite>("Sprite/词条标签/粉");
+		词条标签红=Resources.Load<Sprite>("Sprite/词条标签/红");
+		词条标签彩=Resources.Load<Sprite>("Sprite/词条标签/彩");
+
+		
 		主线任务=Resources.Load<Sprite>("Sprite/道场/主线");
 		支线任务=Resources.Load<Sprite>("Sprite/道场/支线");
 

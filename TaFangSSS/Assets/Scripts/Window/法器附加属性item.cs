@@ -35,7 +35,7 @@ public class 法器附加属性item : MonoBehaviour
       {
           倍率 = 品质倍率;
       }
-      countText.text = (count * 倍率).ToString("F1")+"%";
+      countText.text = PlayerData.S.格式化数字(count * 倍率)+"%";
       text.text = 法器Config.法器附加属性多语言Desc[法器附加属性Type];
    }
 }

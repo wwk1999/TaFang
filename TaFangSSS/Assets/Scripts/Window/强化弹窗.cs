@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 public class 强化弹窗 : MonoBehaviour
 {
+   public Image 装备标签;
    public RectTransform 布局;
    public 无暇提示弹窗 无暇提示弹窗;
    public Button 概率Button;
@@ -728,13 +729,13 @@ public class 强化弹窗 : MonoBehaviour
    }
    public void Set强化Info()
    {
+      装备标签.sprite = ResourcesConfig.Get词条标签(EquipConfig.GetEquipQuality(equipType));
       EquipName.text=EquipConfig.EquipNameDic[equipType][(int)(EquipConfig.GetEquipQuality(equipType)-1)];
       image.sprite=ResourcesConfig.GetEquipSprite(equipType, EquipConfig.GetEquipQuality(equipType));
       levelText.text=PlayerData.S.EquipLevelDic[equipType].ToString();
       if (品质text != null)
       {
          品质text.text=PropConfig.QualityNameDic[EquipConfig.GetEquipQuality(equipType)];
-         品质text.colorGradientPreset = ResourcesConfig.Get品质TMP(EquipConfig.GetEquipQuality(equipType));
       }
       if (IsQiangHua)
       {

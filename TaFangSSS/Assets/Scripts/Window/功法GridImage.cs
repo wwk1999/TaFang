@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class 功法GridImage : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerMoveHandler
+public class 功法GridImage : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler, IPointerMoveHandler
 {
     [Header("弹窗设置")]
     [Tooltip("弹窗预制体路径（相对于Resources文件夹）")]
@@ -78,6 +78,15 @@ public class 功法GridImage : MonoBehaviour, IPointerEnterHandler, IPointerExit
         UpdatePopupPosition(mousePosition);
         currentPopup.transform.SetAsLastSibling();
     }
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Right) return;
+        // 右键分解：必须先收起悬浮提示，否则提示会残留在分解弹窗上方
+        isHovering = false;
+        DestroyPopup();
+        ObserverModuleManager.S.SendEvent("功法分解", 功法Grid.功法Type);
+    }
+
     private void OnDisable()
     {
         DestroyPopup();
