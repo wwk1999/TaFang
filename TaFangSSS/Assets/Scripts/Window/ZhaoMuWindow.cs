@@ -9,18 +9,27 @@ using UnityEngine.UI;
 
 public class ZhaoMuWindow : MonoBehaviour
 {
-   public Toggle 招募所有Toggle;
-
    public Button 概率按钮;
    public GameObject 概率弹窗;
    public Button 普通招募按钮;
    public Button 高级招募按钮;
    public Button 退出按钮;
-   public Toggle 招募十次Toggle;
+   public Button 一次按钮;
+   public Button 十次按钮;
+   public Button 全部按钮;
+   public GameObject 一次选中底;
+   public GameObject 十次选中底;
+   public GameObject 全部选中底;
+   public Button 返回领主府按钮;
+   public Button 详情按钮;
    public TextMeshProUGUI NormalCount;
    public TextMeshProUGUI 当前NormalCount;
    public TextMeshProUGUI GaoJiCount;
    public TextMeshProUGUI 当前GaoJiCount;
+   public Image 普通品质标签;
+   public Image 高级品质标签;
+   public Sprite 默认品质标签;
+   public Sprite 荒品品质标签;
    public 招募成功弹窗 招募成功弹窗;
    public GameObject 商店Content;
    public 招募商店兑换弹窗 招募商店兑换窗口;
@@ -28,8 +37,8 @@ public class ZhaoMuWindow : MonoBehaviour
    public TextMeshProUGUI 积分;
    public void ResetCount()
    {
-      招募十次Toggle.isOn=PlayerData.S.是否招募十次;
-      招募所有Toggle.isOn=PlayerData.S.是否招募所有;
+      更新招募次数选中态();
+      刷新最高品质();
       积分.text=PlayerData.S.招募积分.ToString();
       当前NormalCount.text = PlayerData.S.PropListDic[PropType.招募卷].ToString();
       当前GaoJiCount.text = PlayerData.S.PropListDic[PropType.高级招募卷].ToString();
@@ -51,6 +60,50 @@ public class ZhaoMuWindow : MonoBehaviour
             GaoJiCount.text = "1";
          }
       }
+   }
+
+   /// <summary>三个招募次数按钮互斥选中，选中项显示金底常亮</summary>
+   private void 更新招募次数选中态()
+   {
+      bool 全部 = PlayerData.S.是否招募所有;
+      bool 十次 = !全部 && PlayerData.S.是否招募十次;
+      if (一次选中底 != null) 一次选中底.SetActive(!全部 && !十次);
+      if (十次选中底 != null) 十次选中底.SetActive(十次);
+      if (全部选中底 != null) 全部选中底.SetActive(全部);
+   }
+
+   private void 选择招募次数(bool 十次, bool 全部)
+   {
+      PlayerData.S.是否招募十次 = 十次;
+      PlayerData.S.是否招募所有 = 全部;
+      ObserverModuleManager.S.SendEvent("播放音效",音效Type.Toggle);
+      ResetCount();
+   }
+
+   /// <summary>按聚贤阁当前等级的概率表取最高品质，刷新两张招募卡的品质文字与标签底</summary>
+   private void 刷新最高品质()
+   {
+      var 配置 = 道场Config.聚贤阁配置[PlayerData.S.建筑等级Dic[建筑Type.聚贤阁]];
+      QualityType 普通品质 = 取最高品质(配置.普通招募概率);
+      QualityType 高级品质 = 取最高品质(配置.高级招募概率);
+      应用品质标签(普通品质标签, 普通品质);
+      应用品质标签(高级品质标签, 高级品质);
+   }
+
+   private static QualityType 取最高品质(List<float> 概率)
+   {
+      int 最高 = 0;
+      for (int i = 0; i < 概率.Count; i++)
+      {
+         if (概率[i] > 0) 最高 = i;
+      }
+      return (QualityType)(最高 + 1);
+   }
+
+   private void 应用品质标签(Image 标签, QualityType 品质)
+   {
+      if (标签 == null) return;
+      标签.sprite = 品质 == QualityType.荒品 && 荒品品质标签 != null ? 荒品品质标签 : 默认品质标签;
    }
 
    public void ShowShangDian()
@@ -133,33 +186,35 @@ public class ZhaoMuWindow : MonoBehaviour
    {
       ObserverModuleManager.S.RegisterEvent("刷新招募界面",刷新招募界面);
       ShowShangDian();
-      概率按钮.onClick.AddListener(() =>
+      if (概率按钮 != null)
       {
-         显示弹窗(概率弹窗);
-      });
-      招募十次Toggle.onValueChanged.AddListener(delegate
-      {
-         ObserverModuleManager.S.SendEvent("播放音效",音效Type.Toggle);
-         PlayerData.S.是否招募十次 = 招募十次Toggle.isOn;
-         if (PlayerData.S.是否招募十次)
+         概率按钮.onClick.AddListener(() =>
          {
-            PlayerData.S.是否招募所有 = false;
-         }
-         ResetCount();
-      });
-      招募所有Toggle.onValueChanged.AddListener(delegate
+            显示弹窗(概率弹窗);
+         });
+      }
+      if (详情按钮 != null)
       {
-         ObserverModuleManager.S.SendEvent("播放音效",音效Type.Toggle);
-         PlayerData.S.是否招募所有 = 招募所有Toggle.isOn;
-         if (PlayerData.S.是否招募所有)
+         详情按钮.onClick.AddListener(() =>
          {
-            PlayerData.S.是否招募十次 = false;
-         }
-         ResetCount();
-      });
+            显示弹窗(概率弹窗);
+         });
+      }
+      一次按钮.onClick.AddListener(() => 选择招募次数(false, false));
+      十次按钮.onClick.AddListener(() => 选择招募次数(true, false));
+      全部按钮.onClick.AddListener(() => 选择招募次数(false, true));
       退出按钮.onClick.AddListener(() =>
       {
          gameObject.SetActive(false);
+      });
+      返回领主府按钮.onClick.AddListener(() =>
+      {
+         gameObject.SetActive(false);
+         if (WindowController.S.领主府Window != null)
+         {
+            WindowController.S.领主府Window.SetActive(true);
+            WindowController.强制刷新画布排序(WindowController.S.领主府Window);
+         }
       });
       高级招募按钮.onClick.AddListener(() =>
       {
