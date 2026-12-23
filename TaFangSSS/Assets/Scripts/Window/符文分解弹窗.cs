@@ -18,6 +18,7 @@ public class 符文分解弹窗 : MonoBehaviour
     public Toggle 荒品Toggle;
     public Button 分解Button;
     public Button maskButton;
+    public Button 关闭Button;
 
     private bool 黄 = false;
     private bool 玄 = false;
@@ -105,6 +106,11 @@ public class 符文分解弹窗 : MonoBehaviour
             gameObject.SetActive(false);
         });
 
+        关闭Button.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+
         分解Button.onClick.AddListener(() =>
         {
             float 符箓总数 = 0;
@@ -136,5 +142,31 @@ public class 符文分解弹窗 : MonoBehaviour
         宙品Toggle.onValueChanged.AddListener((value) => { 宙 = value; });
         洪品Toggle.onValueChanged.AddListener((value) => { 洪 = value; });
         荒品Toggle.onValueChanged.AddListener((value) => { 荒 = value; });
+
+        // 勾选态：「普通/选中」两张图互斥显隐，选中时整块高亮且不残留普通框
+        void 绑定勾选显隐(Toggle toggle)
+        {
+            if (toggle == null) return;
+            Transform 选中 = toggle.transform.Find("选中");
+            if (选中 == null) return;
+            Transform 普通 = toggle.transform.Find("普通");
+
+            void 同步(bool 亮)
+            {
+                选中.gameObject.SetActive(亮);
+                if (普通 != null) 普通.gameObject.SetActive(!亮);
+            }
+
+            同步(toggle.isOn);
+            toggle.onValueChanged.AddListener(v => 同步(v));
+        }
+        绑定勾选显隐(黄品Toggle);
+        绑定勾选显隐(玄品Toggle);
+        绑定勾选显隐(地品Toggle);
+        绑定勾选显隐(天品Toggle);
+        绑定勾选显隐(宇品Toggle);
+        绑定勾选显隐(宙品Toggle);
+        绑定勾选显隐(洪品Toggle);
+        绑定勾选显隐(荒品Toggle);
     }
 }

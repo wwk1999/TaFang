@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class 功法分解弹窗 : MonoBehaviour
 {
     public Button maskButton;
+    public Button 关闭Button;
     public Image bg;
     public Image icon;
     public TextMeshProUGUI name;
@@ -41,6 +42,10 @@ public class 功法分解弹窗 : MonoBehaviour
             gameObject.SetActive(false);
         });
         maskButton.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+        关闭Button.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
         });
