@@ -1870,6 +1870,10 @@ public static Sprite 缚霞流光绫藏品;
 
 	public static Sprite 领主府建筑item亮;
 
+	public static Sprite 坊市按钮底金色;
+
+	public static Sprite 坊市按钮底禁用;
+
 	public static Sprite 道场矿场;
 
 	public static Sprite 道场玄铁洞;
@@ -10895,6 +10899,8 @@ public static Sprite 缚霞流光绫藏品;
 		建筑item亮 = Resources.Load<Sprite>("Sprite/领主府/建筑item亮");
 		领主府建筑item暗 = Resources.Load<Sprite>("Sprite/领主府新/0199_建筑选项_常态_369x156");
 		领主府建筑item亮 = Resources.Load<Sprite>("Sprite/领主府新/0204_建筑选项_选中_389x176");
+		坊市按钮底金色 = Resources.Load<Sprite>("Sprite/坊市新/0572_按钮底_金色_172x51");
+		坊市按钮底禁用 = Resources.Load<Sprite>("Sprite/坊市新/0549_按钮底_禁用_164x43");
 		loadedCount = 800;
 		if (onProgress != null) onProgress(loadedCount / totalItems);
 		yield return null;

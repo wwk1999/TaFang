@@ -26,6 +26,8 @@ public class 坊市item : MonoBehaviour
     public Button 购买Button;
     public TextMeshProUGUI 价格;
     public GameObject 售空;
+    // 新美术：购买按钮有「可购金色 172x51」和「禁用 164x43」两态
+    public Image 按钮底;
     [NonSerialized] public 法器Type 法器Type;
     [NonSerialized] public 仙石Type 仙石Type;
     [NonSerialized] public 丹药Type 丹药Type;
@@ -124,13 +126,12 @@ public class 坊市item : MonoBehaviour
 
     public void SetItem()
     {
-        售空.gameObject.SetActive(是否被购买);
+        bool 已购 = 是否被购买;
         if (法器Type != 法器Type.None)
         {
             name.text = 法器Config.Get法器Name(法器Type, 阶数);
             name.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
             icon.sprite = ResourcesConfig.Get法器Sprite(法器Type, 阶数);
-            bg.sprite = ResourcesConfig.Get传道背景框(QualityType);
             iconBg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
             desc.text = 法器Config.多语言法器descDic[法器Type];
             价格.text = PlayerData.S.格式化数字(坊市Config.Get法器价格(阶数) );
@@ -141,7 +142,6 @@ public class 坊市item : MonoBehaviour
             name.text = 仙石Config.Get多语言仙石Name(仙石Type);
             name.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
             icon.sprite = ResourcesConfig.Get仙石Sprite(仙石Type, 阶数);
-            bg.sprite = ResourcesConfig.Get传道背景框(QualityType);
             iconBg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
             desc.text = 仙石Config.仙石多语言DescDic[仙石Type];
             价格.text = PlayerData.S.格式化数字(坊市Config.Get仙石价格(阶数, QualityType) );
@@ -152,7 +152,6 @@ public class 坊市item : MonoBehaviour
             name.text = $"{丹药Config.丹药名Dic[丹药Type]}·{阶数}阶";
             name.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
             icon.sprite = ResourcesConfig.Get丹药icon(丹药Type, 阶数);
-            bg.sprite = ResourcesConfig.Get传道背景框(QualityType);
             iconBg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(QualityType);
             desc.text = 丹药Config.Get多语言丹药Desc(丹药Type, QualityType,阶数);
             价格.text = PlayerData.S.格式化数字(坊市Config.Get丹药阶数价格(丹药Type, 阶数, QualityType) );
@@ -162,17 +161,36 @@ public class 坊市item : MonoBehaviour
         {
             if (PlayerData.S.Get丹方解锁(丹方Type, 阶数) || PlayerData.S.Get丹方数量(丹方Type, 阶数) > 0)
             {
-                售空.gameObject.SetActive(true);
-                标签text.text = "已拥有";
+                已购 = true;
             }
             QualityType 丹方品质 = 丹药Config.Get丹方品质(阶数);
             name.text = $"{丹药Config.丹方名Dic[丹方Type]}·{阶数}阶";
             name.colorGradientPreset = ResourcesConfig.Get品质TMP(丹方品质);
             icon.sprite = ResourcesConfig.Get丹方icon(丹方Type, 阶数); // 丹方icon按阶数取
-            bg.sprite = ResourcesConfig.Get传道背景框(丹方品质);
             iconBg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(丹方品质);
             desc.text = 丹药Config.多语言丹方DescDic[丹方Type];
             价格.text = PlayerData.S.格式化数字(坊市Config.Get丹方阶数价格(丹方Type, 阶数) );
         }
+
+        设置购买状态(已购);
+    }
+
+    // 已购/已拥有：显示竖标签、按钮切禁用底并禁用点击
+    private void 设置购买状态(bool 已购)
+    {
+        售空.SetActive(已购);
+        if (已购) 标签text.text = "已拥有";
+
+        if (按钮底 != null)
+        {
+            var rt = 按钮底.rectTransform;
+            var 目标图 = 已购 ? ResourcesConfig.坊市按钮底禁用 : ResourcesConfig.坊市按钮底金色;
+            if (目标图 != null) 按钮底.sprite = 目标图;
+            rt.sizeDelta = 已购 ? new Vector2(164, 43) : new Vector2(172, 51);
+            rt.anchoredPosition = 已购 ? Vector2.zero : new Vector2(0, -6);
+        }
+        if (价格 != null)
+            价格.color = 已购 ? new Color32(110, 120, 107, 255) : new Color32(255, 244, 215, 255);
+        购买Button.interactable = !已购;
     }
 }

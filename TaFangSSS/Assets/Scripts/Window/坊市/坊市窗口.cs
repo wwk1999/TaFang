@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Config;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -12,6 +13,8 @@ public class 坊市窗口 : MonoBehaviour
     public GameObject content;
     public TextMeshProUGUI 刷新次数;
     public TextMeshProUGUI 剩余时间;
+    // 标题栏右侧的灵石余额
+    public TextMeshProUGUI 灵石数量;
     public Button 刷新按钮;
     public Button exitButton;
     public Button 左Button;
@@ -96,6 +99,7 @@ public class 坊市窗口 : MonoBehaviour
     public void Show()
     {
         num.text = PlayerData.S.坊市等级.ToString();
+        灵石数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵石]);
         刷新次数.text=PlayerData.S.坊市刷新次数.ToString();
         剩余时间.text = (属性config.每年秒数 - PlayerData.S.道龄S).ToString("F0")+"S";
         foreach (Transform item in content.transform)
