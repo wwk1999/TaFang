@@ -1,45 +1,55 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using Config;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class 城墙法宝item : MonoBehaviour
 {
-   [NonSerialized]public 城墙道具Type type;
-   public Image bg;
-   public Button img;
-   public TextMeshProUGUI name;
-   public TextMeshProUGUI level;
-   public GameObject mask;
+    [NonSerialized] public 城墙道具Type type;
 
-   private void Start()
-   {
-      img.onClick.AddListener(() =>
-      {
-         ObserverModuleManager.S.SendEvent("显示城墙法宝详情弹窗",type);
-      });
-   }
+    public Image 品质框;
+    public Button img;
+    public Image icon;
+    public GameObject 等级底;
+    public TextMeshProUGUI level;
+    public TextMeshProUGUI name;
+    public GameObject 未解锁;
+    public GameObject 已装配;
 
-   public void SetItem()
-   {
-      if (PlayerData.S.城墙道具等级Dic[type] == 0)
-      {
-         mask.gameObject.SetActive(true);
-         level.gameObject.SetActive(false);
-      }
-      else
-      {
-         mask.gameObject.SetActive(false);
-         level.gameObject.SetActive(true);
-      }
-      level.text="LV."+PlayerData.S.城墙道具等级Dic[type];
-      QualityType quality=城墙Config.城墙道具QualityDic[type];
-      bg.sprite=ResourcesConfig.Get道具背景框SpriteByQuality(quality);
-      img.image.sprite = ResourcesConfig.Get城墙Sprite(type);
-      name.text = 城墙Config.多语言城墙道具名Dic[type];
-   }
+    private void Start()
+    {
+        img.onClick.AddListener(() =>
+        {
+            ObserverModuleManager.S.SendEvent("显示城墙法宝详情弹窗", type);
+        });
+    }
+
+    public void SetItem()
+    {
+        QualityType quality = 城墙Config.城墙道具QualityDic[type];
+        品质框.sprite = 城墙资源.品质框(quality);
+        icon.sprite = ResourcesConfig.Get城墙Sprite(type);
+        name.text = 城墙Config.多语言城墙道具名Dic[type];
+
+        int 等级 = PlayerData.S.城墙道具等级Dic[type];
+        bool 解锁 = 等级 > 0;
+        未解锁.SetActive(!解锁);
+        等级底.SetActive(解锁);
+        if (解锁)
+        {
+            level.text = "Lv. " + 等级;
+        }
+
+        bool 已装备 = false;
+        foreach (var kv in PlayerData.S.当前装备城墙道具Dic)
+        {
+            if (kv.Value == type)
+            {
+                已装备 = true;
+                break;
+            }
+        }
+        已装配.SetActive(解锁 && 已装备);
+    }
 }

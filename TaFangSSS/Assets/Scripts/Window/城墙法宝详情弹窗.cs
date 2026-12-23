@@ -1,82 +1,76 @@
-using System;
-using System.Collections;
+﻿using System;
 using System.Collections.Generic;
 using Config;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class 城墙法宝详情弹窗 : MonoBehaviour
 {
-    public RectTransform bgTrans;
     public Button maskButton;
     public Button ExitButton;
-    public Image 艺术字;
+
+    public Image 品质框;
     public Image image;
     public TextMeshProUGUI name;
+    public TextMeshProUGUI level;
+    public Image 品质标签;
+    public TextMeshProUGUI 品质字;
     public TextMeshProUGUI desc;
+
     public TextMeshProUGUI 效果info;
     public TextMeshProUGUI 效果无;
     public GameObject 效果tip;
     public TextMeshProUGUI 升级奖励;
-    public GameObject 升级信息Content;
     public GameObject 升级信息;
+    public GameObject 升级信息Content;
+    public TextMeshProUGUI 升级计数;
+
     [NonSerialized] public 城墙道具Type 城墙道具Type;
 
     public void Show()
     {
         QualityType quality = 城墙Config.城墙道具QualityDic[城墙道具Type];
-        艺术字.sprite=ResourcesConfig.Get艺术字(quality);
-        升级奖励.text = 多语言Config.Get多语言(325) + $"<color=green>{城墙Config.城墙道具升级奖励Dic[quality]}</color>" + "%最大生命值";
+        品质框.sprite = 城墙资源.品质框(quality);
         image.sprite = ResourcesConfig.Get城墙Sprite(城墙道具Type);
         name.text = 城墙Config.多语言城墙道具名Dic[城墙道具Type];
-        desc.text=城墙Config.多语言城墙道具介绍Dic[城墙道具Type];
-        if (quality >= QualityType.宙品)
+        level.text = "Lv. " + PlayerData.S.城墙道具等级Dic[城墙道具Type];
+        品质标签.sprite = 城墙资源.品质标签(quality);
+        品质字.text = 多语言Config.Get多语言(城墙资源.品质Key(quality));
+        品质字.colorGradientPreset = ResourcesConfig.Get品质TMP(quality);
+        desc.text = 城墙Config.多语言城墙道具介绍Dic[城墙道具Type];
+        升级奖励.text = 多语言Config.Get多语言(325) + $"<color=green>{城墙Config.城墙道具升级奖励Dic[quality]}</color>%" + 多语言Config.Get多语言(759);
+
+        bool 有升级信息 = quality >= QualityType.宙品;
+        效果info.gameObject.SetActive(有升级信息);
+        效果无.gameObject.SetActive(!有升级信息);
+        效果无.text = "无";
+        效果tip.SetActive(有升级信息);
+        升级信息.SetActive(有升级信息);
+
+        if (有升级信息)
         {
-            效果info.gameObject.SetActive(true);
             效果info.text = 城墙Config.多语言城墙道具属性Info[城墙Config.城墙道具属性Dic[城墙道具Type]];
-            效果tip.gameObject.SetActive(true);
-            效果无.gameObject.SetActive(false);
-            升级信息.gameObject.SetActive(true);
+
             foreach (Transform item in 升级信息Content.transform)
             {
                 Destroy(item.gameObject);
             }
 
-            List<string> list = null;
-
-            if (城墙Config.城墙道具QualityDic[城墙道具Type] >= QualityType.宙品)
+            int 已达成 = 0;
+            for (int i = 0; i < 城墙Config.城墙道具升级List.Count; i++)
             {
-                list = 城墙Config.多语言城墙道具属性升级Info[城墙Config.城墙道具属性Dic[城墙道具Type]];
-            }else if (城墙Config.城墙道具QualityDic[城墙道具Type] == QualityType.宇品)
-            {
-                list = 城墙Config.多语言橙色城墙道具升级Info;
-            }
-            else
-            {
-                list = 城墙Config.多语言紫色城墙道具升级Info;
-            }
-        
-            for (int i = 0; i <= 4; i++)
-            {
-                var item = Instantiate(Resources.Load("Prefabs/Window/城墙道具升级信息item"), 升级信息Content.transform)
+                var item = Instantiate(Resources.Load<GameObject>("Prefabs/Window/城墙道具升级信息item"), 升级信息Content.transform)
                     .GetComponent<城墙道具升级信息item>();
                 item.城墙道具Type = 城墙道具Type;
                 item.解锁level = 城墙Config.城墙道具升级List[i];
                 item.SetItem();
+                if (PlayerData.S.城墙道具等级Dic[城墙道具Type] >= item.解锁level)
+                {
+                    已达成++;
+                }
             }
-            bgTrans.localPosition = new Vector3(0, 0, 0);
-            bgTrans.sizeDelta = new Vector2(523, 840);
-        }
-        else
-        {
-            效果info.gameObject.SetActive(false);
-            效果tip.gameObject.SetActive(false);
-            效果无.gameObject.SetActive(true);
-            升级信息.gameObject.SetActive(false);
-            bgTrans.localPosition = new Vector3(0, 0, 0);
-            bgTrans.sizeDelta = new Vector2(523, 420);
+            升级计数.text = 已达成 + " / " + 城墙Config.城墙道具升级List.Count;
         }
     }
 
