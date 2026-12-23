@@ -26,8 +26,6 @@ public class ZhaoMuWindow : MonoBehaviour
    public TextMeshProUGUI 当前NormalCount;
    public TextMeshProUGUI GaoJiCount;
    public TextMeshProUGUI 当前GaoJiCount;
-   public Image 普通品质标签;
-   public Image 高级品质标签;
    public Sprite 默认品质标签;
    public Sprite 荒品品质标签;
    public 招募成功弹窗 招募成功弹窗;
@@ -86,8 +84,6 @@ public class ZhaoMuWindow : MonoBehaviour
       var 配置 = 道场Config.聚贤阁配置[PlayerData.S.建筑等级Dic[建筑Type.聚贤阁]];
       QualityType 普通品质 = 取最高品质(配置.普通招募概率);
       QualityType 高级品质 = 取最高品质(配置.高级招募概率);
-      应用品质标签(普通品质标签, 普通品质);
-      应用品质标签(高级品质标签, 高级品质);
    }
 
    private static QualityType 取最高品质(List<float> 概率)
@@ -100,12 +96,7 @@ public class ZhaoMuWindow : MonoBehaviour
       return (QualityType)(最高 + 1);
    }
 
-   private void 应用品质标签(Image 标签, QualityType 品质)
-   {
-      if (标签 == null) return;
-      标签.sprite = 品质 == QualityType.荒品 && 荒品品质标签 != null ? 荒品品质标签 : 默认品质标签;
-   }
-
+   
    public void ShowShangDian()
    {
       foreach (Transform item in 商店Content.transform)

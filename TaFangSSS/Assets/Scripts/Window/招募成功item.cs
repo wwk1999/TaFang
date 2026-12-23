@@ -25,7 +25,10 @@ public class 招募成功item : MonoBehaviour
          return;
       }
 
-      艺术字.sprite = ResourcesConfig.Get艺术字(PropConfig.GetProp品质(propType));
+      if (艺术字 != null)
+      {
+         艺术字.sprite = ResourcesConfig.Get艺术字(PropConfig.GetProp品质(propType));
+      }
       name.text=PropConfig.Get多语言PropName(propType);
       image.sprite=PropConfig.GetPropSprite(propType);
       QualityType qualityType = PropConfig.GetProp品质(propType);
