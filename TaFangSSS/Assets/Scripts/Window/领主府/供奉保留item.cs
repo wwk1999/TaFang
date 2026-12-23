@@ -42,48 +42,63 @@ public class 供奉保留item : MonoBehaviour
             .GetComponent<供奉数值item>();
         矿.建筑Type = 建筑Type.矿场;
         矿.count = 供奉.矿;
+        矿.显示黄 = false;
         矿.SetItem();
         
         var 铁 = Instantiate(_数值itemprefab, 数值Content.transform)
             .GetComponent<供奉数值item>();
         铁.建筑Type = 建筑Type.玄铁洞;
         铁.count = 供奉.铁;
+        铁.显示黄 = false;
+
         铁.SetItem();
         
         var 玉 = Instantiate(_数值itemprefab, 数值Content.transform)
             .GetComponent<供奉数值item>();
         玉.建筑Type = 建筑Type.地脉;
         玉.count = 供奉.玉;
+        玉.显示黄 = false;
+
         玉.SetItem();
         
         var 德 = Instantiate(_数值itemprefab, 数值Content.transform)
             .GetComponent<供奉数值item>();
         德.建筑Type = 建筑Type.功德碑;
         德.count = 供奉.德;
+        德.显示黄 = false;
+
         德.SetItem();
         
         var 贤 = Instantiate(_数值itemprefab, 数值Content.transform)
             .GetComponent<供奉数值item>();
         贤.建筑Type = 建筑Type.聚贤阁;
         贤.count = 供奉.贤;
+        贤.显示黄 = false;
+
         贤.SetItem();
         
         var 丹 = Instantiate(_数值itemprefab, 数值Content.transform)
             .GetComponent<供奉数值item>();
         丹.建筑Type = 建筑Type.炼丹室;
         丹.count = 供奉.丹;
+        丹.显示黄 = false;
+
         丹.SetItem();
         
         var 器 = Instantiate(_数值itemprefab, 数值Content.transform)
             .GetComponent<供奉数值item>();
         器.建筑Type = 建筑Type.炼器室;
         器.count = 供奉.器;
+        器.显示黄 = false;
+
         器.SetItem();
         
         var 兽 = Instantiate(_数值itemprefab, 数值Content.transform)
             .GetComponent<供奉数值item>();
         兽.建筑Type = 建筑Type.灵兽坊;
         兽.count = 供奉.兽;
+        兽.显示黄 = false;
+
         兽.SetItem();
 
         if (供奉.特性list != null)

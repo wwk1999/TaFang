@@ -1866,6 +1866,10 @@ public static Sprite 缚霞流光绫藏品;
 
 	public static Sprite 建筑item亮;
 
+	public static Sprite 领主府建筑item暗;
+
+	public static Sprite 领主府建筑item亮;
+
 	public static Sprite 道场矿场;
 
 	public static Sprite 道场玄铁洞;
@@ -10889,6 +10893,8 @@ public static Sprite 缚霞流光绫藏品;
 		玉髓 = Resources.Load<Sprite>("Sprite/DaoJu/玉髓");
 		建筑item暗 = Resources.Load<Sprite>("Sprite/领主府/建筑item暗");
 		建筑item亮 = Resources.Load<Sprite>("Sprite/领主府/建筑item亮");
+		领主府建筑item暗 = Resources.Load<Sprite>("Sprite/领主府新/0199_建筑选项_常态_369x156");
+		领主府建筑item亮 = Resources.Load<Sprite>("Sprite/领主府新/0204_建筑选项_选中_389x176");
 		loadedCount = 800;
 		if (onProgress != null) onProgress(loadedCount / totalItems);
 		yield return null;
@@ -10908,22 +10914,22 @@ public static Sprite 缚霞流光绫藏品;
 		黑按钮 = Resources.Load<Sprite>("Sprite/按钮/黑按钮");
 		toggle亮 = Resources.Load<Sprite>("Sprite/按钮/toggle亮");
 		toggle暗 = Resources.Load<Sprite>("Sprite/按钮/toggle暗");
-		供奉特性标签彩 = Resources.Load<Sprite>("Sprite/领主府/供奉特性标签/标签彩");
-		供奉特性标签红 = Resources.Load<Sprite>("Sprite/领主府/供奉特性标签/标签红");
+		供奉特性标签彩 = Resources.Load<Sprite>("Sprite/领主府新/0017_技能底框_彩色_88x31");
+		供奉特性标签红 = Resources.Load<Sprite>("Sprite/领主府新/0044_技能底框_红色_88x31");
 		供奉特性标签粉 = Resources.Load<Sprite>("Sprite/领主府/供奉特性标签/标签粉");
-		供奉特性标签橙 = Resources.Load<Sprite>("Sprite/领主府/供奉特性标签/标签橙");
+		供奉特性标签橙 = Resources.Load<Sprite>("Sprite/领主府新/0015_技能底框_橙色_88x31");
 		供奉特性标签紫 = Resources.Load<Sprite>("Sprite/领主府/供奉特性标签/标签紫");
-		供奉特性标签蓝 = Resources.Load<Sprite>("Sprite/领主府/供奉特性标签/标签蓝");
+		供奉特性标签蓝 = Resources.Load<Sprite>("Sprite/领主府新/0040_技能底框_蓝色_88x31");
 		供奉特性标签绿 = Resources.Load<Sprite>("Sprite/领主府/供奉特性标签/标签绿");
-		供奉特性标签白 = Resources.Load<Sprite>("Sprite/领主府/供奉特性标签/标签白");
-		供奉品质标签彩 = Resources.Load<Sprite>("Sprite/领主府/供奉品质标签/标签彩");
-		供奉品质标签红 = Resources.Load<Sprite>("Sprite/领主府/供奉品质标签/标签红");
+		供奉特性标签白 = Resources.Load<Sprite>("Sprite/领主府新/0042_技能底框_白色_88x31");
+		供奉品质标签彩 = Resources.Load<Sprite>("Sprite/领主府新/0013_品质标签_52x29");
+		供奉品质标签红 = Resources.Load<Sprite>("Sprite/领主府新/0013_品质标签_52x29");
 		供奉品质标签粉 = Resources.Load<Sprite>("Sprite/领主府/供奉品质标签/标签粉");
-		供奉品质标签橙 = Resources.Load<Sprite>("Sprite/领主府/供奉品质标签/标签橙");
+		供奉品质标签橙 = Resources.Load<Sprite>("Sprite/领主府新/0013_品质标签_52x29");
 		供奉品质标签紫 = Resources.Load<Sprite>("Sprite/领主府/供奉品质标签/标签紫");
-		供奉品质标签蓝 = Resources.Load<Sprite>("Sprite/领主府/供奉品质标签/标签蓝");
+		供奉品质标签蓝 = Resources.Load<Sprite>("Sprite/领主府新/0013_品质标签_52x29");
 		供奉品质标签绿 = Resources.Load<Sprite>("Sprite/领主府/供奉品质标签/标签绿");
-		供奉品质标签白 = Resources.Load<Sprite>("Sprite/领主府/供奉品质标签/标签白");
+		供奉品质标签白 = Resources.Load<Sprite>("Sprite/领主府新/0013_品质标签_52x29");
 		矿 = Resources.Load<Sprite>("Sprite/领主府/数值icon/矿");
 		丹 = Resources.Load<Sprite>("Sprite/领主府/数值icon/丹");
 		器 = Resources.Load<Sprite>("Sprite/领主府/数值icon/器");

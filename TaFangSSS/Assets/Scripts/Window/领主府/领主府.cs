@@ -30,10 +30,26 @@ public class 领主府 : MonoBehaviour
    public GameObject 当前供奉Content;
    public GameObject 供奉申请Content;
    public Button 申请列表Button;
+   public Button 保留列表Button;
    public GameObject 供奉panel;
-   public TextMeshProUGUI 申请列表标题;
-   public TextMeshProUGUI 申请列表buttontext;
+   // 两个 tab 的美术按状态各切一张（底图/文字图），切换时直接切显隐
+   public GameObject 申请Tab选中底;
+   public GameObject 申请Tab常态底;
+   public GameObject 申请Tab文字选中;
+   public GameObject 申请Tab文字常态;
+   public GameObject 保留Tab选中底;
+   public GameObject 保留Tab常态底;
+   public GameObject 保留Tab文字选中;
+   public GameObject 保留Tab文字常态;
    private bool 显示申请列表 = true;
+
+   // 顶部导航的选中底（供奉/建筑各一张，跟着页面切显隐）
+   public GameObject 供奉选中底;
+   public GameObject 建筑选中底;
+
+   // tab 上数量文字的两套颜色：选中页签浅色、未选中页签深色
+   static readonly Color32 tab选中字色 = new Color32(255, 244, 215, 255);
+   static readonly Color32 tab常态字色 = new Color32(64, 82, 75, 255);
    
    //建筑界面
    public RectTransform 矿石RectTransform;
@@ -59,6 +75,9 @@ public class 领主府 : MonoBehaviour
 
    public GameObject 建筑列表;
    public TextMeshProUGUI 建筑名;
+   public TextMeshProUGUI 建筑等级;
+   // 聚贤阁两张概率表里的等级文字：0左当前 1右当前 2左升级后 3右升级后
+   public TextMeshProUGUI[] 聚贤阁等级文字;
    public Image icon;
    public TextMeshProUGUI info;
    public GameObject 升级材料content;
@@ -345,7 +364,12 @@ public class 领主府 : MonoBehaviour
       });
       申请列表Button.onClick.AddListener(() =>
       {
-         显示申请列表 = !显示申请列表;
+         显示申请列表 = true;
+         Show申请或保留列表();
+      });
+      保留列表Button.onClick.AddListener(() =>
+      {
+         显示申请列表 = false;
          Show申请或保留列表();
       });
       
@@ -353,16 +377,9 @@ public class 领主府 : MonoBehaviour
 
    public void Set切换Button()
    {
-      if (显示供奉)
-      {
-         供奉按钮.image.sprite = ResourcesConfig.红按钮;
-         建筑按钮.image.sprite = ResourcesConfig.黑按钮;
-      }
-      else
-      {
-         供奉按钮.image.sprite = ResourcesConfig.黑按钮;
-         建筑按钮.image.sprite = ResourcesConfig.红按钮;
-      }
+      // 新美术导航：选中态是金色底图，跟着当前页显隐
+      供奉选中底.SetActive(显示供奉);
+      建筑选中底.SetActive(!显示供奉);
    }
    public void Show供奉信息()
    {
@@ -415,11 +432,21 @@ public class 领主府 : MonoBehaviour
       {
          Destroy(item.gameObject);
       }
+      // tab 美术切换：选中页签用「选中底+浅色字图」，另一个用「常态底+深色字图」
+      申请Tab选中底.SetActive(显示申请列表);
+      申请Tab常态底.SetActive(!显示申请列表);
+      申请Tab文字选中.SetActive(显示申请列表);
+      申请Tab文字常态.SetActive(!显示申请列表);
+      保留Tab选中底.SetActive(!显示申请列表);
+      保留Tab常态底.SetActive(显示申请列表);
+      保留Tab文字选中.SetActive(!显示申请列表);
+      保留Tab文字常态.SetActive(显示申请列表);
+      当前供奉申请个数.color = 显示申请列表 ? tab选中字色 : tab常态字色;
+      当前最大供奉申请个数.color = 显示申请列表 ? tab选中字色 : tab常态字色;
+      当前供奉保留个数.color = 显示申请列表 ? tab常态字色 : tab选中字色;
+      当前最大供奉保留个数.color = 显示申请列表 ? tab常态字色 : tab选中字色;
       if (显示申请列表)
       {
-         申请列表标题.text = 多语言Config.Get多语言(570);
-         申请列表buttontext.text = 多语言Config.Get多语言(571);
-         申请列表Button.image.sprite = ResourcesConfig.toggle亮;
          var 申请prefab = Resources.Load("Prefabs/Window/领主府/供奉申请item");
          foreach (var item in PlayerData.S.供奉申请列表)
          {
@@ -430,9 +457,6 @@ public class 领主府 : MonoBehaviour
       }
       else
       {
-         申请列表Button.image.sprite = ResourcesConfig.toggle暗;
-         申请列表标题.text = 多语言Config.Get多语言(632);
-         申请列表buttontext.text = 多语言Config.Get多语言(633);
          var 保留prefab = Resources.Load("Prefabs/Window/领主府/供奉保留item");
          foreach (var item in PlayerData.S.供奉保留列表)
          {
@@ -630,6 +654,7 @@ public class 领主府 : MonoBehaviour
    public void Show建筑信息()
    {
       建筑名.text = 道场Config.Get多语言道场建筑名(HeroWindowController.S.当前显示建筑Type);
+      建筑等级.text = 多语言Config.Get多语言(312) + PlayerData.S.建筑等级Dic[HeroWindowController.S.当前显示建筑Type];
       icon.sprite = ResourcesConfig.Get道场建筑Sprite(HeroWindowController.S.当前显示建筑Type);
       info.text = 道场Config.多语言建筑info[HeroWindowController.S.当前显示建筑Type];
       Show升级材料();
@@ -729,17 +754,18 @@ public class 领主府 : MonoBehaviour
             break;
          
          case 建筑Type.聚贤阁:
+            // 新美术：左表=普通招募（当前/升级后两行），右表=高级招募（当前/升级后两行）
             var 当前招募概率列表 = Instantiate(Resources.Load("Prefabs/Window/领主府/概率升级效果item"), 当前效果content.transform)
                .GetComponent<概率升级效果item>();
             当前招募概率列表.list = 道场Config.聚贤阁配置[PlayerData.S.建筑等级Dic[建筑Type.聚贤阁]].普通招募概率;
             当前招募概率列表.SetItem();
             
-            var 升级招募概率列表 = Instantiate(Resources.Load("Prefabs/Window/领主府/概率升级效果item"), 升级效果content.transform)
+            var 升级招募概率列表 = Instantiate(Resources.Load("Prefabs/Window/领主府/概率升级效果item"), 当前效果content.transform)
                .GetComponent<概率升级效果item>();
             升级招募概率列表.list = 道场Config.聚贤阁配置[1+PlayerData.S.建筑等级Dic[建筑Type.聚贤阁]].普通招募概率;
             升级招募概率列表.SetItem();
             
-            var 当前招募概率列表1 = Instantiate(Resources.Load("Prefabs/Window/领主府/概率升级效果item"), 当前效果content.transform)
+            var 当前招募概率列表1 = Instantiate(Resources.Load("Prefabs/Window/领主府/概率升级效果item"), 升级效果content.transform)
                .GetComponent<概率升级效果item>();
             当前招募概率列表1.list = 道场Config.聚贤阁配置[PlayerData.S.建筑等级Dic[建筑Type.聚贤阁]].高级招募概率;
             当前招募概率列表1.SetItem();
@@ -748,6 +774,14 @@ public class 领主府 : MonoBehaviour
                .GetComponent<概率升级效果item>();
             升级招募概率列表1.list = 道场Config.聚贤阁配置[1+PlayerData.S.建筑等级Dic[建筑Type.聚贤阁]].高级招募概率;
             升级招募概率列表1.SetItem();
+            
+            if (聚贤阁等级文字 != null)
+            {
+               int 当前等级 = PlayerData.S.建筑等级Dic[建筑Type.聚贤阁];
+               for (int i = 0; i < 聚贤阁等级文字.Length; i++)
+                  if (聚贤阁等级文字[i] != null)
+                     聚贤阁等级文字[i].text = 多语言Config.Get多语言(312) + (当前等级 + (i >= 2 ? 1 : 0));
+            }
             break;
          
          case 建筑Type.灵兽坊:
