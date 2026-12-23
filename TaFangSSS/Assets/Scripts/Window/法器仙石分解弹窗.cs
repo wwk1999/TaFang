@@ -207,6 +207,34 @@ public class 法器仙石分解弹窗 : MonoBehaviour
                 });
             }
         }
+
+        // 勾选态：「普通/选中」两张图互斥显隐，选中时整块高亮
+        void 绑定勾选显隐(Toggle toggle)
+        {
+            if (toggle == null) return;
+            Transform 选中框 = toggle.transform.Find("选中");
+            if (选中框 == null) return;
+            Transform 普通框 = toggle.transform.Find("普通");
+
+            void 同步(bool 亮)
+            {
+                选中框.gameObject.SetActive(亮);
+                if (普通框 != null) 普通框.gameObject.SetActive(!亮);
+            }
+
+            // Start 首次执行时 OnEnable 已经跑过（此时监听还没注册），先同步一次当前状态
+            同步(toggle.isOn);
+            toggle.onValueChanged.AddListener(v => 同步(v));
+        }
+        绑定勾选显隐(黄Toggle);
+        绑定勾选显隐(玄Toggle);
+        绑定勾选显隐(地Toggle);
+        绑定勾选显隐(天Toggle);
+        绑定勾选显隐(宇Toggle);
+        绑定勾选显隐(宙Toggle);
+        绑定勾选显隐(洪Toggle);
+        绑定勾选显隐(荒Toggle);
+        foreach (var t in 阶数Toggles) 绑定勾选显隐(t);
     }
 }    
 

@@ -18,6 +18,9 @@ public class 丹药分解弹窗 : MonoBehaviour
     public Toggle 宙Toggle;
     public Toggle 洪Toggle;
     public Toggle 荒Toggle;
+    // 阶数筛选：索引0~8对应1~9阶（丹药最高9阶）；全部不勾表示不限制阶数
+    public Toggle[] 阶数Toggles = new Toggle[16];
+    private readonly bool[] 阶数选中 = new bool[16];
     public Button 分解Button;
     public Button maskButton;
     public Button 关闭Button;
@@ -41,6 +44,10 @@ public class 丹药分解弹窗 : MonoBehaviour
         宙Toggle.isOn = 宙;
         洪Toggle.isOn = 洪;
         荒Toggle.isOn = 荒;
+        for (int i = 0; i < 阶数Toggles.Length && i < 16; i++)
+        {
+            if (阶数Toggles[i] != null) 阶数Toggles[i].isOn = 阶数选中[i];
+        }
     }
 
     private void OnEnable()
@@ -65,6 +72,7 @@ public class 丹药分解弹窗 : MonoBehaviour
         宙 = 存档.品质勾选[5];
         洪 = 存档.品质勾选[6];
         荒 = 存档.品质勾选[7];
+        for (int i = 0; i < 16; i++) 阶数选中[i] = 存档.阶数勾选[i];
     }
 
     private void 保存筛选存档()
@@ -78,6 +86,7 @@ public class 丹药分解弹窗 : MonoBehaviour
         存档.品质勾选[5] = 宙;
         存档.品质勾选[6] = 洪;
         存档.品质勾选[7] = 荒;
+        for (int i = 0; i < 16; i++) 存档.阶数勾选[i] = 阶数选中[i];
     }
 
     private void Start()
@@ -94,6 +103,9 @@ public class 丹药分解弹窗 : MonoBehaviour
 
         分解Button.onClick.AddListener(() =>
         {
+            // 阶数筛选：有任一阶数勾选时只分解对应阶数；全部不勾则不限制阶数
+            bool 限制阶数 = false;
+            for (int i = 0; i < 16; i++) { if (阶数选中[i]) { 限制阶数 = true; break; } }
             // ToList() 先拍快照再遍历：循环体内的 Set丹药数量 会写丹药Dic，
             // 边枚举边写入会抛 "Collection was modified"（索引器写入也递增版本号）
             foreach (var item in PlayerData.S.丹药Dic.ToList())
@@ -120,7 +132,7 @@ public class 丹药分解弹窗 : MonoBehaviour
                     case QualityType.洪品: 分解 = 洪; break;
                     case QualityType.荒品: 分解 = 荒; break;
                 }
-                if (分解)
+                if (分解 && (!限制阶数 || 阶数选中[阶段 - 1]))
                 {
                     PlayerData.S.PropListDic[PropType.灵石] += 丹药Config.Get丹药分解值(丹药Config.丹药类型Dic[丹药Type], 阶段, qualityType) * item.Value;
                     PlayerData.S.Set丹药数量(丹药Type, qualityType, 0, 阶段);
@@ -140,14 +152,33 @@ public class 丹药分解弹窗 : MonoBehaviour
         洪Toggle.onValueChanged.AddListener(v => 洪 = v);
         荒Toggle.onValueChanged.AddListener(v => 荒 = v);
 
-        // 勾选态用美术的「选中框+对勾」整块显隐：Toggle 的 graphic 只控自身透明度，子节点不跟随
+        // 阶数勾选：索引0~15对应1~16阶
+        for (int i = 0; i < 阶数Toggles.Length && i < 16; i++)
+        {
+            int idx = i;
+            if (阶数Toggles[idx] != null)
+            {
+                阶数Toggles[idx].onValueChanged.AddListener(v => 阶数选中[idx] = v);
+            }
+        }
+
+        // 勾选态：「普通/选中」两张图互斥显隐，选中时整块高亮且不残留普通框
         void 绑定勾选显隐(Toggle toggle)
         {
+            if (toggle == null) return;
             Transform 选中 = toggle.transform.Find("选中");
             if (选中 == null) return;
+            Transform 普通 = toggle.transform.Find("普通");
+
+            void 同步(bool 亮)
+            {
+                选中.gameObject.SetActive(亮);
+                if (普通 != null) 普通.gameObject.SetActive(!亮);
+            }
+
             // Start 首次执行时 OnEnable 已经跑过（此时监听还没注册），先同步一次当前状态
-            选中.gameObject.SetActive(toggle.isOn);
-            toggle.onValueChanged.AddListener(v => 选中.gameObject.SetActive(v));
+            同步(toggle.isOn);
+            toggle.onValueChanged.AddListener(v => 同步(v));
         }
         绑定勾选显隐(黄Toggle);
         绑定勾选显隐(玄Toggle);
@@ -157,5 +188,6 @@ public class 丹药分解弹窗 : MonoBehaviour
         绑定勾选显隐(宙Toggle);
         绑定勾选显隐(洪Toggle);
         绑定勾选显隐(荒Toggle);
+        foreach (var t in 阶数Toggles) 绑定勾选显隐(t);
     }
 }
