@@ -16,10 +16,63 @@ public class 任务界面 : MonoBehaviour
     public TextMeshProUGUI 目标;
     public TextMeshProUGUI 详情;
     public TextMeshProUGUI 灵气;
+    public TextMeshProUGUI 灵物名称;
+    public TextMeshProUGUI 印章;
+    public Image 灵魂图标;
     public Button 完成任务按钮;
     public Button 跳转按钮;
 
+    public GameObject 完成禁用底;
+    public GameObject 完成金色底;
+    public TextMeshProUGUI 完成按钮字;
+
+    public Button 全部按钮;
+    public Button 主线按钮;
+    public Button 支线按钮;
+    public 任务筛选按钮 全部筛选;
+    public 任务筛选按钮 主线筛选;
+    public 任务筛选按钮 支线筛选;
+
     public Button exitButton;
+
+    private int 当前筛选;
+
+    private bool 符合筛选(任务Type 任务)
+    {
+        if (任务 == 任务Type.None) return false;
+        if (当前筛选 == 1) return 任务Config.任务配置[任务].任务类型 == 任务类型.主线任务;
+        if (当前筛选 == 2) return 任务Config.任务配置[任务].任务类型 == 任务类型.支线任务;
+        return true;
+    }
+
+    private 任务Type 取第一个符合筛选()
+    {
+        foreach (var item in PlayerData.S.当前任务列表)
+        {
+            if (符合筛选(item)) return item;
+        }
+        return 任务Type.None;
+    }
+
+    private void 更新筛选按钮()
+    {
+        全部筛选.设置选中(当前筛选 == 0);
+        主线筛选.设置选中(当前筛选 == 1);
+        支线筛选.设置选中(当前筛选 == 2);
+    }
+
+    public void 切换筛选(int 筛选)
+    {
+        当前筛选 = 筛选;
+        更新筛选按钮();
+        if (!符合筛选(HeroWindowController.S.当前显示任务Type))
+        {
+            HeroWindowController.S.当前显示任务Type = 取第一个符合筛选();
+        }
+        刷新列表();
+        Show任务信息();
+    }
+
     public void Show任务信息()
     {
         if (HeroWindowController.S.当前显示任务Type == 任务Type.None)
@@ -28,13 +81,24 @@ public class 任务界面 : MonoBehaviour
             return;
         }
         任务信息.SetActive(true);
-        完成任务按钮.interactable = PlayerData.S.任务完成字典[HeroWindowController.S.当前显示任务Type];
-        任务类型 任务类型 = 任务Config.任务配置[HeroWindowController.S.当前显示任务Type].任务类型;
-        string 类型 = 任务类型 == 任务类型.主线任务 ? "["+任务Config.Get多语言类型名(任务类型.主线任务)+"]"  : "["+任务Config.Get多语言类型名(任务类型.支线任务)+"]" ;
-        name.text = 类型 + 任务Config.Get多语言任务名(HeroWindowController.S.当前显示任务Type);
+        var 配置 = 任务Config.任务配置[HeroWindowController.S.当前显示任务Type];
+        bool 可领取 = PlayerData.S.任务完成字典[HeroWindowController.S.当前显示任务Type];
+        完成任务按钮.interactable = 可领取;
+        完成禁用底.SetActive(!可领取);
+        完成金色底.SetActive(可领取);
+        if (完成按钮字 != null)
+        {
+            完成按钮字.text = 多语言Config.Get多语言(750);
+            完成按钮字.color = 可领取 ? new Color32(58, 42, 18, 255) : new Color32(198, 204, 200, 255);
+        }
+        任务类型 任务类型 = 配置.任务类型;
+        if (印章 != null) 印章.text = 任务Config.Get多语言类型名(任务类型);
+        name.text = 任务Config.Get多语言任务名(HeroWindowController.S.当前显示任务Type);
         目标.text = 任务Config.Get多语言任务目标(HeroWindowController.S.当前显示任务Type);
         详情.text = 任务Config.Get多语言任务详情(HeroWindowController.S.当前显示任务Type);
-        灵气.text = 多语言Config.Get多语言(36)+ "X" + 任务Config.任务配置[HeroWindowController.S.当前显示任务Type].灵气;
+        灵气.text = "× " + 配置.灵气.ToString("N0");
+        if (灵物名称 != null) 灵物名称.text = PropConfig.Get多语言PropName(PropType.灵魂);
+        if (灵魂图标 != null) 灵魂图标.sprite = PropConfig.GetPropSprite(PropType.灵魂);
     }
 
     public void 刷新列表()
@@ -44,31 +108,42 @@ public class 任务界面 : MonoBehaviour
             Destroy(item.gameObject);
         }
 
-        foreach (var item in PlayerData.S.当前任务列表)
+        if (当前筛选 != 2)
         {
-            if (任务Config.任务配置[item].任务类型 == 任务类型.主线任务)
+            foreach (var item in PlayerData.S.当前任务列表)
             {
-                var 任务item = Instantiate(Resources.Load("Prefabs/Window/任务/任务界面item"), 任务列表.transform)
-                    .GetComponent<任务界面item>();
-                任务item.任务Type = item;
-                任务item.SetItem();
+                if (任务Config.任务配置[item].任务类型 == 任务类型.主线任务)
+                {
+                    var 任务item = Instantiate(Resources.Load("Prefabs/Window/任务/任务界面item"), 任务列表.transform)
+                        .GetComponent<任务界面item>();
+                    任务item.任务Type = item;
+                    任务item.SetItem();
+                }
             }
         }
-        
-        foreach (var item in PlayerData.S.当前任务列表)
+
+        if (当前筛选 != 1)
         {
-            if (任务Config.任务配置[item].任务类型 == 任务类型.支线任务)
+            foreach (var item in PlayerData.S.当前任务列表)
             {
-                var 任务item = Instantiate(Resources.Load("Prefabs/Window/任务/任务界面item"), 任务列表.transform)
-                    .GetComponent<任务界面item>();
-                任务item.任务Type = item;
-                任务item.SetItem();
+                if (任务Config.任务配置[item].任务类型 == 任务类型.支线任务)
+                {
+                    var 任务item = Instantiate(Resources.Load("Prefabs/Window/任务/任务界面item"), 任务列表.transform)
+                        .GetComponent<任务界面item>();
+                    任务item.任务Type = item;
+                    任务item.SetItem();
+                }
             }
         }
     }
 
     private void OnEnable()
     {
+        if (!符合筛选(HeroWindowController.S.当前显示任务Type))
+        {
+            HeroWindowController.S.当前显示任务Type = 取第一个符合筛选();
+        }
+        更新筛选按钮();
         刷新列表();
         Show任务信息();
     }
@@ -238,13 +313,17 @@ public class 任务界面 : MonoBehaviour
     private void Start()
     {
         ObserverModuleManager.S.RegisterEvent("任务界面item点击",任务界面item点击);
+        ObserverModuleManager.S.RegisterEvent("切换语言",切换语言);
+        全部按钮.onClick.AddListener(() => 切换筛选(0));
+        主线按钮.onClick.AddListener(() => 切换筛选(1));
+        支线按钮.onClick.AddListener(() => 切换筛选(2));
         完成任务按钮.onClick.AddListener(() =>
         {
             添加任务();
             PlayerData.S.PropListDic[PropType.灵魂] += 任务Config.任务配置[HeroWindowController.S.当前显示任务Type].灵气;
             ObserverModuleManager.S.SendEvent("SendUIToast","任务完成,获得灵魂X"+任务Config.任务配置[HeroWindowController.S.当前显示任务Type].灵气);
             PlayerData.S.当前任务列表.Remove(HeroWindowController.S.当前显示任务Type);
-            HeroWindowController.S.当前显示任务Type = 任务Type.None;
+            HeroWindowController.S.当前显示任务Type = 取第一个符合筛选();
             ObserverModuleManager.S.SendEvent("刷新任务栏");
             Show任务信息();
             刷新列表();
@@ -488,8 +567,15 @@ public class 任务界面 : MonoBehaviour
         }
     }
 
+    private void 切换语言(object[] obj)
+    {
+        刷新列表();
+        Show任务信息();
+    }
+
     private void OnDestroy()
     {
         ObserverModuleManager.S.UnRegisterEvent("任务界面item点击",任务界面item点击);
+        ObserverModuleManager.S.UnRegisterEvent("切换语言",切换语言);
     }
 }

@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace HongHuang.UIDelivery
+namespace HongHuang.任务UISample
 {
     // 资源路径相对 layout.json。这里只负责读布局、摆图和报告点击。
-    [Serializable] public sealed class HHScreenLayout
+    [Serializable] public sealed class 任务HHScreenLayout
     {
         public int version;
         public int[] canvas;
@@ -39,9 +39,9 @@ namespace HongHuang.UIDelivery
             public bool locked;
         }
 
-        public static HHScreenLayout Read(string json)
+        public static 任务HHScreenLayout Read(string json)
         {
-            HHScreenLayout data = JsonUtility.FromJson<HHScreenLayout>(json.TrimStart('\ufeff'));
+            任务HHScreenLayout data = JsonUtility.FromJson<任务HHScreenLayout>(json.TrimStart('\ufeff'));
             if (data == null || data.version != 1 || data.windows == null || data.canvas == null ||
                 data.origin != "top-left" || data.order != "back-to-front")
                 throw new FormatException("请使用本包 layout.json");
