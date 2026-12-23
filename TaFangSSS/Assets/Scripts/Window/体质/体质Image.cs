@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Config;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class 体质Image : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerMoveHandler
 {
@@ -15,6 +16,9 @@ public class 体质Image : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     
     [Tooltip("是否在鼠标移出时立即销毁")]
     [SerializeField] private bool destroyOnExit = true;
+
+    [Tooltip("弹窗与画布边缘的最小间距")]
+    [SerializeField] private float 边距 = 8f;
     // 当前显示的弹窗实例
     private GameObject currentPopup;
     // 弹窗所在的Canvas
@@ -87,6 +91,7 @@ public class 体质Image : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         DestroyPopup();
     }
     
+    /// <summary>弹窗以左上角为轴点跟随鼠标，需要夹在画布范围内，避免贴边时超出界面。</summary>
     private void UpdatePopupPosition(Vector2 mousePosition)
     {
         if (currentPopup == null) return;
@@ -104,12 +109,29 @@ public class 体质Image : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                 targetCanvas.worldCamera, 
                 out localPoint))
         {
-            rectTransform.localPosition = localPoint;
+            rectTransform.localPosition = 限制在画布内(localPoint, rectTransform, canvasRect);
         }
         else
         {
             // 如果转换失败，使用屏幕坐标直接设置
             rectTransform.position = mousePosition + popupOffset;
         }
+    }
+
+    private Vector2 限制在画布内(Vector2 目标位置, RectTransform 弹窗, RectTransform 画布)
+    {
+        // 弹窗高度由内容动态撑开，先重算布局再取尺寸
+        LayoutRebuilder.ForceRebuildLayoutImmediate(弹窗);
+        Vector2 尺寸 = 弹窗.rect.size;
+        Rect 范围 = 画布.rect;
+
+        float 左边 = 范围.xMin + 边距;
+        float 右边 = 范围.xMax - 尺寸.x - 边距;
+        float 上边 = 范围.yMax - 边距;
+        float 下边 = 范围.yMin + 尺寸.y + 边距;
+
+        目标位置.x = Mathf.Clamp(目标位置.x, 左边, Mathf.Max(左边, 右边));
+        目标位置.y = Mathf.Clamp(目标位置.y, Mathf.Min(上边, 下边), 上边);
+        return 目标位置;
     }
 }

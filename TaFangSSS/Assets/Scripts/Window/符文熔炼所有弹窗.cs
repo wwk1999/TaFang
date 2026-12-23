@@ -17,6 +17,7 @@ public class 符文熔炼所有弹窗 : MonoBehaviour
     public Toggle 荒品Toggle;
     public Button 熔炼Button;
     public Button maskButton;
+    public Button 关闭Button;
     private bool 黄=false;
     private bool 玄=false;
     private bool 地=false;
@@ -73,12 +74,43 @@ public class 符文熔炼所有弹窗 : MonoBehaviour
         SetToggle();
     }
 
+    /// <summary>勾选框的 普通/选中 两张图互斥切换。</summary>
+    private void 绑定勾选显隐(Toggle toggle)
+    {
+        if (toggle == null) return;
+        Transform 选中框 = toggle.transform.Find("选中");
+        if (选中框 == null) return;
+        Transform 普通框 = toggle.transform.Find("普通");
+
+        void 同步(bool 亮)
+        {
+            选中框.gameObject.SetActive(亮);
+            if (普通框 != null) 普通框.gameObject.SetActive(!亮);
+        }
+
+        // Start 首次执行时 OnEnable 已经跑过（此时监听还没注册），先同步一次当前状态
+        同步(toggle.isOn);
+        toggle.onValueChanged.AddListener(v => 同步(v));
+    }
+
     private void Start()
     {
         maskButton.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
         });
+        关闭Button.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+        绑定勾选显隐(黄品Toggle);
+        绑定勾选显隐(玄品Toggle);
+        绑定勾选显隐(地品Toggle);
+        绑定勾选显隐(天品Toggle);
+        绑定勾选显隐(宇品Toggle);
+        绑定勾选显隐(宙品Toggle);
+        绑定勾选显隐(洪品Toggle);
+        绑定勾选显隐(荒品Toggle);
         熔炼Button.onClick.AddListener(() =>
         {
             int 新符文总数 = 0;
