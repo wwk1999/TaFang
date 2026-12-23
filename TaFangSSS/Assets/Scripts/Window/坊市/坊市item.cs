@@ -54,8 +54,9 @@ public class 坊市item : MonoBehaviour
                 法器 法器 = 法器Config.Get坊市法器(法器Type, QualityType, 阶数);
                 PlayerData.S.法器列表.Add(法器);
                 ObserverModuleManager.S.SendEvent("SendUIToast", "购买成功");
-                售空.gameObject.SetActive(true);
                 PlayerData.S.坊市物品列表[index].是否被购买 = true;
+                是否被购买 = true;
+                设置购买状态(true, false);
                 PlayerData.S.任务完成字典[任务Type.坊市购买物品] = true;
                 ObserverModuleManager.S.SendEvent("刷新任务栏");
 
@@ -75,8 +76,9 @@ public class 坊市item : MonoBehaviour
                 PlayerData.S.仙石列表.Add(仙石);
                 ObserverModuleManager.S.SendEvent("SendUIToast", "购买成功");
 
-                售空.gameObject.SetActive(true);
                 PlayerData.S.坊市物品列表[index].是否被购买 = true;
+                是否被购买 = true;
+                设置购买状态(true, false);
                 PlayerData.S.任务完成字典[任务Type.坊市购买物品] = true;
                 ObserverModuleManager.S.SendEvent("刷新任务栏");
 
@@ -95,8 +97,9 @@ public class 坊市item : MonoBehaviour
                 PlayerData.S.Set丹药数量(丹药Type, QualityType, PlayerData.S.Get丹药数量(丹药Type, QualityType, 阶数) + 1, 阶数);
                 ObserverModuleManager.S.SendEvent("SendUIToast", "购买成功");
 
-                售空.gameObject.SetActive(true);
                 PlayerData.S.坊市物品列表[index].是否被购买 = true;
+                是否被购买 = true;
+                设置购买状态(true, false);
                 PlayerData.S.任务完成字典[任务Type.坊市购买物品] = true;
                 ObserverModuleManager.S.SendEvent("刷新任务栏");
 
@@ -115,8 +118,9 @@ public class 坊市item : MonoBehaviour
                 PlayerData.S.Set丹方数量(丹方Type, 阶数, PlayerData.S.Get丹方数量(丹方Type, 阶数) + 1);
                 ObserverModuleManager.S.SendEvent("SendUIToast", "购买成功");
 
-                售空.gameObject.SetActive(true);
                 PlayerData.S.坊市物品列表[index].是否被购买 = true;
+                是否被购买 = true;
+                设置购买状态(true, false);
                 PlayerData.S.任务完成字典[任务Type.坊市购买物品] = true;
                 ObserverModuleManager.S.SendEvent("刷新任务栏");
 
@@ -127,6 +131,7 @@ public class 坊市item : MonoBehaviour
     public void SetItem()
     {
         bool 已购 = 是否被购买;
+        bool 已拥有 = false;
         if (法器Type != 法器Type.None)
         {
             name.text = 法器Config.Get法器Name(法器Type, 阶数);
@@ -161,7 +166,7 @@ public class 坊市item : MonoBehaviour
         {
             if (PlayerData.S.Get丹方解锁(丹方Type, 阶数) || PlayerData.S.Get丹方数量(丹方Type, 阶数) > 0)
             {
-                已购 = true;
+                已拥有 = true;
             }
             QualityType 丹方品质 = 丹药Config.Get丹方品质(阶数);
             name.text = $"{丹药Config.丹方名Dic[丹方Type]}·{阶数}阶";
@@ -172,25 +177,26 @@ public class 坊市item : MonoBehaviour
             价格.text = PlayerData.S.格式化数字(坊市Config.Get丹方阶数价格(丹方Type, 阶数) );
         }
 
-        设置购买状态(已购);
+        设置购买状态(已购, 已拥有);
     }
 
-    // 已购/已拥有：显示竖标签、按钮切禁用底并禁用点击
-    private void 设置购买状态(bool 已购)
+    // 已购买/已拥有：显示竖标签、按钮切禁用底并禁用点击
+    private void 设置购买状态(bool 已购, bool 已拥有)
     {
-        售空.SetActive(已购);
-        if (已购) 标签text.text = "已拥有";
+        bool 不可购 = 已购 || 已拥有;
+        售空.SetActive(不可购);
+        if (不可购) 标签text.text = 已购 ? "已购买" : "已拥有";
 
         if (按钮底 != null)
         {
             var rt = 按钮底.rectTransform;
-            var 目标图 = 已购 ? ResourcesConfig.坊市按钮底禁用 : ResourcesConfig.坊市按钮底金色;
+            var 目标图 = 不可购 ? ResourcesConfig.坊市按钮底禁用 : ResourcesConfig.坊市按钮底金色;
             if (目标图 != null) 按钮底.sprite = 目标图;
-            rt.sizeDelta = 已购 ? new Vector2(164, 43) : new Vector2(172, 51);
-            rt.anchoredPosition = 已购 ? Vector2.zero : new Vector2(0, -6);
+            rt.sizeDelta = 不可购 ? new Vector2(164, 43) : new Vector2(172, 51);
+            rt.anchoredPosition = 不可购 ? Vector2.zero : new Vector2(0, -6);
         }
         if (价格 != null)
-            价格.color = 已购 ? new Color32(110, 120, 107, 255) : new Color32(255, 244, 215, 255);
-        购买Button.interactable = !已购;
+            价格.color = 不可购 ? new Color32(110, 120, 107, 255) : new Color32(255, 244, 215, 255);
+        购买Button.interactable = !不可购;
     }
 }
