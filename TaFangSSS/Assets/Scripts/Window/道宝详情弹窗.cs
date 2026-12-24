@@ -47,7 +47,6 @@ public class 道宝详情弹窗 : MonoBehaviour
         name.text = 道宝Config.多语言道宝NameDic[道宝Type];
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(quality);
         level.text = "Lv. " + PlayerData.S.道宝LevelDic[道宝Type];
-        品质标签.sprite = 道宝资源.品质标签(quality);
         品质字.text = 多语言Config.Get多语言品质(quality);
         info.text = 道宝Config.多语言道宝InfoDic[道宝Type];
 

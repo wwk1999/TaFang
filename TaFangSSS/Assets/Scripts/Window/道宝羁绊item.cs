@@ -27,7 +27,6 @@ public class 道宝羁绊item : MonoBehaviour
     {
         icon.sprite = ResourcesConfig.Get羁绊Sprite(羁绊Type);
         name.text = 道宝Config.Get多语言羁绊名(羁绊Type);
-        name.colorGradientPreset = ResourcesConfig.Get品质TMP(道宝Config.道宝QualityToQuality[道宝Config.羁绊配置[羁绊Type].品质]);
         level.text = "Lv." + 道宝Config.Get羁绊Level(羁绊Type);
         效果.text = 道宝Config.Get多语言羁绊效果描述(羁绊Type);
     }

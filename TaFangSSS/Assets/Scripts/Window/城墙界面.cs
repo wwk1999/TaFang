@@ -184,7 +184,7 @@ public class 城墙界面 : MonoBehaviour
             {
                 if (btn == null) continue;
                 btn.设置选中(btn.分类 == 分类);
-                btn.名称.text = 道宝Config.多语言道宝QualityNameDic[(道宝Quality)btn.分类];
+                btn.名称.text = 道宝Config.多语言道宝QualityNameDic[分类列表[Mathf.Clamp(btn.分类, 0, 分类列表.Length - 1)]];
             }
         }
     }

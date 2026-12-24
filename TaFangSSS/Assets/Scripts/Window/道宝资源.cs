@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>道宝界面新美术资源：八品通用品质框、品质标签。</summary>
 public static class 道宝资源
 {
-    static readonly string[] 品质名 = { "", "黄品", "玄品", "地品", "天品", "宇品", "宙品", "洪品", "荒品" };
+    static readonly string[] 品质名 = { "", "1_黄品", "2_玄品", "3_地品", "4_天品", "5_宇品", "6_宙品", "7_洪品", "8_荒品" };
     static readonly Sprite[] 品质框缓存 = new Sprite[9];
     static readonly Sprite[] 品质标签缓存 = new Sprite[9];
 

@@ -21,6 +21,7 @@ public static class 道宝界面拼装
     const string 详情弹窗路径 = "Assets/Resources/Prefabs/Window/道宝详情弹窗.prefab";
 
     static readonly Color32 墨色 = new Color32(25, 47, 42, 255);
+    static readonly Color32 印红 = new Color32(154, 52, 38, 255);
     static readonly Color32 正文 = new Color32(44, 57, 50, 255);
     static readonly Color32 标金 = new Color32(122, 92, 42, 255);
     static readonly Color32 侧栏金 = new Color32(244, 237, 216, 255);
@@ -288,9 +289,9 @@ public static class 道宝界面拼装
         图("卡底", root.transform, "V04_0160_羁绊卡底_常态_477x114", 0, 1, 477, 114);
         图("圆形格位", root.transform, "V04_0161_圆形格位_81x79", 16, 17, 81, 79);
         var icon = 空图("图标", root.transform, 21, 21, 72, 72);
-        var 名称 = 文字("名称", root.transform, 118, 23, 180, 32, 24, 墨色);
-        var level = 文字("等级", root.transform, 340, 27, 110, 24, 19, 正文, TextAlignmentOptions.Right);
-        var 效果 = 文字("效果", root.transform, 118, 64, 300, 26, 18, 标金);
+        var 名称 = 文字("名称", root.transform, 118, 23, 180, 32, 24, 侧栏金);
+        var level = 文字("等级", root.transform, 340, 27, 110, 24, 19, 侧栏金, TextAlignmentOptions.Right);
+        var 效果 = 文字("效果", root.transform, 118, 64, 300, 26, 18, 侧栏金);
         图("箭头_进入", root.transform, "V04_0166_箭头_进入_11x18", 447, 48, 11, 18);
 
         var comp = root.AddComponent<道宝羁绊item>();
@@ -339,7 +340,7 @@ public static class 道宝界面拼装
         var 名称 = 文字("名称", bg, 210, 113, 148, 43, 30, 墨色);
         var 等级 = 文字("等级", bg, 355, 121, 90, 25, 23, 墨色);
         var 标签 = 图("品质标签", bg, "V04_0204_品质标签_洪品_57x28", 459, 120, 57, 28);
-        var 品质字 = 文字("品质字", 标签, 0, 0, 57, 28, 17, 侧栏金, TextAlignmentOptions.Center);
+        var 品质字 = 文字("品质字", 标签, 0, 0, 57, 28, 17, 印红, TextAlignmentOptions.Center);
         var 介绍 = 文字("介绍", bg, 210, 166, 383, 84, 21, 正文, TextAlignmentOptions.TopLeft, true);
 
         图("效果标题线_左", bg, "V04_0010_菱形标题线_左_14x15", 60, 295, 14, 15);
@@ -434,15 +435,15 @@ public static class 道宝界面拼装
 
         // 03 羁绊侧栏头部
         图("菱形标题线_左", 界面, "V04_0151_菱形标题线_左_79x11", 1429, 137, 79, 11);
-        var 加成标题 = 文字("字_总修炼速度加成", 界面, 1523, 128, 206, 28, 24, 墨色);
+        var 加成标题 = 文字("字_总修炼速度加成", 界面, 1523, 128, 206, 28, 24, 侧栏金);
         挂多语言(加成标题, 762);
         图("菱形标题线_右", 界面, "V04_0153_菱形标题线_右_79x11", 1744, 137, 79, 11);
-        var 总修炼速度加成 = 文字("总修炼速度加成", 界面, 1494, 172, 264, 56, 40, 墨色, TextAlignmentOptions.Center);
+        var 总修炼速度加成 = 文字("总修炼速度加成", 界面, 1494, 172, 264, 56, 40, 侧栏金, TextAlignmentOptions.Center);
         图("金色分隔线", 界面, "V04_0155_金色分隔线_491x1", 1380, 253, 491, 1);
         图("图标_双环", 界面, "V04_0156_图标_双环_34x26", 1402, 283, 34, 26);
-        var 已激活标题 = 文字("字_已激活羁绊", 界面, 1455, 283, 139, 27, 24, 墨色);
+        var 已激活标题 = 文字("字_已激活羁绊", 界面, 1455, 283, 139, 27, 24, 侧栏金);
         挂多语言(已激活标题, 763);
-        var 已激活数量 = 文字("已激活数量", 界面, 1770, 280, 80, 32, 24, 正文, TextAlignmentOptions.Right);
+        var 已激活数量 = 文字("已激活数量", 界面, 1770, 280, 80, 32, 24, 侧栏金, TextAlignmentOptions.Right);
 
         // 04 已激活羁绊列表（可滚动）
         var 羁绊滚动 = 节点("羁绊滚动", 界面, 1387, 334, 477, 577);
@@ -555,6 +556,12 @@ public static class 道宝界面拼装
         {
             var canvas = 旧.transform.Find("Canvas");
             var src = canvas != null ? canvas.Find(名) : null;
+            if (src == null && canvas != null)
+            {
+                // 上一次拼装已把旧面板移到「界面」节点下
+                var 界面 = canvas.Find("界面");
+                if (界面 != null) src = 界面.Find(名.Trim());
+            }
             if (src == null)
             {
                 Debug.LogWarning("旧道宝界面里找不到节点：" + 名);
@@ -607,6 +614,7 @@ public static class 道宝界面拼装
             var item = itemGo.GetComponent<道宝item>();
             item.品质框.sprite = 取品质框(品质框名);
             item.icon.sprite = 道宝图标(名[i]);
+            if (item.icon.sprite == null) item.icon.color = new Color(1, 1, 1, 0);
             item.name.text = 名[i];
             item.name.gameObject.SetActive(显示名字);
             bool 开 = 等级[i] > 0;
@@ -625,6 +633,7 @@ public static class 道宝界面拼装
             var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, 内容.transform);
             var c = go.GetComponent<道宝羁绊item>();
             c.icon.sprite = 羁绊图标(名[i]);
+            if (c.icon.sprite == null) c.icon.color = new Color(1, 1, 1, 0);
             c.name.text = 名[i];
             c.level.text = "Lv." + 等级[i];
             c.效果.text = 效果[i];
@@ -720,8 +729,8 @@ public static class 道宝界面拼装
             var 弹窗 = c界面.道宝详情弹窗;
             弹窗.gameObject.SetActive(true);
             弹窗.品质框.sprite = 取品质框("7_洪品");
-            弹窗.品质标签.sprite = 取图("V05_0108_品质标签_洪品_50x26");
             弹窗.image.sprite = 道宝图标("盘古幡");
+            if (弹窗.image.sprite == null) 弹窗.image.color = new Color(1, 1, 1, 0);
             弹窗.name.text = "盘古幡";
             弹窗.level.text = "Lv. 171";
             弹窗.品质字.text = "洪品";
