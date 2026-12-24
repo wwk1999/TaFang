@@ -188,10 +188,12 @@ public class Entrance : MonoBehaviour
       Debug.Log("[诊断] Entrance InitRenWu 前 frame=" + Time.frameCount);
       InitRenWu();
       Debug.Log("[诊断] Entrance InitRenWu 后 frame=" + Time.frameCount);
-      // 首次进游戏 FightController.Awake 可能早于属性总表就绪，那时抓的元素/职业乘区、体质、
-      // 城墙血量快照都是未加成值，整场战斗伤害会明显偏低。这里在数据就绪后重新抓一次覆盖，
-      // 否则同一场战斗内任何"返回道场再返回战斗"都修不回来，只能退出战斗销毁实例。
+      // 进场帧 FightController 可能被销毁重建（对象池预热提前创建、FightScene 还没 loaded），
+      // 这里在 InitRenWu 之后重新抓一次全局乘区，覆盖到真正存活的那个实例上，
+      // 避免整场战斗按旧实例的默认值（乘区 0/1）结算。
       FightController.S.初始化战斗属性();
+      // 进场帧单例可能被销毁重建，InitRenWu 的数据会跟着旧实例丢；下一帧补登记人物item
+      StartCoroutine(校正出战初始化());
       Debug.Log("[诊断] Entrance Set血条 前 frame=" + Time.frameCount);
       Set血条();
       Debug.Log("[诊断] Entrance Set血条 后 frame=" + Time.frameCount);
@@ -326,9 +328,9 @@ public class Entrance : MonoBehaviour
       }
       foreach (var item in PlayerData.S.出战英雄List[PlayerData.S.当前出战编队-1])
       {
+          // 献祭英雄不上场：只参与全局献祭增伤（由 FightController.初始化全局战斗乘区 统一计算）
           if (FightController.S.英雄符文属性[item].献祭自身加强相邻英雄 > 0)
           {
-              FightController.S.献祭英雄列表.Add(new 献祭属性(){index = index,count = FightController.S.英雄符文属性[item].献祭自身加强相邻英雄});
               index++;
               continue;
           }
@@ -388,13 +390,6 @@ public class Entrance : MonoBehaviour
              FightController.S.元始数量 = 英雄星级属性.元始攻击数量+(int)FightController.S.英雄技能树属性[HeroType.元始].元始火种个数;
          }
 
-         FightController.S.领主总攻击力 = 属性config.总属性.总攻击力;
-         foreach (var item1 in HeroConfig.HeroNameDic)
-         {
-             FightController.S.技能树总所有英雄伤害+=英雄技能树Config.Get英雄技能树属性(item1.Key).增加所有英雄伤害;
-         }
-
-         FightController.S.领主暴击率 = 属性config.总属性.暴击率 * 100;
          var renwu = Instantiate(Resources.Load("Prefabs/Fight/人物Item"),人物Parent.transform).GetComponent<人物item>();
          renwu.heroType = item;
          renwu.index=index;
@@ -403,75 +398,32 @@ public class Entrance : MonoBehaviour
          renwu.原始Pos = renwu.transform.position;
          FightController.S.人物items[item] = renwu;
          FightController.S.出战英雄编号[item] = index;
-         初始化英雄元素和职业个数(item);
          index++;
       }
-
-      foreach (var item in FightController.S.出战元素个数)
-      {
-          if (item.Value > 0)
-          {
-              FightController.S.不同元素个数++;
-          }
-      }
-      foreach (var item in FightController.S.出战职业个数)
-      {
-          if (item.Value > 0)
-          {
-              FightController.S.不同职业个数++;
-          }
-      }
-      for (int i = 1; i <= 5; i++)
-      {
-          float value = 0;
-          foreach (var item in FightController.S.献祭英雄列表)
-          {
-              if (item.index == i - 1 || item.index == i + 1)
-              {
-                  value += item.count;
-              }
-          }
-          FightController.S.献祭英雄增加伤害[i]=value;
-      }
+      // 领主攻击/暴击、战斗丹药、出战元素与职业计数、献祭增伤这些全局乘区，
+      // 统一由 FightController.初始化全局战斗乘区 整体重算（Entrance.Start 在
+      // InitRenWu 之后会调一次 初始化战斗属性）。不再在这里按循环累加：
+      // 进场帧单例可能被销毁重建，累加结果会整场丢失。
    }
 
-   public void 初始化英雄元素和职业个数(HeroType item)
+   /// <summary>
+   /// 进场帧 FightController 可能被销毁重建（对象池预热提前创建、FightScene 还没就绪），
+   /// InitRenWu 写进去的数据会随旧实例一起销毁，新实例只跑过 Awake。
+   /// 等一帧让销毁真正生效后，把场景里已经创建好的人物item 补登记到当前实例，
+   /// 否则辅助神通的随机目标（人物items）在新实例上是空的。
+   /// </summary>
+   private IEnumerator 校正出战初始化()
    {
-       switch (HeroConfig.HeroZhiYeDic[item].yuanSuType)
+       yield return null;
+       // 此时旧实例已真正销毁，S 取到的（或新建的）就是本场战斗实际存活的实例
+       var fightController = FightController.S;
+       foreach (var renwu in 人物Parent.GetComponentsInChildren<人物item>(true))
        {
-           case YuanSuType.冰:
-               FightController.S.出战元素个数[YuanSuType.冰]++;
-               break;
-           case YuanSuType.黑暗:
-               FightController.S.出战元素个数[YuanSuType.黑暗]++;
-               break;
-           case YuanSuType.火:
-               FightController.S.出战元素个数[YuanSuType.火]++;
-               break;
-           case YuanSuType.物理:
-               FightController.S.出战元素个数[YuanSuType.物理]++;
-               break;
-           case YuanSuType.电:
-               FightController.S.出战元素个数[YuanSuType.电]++;
-               break;
-       }
-       switch (HeroConfig.HeroZhiYeDic[item].zhiYeType)
-       {
-           case ZhiYeType.射手:
-               FightController.S.出战职业个数[ZhiYeType.射手]++;
-               break;
-           case ZhiYeType.战士:
-               FightController.S.出战职业个数[ZhiYeType.战士]++;
-               break;
-           case ZhiYeType.控制:
-               FightController.S.出战职业个数[ZhiYeType.控制]++;
-               break;
-           case ZhiYeType.法师:
-               FightController.S.出战职业个数[ZhiYeType.法师]++;
-               break;
-           case ZhiYeType.辅助:
-               FightController.S.出战职业个数[ZhiYeType.辅助]++;
-               break;
+           if (renwu == null) continue;
+           if (!fightController.人物items.ContainsKey(renwu.heroType))
+               fightController.人物items[renwu.heroType] = renwu;
+           if (!fightController.出战英雄编号.ContainsKey(renwu.heroType))
+               fightController.出战英雄编号[renwu.heroType] = renwu.index;
        }
    }
 

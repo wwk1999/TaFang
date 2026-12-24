@@ -1979,9 +1979,11 @@ public class FightController : XSingleton<FightController>
     }
     /// <summary>
     /// 战斗开场快照：全局元素/职业乘区、体质总属性、城墙血量整场战斗不变，只抓一次。
-    /// 首次进游戏时 Awake 可能早于存档/属性总表就绪，抓到的就是未加成（乘区≈1、城墙血量 0）的快照，
-    /// 整场战斗都按这个低伤害结算，只有退出战斗销毁实例、重进才会重建。
-    /// 因此 Entrance.Start 在 InitRenWu 之后（数据已就绪）会再调一次覆盖。
+    /// 进场帧单例可能被销毁重建（对象池预热提前创建，此时 FightScene 还没 loaded，Awake 走自毁分支，
+    /// 而 Destroy 到帧末才生效，Entrance.InitRenWu 会把数据写进这个即将销毁的旧实例），
+    /// 新实例只跑 Awake，InitRenWu 里那批出战数据会整场丢失。
+    /// 因此出战全局乘区也放进这里整体重算（见 初始化全局战斗乘区），实例重建后可自愈；
+    /// Entrance.Start 在 InitRenWu 之后（数据已就绪）再调一次覆盖。
     /// </summary>
     public void 初始化战斗属性()
     {
@@ -2005,6 +2007,101 @@ public class FightController : XSingleton<FightController>
             城墙当前生命值 = 缓存城墙最大生命值;
             城墙护盾值 = (float)(城墙Config.开局护盾值 / 100f * 缓存城墙最大生命值);
         }
+        初始化全局战斗乘区();
+    }
+
+    /// <summary>
+    /// 出战全局乘区：领主攻击/暴击、战斗丹药、出战元素与职业计数、不同元素/职业个数、
+    /// 献祭增伤、众仙总伤害。全部整体重算后赋值（不累加），
+    /// Hurt 热路径仍只读字段，实例被销毁重建时也不会丢乘区。
+    /// </summary>
+    public void 初始化全局战斗乘区()
+    {
+        var (ok, pd) = PlayerData.TryGet();
+        if (!ok || pd == null) return;
+
+        领主总攻击力 = 属性config.总属性.总攻击力;
+        领主暴击率 = 属性config.总属性.暴击率 * 100;
+
+        战斗丹药属性 = 丹药Config.Get战斗丹药属性();
+        丹药物理伤害 = 战斗丹药属性.物理伤害;
+        丹药黑暗伤害 = 战斗丹药属性.黑暗伤害;
+        丹药火焰伤害 = 战斗丹药属性.火焰伤害;
+        丹药雷电伤害 = 战斗丹药属性.雷电伤害;
+        丹药冰霜伤害 = 战斗丹药属性.冰霜伤害;
+        丹药战士伤害 = 战斗丹药属性.战士伤害;
+        丹药法师伤害 = 战斗丹药属性.法师伤害;
+        丹药控制伤害 = 战斗丹药属性.控制伤害;
+        丹药射手伤害 = 战斗丹药属性.射手伤害;
+        丹药最终伤害 = 战斗丹药属性.最终伤害;
+
+        出战元素个数[YuanSuType.冰] = 0;
+        出战元素个数[YuanSuType.黑暗] = 0;
+        出战元素个数[YuanSuType.火] = 0;
+        出战元素个数[YuanSuType.物理] = 0;
+        出战元素个数[YuanSuType.电] = 0;
+        出战职业个数[ZhiYeType.射手] = 0;
+        出战职业个数[ZhiYeType.战士] = 0;
+        出战职业个数[ZhiYeType.控制] = 0;
+        出战职业个数[ZhiYeType.法师] = 0;
+        出战职业个数[ZhiYeType.辅助] = 0;
+        献祭英雄列表.Clear();
+        不同元素个数 = 0;
+        不同职业个数 = 0;
+
+        int 编队 = pd.当前出战编队 - 1;
+        if (编队 >= 0 && 编队 < pd.出战英雄List.Count)
+        {
+            int index = 1;
+            foreach (var hero in pd.出战英雄List[编队])
+            {
+                if (hero != HeroType.None)
+                {
+                    float 献祭 = Get英雄符文(hero).献祭自身加强相邻英雄;
+                    if (献祭 > 0)
+                    {
+                        // 献祭英雄不上场，也不计入元素/职业个数
+                        献祭英雄列表.Add(new 献祭属性() { index = index, count = 献祭 });
+                        index++;
+                        continue;
+                    }
+                    if (HeroConfig.HeroZhiYeDic.TryGetValue(hero, out var 职业属性))
+                    {
+                        switch (职业属性.yuanSuType)
+                        {
+                            case YuanSuType.冰: 出战元素个数[YuanSuType.冰]++; break;
+                            case YuanSuType.黑暗: 出战元素个数[YuanSuType.黑暗]++; break;
+                            case YuanSuType.火: 出战元素个数[YuanSuType.火]++; break;
+                            case YuanSuType.物理: 出战元素个数[YuanSuType.物理]++; break;
+                            case YuanSuType.电: 出战元素个数[YuanSuType.电]++; break;
+                        }
+                        switch (职业属性.zhiYeType)
+                        {
+                            case ZhiYeType.射手: 出战职业个数[ZhiYeType.射手]++; break;
+                            case ZhiYeType.战士: 出战职业个数[ZhiYeType.战士]++; break;
+                            case ZhiYeType.控制: 出战职业个数[ZhiYeType.控制]++; break;
+                            case ZhiYeType.法师: 出战职业个数[ZhiYeType.法师]++; break;
+                            case ZhiYeType.辅助: 出战职业个数[ZhiYeType.辅助]++; break;
+                        }
+                    }
+                }
+                index++;
+            }
+        }
+        foreach (var item in 出战元素个数)
+            if (item.Value > 0) 不同元素个数++;
+        foreach (var item in 出战职业个数)
+            if (item.Value > 0) 不同职业个数++;
+        for (int i = 1; i <= 5; i++)
+        {
+            float value = 0;
+            foreach (var item in 献祭英雄列表)
+                if (item.index == i - 1 || item.index == i + 1) value += item.count;
+            献祭英雄增加伤害[i] = value;
+        }
+        技能树总所有英雄伤害 = 0;
+        foreach (var item in HeroConfig.HeroNameDic)
+            技能树总所有英雄伤害 += 英雄技能树Config.Get英雄技能树属性(item.Key).增加所有英雄伤害;
     }
 
     public void 重置场景()
