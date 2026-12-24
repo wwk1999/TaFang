@@ -104,7 +104,20 @@ public class 道宝界面 : MonoBehaviour
 
     public void 显示道宝羁绊弹窗(object[] obj)
     {
-        羁绊弹窗.SetActive(true);
+        打开羁绊弹窗(obj != null && obj.Length > 0 && obj[0] is 羁绊Type type ? type : default);
+    }
+
+    void 打开羁绊弹窗(羁绊Type 默认选中)
+    {
+        var 弹窗 = 羁绊弹窗.GetComponent<道宝羁绊弹窗>();
+        if (弹窗 != null)
+        {
+            弹窗.打开(默认选中);
+        }
+        else
+        {
+            羁绊弹窗.SetActive(true);
+        }
     }
 
     private void OnDestroy()
@@ -121,7 +134,7 @@ public class 道宝界面 : MonoBehaviour
         });
         羁绊Button.onClick.AddListener(() =>
         {
-            羁绊弹窗.SetActive(true);
+            打开羁绊弹窗(default);
         });
         exitButton.onClick.AddListener(() =>
         {

@@ -629,6 +629,62 @@ public class 道宝Config
 
         return value;
     }
+
+    /// <summary>羁绊每级真实生效的百分比，与上方「羁绊XX增幅」系列属性保持一致。</summary>
+    public static float Get羁绊每级数值(羁绊Type type)
+    {
+        return type switch
+        {
+            羁绊Type.混沌归元 => 1,   // 羁绊寻宝速度
+            羁绊Type.诛仙剑阵 => 1,   // 羁绊功德
+            羁绊Type.开天辟地 => 10,  // 羁绊灵气
+            羁绊Type.圣德光辉 => 2,   // 羁绊伤害减免
+            羁绊Type.造化乾坤 => 1,   // 羁绊暴击率
+            羁绊Type.菩提风火 => 2,   // 羁绊最终伤害
+            _ => 2,                   // 其余均为 level * 2
+        };
+    }
+
+    /// <summary>羁绊每级效果对应的属性名多语言 Key。</summary>
+    public static int Get羁绊属性Key(羁绊Type type)
+    {
+        return type switch
+        {
+            羁绊Type.混沌归元 => 724,   // 寻宝速度
+            羁绊Type.诛仙剑阵 => 723,   // 功德增幅
+            羁绊Type.开天辟地 => 722,   // 灵气增幅
+            羁绊Type.圣德光辉 => 709,   // 伤害减免
+            羁绊Type.造化乾坤 => 289,   // 暴击率
+            羁绊Type.菩提风火 => 293,   // 最终伤害
+            羁绊Type.天地人 => 720,     // 法师伤害增幅
+            羁绊Type.山河七宝 => 719,   // 射手伤害增幅
+            羁绊Type.弑神定海 => 718,   // 战士伤害增幅
+            羁绊Type.翻海断岳 => 714,   // 黑暗伤害增幅
+            羁绊Type.五行飞仙斩 => 710, // 物理伤害增幅
+            羁绊Type.照落金莲 => 713,   // 雷电伤害增幅
+            羁绊Type.紫金断岳 => 712,   // 冰霜伤害增幅
+            _ => 711,                   // 火焰伤害增幅
+        };
+    }
+
+    /// <summary>羁绊当前生效的总加成 = 羁绊等级 x 每级数值。</summary>
+    public static float Get羁绊当前加成(羁绊Type type)
+    {
+        return Get羁绊Level(type) * Get羁绊每级数值(type);
+    }
+
+    /// <summary>羁绊是否已激活：所需道宝全部解锁。</summary>
+    public static bool 羁绊已激活(羁绊Type type, out int 已解锁数)
+    {
+        已解锁数 = 0;
+        var list = 羁绊配置[type].所需道宝列表;
+        foreach (var item in list)
+        {
+            if (PlayerData.S.道宝LevelDic[item] > 0) 已解锁数++;
+        }
+        return 已解锁数 == list.Count;
+    }
+
     public static Dictionary<道宝Quality, QualityType> 道宝QualityToQuality = new Dictionary<道宝Quality, QualityType>()
     {
         { 道宝Quality.混沌至宝 ,QualityType.荒品},

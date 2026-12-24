@@ -25,6 +25,7 @@ public static class 道宝界面拼装
     static readonly Color32 标金 = new Color32(122, 92, 42, 255);
     static readonly Color32 侧栏金 = new Color32(244, 237, 216, 255);
     static readonly Color32 按钮深字 = new Color32(58, 42, 18, 255);
+    static readonly Color32 激活绿 = new Color32(92, 148, 76, 255);
 
     static TMP_FontAsset 字体;
     static Material 提亮;
@@ -305,13 +306,234 @@ public static class 道宝界面拼装
 
     #endregion
 
+    #region 羁绊弹窗
+
+    /// <summary>筛选按钮：常态/选中两张底图互斥，文字 + 计数。</summary>
+    static Button 筛选按钮(Transform 父, string 名, float x, float y, float w, int 字Key,
+        out GameObject 选中底, out GameObject 常态底, out TextMeshProUGUI 字, out TextMeshProUGUI 数量)
+    {
+        var btn = 按钮(名, 父, x, y, w, 46);
+        常态底 = 图("底_常态", btn.transform, "V04_0335_筛选按钮_常态_171x46", 0, 0, w, 46).gameObject;
+        选中底 = 图("底_选中", btn.transform, "V04_0338_筛选按钮_选中_171x46", 0, 0, w, 46).gameObject;
+        选中底.SetActive(false);
+
+        字 = 文字("字", btn.transform, 40, 12, w - 88, 24, 21, 侧栏金, TextAlignmentOptions.Center);
+        挂多语言(字, 字Key);
+        数量 = 文字("数量", btn.transform, w - 46, 11, 40, 26, 20, 侧栏金, TextAlignmentOptions.Left);
+        return btn;
+    }
+
+    static GameObject 生成羁绊弹窗(Transform 父)
+    {
+        var 弹窗 = 节点("羁绊弹窗", 父, 203, 96, 1515, 889);
+
+        // 透明遮罩：挡住弹窗以外的点击
+        var 遮罩图 = 空图("遮罩", 弹窗, -203, -96, 1920, 1080).GetComponent<Image>();
+        遮罩图.color = new Color(0, 0, 0, 0);
+        遮罩图.raycastTarget = true;
+
+        图("弹窗底板与金色外框", 弹窗, "V04_0237_弹窗底板与金色外框_1512x886", 1, 1, 1512, 886);
+
+        var 顶栏 = 图("弹窗顶栏", 弹窗, "V04_0238_弹窗顶栏_1494x72", 10, 10, 1494, 72);
+        图("标题金菱", 顶栏, "V04_0239_标题金菱_30x30", 28, 21, 30, 30);
+        var 标题 = 文字("字_羁绊", 顶栏, 79, 18, 71, 38, 32, 侧栏金, TextAlignmentOptions.Center);
+        挂多语言(标题, 327);
+
+        var 关闭按钮 = 按钮("关闭按钮", 弹窗, 1435, 23, 45, 45);
+        图("图标_关闭", 关闭按钮.transform, "V04_0199_图标_关闭_34x34", 6, 6, 34, 34);
+
+        // 左侧：侧栏 + 三分筛
+        图("羁绊侧栏山水", 弹窗, "V04_0241_羁绊侧栏山水_574x796", 10, 82, 574, 796);
+
+        var 全部按钮 = 筛选按钮(弹窗, "筛选按钮_全部", 32, 104, 171, 729,
+            out var 全部选中底, out var 全部常态底, out var 全部字, out var 全部数量);
+        var 已激活按钮 = 筛选按钮(弹窗, "筛选按钮_已激活", 210, 104, 172, 765,
+            out var 已激活选中底, out var 已激活常态底, out var 已激活字, out var 已激活数量);
+        var 未激活按钮 = 筛选按钮(弹窗, "筛选按钮_未激活", 389, 104, 171, 766,
+            out var 未激活选中底, out var 未激活常态底, out var 未激活字, out var 未激活数量);
+
+        // 左侧：羁绊列表（滚动）
+        var 滚动 = 节点("羁绊列表滚动", 弹窗, 32, 166, 528, 686);
+        var 列表sr = 滚动.gameObject.AddComponent<ScrollRect>();
+        var 视口 = 节点("Viewport", 滚动, 0, 0, 528, 686);
+        视口.gameObject.AddComponent<RectMask2D>();
+        var 视口图 = 视口.gameObject.AddComponent<Image>();
+        视口图.color = new Color(1, 1, 1, 0);
+        var 列表内容 = 节点("内容Content", 视口, 0, 0, 528, 86);
+        var 列表布局 = 列表内容.gameObject.AddComponent<VerticalLayoutGroup>();
+        列表布局.childAlignment = TextAnchor.UpperLeft;
+        列表布局.spacing = 0;
+        列表布局.childControlWidth = false;
+        列表布局.childControlHeight = false;
+        列表布局.childForceExpandWidth = false;
+        列表布局.childForceExpandHeight = false;
+        var 列表适配 = 列表内容.gameObject.AddComponent<ContentSizeFitter>();
+        列表适配.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        列表适配.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        列表sr.viewport = 视口;
+        列表sr.content = 列表内容;
+        列表sr.horizontal = false;
+        列表sr.vertical = true;
+        列表sr.movementType = ScrollRect.MovementType.Clamped;
+        列表sr.inertia = true;
+        列表sr.scrollSensitivity = 40;
+
+        // 运行时实例化的模板（隐藏）
+        var 模板 = 节点("模板", 弹窗, 0, 0, 0, 0);
+        模板.gameObject.SetActive(false);
+
+        var 卡片根 = 按钮("道宝羁绊卡片", 模板, 0, 0, 528, 86);
+        var 卡片常态底 = 图("底_常态", 卡片根.transform, "V04_0259_羁绊卡底_常态_528x86", 0, 0, 528, 86).gameObject;
+        var 卡片选中底 = 图("底_选中", 卡片根.transform, "V04_0251_羁绊卡底_选中_528x86", 0, 0, 528, 86).gameObject;
+        卡片选中底.SetActive(false);
+        图("圆形格位", 卡片根.transform, "V04_0252_圆形格位_64x64", 17, 11, 64, 64);
+        var 卡片图标 = 空图("图标", 卡片根.transform, 20, 14, 58, 58);
+        var 卡片名称 = 文字("名称", 卡片根.transform, 97, 11, 128, 31, 26, 侧栏金);
+        var 卡片等级 = 文字("等级或成员", 卡片根.transform, 225, 14, 110, 24, 20, 侧栏金, TextAlignmentOptions.Right);
+        var 卡片效果 = 文字("效果", 卡片根.transform, 97, 48, 300, 26, 20, 侧栏金);
+
+        var 卡片已激活组 = 节点("已激活组", 卡片根.transform, 420, 32, 100, 22);
+        图("图标_已激活", 卡片已激活组, "V04_0257_图标_已激活_22x22", 0, 0, 22, 22);
+        var 卡片已激活字 = 文字("字_已激活", 卡片已激活组, 32, 2, 54, 18, 17, 激活绿);
+        挂多语言(卡片已激活字, 765);
+
+        var 卡片未激活组 = 节点("未激活组", 卡片根.transform, 420, 32, 100, 22);
+        图("图标_未激活", 卡片未激活组, "V04_0284_图标_未激活_16x19", 3, 0, 16, 19);
+        var 卡片未激活字 = 文字("字_未激活", 卡片未激活组, 31, 0, 56, 20, 17, 侧栏金);
+        挂多语言(卡片未激活字, 766);
+        卡片未激活组.gameObject.SetActive(false);
+
+        var 卡片组件 = 卡片根.gameObject.AddComponent<道宝羁绊卡片>();
+        卡片组件.选中底 = 卡片选中底;
+        卡片组件.常态底 = 卡片常态底;
+        卡片组件.icon = 卡片图标.GetComponent<Image>();
+        卡片组件.name = 卡片名称;
+        卡片组件.等级或成员 = 卡片等级;
+        卡片组件.效果 = 卡片效果;
+        卡片组件.已激活组 = 卡片已激活组.gameObject;
+        卡片组件.未激活组 = 卡片未激活组.gameObject;
+        卡片组件.未激活字 = 卡片未激活字;
+        卡片组件.bg = 卡片根;
+
+        var 成员根 = 节点("道宝羁绊成员卡", 模板, 0, 0, 205, 240);
+        var 成员品质框 = 空图("品质框", 成员根, 2, 2, 126, 126);
+        图("金色外描边", 成员根, "V04_0317_金色外描边_130x130", 0, 0, 130, 130);
+        var 成员图标 = 空图("图标", 成员根, 19, 17, 92, 92);
+        var 成员名称 = 文字("名称", 成员根, 5, 137, 120, 29, 22, 墨色, TextAlignmentOptions.Center);
+        var 成员等级 = 文字("等级", 成员根, 31, 174, 69, 26, 18, 正文, TextAlignmentOptions.Center);
+        var 最低等级组 = 节点("最低等级组", 成员根, 14, 209, 102, 28);
+        图("标签底", 最低等级组, "V04_0321_最低等级标签底_102x28", 0, 0, 102, 28);
+        var 最低等级字 = 文字("字_最低等级", 最低等级组, 13, 4, 75, 19, 15, 按钮深字, TextAlignmentOptions.Center);
+        挂多语言(最低等级字, 771);
+        var 连接菱形 = 图("连接菱形", 成员根, "V04_0323_成员连接菱形_69x12", 134, 59, 69, 12).gameObject;
+
+        var 成员卡组件 = 成员根.gameObject.AddComponent<道宝羁绊成员卡>();
+        成员卡组件.品质框 = 成员品质框.GetComponent<Image>();
+        成员卡组件.icon = 成员图标.GetComponent<Image>();
+        成员卡组件.name = 成员名称;
+        成员卡组件.level = 成员等级;
+        成员卡组件.最低等级组 = 最低等级组.gameObject;
+        成员卡组件.连接菱形 = 连接菱形;
+
+        // 右侧：宣纸底板 + 山水 + 羁绊详情
+        图("宣纸底板", 弹窗, "V04_0295_宣纸底板_920x796", 584, 82, 920, 796);
+        图("山水与底纹", 弹窗, "V04_0296_山水与底纹_920x796", 584, 82, 920, 796);
+
+        图("羁绊圆形格位", 弹窗, "V04_0297_羁绊圆形格位_174x174", 636, 118, 174, 174);
+        var 详情图标 = 空图("详情图标", 弹窗, 664, 143, 118, 118);
+        图("水墨圆环", 弹窗, "V04_0298_水墨圆环_刻度_172x172", 637, 116, 172, 172);
+
+        var 详情名称 = 文字("详情名称", 弹窗, 843, 136, 200, 53, 40, 墨色);
+        var 详情已激活组 = 节点("已激活组", 弹窗, 1050, 151, 120, 22);
+        图("图标_已激活", 详情已激活组, "V04_0257_图标_已激活_22x22", 0, 0, 22, 22);
+        var 详情已激活字 = 文字("字_已激活", 详情已激活组, 32, 2, 54, 18, 17, 激活绿);
+        挂多语言(详情已激活字, 765);
+        var 详情未激活组 = 节点("未激活组", 弹窗, 1050, 151, 120, 22);
+        图("图标_未激活", 详情未激活组, "V04_0284_图标_未激活_16x19", 3, 0, 16, 19);
+        var 详情未激活字 = 文字("字_未激活", 详情未激活组, 31, 0, 56, 20, 17, 墨色);
+        挂多语言(详情未激活字, 766);
+        详情未激活组.gameObject.SetActive(false);
+
+        var 详情介绍 = 文字("详情介绍", 弹窗, 843, 201, 340, 66, 22, 正文, TextAlignmentOptions.TopLeft, true);
+
+        // 属性栏：羁绊等级 / 每级效果 / 当前加成
+        图("属性栏底板", 弹窗, "V04_0304_属性栏底板_818x114", 635, 322, 818, 114);
+        图("属性分隔线_左", 弹窗, "V04_0305_属性分隔线_1x70", 877, 344, 1, 70);
+        图("属性分隔线_右", 弹窗, "V04_0305_属性分隔线_1x70", 1209, 344, 1, 70);
+
+        var 字_羁绊等级 = 文字("字_羁绊等级", 弹窗, 690, 346, 132, 23, 20, 标金, TextAlignmentOptions.Center);
+        挂多语言(字_羁绊等级, 333);
+        var 详情等级 = 文字("详情等级", 弹窗, 690, 376, 132, 38, 28, 墨色, TextAlignmentOptions.Center);
+
+        var 字_每级效果 = 文字("字_每级效果", 弹窗, 979, 347, 128, 23, 20, 标金, TextAlignmentOptions.Center);
+        挂多语言(字_每级效果, 768);
+        var 详情属性名 = 文字("详情属性名", 弹窗, 950, 384, 130, 30, 18, 墨色, TextAlignmentOptions.Left);
+        var 详情每级数值 = 文字("详情每级数值", 弹窗, 1072, 382, 90, 30, 22, 墨色, TextAlignmentOptions.Left);
+
+        var 字_当前加成 = 文字("字_当前加成", 弹窗, 1241, 347, 180, 21, 20, 标金, TextAlignmentOptions.Center);
+        挂多语言(字_当前加成, 769);
+        var 详情当前加成 = 文字("详情当前加成", 弹窗, 1241, 376, 180, 40, 30, 墨色, TextAlignmentOptions.Center);
+
+        // 羁绊成员
+        图("菱形标题线_左", 弹窗, "V04_0010_菱形标题线_左_14x15", 645, 484, 14, 15);
+        var 字_羁绊成员 = 文字("字_羁绊成员", 弹窗, 671, 477, 110, 28, 24, 墨色);
+        挂多语言(字_羁绊成员, 335);
+        图("菱形标题线_右", 弹窗, "V04_0314_菱形标题线_右_224x1", 799, 491, 224, 1);
+
+        var 字_已获得 = 文字("字_已获得", 弹窗, 1320, 481, 62, 21, 18, 标金, TextAlignmentOptions.Left);
+        挂多语言(字_已获得, 770);
+        var 已获得数量 = 文字("已获得数量", 弹窗, 1388, 477, 66, 26, 20, 墨色, TextAlignmentOptions.Left);
+
+        var 成员Content = 节点("成员Content", 弹窗, 672, 532, 745, 240);
+
+        图("分隔边线", 弹窗, "V04_0333_分隔边线_818x1", 635, 800, 818, 1);
+        图("菱形装饰", 弹窗, "V04_0215_菱形装饰_18x18", 868, 826, 18, 18);
+        var 等级说明 = 文字("字_等级说明", 弹窗, 898, 824, 340, 22, 16, 标金, TextAlignmentOptions.Center);
+        挂多语言(等级说明, 772);
+
+        var 组件 = 弹窗.gameObject.AddComponent<道宝羁绊弹窗>();
+        组件.关闭按钮 = 关闭按钮;
+        组件.全部按钮 = 全部按钮;
+        组件.已激活按钮 = 已激活按钮;
+        组件.未激活按钮 = 未激活按钮;
+        组件.全部选中底 = 全部选中底;
+        组件.全部常态底 = 全部常态底;
+        组件.已激活选中底 = 已激活选中底;
+        组件.已激活常态底 = 已激活常态底;
+        组件.未激活选中底 = 未激活选中底;
+        组件.未激活常态底 = 未激活常态底;
+        组件.全部数量 = 全部数量;
+        组件.已激活数量 = 已激活数量;
+        组件.未激活数量 = 未激活数量;
+        组件.全部字 = 全部字;
+        组件.已激活字 = 已激活字;
+        组件.未激活字 = 未激活字;
+        组件.列表Content = 列表内容.gameObject;
+        组件.卡片模板 = 卡片根.gameObject;
+        组件.详情图标 = 详情图标.GetComponent<Image>();
+        组件.详情名称 = 详情名称;
+        组件.详情已激活组 = 详情已激活组.gameObject;
+        组件.详情未激活组 = 详情未激活组.gameObject;
+        组件.详情介绍 = 详情介绍;
+        组件.详情等级 = 详情等级;
+        组件.详情属性名 = 详情属性名;
+        组件.详情每级数值 = 详情每级数值;
+        组件.详情当前加成 = 详情当前加成;
+        组件.已获得数量 = 已获得数量;
+        组件.成员Content = 成员Content.gameObject;
+        组件.成员模板 = 成员根.gameObject;
+
+        return 弹窗.gameObject;
+    }
+
+    #endregion
+
     #region 道宝界面
 
     static void 生成界面()
     {
-        // 旧预制体里的说明面板与羁绊弹窗先取出来，重构后原样挂回，逻辑不断
+        // 旧预制体里的说明面板先取出来，重构后原样挂回，逻辑不断
         var 旧详情面板 = 复制旧节点("详情窗口 (1)");
-        var 旧羁绊弹窗 = 复制旧节点("羁绊弹窗 ");
 
         var root = new GameObject("道宝界面");
         var canvasGo = new GameObject("Canvas", typeof(RectTransform));
@@ -446,7 +668,7 @@ public static class 道宝界面拼装
         图("角花_左下", 边框区, "V04_0063_角花_左下_98x70", 15, 995, 98, 70);
         图("角花_右下", 边框区, "V04_0064_角花_右下_98x70", 1807, 995, 98, 70);
 
-        // 08 旧面板：说明面板 + 羁绊弹窗（本轮不动，先保底）
+        // 08 旧面板：说明面板（本轮不动，先保底）
         GameObject 详情界面 = null;
         if (旧详情面板 != null)
         {
@@ -454,13 +676,10 @@ public static class 道宝界面拼装
             旧详情面板.SetActive(false);
             详情界面 = 旧详情面板;
         }
-        GameObject 羁绊弹窗 = null;
-        if (旧羁绊弹窗 != null)
-        {
-            旧羁绊弹窗.transform.SetParent(弹窗区, false);
-            旧羁绊弹窗.SetActive(false);
-            羁绊弹窗 = 旧羁绊弹窗;
-        }
+
+        // 09 羁绊弹窗
+        var 羁绊弹窗 = 生成羁绊弹窗(弹窗区);
+        羁绊弹窗.SetActive(false);
 
         var comp界面 = root.AddComponent<道宝界面>();
         comp界面.详情Button1 = 详情按钮;
@@ -583,6 +802,83 @@ public static class 道宝界面拼装
         预览场景();
     }
 
+    static void 填羁绊弹窗(GameObject 弹窗go)
+    {
+        弹窗go.SetActive(true);
+        var 弹窗 = 弹窗go.GetComponent<道宝羁绊弹窗>();
+        弹窗.全部数量.text = "14";
+        弹窗.已激活数量.text = "8";
+        弹窗.未激活数量.text = "6";
+
+        var 列表 = 弹窗.列表Content.transform;
+        foreach (Transform t in 列表)
+        {
+            Object.DestroyImmediate(t.gameObject);
+        }
+
+        void 加卡片(string 名, string 等级, string 效果, bool 选中, bool 激活)
+        {
+            var go = Object.Instantiate(弹窗.卡片模板, 列表);
+            go.SetActive(true);
+            var c = go.GetComponent<道宝羁绊卡片>();
+            var 字色 = 选中 ? new Color32(25, 47, 42, 255) : new Color32(244, 237, 216, 255);
+            c.选中底.SetActive(选中);
+            c.常态底.SetActive(!选中);
+            c.icon.sprite = 羁绊图标(名);
+            if (c.icon.sprite == null) c.icon.color = new Color(1, 1, 1, 0);
+            c.name.text = 名;
+            c.name.color = 字色;
+            c.等级或成员.text = 等级;
+            c.等级或成员.color = 字色;
+            c.效果.text = 效果;
+            c.效果.color = 字色;
+            c.已激活组.SetActive(激活);
+            c.未激活组.SetActive(!激活);
+        }
+
+        加卡片("五方照落", "Lv. 205", "火焰伤害增幅  +410%", true, true);
+        加卡片("五行飞仙斩", "Lv. 160", "物理伤害增幅  +320%", false, true);
+        加卡片("照落金莲", "Lv. 94", "雷电伤害增幅  +188%", false, true);
+        加卡片("紫金断岳", "Lv. 171", "冰霜伤害增幅  +342%", false, true);
+        加卡片("诛仙剑阵", "Lv. 134", "功德增幅  +134%", false, true);
+        加卡片("天地人三书", "成员 2 / 3", "法师伤害增幅  <size=16>每级</size> +2%", false, false);
+        加卡片("山河七宝", "成员 1 / 2", "射手伤害增幅  <size=16>每级</size> +2%", false, false);
+        加卡片("弑神定海", "成员 1 / 2", "战士伤害增幅  <size=16>每级</size> +2%", false, false);
+
+        弹窗.详情图标.sprite = 羁绊图标("五方照落");
+        if (弹窗.详情图标.sprite == null) 弹窗.详情图标.color = new Color(1, 1, 1, 0);
+        弹窗.详情名称.text = "五方照落";
+        弹窗.详情介绍.text = "五方旗镇守气运，照妖镜洞察诸邪，翻天印碎山河，天命罗盘定四方。";
+        弹窗.详情等级.text = "Lv. 205";
+        弹窗.详情属性名.text = "火焰伤害增幅";
+        弹窗.详情每级数值.text = "+2%";
+        弹窗.详情当前加成.text = "+410%";
+        弹窗.已获得数量.text = "4 / 4";
+
+        var 成员区 = 弹窗.成员Content.transform;
+        foreach (Transform t in 成员区)
+        {
+            Object.DestroyImmediate(t.gameObject);
+        }
+
+        string[] 成员名 = { "先天五方旗", "照妖镜", "翻天印", "天命罗盘" };
+        int[] 成员等级值 = { 205, 218, 205, 1011 };
+        for (int i = 0; i < 成员名.Length; i++)
+        {
+            var go = Object.Instantiate(弹窗.成员模板, 成员区);
+            go.SetActive(true);
+            ((RectTransform)go.transform).anchoredPosition = new Vector2(i * 205f, 0f);
+            var 卡 = go.GetComponent<道宝羁绊成员卡>();
+            卡.icon.sprite = 道宝图标(成员名[i]);
+            if (卡.icon.sprite == null) 卡.icon.color = new Color(1, 1, 1, 0);
+            卡.品质框.sprite = 取品质框(i == 3 ? "6_宙品" : "4_天品");
+            卡.name.text = 成员名[i];
+            卡.level.text = "Lv." + 成员等级值[i];
+            卡.最低等级组.SetActive(成员等级值[i] == 205);
+            卡.连接菱形.SetActive(i < 成员名.Length - 1);
+        }
+    }
+
     static void 预览场景()
     {
         const string 预览场景路径 = "Assets/道宝预览临时.unity";
@@ -654,6 +950,8 @@ public static class 道宝界面拼装
             new[] { "五方照落", "五行飞仙斩", "照落金莲", "紫金断岳", "诛仙剑阵" },
             new[] { 205, 160, 94, 171, 134 },
             new[] { "每级提供3%的火焰伤害增幅", "每级提供3%的物理伤害增幅", "每级提供3%的雷电伤害增幅", "每级提供3%的冰霜伤害增幅", "每级提供3%的功德增幅" });
+
+        填羁绊弹窗(c界面.羁绊弹窗);
 
         UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene, 预览场景路径);
         Debug.Log("道宝界面预览场景已生成：" + 预览场景路径);
