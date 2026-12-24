@@ -42,6 +42,9 @@ public class 城墙界面 : MonoBehaviour
         道宝Quality.混沌至宝, 道宝Quality.先天至宝, 道宝Quality.功德至宝
     };
 
+    /// <summary>当前真正被长按拖起来的法宝，松手时按它装备。</summary>
+    [NonSerialized] public 城墙法宝item 拖拽中的法宝;
+
     /// <summary>当前升级档位：1 / 10 / 100 / 1000 / 10000</summary>
     [NonSerialized] public int 档位 = 1;
     /// <summary>当前法宝分类：0 混沌至宝 / 1 先天至宝 / 2 功德至宝</summary>
@@ -67,22 +70,50 @@ public class 城墙界面 : MonoBehaviour
         if (HeroWindowController.S.城墙IsDrag)
         {
             ScrollView.horizontal = false;
-            Vector2 localPoint;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                canvasRectTransform,
-                Input.mousePosition,
-                null,
-                out localPoint
-            );
             鼠标Image.gameObject.SetActive(true);
-            鼠标Image.rectTransform.localPosition = localPoint;
+            // Overlay 画布下世界坐标就是屏幕坐标，图标中心跟手
+            鼠标Image.rectTransform.position = Input.mousePosition;
             鼠标Image.sprite = ResourcesConfig.Get城墙Sprite(HeroWindowController.S.城墙道具Type);
+
+            // 松手统一在界面层处理：只有一个实例，不会和各个法宝 item 的 Update 抢状态
+            if (Input.GetMouseButtonUp(0))
+            {
+                城墙法宝item 拖的 = 拖拽中的法宝;
+                城墙道具Type 拖拽的 = 拖的 != null ? 拖的.type : HeroWindowController.S.城墙道具Type;
+                拖拽中的法宝 = null;
+                HeroWindowController.S.城墙IsDrag = false;
+                HeroWindowController.S.城墙道具Type = 城墙道具Type.None;
+                鼠标Image.gameObject.SetActive(false);
+                ScrollView.horizontal = true;
+                if (拖拽的 != 城墙道具Type.None)
+                {
+                    尝试装备法宝(拖拽的);
+                }
+            }
         }
         else
         {
             ScrollView.horizontal = true;
             鼠标Image.gameObject.SetActive(false);
         }
+    }
+
+    /// <summary>松手位置落在哪个装备槽里就装到哪个槽（按矩形判定，不依赖 GraphicRaycaster）。</summary>
+    private void 尝试装备法宝(城墙道具Type type)
+    {
+        foreach (var 槽 in FindObjectsOfType<城墙装备bg>(true))
+        {
+            if (槽 == null || !槽.gameObject.activeInHierarchy) continue;
+            var 矩形 = (RectTransform)槽.transform;
+            // 必须完全落在槽矩形里，避免重叠/边缘时命中到别的槽
+            if (RectTransformUtility.RectangleContainsScreenPoint(矩形, Input.mousePosition, null))
+            {
+                Debug.Log("[城墙拖拽] 命中装备槽 " + 槽.城墙装备item.城墙装备QualityType + " 「" + 槽.transform.parent.name + "」装备 " + type);
+                槽.装备(type);
+                return;
+            }
+        }
+        Debug.Log("[城墙拖拽] 松手位置没命中装备槽：" + Input.mousePosition + " / " + type);
     }
 
     public void Show()
@@ -99,15 +130,10 @@ public class 城墙界面 : MonoBehaviour
 
         刷新城墙升级显示();
 
-        foreach (Transform item in 左装备COntent.transform)
-        {
-            Destroy(item.gameObject);
-        }
-
-        foreach (Transform item in 右装备COntent.transform)
-        {
-            Destroy(item.gameObject);
-        }
+        // Destroy 是延迟到帧末的，同帧内再 Show() 会让新旧槽叠在一起、布局错位，
+        // 所以先脱离父节点让旧项立刻退出布局和射线判定
+        清空子项(左装备COntent);
+        清空子项(右装备COntent);
 
         for (int i = 1; i <= 4; i++)
         {
@@ -128,6 +154,19 @@ public class 城墙界面 : MonoBehaviour
         }
 
         刷新法宝列表();
+    }
+
+    /// <summary>立刻让子项退出布局和射线判定再销毁，避免同帧重建时新旧重叠。</summary>
+    private void 清空子项(GameObject 父)
+    {
+        var 旧 = new System.Collections.Generic.List<Transform>();
+        foreach (Transform item in 父.transform) 旧.Add(item);
+        foreach (var item in 旧)
+        {
+            item.gameObject.SetActive(false);
+            item.SetParent(null, false);
+            Destroy(item.gameObject);
+        }
     }
 
     /// <summary>切换升级档位：只改显示与按钮状态，确认后才请求升级。</summary>
@@ -165,10 +204,7 @@ public class 城墙界面 : MonoBehaviour
 
     private void 刷新法宝列表()
     {
-        foreach (Transform item in 列表Content.transform)
-        {
-            Destroy(item.gameObject);
-        }
+        清空子项(列表Content);
 
         道宝Quality quality = 分类列表[Mathf.Clamp(分类, 0, 分类列表.Length - 1)];
         foreach (var type in 城墙Config.城墙道具列表Dic[quality])

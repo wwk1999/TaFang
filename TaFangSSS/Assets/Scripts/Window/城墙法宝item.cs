@@ -7,6 +7,8 @@ using UnityEngine.UI;
 public class 城墙法宝item : MonoBehaviour
 {
     [NonSerialized] public 城墙道具Type type;
+    /// <summary>是否已解锁：未解锁的单击、长按都不响应。</summary>
+    [NonSerialized] public bool 已解锁;
 
     public Image 品质框;
     public Button img;
@@ -21,6 +23,7 @@ public class 城墙法宝item : MonoBehaviour
     {
         img.onClick.AddListener(() =>
         {
+            if (!已解锁) return;
             ObserverModuleManager.S.SendEvent("显示城墙法宝详情弹窗", type);
         });
     }
@@ -33,10 +36,10 @@ public class 城墙法宝item : MonoBehaviour
         name.text = 城墙Config.多语言城墙道具名Dic[type];
 
         int 等级 = PlayerData.S.城墙道具等级Dic[type];
-        bool 解锁 = 等级 > 0;
-        未解锁.SetActive(!解锁);
-        等级底.SetActive(解锁);
-        if (解锁)
+        已解锁 = 等级 > 0;
+        未解锁.SetActive(!已解锁);
+        等级底.SetActive(已解锁);
+        if (已解锁)
         {
             level.text = "Lv. " + 等级;
         }
@@ -50,6 +53,6 @@ public class 城墙法宝item : MonoBehaviour
                 break;
             }
         }
-        已装配.SetActive(解锁 && 已装备);
+        已装配.SetActive(已解锁 && 已装备);
     }
 }

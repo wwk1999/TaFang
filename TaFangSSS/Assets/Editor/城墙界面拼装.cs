@@ -526,8 +526,11 @@ public static class 城墙界面拼装
         图("角花_左下", 界面, "V04_0063_角花_左下_98x70", 15, 995, 98, 70);
         图("角花_右下", 界面, "V04_0064_角花_右下_98x70", 1807, 995, 98, 70);
 
-        // 拖拽跟随图标
-        var 鼠标 = 节点("鼠标Image", 界面, 0, 0, 1920, 1080);
+        // 拖拽跟随图标：和法宝 icon 一样大，中心跟手
+        var 鼠标 = 节点("鼠标Image", 界面, 0, 0, 100, 100);
+        鼠标.anchorMin = Vector2.zero;
+        鼠标.anchorMax = Vector2.zero;
+        鼠标.pivot = new Vector2(0.5f, 0.5f);
         var 鼠标图 = 鼠标.gameObject.AddComponent<Image>();
         鼠标图.raycastTarget = false;
         鼠标图.color = Color.white;

@@ -27,7 +27,8 @@ public class 城墙装备item : MonoBehaviour
         {
             content.gameObject.SetActive(false);
             suo.gameObject.SetActive(true);
-            品质框.sprite = 城墙资源.品质框(QualityType.黄品);
+            // 空槽/未解锁也要显示本槽自己的品质框，否则八个槽看起来一模一样，分不清该放哪个品质
+            品质框.sprite = 城墙资源.品质框(城墙装备QualityType);
             SuoText.text = "Lv." + 解锁等级 + 多语言Config.Get多语言(319);
         }
         else
@@ -36,7 +37,7 @@ public class 城墙装备item : MonoBehaviour
             if (城墙道具Type == 城墙道具Type.None)
             {
                 content.gameObject.SetActive(false);
-                品质框.sprite = 城墙资源.品质框(QualityType.黄品);
+                品质框.sprite = 城墙资源.品质框(城墙装备QualityType);
             }
             else
             {

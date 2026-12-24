@@ -1204,27 +1204,28 @@ public class 城墙Config
         }
     }
 
-    public static int Get城墙基础血量()
+    // 等级高了以后 100000*(等级-80) 会超出 int 上限，必须用 long 计算，否则血量变成负数
+    public static long Get城墙基础血量()
     {
         if (PlayerData.S.城墙等级 <= 80)
         {
-            return 城墙基础血量Dic[PlayerData.S.城墙等级]*2;
+            return (long)城墙基础血量Dic[PlayerData.S.城墙等级]*2;
         }
         else
         {
-            return 城墙基础血量Dic[80]*2+100000*(PlayerData.S.城墙等级 - 80);
+            return (long)城墙基础血量Dic[80]*2+100000L*(PlayerData.S.城墙等级 - 80);
         }
     }
     
-    public static int Get城墙基础防御()
+    public static long Get城墙基础防御()
     {
         if (PlayerData.S.城墙等级 <= 80)
         {
-            return 城墙基础防御Dic[PlayerData.S.城墙等级]*2;
+            return (long)城墙基础防御Dic[PlayerData.S.城墙等级]*2;
         }
         else 
         {
-            return 城墙基础血量Dic[80]*2+1000*(PlayerData.S.城墙等级 - 80);
+            return (long)城墙基础血量Dic[80]*2+1000L*(PlayerData.S.城墙等级 - 80);
         }
     }
     public static Dictionary<int, int> 城墙基础血量Dic = new Dictionary<int, int>()
@@ -1626,9 +1627,9 @@ public class 城墙Config
         { QualityType.天品,3f},
     };
 
-    public static float Get城墙最大生命值()
+    public static double Get城墙最大生命值()
     {
-        float value = Get城墙基础血量()*属性config.总属性.城墙血量增幅;
+        double value = (double)Get城墙基础血量()*属性config.总属性.城墙血量增幅;
         float count = 0;
         foreach (var item in PlayerData.S.城墙道具等级Dic)
         {
@@ -1666,9 +1667,9 @@ public class 城墙Config
         return value * (1 + count);
     }
 
-    public static int Get城墙防御()
+    public static long Get城墙防御()
     {
-        int value = Get城墙基础防御();
+        double value = Get城墙基础防御();
         float count = 0;
 
         foreach (var item in PlayerData.S.当前装备城墙道具Dic)
@@ -1699,7 +1700,7 @@ public class 城墙Config
         }
 
         // 灵植城墙防御增幅：独立乘区
-        return (int)(value * (1 + count) * (1f + 属性config.灵植总属性.城墙防御 / 100f));
+        return (long)(value * (1 + count) * (1f + 属性config.灵植总属性.城墙防御 / 100f));
     }
 
     public static List<float> 紫橙色道具升级奖励List = new List<float>()
