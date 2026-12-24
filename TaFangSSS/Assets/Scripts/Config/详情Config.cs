@@ -138,23 +138,31 @@ public class 详情Config
         "1.城墙法宝：城墙法宝在东胜神州的通天塔寻宝获得，宙品以上有特殊效果，城墙每10级一个品质可以解锁一个城墙法宝栏位。" ,
     };
     
+    /// <summary>详情单条：序号、标题（冒号前）、正文（冒号后）。</summary>
+    public class 详情条目
+    {
+        public int 序号;
+        public string 标题;
+        public string Info;
+    }
+
     /// <summary>
-    /// 当前语言对应的详情文本。每次访问都会读取 PlayerData.S.当前语言，
+    /// 当前语言对应的详情条目。每次访问都会读取 PlayerData.S.当前语言，
     /// 因此切换语言后再取值即为新语言（各语言结果会缓存，切换回来直接复用）。
     /// </summary>
-    public static Dictionary<详情Type, List<string>> 多语言详情列表
+    public static Dictionary<详情Type, List<详情条目>> 多语言详情列表
     {
         get
         {
             var lang = PlayerData.S.当前语言;
-            if (lang == Config.语言Type.简体中文) return 详情列表;
+            if (lang == Config.语言Type.简体中文) return 简体条目表;
             if (!多语言详情缓存.TryGetValue(lang, out var dict))
             {
-                dict = new Dictionary<详情Type, List<string>>();
+                dict = new Dictionary<详情Type, List<详情条目>>();
                 foreach (var kv in 详情多语言原文)
                 {
-                    var list = new List<string>(kv.Value.Length);
-                    foreach (var k in kv.Value) list.Add(取多语言文本(k, lang));
+                    var list = new List<详情条目>(kv.Value.Length);
+                    foreach (var k in kv.Value) list.Add(拆条目(取多语言文本(k, lang)));
                     dict[kv.Key] = list;
                 }
                 多语言详情缓存[lang] = dict;
@@ -163,8 +171,52 @@ public class 详情Config
         }
     }
 
-    private static readonly Dictionary<Config.语言Type, Dictionary<详情Type, List<string>>> 多语言详情缓存
-        = new Dictionary<Config.语言Type, Dictionary<详情Type, List<string>>>();
+    private static Dictionary<详情Type, List<详情条目>> 简体条目表
+    {
+        get
+        {
+            if (简体条目缓存 == null)
+            {
+                简体条目缓存 = new Dictionary<详情Type, List<详情条目>>();
+                foreach (var kv in 详情列表)
+                {
+                    var list = new List<详情条目>(kv.Value.Count);
+                    foreach (var 原文 in kv.Value) list.Add(拆条目(原文));
+                    简体条目缓存[kv.Key] = list;
+                }
+            }
+            return 简体条目缓存;
+        }
+    }
+
+    private static Dictionary<详情Type, List<详情条目>> 简体条目缓存;
+
+    private static readonly Dictionary<Config.语言Type, Dictionary<详情Type, List<详情条目>>> 多语言详情缓存
+        = new Dictionary<Config.语言Type, Dictionary<详情Type, List<详情条目>>>();
+
+    /// <summary>把「1.标题：正文」拆成序号、标题、正文；不合格式时整段作为正文。</summary>
+    private static 详情条目 拆条目(string 原文)
+    {
+        var 条目 = new 详情条目 { 序号 = 0, 标题 = string.Empty, Info = 原文 ?? string.Empty };
+        if (string.IsNullOrEmpty(原文)) return 条目;
+
+        int 位 = 0;
+        while (位 < 原文.Length && 原文[位] >= '0' && 原文[位] <= '9') 位++;
+        if (位 > 0 && 位 <= 3 && 位 < 原文.Length
+            && (原文[位] == '.' || 原文[位] == '．' || 原文[位] == '、' || 原文[位] == ')' || 原文[位] == '）')
+            && int.TryParse(原文.Substring(0, 位), out var 编号))
+        {
+            位++;
+            int 冒号 = 原文.IndexOfAny(new[] { '：', ':' }, 位);
+            if (冒号 > 位)
+            {
+                条目.序号 = 编号;
+                条目.标题 = 原文.Substring(位, 冒号 - 位).Trim();
+                条目.Info = 原文.Substring(冒号 + 1).Trim();
+            }
+        }
+        return 条目;
+    }
 
     private static string 取多语言文本(Config.语言Key k, Config.语言Type lang)
     {

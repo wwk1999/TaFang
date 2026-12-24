@@ -27,11 +27,10 @@ public class 详情窗口 : MonoBehaviour
       {
          Destroy(item.gameObject);
       }
-      foreach (var item in 详情Config.多语言详情列表[详情Type])
+      foreach (var 条目 in 详情Config.多语言详情列表[详情Type])
       {
          var 详情item = Instantiate(Resources.Load("Prefabs/Window/详情item"), content.transform).GetComponent<详情item>();
-         详情item.text = item;
-         详情item.SetItem();
+         详情item.SetItem(条目);
       }
    }
 }
