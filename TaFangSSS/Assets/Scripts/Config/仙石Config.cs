@@ -302,7 +302,7 @@ public class 仙石Config
     public static 仙石 单次仙石掉落(主线关卡掉落 主线关卡掉落)
     {
         // 先按境界抽阶数（掉落概率表每个境界16档，索引0=1阶），再按阶数抽品质
-        int 掉落阶数 = 主线关卡掉落.仙石掉落阶数;
+        int 掉落阶数 = Mathf.Clamp(主线关卡掉落.仙石掉落阶数, 1, 16);
         QualityType 掉落品质 = LevelConfig.Get仙石品质();
         仙石 仙石 = new 仙石();
         仙石.阶数 = 掉落阶数;

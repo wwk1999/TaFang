@@ -1516,35 +1516,34 @@ public static Dictionary<洞天关卡Item, SmallLevelInfo> 洞天LevelInfos = ne
              {
                  value = 8;
              }
-             else if (战斗混沌虚空层数 < 1000)
+             else if (战斗混沌虚空层数 < 1200)
              {
                  value = 9;
              }
              else
              {
-                 value = 10 + (战斗混沌虚空层数 - 1000) / 500;
+                 value = 10 + (战斗混沌虚空层数 - 1200) / 800;
              }
          }else if (主线关卡Type == 主线关卡Type.须弥宫)
          {
-             value = 10+层数/500;
+             value = 10+层数/800;
          }else if (主线关卡Type == 主线关卡Type.娲皇宫)
          {
-             value = 11+层数/500;
+             value = 11+层数/800;
          }else if (主线关卡Type == 主线关卡Type.碧游宫)
          {
-             value = 12+层数/500;
+             value = 12+层数/800;
          }else if (主线关卡Type == 主线关卡Type.玉虚宫)
          {
-             value = 13+层数/500;
+             value = 13+层数/800;
          }else if (主线关卡Type == 主线关卡Type.八景宫)
          {
-             value = 14+层数/500;
+             value = 14+层数/800;
          }
      }
 
-     return value;
+     return Mathf.Clamp(value, 1, 16);
  }
-
  public static float Get主线关卡高级招募卷数量()
  {
      float value = 0;

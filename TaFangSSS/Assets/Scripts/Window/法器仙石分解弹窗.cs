@@ -123,7 +123,8 @@ public class 法器仙石分解弹窗 : MonoBehaviour
                                (品质 == QualityType.荒品 && 荒));
                         if (限制阶数)
                         {
-                            v = v && 阶数选中[法器.阶数 - 1];
+                            int 阶 = 法器.阶数 - 1;
+                            v = v && 阶 >= 0 && 阶 < 阶数选中.Length && 阶数选中[阶];
                         }
                         if (v)
                         {
@@ -150,7 +151,8 @@ public class 法器仙石分解弹窗 : MonoBehaviour
                                (品质 == QualityType.荒品 && 荒);
                         if (限制阶数)
                         {
-                            v = v && 阶数选中[仙石.阶数 - 1];
+                            int 阶 = 仙石.阶数 - 1;
+                            v = v && 阶 >= 0 && 阶 < 阶数选中.Length && 阶数选中[阶];
                         }
                         if (v)
                         {
