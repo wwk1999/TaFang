@@ -60,7 +60,7 @@ public class 城墙法宝详情弹窗 : MonoBehaviour
             int 已达成 = 0;
             for (int i = 0; i < 城墙Config.城墙道具升级List.Count; i++)
             {
-                var item = Instantiate(Resources.Load<GameObject>("Prefabs/Window/城墙道具升级信息item"), 升级信息Content.transform)
+                var item = Instantiate<GameObject>(Resources.Load<GameObject>("Prefabs/Window/城墙道具升级信息item"), 升级信息Content.transform)
                     .GetComponent<城墙道具升级信息item>();
                 item.城墙道具Type = 城墙道具Type;
                 item.解锁level = 城墙Config.城墙道具升级List[i];

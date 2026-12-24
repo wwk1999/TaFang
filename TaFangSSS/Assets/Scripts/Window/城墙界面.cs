@@ -111,7 +111,7 @@ public class 城墙界面 : MonoBehaviour
 
         for (int i = 1; i <= 4; i++)
         {
-            var 装备item = Instantiate(Resources.Load<GameObject>("Prefabs/Window/城墙装备item"), 左装备COntent.transform)
+            var 装备item = Instantiate<GameObject>(Resources.Load<GameObject>("Prefabs/Window/城墙装备item"), 左装备COntent.transform)
                 .GetComponent<城墙装备item>();
             装备item.城墙装备QualityType = (QualityType)i;
             装备item.城墙道具Type = PlayerData.S.当前装备城墙道具Dic[(QualityType)i];
@@ -120,7 +120,7 @@ public class 城墙界面 : MonoBehaviour
 
         for (int i = 5; i <= 8; i++)
         {
-            var 装备item = Instantiate(Resources.Load<GameObject>("Prefabs/Window/城墙装备item"), 右装备COntent.transform)
+            var 装备item = Instantiate<GameObject>(Resources.Load<GameObject>("Prefabs/Window/城墙装备item"), 右装备COntent.transform)
                 .GetComponent<城墙装备item>();
             装备item.城墙装备QualityType = (QualityType)i;
             装备item.城墙道具Type = PlayerData.S.当前装备城墙道具Dic[(QualityType)i];
@@ -172,7 +172,7 @@ public class 城墙界面 : MonoBehaviour
         道宝Quality quality = 分类列表[Mathf.Clamp(分类, 0, 分类列表.Length - 1)];
         foreach (var type in 城墙Config.城墙道具列表Dic[quality])
         {
-            var 城墙item = Instantiate(Resources.Load<GameObject>("Prefabs/Window/城墙法宝item"), 列表Content.transform)
+            var 城墙item = Instantiate<GameObject>(Resources.Load<GameObject>("Prefabs/Window/城墙法宝item"), 列表Content.transform)
                 .GetComponent<城墙法宝item>();
             城墙item.type = type;
             城墙item.SetItem();

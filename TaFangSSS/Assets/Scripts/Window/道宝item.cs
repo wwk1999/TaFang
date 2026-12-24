@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using Config;
 using TMPro;
 using UnityEngine;
@@ -8,55 +6,37 @@ using UnityEngine.UI;
 
 public class 道宝item : MonoBehaviour
 {
-   [NonSerialized] public 道宝Type 道宝Type;
-   public GameObject mask;
-   public TextMeshProUGUI level;
-   public TextMeshProUGUI name;
-   public Button bg;
-   public Image icon;
+    [NonSerialized] public 道宝Type 道宝Type;
 
-   private void Start()
-   {
-      bg.onClick.AddListener(() =>
-      {
-         ObserverModuleManager.S.SendEvent("显示道宝详情弹窗",道宝Type);
-      });
-   }
+    public Image 品质框;
+    public Image icon;
+    public GameObject 等级墨底;
+    public TextMeshProUGUI level;
+    public TextMeshProUGUI name;
+    public GameObject 未解锁;
+    public Button bg;
 
-   public void SetItem()
-   {
-      icon.sprite = ResourcesConfig.Get道宝Sprite(道宝Type);
-      name.text = 道宝Config.多语言道宝NameDic[道宝Type];
-      bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(道宝Config.道宝QualityToQuality[道宝Config.道宝品质Dic[道宝Type]]);
-      level.text = PlayerData.S.道宝LevelDic[道宝Type].ToString();
-      if (PlayerData.S.道宝LevelDic[道宝Type] == 0)
-      {
-         mask.SetActive(true);
-         level.gameObject.SetActive(false);
-      }
-      else
-      {
-         mask.SetActive(false);
-         level.gameObject.SetActive(true);
-      }
+    private void Start()
+    {
+        bg.onClick.AddListener(() =>
+        {
+            ObserverModuleManager.S.SendEvent("显示道宝详情弹窗", 道宝Type);
+        });
+    }
 
-      switch (道宝Config.道宝QualityToQuality[道宝Config.道宝品质Dic[道宝Type]])
-      {
-         case QualityType.天品:
-            name.colorGradientPreset = ResourcesConfig.天TMP;
-            break;
-         case QualityType.宇品:
-            name.colorGradientPreset = ResourcesConfig.宇TMP;
-            break;
-         case QualityType.宙品:
-            name.colorGradientPreset = ResourcesConfig.宙TMP;
-            break;
-         case QualityType.洪品:
-            name.colorGradientPreset = ResourcesConfig.洪TMP;
-            break;
-         case QualityType.荒品:
-            name.colorGradientPreset = ResourcesConfig.荒TMP;
-            break;
-      }
-   }
+    public void SetItem()
+    {
+        QualityType quality = 道宝Config.道宝QualityToQuality[道宝Config.道宝品质Dic[道宝Type]];
+        品质框.sprite = 道宝资源.品质框(quality);
+        icon.sprite = ResourcesConfig.Get道宝Sprite(道宝Type);
+        name.text = 道宝Config.多语言道宝NameDic[道宝Type];
+        name.colorGradientPreset = ResourcesConfig.Get品质TMP(quality);
+
+        int 等级 = PlayerData.S.道宝LevelDic[道宝Type];
+        bool 已解锁 = 等级 > 0;
+        未解锁.SetActive(!已解锁);
+        等级墨底.SetActive(已解锁);
+        level.gameObject.SetActive(已解锁);
+        level.text = "Lv." + 等级;
+    }
 }
