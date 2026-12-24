@@ -19,8 +19,6 @@ public class 道宝界面 : MonoBehaviour
     public TextMeshProUGUI 总修炼速度加成;
     public TextMeshProUGUI 已激活数量;
 
-    public 道宝详情弹窗 道宝详情弹窗;
-
     /// <summary>分组顺序：与道宝品质列表一致，5 组纵向滚动。</summary>
     static readonly 道宝Quality[] 分组顺序 =
     {
@@ -31,11 +29,7 @@ public class 道宝界面 : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (道宝详情弹窗.gameObject.activeSelf)
-            {
-                道宝详情弹窗.gameObject.SetActive(false);
-            }
-            else if (羁绊弹窗.activeSelf)
+            if (羁绊弹窗.activeSelf)
             {
                 羁绊弹窗.SetActive(false);
             }
@@ -57,7 +51,6 @@ public class 道宝界面 : MonoBehaviour
 
     public void Show()
     {
-        道宝详情弹窗.gameObject.SetActive(false);
         总修炼速度加成.text = "+" + PlayerData.S.格式化数字(道宝Config.Get道宝总修炼速度()) + "%";
 
         foreach (Transform item in 内容Content.transform)
@@ -109,13 +102,6 @@ public class 道宝界面 : MonoBehaviour
         已激活数量.text = 已激活 + " / " + 道宝Config.羁绊配置.Count;
     }
 
-    public void 显示道宝详情弹窗(object[] obj)
-    {
-        道宝Type type = (道宝Type)obj[0];
-        道宝详情弹窗.道宝Type = type;
-        道宝详情弹窗.gameObject.SetActive(true);
-    }
-
     public void 显示道宝羁绊弹窗(object[] obj)
     {
         羁绊弹窗.SetActive(true);
@@ -123,13 +109,11 @@ public class 道宝界面 : MonoBehaviour
 
     private void OnDestroy()
     {
-        ObserverModuleManager.S.UnRegisterEvent("显示道宝详情弹窗", 显示道宝详情弹窗);
         ObserverModuleManager.S.UnRegisterEvent("显示道宝羁绊弹窗", 显示道宝羁绊弹窗);
     }
 
     private void Start()
     {
-        ObserverModuleManager.S.RegisterEvent("显示道宝详情弹窗", 显示道宝详情弹窗);
         ObserverModuleManager.S.RegisterEvent("显示道宝羁绊弹窗", 显示道宝羁绊弹窗);
         详情Button1.onClick.AddListener(() =>
         {

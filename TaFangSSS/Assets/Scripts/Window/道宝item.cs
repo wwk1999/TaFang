@@ -16,14 +16,6 @@ public class 道宝item : MonoBehaviour
     public GameObject 未解锁;
     public Button bg;
 
-    private void Start()
-    {
-        bg.onClick.AddListener(() =>
-        {
-            ObserverModuleManager.S.SendEvent("显示道宝详情弹窗", 道宝Type);
-        });
-    }
-
     public void SetItem()
     {
         QualityType quality = 道宝Config.道宝QualityToQuality[道宝Config.道宝品质Dic[道宝Type]];

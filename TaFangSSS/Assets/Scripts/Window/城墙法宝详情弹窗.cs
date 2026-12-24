@@ -10,6 +10,10 @@ public class 城墙法宝详情弹窗 : MonoBehaviour
     public Button maskButton;
     public Button ExitButton;
 
+    public RectTransform bg;
+    public Image 弹窗底板;
+    public RectTransform 法宝画卷;
+
     public Image 品质框;
     public Image image;
     public TextMeshProUGUI name;
@@ -47,6 +51,7 @@ public class 城墙法宝详情弹窗 : MonoBehaviour
         效果无.text = "无";
         效果tip.SetActive(有升级信息);
         升级信息.SetActive(有升级信息);
+        设置高度(有升级信息);
 
         if (有升级信息)
         {
@@ -77,6 +82,16 @@ public class 城墙法宝详情弹窗 : MonoBehaviour
     private void OnEnable()
     {
         Show();
+    }
+
+    /// <summary>天品/宇品没有升级信息，弹窗截短到升级奖励底下面一点，并保持垂直居中。</summary>
+    private void 设置高度(bool 有升级信息)
+    {
+        float 高 = 有升级信息 ? 890f : 541f;
+        bg.sizeDelta = new Vector2(bg.sizeDelta.x, 高);
+        bg.anchoredPosition = new Vector2(bg.anchoredPosition.x, -(1080f - 高) * 0.5f);
+        弹窗底板.rectTransform.sizeDelta = new Vector2(670f, 高 - 3f);
+        法宝画卷.sizeDelta = new Vector2(法宝画卷.sizeDelta.x, 高 - 93f);
     }
 
     private void Start()
