@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Config;
 using TMPro;
 using UnityEditor;
@@ -163,6 +164,12 @@ public static class 城墙界面拼装
             if (ti.mipmapEnabled) { ti.mipmapEnabled = false; 脏 = true; }
             if (ti.maxTextureSize < 2048) { ti.maxTextureSize = 2048; 脏 = true; }
             if (ti.textureCompression != TextureImporterCompression.Uncompressed) { ti.textureCompression = TextureImporterCompression.Uncompressed; 脏 = true; }
+            // 弹窗底板要九宫格拉伸（有无升级信息两种高度），给个边框
+            if (path.EndsWith("V04_0195_弹窗底板与金色外框_670x887.png"))
+            {
+                var 边框 = new Vector4(24, 24, 24, 24);
+                if (ti.spriteBorder != 边框) { ti.spriteBorder = 边框; 脏 = true; }
+            }
             if (脏) ti.SaveAndReimport();
         }
     }
@@ -255,7 +262,8 @@ public static class 城墙界面拼装
         comp.未解锁 = 未解锁.gameObject;
         comp.已装配 = 已装配.gameObject;
 
-        var 拖动 = root.AddComponent<城墙法宝image>();
+        // 拖拽组件必须和热区 Button 同节点：Button 会吃掉 IPointerDownHandler，挂父节点收不到长按
+        var 拖动 = 按钮节点.gameObject.AddComponent<城墙法宝image>();
         拖动.城墙法宝item = comp;
 
         PrefabUtility.SaveAsPrefabAsset(root, 预制体目录 + "城墙法宝item.prefab");
@@ -575,8 +583,77 @@ public static class 城墙界面拼装
         comp界面.canvasRectTransform = canvasRt;
         comp界面.城墙法宝详情弹窗 = 弹窗;
 
+        整理层级(界面);
+
         PrefabUtility.SaveAsPrefabAsset(root, 界面路径);
         Object.DestroyImmediate(root);
+    }
+
+    /// <summary>
+    /// 把平铺在「界面」下的节点按功能收进父节点，方便在 Hierarchy 里看。
+    /// 父节点和「界面」同尺寸同锚点，子节点 anchoredPosition 不变，渲染顺序按分组顺序保持不变。
+    /// </summary>
+    static void 整理层级(Transform 界面)
+    {
+        var 分组表 = new (string 名, string[] 成员)[]
+        {
+            ("01_背景装饰", new[]
+            {
+                "全屏底色", "底部分隔线", "主区金色分隔线", "宣纸底色", "国画主景", "国画留白_上", "国画留白_下",
+                "法宝宣纸底", "浅墨山水", "面板分隔线",
+                "左侧山水底", "左侧投影", "左侧金色分隔线", "右侧山水底", "右侧投影", "右侧金色分隔线"
+            }),
+            ("02_城墙信息", new[]
+            {
+                "菱形标题线_左", "墙名", "等级", "菱形标题线_右", "品质标签",
+                "属性渐变底", "字_生命值", "生命值", "属性分隔线_1", "字_防御", "防御", "属性分隔线_2",
+                "字_升级灵石", "灵石余额", "斜线", "升级消耗"
+            }),
+            ("03_升级区", new[]
+            {
+                "档位按钮底槽", "档位按钮_1", "档位按钮_10", "档位按钮_100", "档位按钮_1000", "档位按钮_10000",
+                "等级前缀", "当前等级", "箭头_升级趋向", "目标等级", "升级按钮", "升级数量"
+            }),
+            ("04_法宝区", new[]
+            {
+                "分类按钮_混沌至宝", "分类按钮_先天至宝", "分类按钮_功德至宝",
+                "法宝标题线_左", "字_法宝", "法宝标题线_右", "法宝滚动"
+            }),
+            ("05_装备槽", new[] { "左装备COntent", "右装备COntent" }),
+            ("06_顶栏", new[] { "顶栏山水", "标题金菱", "顶栏游丝纹", "字_城墙", "详情按钮", "顶栏分隔线", "退出按钮" }),
+            ("07_边框", new[] { "金色细框", "角花_右上", "角花_左下", "角花_右下" }),
+            ("08_覆盖层", new[] { "鼠标Image", "城墙法宝详情弹窗" })
+        };
+
+        var 组表 = new Dictionary<string, Transform>();
+        foreach (var 组 in 分组表)
+        {
+            组表[组.名] = 节点(组.名, 界面, 0, 0, 1920, 1080);
+        }
+
+        // 按原 sibling 顺序搬运，保证组内绘制顺序和之前一致
+        var 原顺序 = new List<Transform>();
+        foreach (Transform t in 界面) 原顺序.Add(t);
+
+        int 搬运数 = 0;
+        foreach (var t in 原顺序)
+        {
+            if (组表.ContainsKey(t.name)) continue;
+            Transform 目标 = null;
+            foreach (var 组 in 分组表)
+            {
+                if (System.Array.IndexOf(组.成员, t.name) >= 0) { 目标 = 组表[组.名]; break; }
+            }
+            if (目标 == null)
+            {
+                Debug.LogWarning("整理层级：节点没有归组 → " + t.name);
+                continue;
+            }
+            t.SetParent(目标, false);
+            搬运数++;
+        }
+
+        Debug.Log("整理层级完成，归组节点 " + 搬运数 + " 个，分组 " + 分组表.Length + " 个");
     }
 
     static 城墙法宝详情弹窗 生成法宝详情弹窗(Transform 父)
@@ -590,7 +667,10 @@ public static class 城墙界面拼装
         遮罩图.color = Color.white;
 
         var bg = 节点("bg", 弹窗, 624, 95, 673, 890);
-        图("弹窗底板与金色外框", bg, "V04_0195_弹窗底板与金色外框_670x887", 1, 2, 670, 887);
+        var 底板 = 图("弹窗底板与金色外框", bg, "V04_0195_弹窗底板与金色外框_670x887", 1, 2, 670, 887);
+        var 底板图 = 底板.GetComponent<Image>();
+        // 没有升级信息时弹窗要变矮，九宫格拉伸才不会把边框角压变形
+        底板图.type = Image.Type.Sliced;
         图("弹窗顶栏", bg, "V04_0196_弹窗顶栏_652x72", 9, 9, 652, 72);
         图("标题金菱", bg, "V04_0197_标题金菱_30x30", 37, 29, 30, 30);
         var 标题 = 文字("字_法宝详情", bg, 87, 26, 151, 36, 30, 侧栏金);
@@ -600,6 +680,7 @@ public static class 城墙界面拼装
         图("图标_关闭", 关闭按钮.transform, "V04_0199_图标_关闭_34x34", 0, 0, 34, 34);
 
         图("法宝画卷", bg, "V04_0200_法宝画卷_652x797", 9, 81, 652, 797);
+        var 画卷 = bg.Find("法宝画卷");
 
         var 品质框 = 图("品质框", bg, "V04_0201_品质框_洪品_144x144", 45, 113, 144, 144);
         var icon = 空图("图标", bg, 63, 128, 109, 109);
@@ -642,6 +723,9 @@ public static class 城墙界面拼装
 
         comp.maskButton = 遮罩;
         comp.ExitButton = 关闭按钮;
+        comp.bg = bg;
+        comp.弹窗底板 = 底板图;
+        comp.法宝画卷 = (RectTransform)画卷;
         comp.品质框 = 品质框.GetComponent<Image>();
         comp.image = icon.GetComponent<Image>();
         comp.name = 名称;

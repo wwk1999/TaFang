@@ -146,7 +146,8 @@ public class 城墙界面 : MonoBehaviour
 
     private void 刷新城墙升级显示()
     {
-        int cost = 城墙Config.Get城墙升级灵气() * 档位;
+        // 10000 档 × 单级费用会超出 int 上限，必须用 long 再乘
+        long cost = (long)城墙Config.Get城墙升级灵气() * 档位;
         升级消耗.text = PlayerData.S.格式化数字(cost);
         当前等级.text = PlayerData.S.城墙等级.ToString();
         目标等级.text = (PlayerData.S.城墙等级 + 档位).ToString();
@@ -231,6 +232,28 @@ public class 城墙界面 : MonoBehaviour
         ObserverModuleManager.S.RegisterEvent("锁定列表", 锁定列表);
         ObserverModuleManager.S.RegisterEvent("解锁列表", 解锁列表);
 
+        // 档位按钮：点哪个切哪个档，只改显示，确认升级才消耗
+        if (档位按钮 != null)
+        {
+            foreach (var btn in 档位按钮)
+            {
+                if (btn == null) continue;
+                int 档位值 = btn.档位;
+                btn.GetComponent<Button>().onClick.AddListener(() => 切换档位(档位值));
+            }
+        }
+
+        // 分类按钮：混沌至宝 / 先天至宝 / 功德至宝
+        if (分类按钮 != null)
+        {
+            foreach (var btn in 分类按钮)
+            {
+                if (btn == null) continue;
+                int 分类值 = btn.分类;
+                btn.GetComponent<Button>().onClick.AddListener(() => 切换分类(分类值));
+            }
+        }
+
         exitbutton.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
@@ -241,7 +264,7 @@ public class 城墙界面 : MonoBehaviour
         });
         升级button.onClick.AddListener(() =>
         {
-            int cost = 城墙Config.Get城墙升级灵气() * 档位;
+            long cost = (long)城墙Config.Get城墙升级灵气() * 档位;
             if (PlayerData.S.PropListDic[PropType.灵石] < cost)
             {
                 ObserverModuleManager.S.SendEvent("播放音效", 音效Type.错误);
