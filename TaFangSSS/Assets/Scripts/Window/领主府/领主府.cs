@@ -81,9 +81,30 @@ public class 领主府 : MonoBehaviour
    public Image icon;
    public TextMeshProUGUI info;
    public GameObject 升级材料content;
+   public Button 升级按钮;
+   public TextMeshProUGUI 材料不足;
+
+   // 升级效果表（V06）：旧表节点整体收在 旧升级表 组里，只有 3 张新表以外的建筑才显示
+   public Image 升级表底图;
+   public GameObject 旧升级表;
+   public GameObject 聚贤阁表;
+   public GameObject 领主府表;
+   public GameObject 灵植园表;
+   // 聚贤阁两张概率表里的等级文字：0左当前 1右当前 2左升级后 3右升级后
+   public TextMeshProUGUI[] 聚贤阁概率文字; // 0-3左当前 4-7左升级后 8-11右当前 12-15右升级后
+   public TextMeshProUGUI[] 领主府等级文字; // 0左表头当前 1左表头升级后 2右表当前 3右表升级后
+   public TextMeshProUGUI[] 领主府名额文字; // 0-3当前值 4-7升级后值
+   public TextMeshProUGUI[] 领主府概率文字; // 0-3当前 4-7升级后
+   public TextMeshProUGUI[] 灵植园等级文字; // 0当前表头 1升级后表头
+   public TextMeshProUGUI[] 灵植园数值文字; // 0-2当前值 3-5升级后值
+   // 旧表（其它建筑）仍然用动态 item 往这两个容器里塞
    public GameObject 当前效果content;
    public GameObject 升级效果content;
-   public Button 升级按钮;
+
+   static readonly Color32 数值字色 = new Color32(27, 48, 45, 255);      // #1B302D
+   static readonly Color32 提升字色 = new Color32(21, 117, 97, 255);     // #157561
+   static readonly Color32 升级后字色 = new Color32(30, 85, 76, 255);    // #1E554C
+   static readonly Color32 未列出字色 = new Color32(110, 118, 104, 255); // #6E7668
 
    private void OnEnable()
    {
@@ -632,6 +653,50 @@ public class 领主府 : MonoBehaviour
                break;
             }
       }
+
+      // 材料条目按建筑排布：领主府有 4 种材料、间距更窄，其余 3 种间距 273
+      var 间距 = HeroWindowController.S.当前显示建筑Type == 建筑Type.领主府 ? 230f : 273f;
+      for (int i = 0; i < 升级材料content.transform.childCount; i++)
+      {
+         ((RectTransform)升级材料content.transform.GetChild(i)).anchoredPosition = new Vector2(i * 间距, 0);
+      }
+
+      // 按钮美术随建筑切换（领主府 199x64，其余 224x64），文案提示材料是否够
+      var 是领主府 = HeroWindowController.S.当前显示建筑Type == 建筑Type.领主府;
+      var 按钮图 = 是领主府 ? ResourcesConfig.领主府按钮金色199 : ResourcesConfig.领主府按钮金色224;
+      if (按钮图 != null)
+      {
+         升级按钮.image.sprite = 按钮图;
+         var 按钮rect = 升级按钮.image.rectTransform;
+         按钮rect.sizeDelta = new Vector2(按钮图.rect.width, 按钮图.rect.height);
+         按钮rect.anchoredPosition = new Vector2(是领主府 ? 1658f : 1633f, -946f);
+      }
+
+      if (材料不足 != null)
+      {
+         bool 够 = 材料是否充足();
+         材料不足.text = 多语言Config.Get多语言(够 ? 788 : 776);
+         材料不足.color = 够 ? 提升字色 : new Color32(155, 73, 47, 255);
+      }
+   }
+
+   /// <summary>当前建筑升级材料持有的数量是否都够。</summary>
+   private bool 材料是否充足()
+   {
+      bool 够 = true;
+      foreach (var item in 升级材料content.GetComponentsInChildren<升级材料item>())
+      {
+         float 持有;
+         switch (item.升级材料Type)
+         {
+            case 升级材料Type.灵石: 持有 = PlayerData.S.PropListDic[PropType.灵石]; break;
+            case 升级材料Type.矿石: 持有 = PlayerData.S.PropListDic[PropType.矿石]; break;
+            case 升级材料Type.玄铁: 持有 = PlayerData.S.PropListDic[PropType.玄铁]; break;
+            default: 持有 = PlayerData.S.PropListDic[PropType.玉髓]; break;
+         }
+         if (持有 < item.count) 够 = false;
+      }
+      return 够;
    }
 
    
@@ -654,11 +719,28 @@ public class 领主府 : MonoBehaviour
    public void Show建筑信息()
    {
       建筑名.text = 道场Config.Get多语言道场建筑名(HeroWindowController.S.当前显示建筑Type);
-      建筑等级.text = 多语言Config.Get多语言(312) + PlayerData.S.建筑等级Dic[HeroWindowController.S.当前显示建筑Type];
-      icon.sprite = ResourcesConfig.Get道场建筑Sprite(HeroWindowController.S.当前显示建筑Type);
+      建筑等级.text = 等级串(PlayerData.S.建筑等级Dic[HeroWindowController.S.当前显示建筑Type]);
+
+      var 大图 = ResourcesConfig.Get领主府建筑大图(HeroWindowController.S.当前显示建筑Type);
+      icon.sprite = 大图;
+      if (大图 != null)
+      {
+         var 宽 = 大图.rect.width;
+         var 高 = 大图.rect.height;
+         var 位置 = ResourcesConfig.Get领主府建筑大图位置(HeroWindowController.S.当前显示建筑Type, 宽, 高);
+         icon.rectTransform.sizeDelta = new Vector2(宽, 高);
+         icon.rectTransform.anchoredPosition = new Vector2(位置.x, -位置.y);
+      }
+
       info.text = 道场Config.多语言建筑info[HeroWindowController.S.当前显示建筑Type];
       Show升级材料();
       Show升级效果();
+   }
+
+   /// <summary>「13 级」这样的等级文案：数字 + 空格 + 多语言「级」。</summary>
+   private static string 等级串(int 等级)
+   {
+      return 等级 + " " + 多语言Config.Get多语言(794);
    }
 
    private void Update()
@@ -676,6 +758,161 @@ public class 领主府 : MonoBehaviour
    }
 
    public void Show升级效果()
+   {
+      var 建筑 = HeroWindowController.S.当前显示建筑Type;
+      var 表图 = ResourcesConfig.Get领主府升级表(建筑);
+      var 有新表 = 表图 != null;
+
+      升级表底图.gameObject.SetActive(有新表);
+      旧升级表.SetActive(!有新表);
+      聚贤阁表.SetActive(建筑 == 建筑Type.聚贤阁);
+      领主府表.SetActive(建筑 == 建筑Type.领主府);
+      灵植园表.SetActive(建筑 == 建筑Type.灵植园);
+
+      if (!有新表)
+      {
+         显示旧升级效果();
+         return;
+      }
+
+      升级表底图.sprite = 表图;
+      switch (建筑)
+      {
+         case 建筑Type.聚贤阁:
+            填充聚贤阁升级表();
+            break;
+         case 建筑Type.领主府:
+            填充领主府升级表();
+            break;
+         case 建筑Type.灵植园:
+            填充灵植园升级表();
+            break;
+      }
+   }
+
+   private static float 取值(List<float> list, int index)
+   {
+      if (list == null || index < 0 || index >= list.Count) return 0;
+      return list[index];
+   }
+
+   /// <summary>填一行 4 个品质概率格：未列出显示「—」，升级后变大显示青绿色并加 ↑。</summary>
+   private static void 填概率行(TextMeshProUGUI[] 文字, int 起始, List<float> 当前, List<float> 升级后, int 品质起始, bool 是升级后行)
+   {
+      for (int i = 0; i < 4; i++)
+      {
+         if (起始 + i >= 文字.Length || 文字[起始 + i] == null) continue;
+         var 格 = 文字[起始 + i];
+         var 当前值 = 取值(当前, 品质起始 + i);
+         var 值 = 是升级后行 ? 取值(升级后, 品质起始 + i) : 当前值;
+         if (值 <= 0)
+         {
+            格.text = "—";
+            格.color = 未列出字色;
+            continue;
+         }
+         bool 提升 = 是升级后行 && 值 > 当前值;
+        格.color = 提升 ? 提升字色 : 数值字色;
+        格.text = 值.ToString("0.#") + "%" + (提升 ? "<size=15><color=#387558>↑</color></size>" : "");
+      }
+   }
+
+   private void 填充聚贤阁升级表()
+   {
+      int 等级 = PlayerData.S.建筑等级Dic[建筑Type.聚贤阁];
+      var 当前 = 道场Config.聚贤阁配置[等级];
+      var 升级后 = 道场Config.聚贤阁配置.TryGetValue(等级 + 1, out var 下一级) ? 下一级 : 当前;
+
+      if (聚贤阁等级文字 != null)
+      {
+         for (int i = 0; i < 聚贤阁等级文字.Length; i++)
+            if (聚贤阁等级文字[i] != null)
+               聚贤阁等级文字[i].text = 等级串(等级 + (i >= 2 ? 1 : 0));
+      }
+
+      // 普通招募：地品(索引2) 天品 宇品 宙品；高级招募：宇品(索引4) 宙品 洪品 荒品
+      填概率行(聚贤阁概率文字, 0, 当前.普通招募概率, 升级后.普通招募概率, 2, false);
+      填概率行(聚贤阁概率文字, 4, 当前.普通招募概率, 升级后.普通招募概率, 2, true);
+      填概率行(聚贤阁概率文字, 8, 当前.高级招募概率, 升级后.高级招募概率, 4, false);
+      填概率行(聚贤阁概率文字, 12, 当前.高级招募概率, 升级后.高级招募概率, 4, true);
+   }
+
+   private void 填充领主府升级表()
+   {
+      int 等级 = PlayerData.S.建筑等级Dic[建筑Type.领主府];
+      var 当前 = 道场Config.领主府配置[等级];
+      var 升级后 = 道场Config.领主府配置.TryGetValue(等级 + 1, out var 下一级) ? 下一级 : 当前;
+
+      if (领主府等级文字.Length >= 4)
+      {
+         领主府等级文字[0].text = 多语言Config.Get多语言(778) + "　" + 等级串(等级);
+         领主府等级文字[1].text = 多语言Config.Get多语言(779) + "　" + 等级串(等级 + 1);
+         领主府等级文字[2].text = 等级串(等级);
+         领主府等级文字[3].text = 等级串(等级 + 1);
+      }
+
+      int[] 当前名额 = { 当前.供奉个数, 当前.供奉申请个数, 当前.供奉保留个数, 当前.每道年供奉申请个数 };
+      int[] 升级名额 = { 升级后.供奉个数, 升级后.供奉申请个数, 升级后.供奉保留个数, 升级后.每道年供奉申请个数 };
+      for (int i = 0; i < 4; i++)
+      {
+         if (i < 领主府名额文字.Length && 领主府名额文字[i] != null) 领主府名额文字[i].text = 当前名额[i].ToString();
+         if (4 + i < 领主府名额文字.Length && 领主府名额文字[4 + i] != null) 领主府名额文字[4 + i].text = 升级名额[i].ToString();
+      }
+
+      // 招募概率列表是 5 段（凡/灵/仙/圣/道），表里只列后 4 段
+      填概率行(领主府概率文字, 0, 当前.招募概率列表, 升级后.招募概率列表, 1, false);
+      填概率行(领主府概率文字, 4, 当前.招募概率列表, 升级后.招募概率列表, 1, true);
+   }
+
+   private void 填充灵植园升级表()
+   {
+      int 等级 = PlayerData.S.建筑等级Dic[建筑Type.灵植园];
+      var 当前 = 道场Config.灵植园配置[等级];
+      var 升级后 = 道场Config.灵植园配置.TryGetValue(等级 + 1, out var 下一级) ? 下一级 : 当前;
+
+      if (灵植园等级文字.Length >= 2)
+      {
+         灵植园等级文字[0].text = 多语言Config.Get多语言(778) + "　" + 等级串(等级);
+         灵植园等级文字[1].text = 多语言Config.Get多语言(779) + "　" + 等级串(等级 + 1);
+      }
+
+      if (灵植园数值文字.Length < 6) return;
+
+      灵植园数值文字[0].text = 当前.土地个数.ToString();
+      灵植园数值文字[1].text = 土地名(当前.土地最高等级);
+      灵植园数值文字[1].color = 土地色(当前.土地最高等级);
+      灵植园数值文字[2].text = PlayerData.S.格式化数字(当前.每道年青石数);
+
+      灵植园数值文字[3].text = 升级后.土地个数.ToString();
+      灵植园数值文字[4].text = 土地名(升级后.土地最高等级);
+      灵植园数值文字[4].color = 土地色(升级后.土地最高等级);
+      灵植园数值文字[5].text = PlayerData.S.格式化数字(升级后.每道年青石数);
+   }
+
+   private static string 土地名(土地Type 土地)
+   {
+      return 土地 switch
+      {
+         土地Type.普通土地 => 多语言Config.Get多语言(789),
+         土地Type.黑土地 => 多语言Config.Get多语言(790),
+         土地Type.紫土地 => 多语言Config.Get多语言(791),
+         土地Type.金土地 => 多语言Config.Get多语言(792),
+         _ => 多语言Config.Get多语言(793),
+      };
+   }
+
+   private static Color32 土地色(土地Type 土地)
+   {
+      return 土地 switch
+      {
+         土地Type.紫土地 => new Color32(118, 79, 138, 255),
+         土地Type.金土地 => new Color32(153, 102, 24, 255),
+         土地Type.红土地 => new Color32(155, 57, 37, 255),
+         _ => 数值字色,
+      };
+   }
+
+   private void 显示旧升级效果()
    {
       foreach (Transform item in 升级效果content.transform)
       {

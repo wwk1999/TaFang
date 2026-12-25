@@ -2048,6 +2048,25 @@ public class FightController : XSingleton<FightController>
         献祭英雄列表.Clear();
         不同元素个数 = 0;
         不同职业个数 = 0;
+        // 分裂/穿透数量、元始火球数量同样只在 InitRenWu 里算过一次，
+        // 实例被销毁重建后会归 0（元始没火球、通天只射 1 发），这里一并重算
+        丹童分裂数量 = 0;
+        丹童穿透数量 = 0;
+        太白金星分裂数量 = 0;
+        太白金星穿透数量 = 0;
+        月老分裂数量 = 0;
+        月老穿透数量 = 0;
+        多闻天王分裂数量 = 0;
+        多闻天王穿透数量 = 0;
+        杨戬分裂数量 = 0;
+        杨戬穿透数量 = 0;
+        后羿分裂数量 = 0;
+        后羿穿透数量 = 0;
+        云霄分裂数量 = 0;
+        云霄穿透数量 = 0;
+        通天分裂数量 = 0;
+        通天穿透数量 = 0;
+        元始数量 = 0;
 
         int 编队 = pd.当前出战编队 - 1;
         if (编队 >= 0 && 编队 < pd.出战英雄List.Count)
@@ -2082,6 +2101,44 @@ public class FightController : XSingleton<FightController>
                             case ZhiYeType.控制: 出战职业个数[ZhiYeType.控制]++; break;
                             case ZhiYeType.法师: 出战职业个数[ZhiYeType.法师]++; break;
                             case ZhiYeType.辅助: 出战职业个数[ZhiYeType.辅助]++; break;
+                        }
+                        switch (hero)
+                        {
+                            case HeroType.丹童:
+                                丹童分裂数量 = Get丹童分裂数量();
+                                丹童穿透数量 = Get丹童穿透数量();
+                                break;
+                            case HeroType.太白金星:
+                                太白金星分裂数量 = Get太白金星分裂数量();
+                                太白金星穿透数量 = Get太白金星穿透数量();
+                                break;
+                            case HeroType.月老:
+                                月老分裂数量 = Get月老分裂数量();
+                                月老穿透数量 = Get月老穿透数量();
+                                break;
+                            case HeroType.多闻天王:
+                                多闻天王分裂数量 = Get多闻天王分裂数量();
+                                多闻天王穿透数量 = Get多闻天王穿透数量();
+                                break;
+                            case HeroType.杨戬:
+                                杨戬分裂数量 = Get杨戬分裂数量();
+                                杨戬穿透数量 = Get杨戬穿透数量();
+                                break;
+                            case HeroType.后羿:
+                                后羿分裂数量 = Get后羿分裂数量();
+                                后羿穿透数量 = Get后羿穿透数量();
+                                break;
+                            case HeroType.云霄:
+                                云霄分裂数量 = Get云霄分裂数量();
+                                云霄穿透数量 = Get云霄穿透数量();
+                                break;
+                            case HeroType.通天:
+                                通天分裂数量 = Get通天分裂数量();
+                                通天穿透数量 = Get通天穿透数量();
+                                break;
+                            case HeroType.元始:
+                                元始数量 = 英雄星级属性.元始攻击数量 + (int)Get英雄技能树(hero).元始火种个数;
+                                break;
                         }
                     }
                 }

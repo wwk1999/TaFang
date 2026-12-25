@@ -1870,6 +1870,37 @@ public static Sprite 缚霞流光绫藏品;
 
 	public static Sprite 领主府建筑item亮;
 
+	// 领主府建筑panel V06 新美术
+	public static Sprite 领主府建筑底图;
+
+	public static Sprite 领主府建筑选项常态;
+
+	public static Sprite 领主府建筑选项选中;
+
+	public static Sprite 领主府升级表聚贤阁;
+
+	public static Sprite 领主府升级表领主府;
+
+	public static Sprite 领主府升级表灵植园;
+
+	public static Sprite 领主府按钮金色224;
+
+	public static Sprite 领主府按钮金色199;
+
+	public static Sprite 领主府材料矿石;
+
+	public static Sprite 领主府材料玄铁;
+
+	public static Sprite 领主府材料玉髓;
+
+	public static Sprite 领主府材料灵石;
+
+	public static Sprite 领主府等级印底;
+
+	static readonly Dictionary<建筑Type, Sprite> 领主府建筑缩略图 = new Dictionary<建筑Type, Sprite>();
+
+	static readonly Dictionary<建筑Type, Sprite> 领主府建筑大图 = new Dictionary<建筑Type, Sprite>();
+
 	public static Sprite 坊市按钮底金色;
 
 	public static Sprite 坊市按钮底禁用;
@@ -7514,6 +7545,47 @@ public static Sprite 缚霞流光绫藏品;
 		});
 	}
 
+	/// <summary>建筑列表缩略图：新美术有 7 座，其余建筑沿用旧的建筑立绘。</summary>
+	public static Sprite Get领主府建筑缩略图(建筑Type type)
+	{
+		return 领主府建筑缩略图.TryGetValue(type, out var sprite) ? sprite : Get道场建筑Sprite(type);
+	}
+
+	/// <summary>建筑详情大图：新美术有 7 座，其余建筑沿用旧的建筑立绘。</summary>
+	public static Sprite Get领主府建筑大图(建筑Type type)
+	{
+		return 领主府建筑大图.TryGetValue(type, out var sprite) ? sprite : Get道场建筑Sprite(type);
+	}
+
+	/// <summary>升级效果表底：只有聚贤阁/领主府/灵植园三张新表，其余返回 null 走旧表。</summary>
+	public static Sprite Get领主府升级表(建筑Type type)
+	{
+		return (Sprite)(type switch
+		{
+			建筑Type.聚贤阁 => 领主府升级表聚贤阁, 
+			建筑Type.领主府 => 领主府升级表领主府, 
+			建筑Type.灵植园 => 领主府升级表灵植园, 
+			_ => null, 
+		});
+	}
+
+	/// <summary>建筑详情大图左上角坐标（1920x1080 画布，左上原点），表里没列到的按右对齐兜底。</summary>
+	public static Vector2 Get领主府建筑大图位置(建筑Type type, float 宽, float 高)
+	{
+		switch (type)
+		{
+			case 建筑Type.聚贤阁: return new Vector2(1240, 225);
+			case 建筑Type.领主府: return new Vector2(1211, 233);
+			case 建筑Type.灵植园: return new Vector2(1211, 239);
+			case 建筑Type.炼器室: return new Vector2(1766 - 宽, 176);
+			case 建筑Type.坊市: return new Vector2(1766 - 宽, 240);
+			case 建筑Type.灵兽坊: return new Vector2(1766 - 宽, 228);
+			case 建筑Type.仙女阁: return new Vector2(1766 - 宽, 280);
+			// 旧立绘 455x347 原本就摆在这里
+			default: return new Vector2(1268, 223);
+		}
+	}
+
 	public static Sprite Get法器材料Sprite(法器材料Type 法器材料Type, int 阶数)
 	{
 		if (阶数 < 1 || 阶数 > 16)
@@ -8020,7 +8092,7 @@ public static Sprite 缚霞流光绫藏品;
 	{
 		if (道具Sprites == null || 道具Sprites.Length == 0)
 		{
-			道具Sprites = Load阶数Sprites("Sprite/DaoJu/道具");
+			道具Sprites = Load阶数Sprites("Sprite/DaoJu/1");
 		}
 		if (索引 < 0 || 索引 >= 道具Sprites.Length)
 		{
@@ -10899,6 +10971,35 @@ public static Sprite 缚霞流光绫藏品;
 		建筑item亮 = Resources.Load<Sprite>("Sprite/领主府/建筑item亮");
 		领主府建筑item暗 = Resources.Load<Sprite>("Sprite/领主府新/0199_建筑选项_常态_369x156");
 		领主府建筑item亮 = Resources.Load<Sprite>("Sprite/领主府新/0204_建筑选项_选中_389x176");
+		领主府建筑底图 = Resources.Load<Sprite>("Sprite/领主府新/027a_建筑底图_1890x983");
+		领主府建筑选项常态 = Resources.Load<Sprite>("Sprite/领主府新/030_建筑选项_常态_341x115");
+		领主府建筑选项选中 = Resources.Load<Sprite>("Sprite/领主府新/033_建筑选项_选中_361x135");
+		领主府升级表聚贤阁 = Resources.Load<Sprite>("Sprite/领主府新/042_升级表_聚贤阁_1391x289");
+		领主府升级表领主府 = Resources.Load<Sprite>("Sprite/领主府新/146_升级表_领主府_1391x289");
+		领主府升级表灵植园 = Resources.Load<Sprite>("Sprite/领主府新/153_升级表_灵植园_1391x289");
+		领主府按钮金色224 = Resources.Load<Sprite>("Sprite/领主府新/046_按钮_金色_224x64");
+		领主府按钮金色199 = Resources.Load<Sprite>("Sprite/领主府新/150_按钮_金色_199x64");
+		领主府材料矿石 = Resources.Load<Sprite>("Sprite/领主府新/043_材料_矿石_43x38");
+		领主府材料玄铁 = Resources.Load<Sprite>("Sprite/领主府新/044_材料_玄铁_41x39");
+		领主府材料玉髓 = Resources.Load<Sprite>("Sprite/领主府新/045_材料_玉髓_41x38");
+		领主府材料灵石 = Resources.Load<Sprite>("Sprite/领主府新/147_材料_灵石_39x41");
+		领主府等级印底 = Resources.Load<Sprite>("Sprite/领主府新/041_建筑等级印底_81x38");
+			领主府建筑缩略图.Clear();
+			领主府建筑缩略图[建筑Type.领主府] = Resources.Load<Sprite>("Sprite/领主府新/031_缩略图_领主府_161x95");
+			领主府建筑缩略图[建筑Type.炼器室] = Resources.Load<Sprite>("Sprite/领主府新/032_缩略图_炼器室_164x112");
+			领主府建筑缩略图[建筑Type.聚贤阁] = Resources.Load<Sprite>("Sprite/领主府新/034_缩略图_聚贤阁_154x118");
+			领主府建筑缩略图[建筑Type.坊市] = Resources.Load<Sprite>("Sprite/领主府新/035_缩略图_坊市_164x93");
+			领主府建筑缩略图[建筑Type.灵兽坊] = Resources.Load<Sprite>("Sprite/领主府新/036_缩略图_灵兽坊_161x97");
+			领主府建筑缩略图[建筑Type.仙女阁] = Resources.Load<Sprite>("Sprite/领主府新/037_缩略图_仙女殿_164x82");
+			领主府建筑缩略图[建筑Type.灵植园] = Resources.Load<Sprite>("Sprite/领主府新/038_缩略图_灵植园_164x95");
+			领主府建筑大图.Clear();
+			领主府建筑大图[建筑Type.聚贤阁] = Resources.Load<Sprite>("Sprite/领主府新/039_建筑_聚贤阁_455x331");
+			领主府建筑大图[建筑Type.炼器室] = Resources.Load<Sprite>("Sprite/领主府新/132_建筑_炼器室_587x384");
+			领主府建筑大图[建筑Type.坊市] = Resources.Load<Sprite>("Sprite/领主府新/134_建筑_坊市_587x312");
+			领主府建筑大图[建筑Type.灵兽坊] = Resources.Load<Sprite>("Sprite/领主府新/138_建筑_灵兽坊_584x329");
+			领主府建筑大图[建筑Type.仙女阁] = Resources.Load<Sprite>("Sprite/领主府新/140_建筑_仙女殿_588x273");
+			领主府建筑大图[建筑Type.领主府] = Resources.Load<Sprite>("Sprite/领主府新/144_建筑_领主府_555x308");
+			领主府建筑大图[建筑Type.灵植园] = Resources.Load<Sprite>("Sprite/领主府新/151_建筑_灵植园_555x298");
 		坊市按钮底金色 = Resources.Load<Sprite>("Sprite/坊市新/0572_按钮底_金色_172x51");
 		坊市按钮底禁用 = Resources.Load<Sprite>("Sprite/坊市新/0549_按钮底_禁用_164x43");
 		loadedCount = 800;
@@ -12119,33 +12220,48 @@ public static Sprite 缚霞流光绫藏品;
 		精英怪背景框 = Resources.Load<Sprite>("Sprite/怪物背景框/精英怪背景框");
 		Boss背景框 = Resources.Load<Sprite>("Sprite/怪物背景框/boss背景框");
 		全职业经验值 = Resources.Load<Sprite>("Sprite/DaoJu/全职业经验值");
-		功德 = Get道具2Sprite(0);
-		头盔锻造石 = Get道具2Sprite(1);
-		射手经验值 = Get道具2Sprite(2);
+		功德 = Get道具Sprite(0);
+		灵魂 = Get道具Sprite(1);
+		灵石 = Get道具Sprite(2);
+		头盔锻造石 = Get道具Sprite(3);
+		护手锻造石 = Get道具Sprite(4);
+		鞋子锻造石 = Get道具Sprite(5);
+		项链锻造石 = Get道具Sprite(6);
+		戒指锻造石 = Get道具Sprite(7);
+		衣服锻造石 = Get道具Sprite(8);
+		
+		射手经验值 = Get道具Sprite(9);
+		战士经验值 = Get道具Sprite(10);
+		控制经验值 = Get道具Sprite(11);
+		法师经验值 = Get道具Sprite(12);
+		辅助经验值 = Get道具Sprite(13);
+		招募卷 = Get道具Sprite(14);
+		高级招募卷 = Get道具Sprite(15);
+		
+		
 		loadedCount = 2400;
 		if (onProgress != null) onProgress(loadedCount / totalItems);
 		yield return null;
 		射手 = Resources.Load<Sprite>("Sprite/DaoJu/射手");
-		戒指锻造石 = Get道具2Sprite(3);
-		战士经验值 = Get道具2Sprite(4);
+		
+		
 		战士 = Resources.Load<Sprite>("Sprite/DaoJu/战士");
-		护手锻造石 = Get道具2Sprite(5);
-		招募卷 = Get道具2Sprite(6);
-		控制经验值 = Get道具2Sprite(7);
-		法师经验值 = Get道具2Sprite(8);
+		
+		
+		
+		
 		控制 = Resources.Load<Sprite>("Sprite/DaoJu/控制");
 		法师 = Resources.Load<Sprite>("Sprite/DaoJu/法师");
 		洗练石 = Get道具2Sprite(9);
-		灵魂 = Get道具2Sprite(10);
-		灵石 = Get道具Sprite(0);
+		
+		
 		矿工精华 = Get道具Sprite(14);
 		矿工精魄 = Get道具Sprite(15);
-		衣服锻造石 = Get道具2Sprite(11);
-		辅助经验值 = Get道具2Sprite(12);
+		
+		
 		辅助 = Resources.Load<Sprite>("Sprite/DaoJu/辅助");
-		鞋子锻造石 = Get道具2Sprite(13);
-		项链锻造石 = Get道具2Sprite(14);
-		高级招募卷 = Get道具2Sprite(15);
+		
+		
 		花果山 = Resources.Load<Sprite>("Sprite/新地图icon/花果山");
 		水帘洞 = Resources.Load<Sprite>("Sprite/新地图icon/水帘洞");
 		傲来国 = Resources.Load<Sprite>("Sprite/新地图icon/傲来国");
