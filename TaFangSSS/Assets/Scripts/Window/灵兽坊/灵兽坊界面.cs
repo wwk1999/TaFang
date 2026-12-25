@@ -319,7 +319,7 @@ public class 灵兽坊界面 : MonoBehaviour
         name.text = 灵兽坊Config.多语言阶段Name[HeroWindowController.S.当前选择灵兽.阶段Type] + "·" + 灵兽坊Config.多语言灵兽名[type];
         品级Text.text = PropConfig.多语言QualityNameDic[qualityType];
         血脉Text.text = 灵兽坊Config.多语言血脉Name[HeroWindowController.S.当前选择灵兽.血脉Type];
-        阶段.text = 灵兽坊Config.多语言阶段Name[HeroWindowController.S.当前选择灵兽.阶段Type];
+        阶段.text = PlayerData.S.格式化数字(HeroWindowController.S.当前选择灵兽.道龄);
         元素text.text = HeroConfig.Get多语言元素(HeroWindowController.S.当前选择灵兽.元素Type);
         介绍.text = 灵兽坊Config.多语言灵兽介绍[type];
         float 最大资质 = 灵兽坊Config.品级最大资质[qualityType] * 灵兽坊Config.血脉倍数[(int)(HeroWindowController.S.当前选择灵兽.血脉Type - 1)] *

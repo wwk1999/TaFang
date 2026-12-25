@@ -62,9 +62,9 @@ public class 炼器界面 : MonoBehaviour
         }
     }
 
-    private void 绑定法器打造导航()
+    private void 绑定导航(GameObject panel)
     {
-        Transform root = 法器打造Panel.transform.Find("导航");
+        Transform root = panel.transform.Find("导航");
         string[] 页签名 = { "法器打造", "法器洗练", "仙石镶嵌", "仙石重铸", "符文附魔", "符文熔炼", "符文洗练", "符文融合" };
         int[] 页签类型 = { 6, 2, 1, 3, 4, 5, 7, 8 };
         for (int i = 0; i < 页签名.Length; i++)
@@ -240,7 +240,14 @@ public class 炼器界面 : MonoBehaviour
             显示类型 = 8;
             Show();
         });
-        绑定法器打造导航();
+        绑定导航(法器打造Panel);
+        绑定导航(法器洗练Panel);
+        绑定导航(仙石镶嵌Panel);
+        绑定导航(仙石重铸Panel);
+        绑定导航(符文附魔Panel);
+        绑定导航(符文熔炼Panel);
+        绑定导航(符文洗练Panel);
+        绑定导航(符文融合Panel);
     }
 
     public void Show()

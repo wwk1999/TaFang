@@ -18,6 +18,8 @@ public class 符文熔炼panel : MonoBehaviour
     public 熔炼Item 熔炼Item3;
     public 熔炼Item 熔炼Item4;
     public Image 艺术字;
+    public TextMeshProUGUI 品质Name;
+    public Sprite[] 品质标牌Sprite = new Sprite[8];
     public TextMeshProUGUI name;
     public Image icon;
     
@@ -113,7 +115,8 @@ public class 符文熔炼panel : MonoBehaviour
             name.gameObject.SetActive(true);
             icon.gameObject.SetActive(true);
             符文Content.SetActive(true);
-            艺术字.sprite = ResourcesConfig.Get艺术字(HeroWindowController.S.熔炼后符文.quality);
+            艺术字.sprite = 品质标牌Sprite[(int)HeroWindowController.S.熔炼后符文.quality - 1];
+            品质Name.text = 多语言Config.Get多语言品质(HeroWindowController.S.熔炼后符文.quality);
             name.text = 符文Config.多语言符文名Dic[HeroWindowController.S.熔炼后符文.type];
             name.colorGradientPreset = ResourcesConfig.Get品质TMP(HeroWindowController.S.熔炼后符文.quality);
             icon.sprite = ResourcesConfig.Get符文Sprite(HeroWindowController.S.熔炼后符文.type,

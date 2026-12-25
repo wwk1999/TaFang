@@ -17,6 +17,8 @@ public class 仙石重铸panel : MonoBehaviour
     public Button 右Button;
     public TextMeshProUGUI 页数;
     public Image 艺术字;
+    public TextMeshProUGUI 品质Name;
+    public Sprite[] 品质标牌Sprite = new Sprite[8];
     public Image icon;
     public GameObject nameObj;
     public TextMeshProUGUI nameText;
@@ -79,7 +81,8 @@ public class 仙石重铸panel : MonoBehaviour
             粉尘Icon.gameObject.SetActive(true);
             洗练前词条.gameObject.SetActive(true);
             洗练后词条.gameObject.SetActive(true);
-            艺术字.sprite = ResourcesConfig.Get艺术字(HeroWindowController.S.重铸panel当前仙石.quality);
+            艺术字.sprite = 品质标牌Sprite[(int)HeroWindowController.S.重铸panel当前仙石.quality - 1];
+            品质Name.text = 多语言Config.Get多语言品质(HeroWindowController.S.重铸panel当前仙石.quality);
             nameText.text = 仙石Config.Get多语言仙石Name(HeroWindowController.S.重铸panel当前仙石.type);
             icon.sprite = ResourcesConfig.Get仙石Sprite(HeroWindowController.S.重铸panel当前仙石.type,HeroWindowController.S.重铸panel当前仙石.阶数);
             最大粉尘Count.text = PlayerData.S.格式化数字(仙石Config.Get仙石重铸消耗(HeroWindowController.S.重铸panel当前仙石));

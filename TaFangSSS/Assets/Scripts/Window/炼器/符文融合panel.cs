@@ -25,10 +25,12 @@ public class 符文融合panel : MonoBehaviour
     public TextMeshProUGUI 页数;
 
     public Image 主符文Icon;
+    public TextMeshProUGUI 主符文名;
     public TextMeshProUGUI 主符文效果;
     public TextMeshProUGUI 主符文数值;
     public TextMeshProUGUI 主符文无暇;
     public Image 副符文Icon;
+    public TextMeshProUGUI 副符文名;
     public TextMeshProUGUI 副符文效果;
     public TextMeshProUGUI 副符文数值;
     public TextMeshProUGUI 副符文无暇;
@@ -232,8 +234,8 @@ public class 符文融合panel : MonoBehaviour
         var 主 = HeroWindowController.S.符文融合主符文;
         var 副 = HeroWindowController.S.符文融合副符文;
 
-        Show符文区(主, 主符文Icon, 主符文效果, 主符文数值, 主符文无暇);
-        Show符文区(副, 副符文Icon, 副符文效果, 副符文数值, 副符文无暇);
+        Show符文区(主, 主符文Icon, 主符文名, 主符文效果, 主符文数值, 主符文无暇);
+        Show符文区(副, 副符文Icon, 副符文名, 副符文效果, 副符文数值, 副符文无暇);
         融合Button.interactable = 主 != null && 副 != null;
     }
 
@@ -241,16 +243,18 @@ public class 符文融合panel : MonoBehaviour
     /// 主/副符文区域统一刷新：符文为空时连同效果/数值/无暇一起隐藏，
     /// 避免图标已清空但下方仍残留上一个符文的数据
     /// </summary>
-    private void Show符文区(符文 符文, Image icon, TextMeshProUGUI 效果, TextMeshProUGUI 数值, TextMeshProUGUI 无暇)
+    private void Show符文区(符文 符文, Image icon, TextMeshProUGUI 名, TextMeshProUGUI 效果, TextMeshProUGUI 数值, TextMeshProUGUI 无暇)
     {
         bool 有符文 = 符文 != null;
         icon.gameObject.SetActive(有符文);
+        名.gameObject.SetActive(有符文);
         效果.gameObject.SetActive(有符文);
         数值.gameObject.SetActive(有符文);
         无暇.gameObject.SetActive(有符文);
         if (!有符文) return;
 
         icon.sprite = ResourcesConfig.Get符文Sprite(符文.type, 符文.quality);
+        名.text = 符文Config.多语言符文名Dic[符文.type];
         效果.text = 符文Config.Get多语言符文描述(符文.type);
         数值.text = 数值文本(符文);
         无暇.text = 符文.无暇 ? 多语言Config.Get多语言(139) : "";

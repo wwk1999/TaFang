@@ -9,6 +9,8 @@ public class 熔炼Item : MonoBehaviour,IPointerClickHandler
 {
     public Image bg;
     public Image icon;
+    public Sprite 空位Sprite;
+    public Sprite 已选Sprite;
     [NonSerialized] public 符文 符文;
     public int index;
     public void SetItem()
@@ -16,11 +18,12 @@ public class 熔炼Item : MonoBehaviour,IPointerClickHandler
         if (符文 == null)
         {
             icon.gameObject.SetActive(false);
+            bg.sprite = 空位Sprite;
         }
         else
         {      
             icon.gameObject.SetActive(true);  
-            bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(符文.quality);
+            bg.sprite = 已选Sprite;
             icon.sprite=ResourcesConfig.Get符文Sprite(符文.type,符文.quality);
         }
     }

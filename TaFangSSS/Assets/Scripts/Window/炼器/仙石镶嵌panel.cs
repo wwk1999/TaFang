@@ -28,20 +28,20 @@ public class 仙石镶嵌panel : MonoBehaviour
     public 仙石确认镶嵌弹窗 仙石确认镶嵌弹窗;
     public Button 法器Button;
     public Button 仙石Button;
-    public TextMeshProUGUI 法器白;
-    public TextMeshProUGUI 法器黑;
-    public TextMeshProUGUI 仙石白;
-    public TextMeshProUGUI 仙石黑;
+    public Sprite 分类常态Sprite;
+    public Sprite 分类选中Sprite;
     public GameObject content;
     public TextMeshProUGUI 页数;
     public Button 左箭头;
     public Button 右箭头;
     public Image 艺术字;
+    public Sprite[] 品质标牌Sprite = new Sprite[8];
     public Image Icon;
     public GameObject nameObj;
     public 仙石Image 仙石Image;
 
     public TextMeshProUGUI name;
+    public TextMeshProUGUI 已镶嵌Count;
     public GameObject 孔content;
     
     public RectTransform canvasRectTransform;
@@ -365,38 +365,12 @@ public class 仙石镶嵌panel : MonoBehaviour
 
     public void Show切换按钮()
     {
-        if (显示法器)
-        {
-            英雄筛选Button.gameObject.SetActive(true);
-            排序.gameObject.SetActive(false);
-            筛选.gameObject.SetActive(false);
-            法器Button.image.sprite = ResourcesConfig.按钮黑;
-            法器Button.transform.localScale = Vector3.one;
-            法器白.gameObject.SetActive(true);
-            法器黑.gameObject.SetActive(false);
-            法器白.transform.localScale = Vector3.one;
-            仙石Button.image.sprite = ResourcesConfig.按钮白;
-            仙石Button.transform.localScale = Vector3.one;
-            仙石白.gameObject.SetActive(false);
-            仙石黑.gameObject.SetActive(true);
-            仙石黑.transform.localScale = Vector3.one;
-        }
-        else
-        {
-            英雄筛选Button.gameObject.SetActive(false);
-            排序.gameObject.SetActive(true);
-            筛选.gameObject.SetActive(true);
-            法器Button.image.sprite = ResourcesConfig.按钮白;
-            法器Button.transform.localScale = new Vector3(-1, 1, 1);
-            法器白.gameObject.SetActive(false);
-            法器黑.gameObject.SetActive(true);
-            法器黑.transform.localScale = new Vector3(-1, 1, 1);
-            仙石Button.image.sprite = ResourcesConfig.按钮黑;
-            仙石Button.transform.localScale = new Vector3(-1, 1, 1);
-            仙石白.gameObject.SetActive(true);
-            仙石黑.gameObject.SetActive(false);
-            仙石白.transform.localScale = new Vector3(-1, 1, 1);
-        }
+        // 显示法器时只有出战英雄下拉；显示仙石时换成筛选/排序两个下拉
+        英雄筛选Button.gameObject.SetActive(显示法器);
+        排序.gameObject.SetActive(!显示法器);
+        筛选.gameObject.SetActive(!显示法器);
+        法器Button.image.sprite = 显示法器 ? 分类选中Sprite : 分类常态Sprite;
+        仙石Button.image.sprite = 显示法器 ? 分类常态Sprite : 分类选中Sprite;
     }
 
     public void Show背包()
@@ -486,6 +460,7 @@ public class 仙石镶嵌panel : MonoBehaviour
             nameObj.gameObject.SetActive(false);
             孔content.SetActive(false);
             艺术字.gameObject.SetActive(false);
+            已镶嵌Count.gameObject.SetActive(false);
         }
         else
         {
@@ -493,9 +468,19 @@ public class 仙石镶嵌panel : MonoBehaviour
             nameObj.gameObject.SetActive(true);
             孔content.SetActive(true);
             艺术字.gameObject.SetActive(true);
-            艺术字.sprite = ResourcesConfig.Get艺术字(当前法器.品质);
+            已镶嵌Count.gameObject.SetActive(true);
+            艺术字.sprite = 品质标牌Sprite[(int)当前法器.品质 - 1];
             Icon.sprite = ResourcesConfig.Get法器Sprite(当前法器.法器Type, 当前法器.阶数);
             name.text = 法器Config.Get多语言法器Name(当前法器.法器Type, 当前法器.阶数);
+            int 已镶嵌数量 = 0;
+            foreach (var item in 当前法器.仙石list)
+            {
+                if (item != null && item.type != 仙石Type.None)
+                {
+                    已镶嵌数量++;
+                }
+            }
+            已镶嵌Count.text = 已镶嵌数量.ToString();
             foreach (Transform item in 孔content.transform)
             {
                 Destroy(item.gameObject);

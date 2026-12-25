@@ -21,19 +21,20 @@ public class 符文附魔panel : MonoBehaviour
     public 符文确认附魔弹窗 符文确认附魔弹窗;
     public Button 法器Button;
     public Button 符文Button;
-    public TextMeshProUGUI 法器白;
-    public TextMeshProUGUI 法器黑;
-    public TextMeshProUGUI 仙石白;
-    public TextMeshProUGUI 仙石黑;
+    public Sprite 分类常态Sprite;
+    public Sprite 分类选中Sprite;
     public GameObject content;
     public TextMeshProUGUI 页数;
     public Button 左箭头;
     public Button 右箭头;
     public Image 艺术字;
+    public TextMeshProUGUI 品质Name;
+    public Sprite[] 品质标牌Sprite = new Sprite[8];
     public Image Icon;
     public GameObject nameObj;
     public TextMeshProUGUI name;
     public GameObject 符文Content;
+    public Image 符文Icon;
     public TextMeshProUGUI 符文名;
     public TextMeshProUGUI 符文效果;
     public TextMeshProUGUI 符文数值;
@@ -99,36 +100,10 @@ public class 符文附魔panel : MonoBehaviour
     
     public void Show切换按钮()
     {
-        if (显示法器)
-        {
-            英雄筛选Button.gameObject.SetActive(true);
-            符文排序Button.gameObject.SetActive(false);
-            法器Button.image.sprite = ResourcesConfig.按钮黑;
-            法器Button.transform.localScale = Vector3.one;
-            法器白.gameObject.SetActive(true);
-            法器黑.gameObject.SetActive(false);
-            法器白.transform.localScale = Vector3.one;
-            符文Button.image.sprite = ResourcesConfig.按钮白;
-            符文Button.transform.localScale = Vector3.one;
-            仙石白.gameObject.SetActive(false);
-            仙石黑.gameObject.SetActive(true);
-            仙石黑.transform.localScale = Vector3.one;
-        }
-        else
-        {
-            英雄筛选Button.gameObject.SetActive(false);
-            符文排序Button.gameObject.SetActive(true);
-            法器Button.image.sprite = ResourcesConfig.按钮白;
-            法器Button.transform.localScale = new Vector3(-1, 1, 1);
-            法器白.gameObject.SetActive(false);
-            法器黑.gameObject.SetActive(true);
-            法器黑.transform.localScale = new Vector3(-1, 1, 1);
-            符文Button.image.sprite = ResourcesConfig.按钮黑;
-            符文Button.transform.localScale = new Vector3(-1, 1, 1);
-            仙石白.gameObject.SetActive(true);
-            仙石黑.gameObject.SetActive(false);
-            仙石白.transform.localScale = new Vector3(-1, 1, 1);
-        }
+        英雄筛选Button.gameObject.SetActive(显示法器);
+        符文排序Button.gameObject.SetActive(!显示法器);
+        法器Button.image.sprite = 显示法器 ? 分类选中Sprite : 分类常态Sprite;
+        符文Button.image.sprite = 显示法器 ? 分类常态Sprite : 分类选中Sprite;
     }
     
     public int Get最大页数()
@@ -376,43 +351,30 @@ public class 符文附魔panel : MonoBehaviour
     }
     public void Show右Panel()
     {
-        if (HeroWindowController.S.当前符文附魔符文 == null)
+        符文 展示符文 = HeroWindowController.S.当前符文附魔符文;
+        if (展示符文 == null && HeroWindowController.S.当前符文附魔法器 != null)
         {
-            if (HeroWindowController.S.当前符文附魔法器.符文 != null)
-            {
-                符文Content.gameObject.SetActive(true);
-                符文名.text = 符文Config.多语言符文名Dic[HeroWindowController.S.当前符文附魔法器.符文.type];
-                符文名.colorGradientPreset = ResourcesConfig.Get品质TMP(HeroWindowController.S.当前符文附魔法器.符文.quality);
-                符文效果.text = 符文Config.Get多语言符文描述(HeroWindowController.S.当前符文附魔法器.符文.type);
-                if (HeroWindowController.S.当前符文附魔法器.符文.type == 符文Type.击杀怪物获得神通能量)
-                {
-                    符文数值.text = HeroWindowController.S.当前符文附魔法器.符文.count.ToString("F2");
-                }
-                else
-                {
-                    符文数值.text = HeroWindowController.S.当前符文附魔法器.符文.count.ToString("F1")+"%";
-                }
-            }
-            else
-            {
-              符文Content.gameObject.SetActive(false);  
-            }
-            
+            展示符文 = HeroWindowController.S.当前符文附魔法器.符文;
+        }
+        if (展示符文 == null || 展示符文.type == 符文Type.None)
+        {
+            符文Content.gameObject.SetActive(false);
         }
         else
         {
             符文Content.gameObject.SetActive(true);
-            符文名.text = 符文Config.多语言符文名Dic[HeroWindowController.S.当前符文附魔符文.type];
-            符文名.colorGradientPreset = ResourcesConfig.Get品质TMP(HeroWindowController.S.当前符文附魔符文.quality);
-            符文效果.text = 符文Config.Get多语言符文描述(HeroWindowController.S.当前符文附魔符文.type);
-            if (HeroWindowController.S.当前符文附魔符文.type == 符文Type.击杀怪物获得神通能量)
+            符文名.text = 符文Config.多语言符文名Dic[展示符文.type];
+            符文名.colorGradientPreset = ResourcesConfig.Get品质TMP(展示符文.quality);
+            符文效果.text = 符文Config.Get多语言符文描述(展示符文.type);
+            if (展示符文.type == 符文Type.击杀怪物获得神通能量)
             {
-                符文数值.text = HeroWindowController.S.当前符文附魔符文.count.ToString("F2");
+                符文数值.text = 展示符文.count.ToString("F2");
             }
             else
             {
-                符文数值.text = HeroWindowController.S.当前符文附魔符文.count.ToString("F1")+"%";
+                符文数值.text = 展示符文.count.ToString("F1")+"%";
             }
+            符文Icon.sprite = ResourcesConfig.Get符文Sprite(展示符文.type, 展示符文.quality);
         }
         if (HeroWindowController.S.当前符文附魔法器 == null)
         {
@@ -425,7 +387,8 @@ public class 符文附魔panel : MonoBehaviour
             Icon.gameObject.SetActive(true);
             nameObj.gameObject.SetActive(true);
             艺术字.gameObject.SetActive(true);
-            艺术字.sprite = ResourcesConfig.Get艺术字(HeroWindowController.S.当前符文附魔法器.品质);
+            艺术字.sprite = 品质标牌Sprite[(int)HeroWindowController.S.当前符文附魔法器.品质 - 1];
+            品质Name.text = 多语言Config.Get多语言品质(HeroWindowController.S.当前符文附魔法器.品质);
             Icon.sprite = ResourcesConfig.Get法器Sprite(HeroWindowController.S.当前符文附魔法器.法器Type, HeroWindowController.S.当前符文附魔法器.阶数);
             name.text = 法器Config.Get多语言法器Name(HeroWindowController.S.当前符文附魔法器.法器Type, HeroWindowController.S.当前符文附魔法器.阶数);
             name.colorGradientPreset =

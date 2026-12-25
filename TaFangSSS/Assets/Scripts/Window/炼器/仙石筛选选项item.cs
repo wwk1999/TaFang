@@ -16,7 +16,7 @@ public class 仙石筛选选项item : MonoBehaviour
     {
         if (仙石Type == 仙石Type.None)
         {
-            text.text = 多语言Config.Get多语言(497);
+            text.text = 多语言Config.Get多语言(810);
         }
         else
         {

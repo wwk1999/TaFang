@@ -22,7 +22,10 @@ public class 法器洗练panel : MonoBehaviour
     public Button 左Button;
     public Button 右Button;
     public TextMeshProUGUI 页数;
+    public TextMeshProUGUI 总页数;
     public Image 艺术字;
+    public TextMeshProUGUI 品质Name;
+    public Sprite[] 品质标牌Sprite = new Sprite[8];
     public Image icon;
     public GameObject nameObj;
     public TextMeshProUGUI nameText;
@@ -69,7 +72,9 @@ public class 法器洗练panel : MonoBehaviour
             粉尘Icon.gameObject.SetActive(true);
             洗练前词条.gameObject.SetActive(true);
             洗练后词条.gameObject.SetActive(true);
-            艺术字.sprite = ResourcesConfig.Get艺术字(HeroWindowController.S.洗练panel当前法器.品质);
+            QualityType 品质 = HeroWindowController.S.洗练panel当前法器.品质;
+            艺术字.sprite = 品质标牌Sprite[(int)品质 - 1];
+            品质Name.text = 多语言Config.Get多语言品质(品质);
             nameText.text = 法器Config.Get多语言法器Name(HeroWindowController.S.洗练panel当前法器.法器Type, HeroWindowController.S.洗练panel当前法器.阶数);
             icon.sprite = ResourcesConfig.Get法器Sprite(HeroWindowController.S.洗练panel当前法器.法器Type, HeroWindowController.S.洗练panel当前法器.阶数);
             int count = 0;
@@ -144,6 +149,7 @@ public class 法器洗练panel : MonoBehaviour
         }
         页数num = 1;
         页数.text = 页数num.ToString();
+        总页数.text = Mathf.Max(1, Mathf.CeilToInt(PlayerData.S.法器列表.Count / 48f)).ToString();
         if (heroType == HeroType.None)
         {
             Show左Panel();
@@ -195,6 +201,7 @@ public class 法器洗练panel : MonoBehaviour
         }
 
         页数.text = 页数num.ToString();
+        总页数.text = Mathf.Max(1, Mathf.CeilToInt(PlayerData.S.法器列表.Count / 48f)).ToString();
         GameObject prefab = Resources.Load("Prefabs/Window/炼器/洗练法器item") as GameObject;
         for (int i = 48 * (页数num - 1); i < Math.Min(页数num * 48, PlayerData.S.法器列表.Count); i++)
         {

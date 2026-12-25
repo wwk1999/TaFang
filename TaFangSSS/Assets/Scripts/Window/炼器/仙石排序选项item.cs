@@ -16,7 +16,7 @@ public class 仙石排序选项item : MonoBehaviour
     {
         if (法器附加属性Type == 法器附加属性Type.None)
         {
-            text.text = 多语言Config.Get多语言(498);
+            text.text = 多语言Config.Get多语言(811);
         }
         else
         {

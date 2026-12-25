@@ -10,7 +10,10 @@ public class 法器洗练词条Item : MonoBehaviour
 { 
     public TextMeshProUGUI 无暇;
    public TextMeshProUGUI text;
+   public TextMeshProUGUI 数值;
    public Button 锁;
+   public GameObject 锁定图标;
+   public GameObject 解锁图标;
    [NonSerialized] public 法器附加属性值 法器附加属性值;
    [NonSerialized] public 仙石Type 仙石Type=仙石Type.None;
    [NonSerialized] public bool 是否有锁=false;
@@ -24,19 +27,14 @@ public class 法器洗练词条Item : MonoBehaviour
        {
            无暇.gameObject.SetActive(法器附加属性值.无暇);
            无暇.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
-            if (法器附加属性值.锁)
-            { 
-                锁.image.sprite = ResourcesConfig.锁;
-            }
-            else
-            {
-                锁.image.sprite = ResourcesConfig.解锁;
-            }
+           锁定图标.SetActive(法器附加属性值.锁);
+           解锁图标.SetActive(!法器附加属性值.锁);
        }
        if (仙石Type != 仙石Type.None)
        {
            无暇.gameObject.SetActive(false);
            text.text =多语言Config.Get多语言(500)+ 仙石Config.Get多语言仙石Name(仙石Type);
+           数值.text = "";
            return;
        }
       // 词条存的是基础值，展示时需乘品质倍率，与法器信息弹窗口径保持一致
@@ -49,8 +47,8 @@ public class 法器洗练词条Item : MonoBehaviour
       {
           倍率 = 品质倍率;
       }
-      text.text = 法器Config.法器附加属性多语言Desc[法器附加属性值.法器附加属性Type] + "+" +
-                  $"<color=green>{(法器附加属性值.count * 倍率).ToString("F1")}%</color>";
+      text.text = 法器Config.法器附加属性多语言Desc[法器附加属性值.法器附加属性Type];
+      数值.text = "+" + (法器附加属性值.count * 倍率).ToString("F1") + "%";
    }
 
    private void Start()
@@ -58,14 +56,8 @@ public class 法器洗练词条Item : MonoBehaviour
        锁.onClick.AddListener(() =>
        {
            法器附加属性值.锁 = !法器附加属性值.锁;
-           if (法器附加属性值.锁)
-           {
-               锁.image.sprite = ResourcesConfig.锁;
-           }
-           else
-           {
-               锁.image.sprite = ResourcesConfig.解锁;
-           }
+           锁定图标.SetActive(法器附加属性值.锁);
+           解锁图标.SetActive(!法器附加属性值.锁);
            ObserverModuleManager.S.SendEvent("法器词条洗练锁");
        });
    }
