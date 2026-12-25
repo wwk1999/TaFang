@@ -84,6 +84,9 @@ public class 领主府 : MonoBehaviour
    public Button 升级按钮;
    public TextMeshProUGUI 材料不足;
 
+   // 本次刷新新建的材料条目（Destroy 延迟，不能按 childCount 排位）
+   readonly List<RectTransform> 本次材料item = new List<RectTransform>();
+
    // 升级效果表（V06）：旧表节点整体收在 旧升级表 组里，只有 3 张新表以外的建筑才显示
    public Image 升级表底图;
    public GameObject 旧升级表;
@@ -509,24 +512,32 @@ public class 领主府 : MonoBehaviour
       功德数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.功德]);
       灵石数量.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵石]);
 
-      // TMP 设置 text 后 preferredWidth 不会立即更新（要等它自己的解析周期），
-      // 直接 ForceRebuild 读到的是旧度量——这就是"进去布局乱、隐藏再显示才好"的根源。
-      // ForceMeshUpdate 强制 TMP 当场完成解析，布局重建才能读到正确尺寸
-      矿石速度.ForceMeshUpdate();
-      玄铁速度.ForceMeshUpdate();
-      玉髓速度.ForceMeshUpdate();
-      功德速度.ForceMeshUpdate();
-
-      LayoutRebuilder.ForceRebuildLayoutImmediate(矿石RectTransform);
-      LayoutRebuilder.ForceRebuildLayoutImmediate(玄铁RectTransform);
-      LayoutRebuilder.ForceRebuildLayoutImmediate(玉髓RectTransform);
-      LayoutRebuilder.ForceRebuildLayoutImmediate(功德RectTransform);
+      // TMP 设完 text 后 preferredWidth 要等它自己解析；这里逐行排「+产出 /道年」，
+      // 避免用 HorizontalLayoutGroup（首帧度量还是 0，会把「/道年」压成一坨）
+      排速度行(矿石速度);
+      排速度行(玄铁速度);
+      排速度行(玉髓速度);
+      排速度行(功德速度);
 
       LayoutRebuilder.ForceRebuildLayoutImmediate(矿石数量RectTransform);
       LayoutRebuilder.ForceRebuildLayoutImmediate(玄铁数量RectTransform);
       LayoutRebuilder.ForceRebuildLayoutImmediate(玉髓数量RectTransform);
       LayoutRebuilder.ForceRebuildLayoutImmediate(功德数量RectTransform);
       StartCoroutine(延迟重建道场布局());
+   }
+
+   /// <summary>产出数值 + 「/道年」两个文本手动排位：/道年 紧跟数值宽度。</summary>
+   private static void 排速度行(TextMeshProUGUI 速度)
+   {
+      速度.ForceMeshUpdate();
+      var 宽 = Mathf.Max(速度.preferredWidth, 10f);
+      速度.rectTransform.sizeDelta = new Vector2(宽, 速度.rectTransform.sizeDelta.y);
+      var 行 = (RectTransform)速度.transform.parent;
+      if (行.childCount > 1)
+      {
+         var 道年 = (RectTransform)行.GetChild(1);
+         道年.anchoredPosition = new Vector2(宽 + 4, 0);
+      }
    }
 
    // 兜底：万一首帧 TMP 度量仍未完全就绪（组件激活时序的边角情况），
@@ -577,6 +588,7 @@ public class 领主府 : MonoBehaviour
       {
          Destroy(item.gameObject);
       }
+      本次材料item.Clear();
 
       switch (HeroWindowController.S.当前显示建筑Type)
       {
@@ -654,11 +666,13 @@ public class 领主府 : MonoBehaviour
             }
       }
 
-      // 材料条目按建筑排布：领主府有 4 种材料、间距更窄，其余 3 种间距 273
+      // 材料条目按建筑排布：领主府有 4 种材料、间距更窄，其余 3 种间距 273。
+      // 只排本次新建的条目——Destroy 是延迟到帧末的，若按 childCount 遍历会把上一批
+      // 还没销毁的条目一起算进来，导致整排被顶到右边、和升级按钮叠在一起
       var 间距 = HeroWindowController.S.当前显示建筑Type == 建筑Type.领主府 ? 230f : 273f;
-      for (int i = 0; i < 升级材料content.transform.childCount; i++)
+      for (int i = 0; i < 本次材料item.Count; i++)
       {
-         ((RectTransform)升级材料content.transform.GetChild(i)).anchoredPosition = new Vector2(i * 间距, 0);
+         本次材料item[i].anchoredPosition = new Vector2(i * 间距, 0);
       }
 
       // 按钮美术随建筑切换（领主府 199x64，其余 224x64），文案提示材料是否够
@@ -715,6 +729,7 @@ public class 领主府 : MonoBehaviour
       item.升级材料Type = 升级材料Type;
       item.count = count;
       item.SetItem();
+      本次材料item.Add((RectTransform)item.transform);
    }
    public void Show建筑信息()
    {

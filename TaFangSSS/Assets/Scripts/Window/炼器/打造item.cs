@@ -13,6 +13,7 @@ public class 打造item : MonoBehaviour,IPointerClickHandler
     public Image icon;
     public Image mask;
     public TextMeshProUGUI counttext;
+    public TextMeshProUGUI 名称text;
     [NonSerialized] public 法器Type 法器Type;
     [NonSerialized] public int 阶数 = 1;
     [NonSerialized] public int count;
@@ -22,10 +23,9 @@ public class 打造item : MonoBehaviour,IPointerClickHandler
     public void SetItem()
     {
         mask.sprite=ResourcesConfig.Get法器Sprite(法器Type, 阶数);
-        // 队列中品质尚未确定，背景框统一按阶数对应的品质档位显示
-        bg.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(法器Config.Get阶数对应品质(阶数));
         icon.sprite = ResourcesConfig.Get法器Sprite(法器Type, 阶数);
-        counttext.text = count.ToString();
+        名称text.text = 法器Config.Get多语言法器Name(法器Type, 阶数);
+        counttext.text = "× " + count;
         icon.fillAmount = 进度 / 100f;
     }
 

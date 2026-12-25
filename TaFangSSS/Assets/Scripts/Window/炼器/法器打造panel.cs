@@ -27,22 +27,32 @@ public class 法器打造panel : MonoBehaviour
     public Button 减Button;
     public Button 左翻页Button;
     public Button 右翻页Button;
+    public Sprite 分类常态Sprite;
+    public Sprite 分类选中Sprite;
+    public Sprite 自动分解开Sprite;
+    public Sprite 自动分解关Sprite;
+    public Sprite 上一页常态Sprite;
+    public Sprite 上一页禁用Sprite;
+    public Sprite 下一页常态Sprite;
+    public Sprite 下一页禁用Sprite;
+    public Sprite[] 品质标牌Sprite = new Sprite[8];
+    public GameObject 数量区域;
 
     public Image icon;
     public Image 艺术字;
+    public TextMeshProUGUI 品质Name;
     public TextMeshProUGUI Name;
     public Slider 数量进度条;
     public TextMeshProUGUI Count;
     public GameObject 打造区域;
     public Button 打造Button;
     public GameObject 材料区域;
-    public Image 材料1bg;
     public Image 材料1icon;
     public TextMeshProUGUI 材料1Count;
-    public Image 材料2bg;
     public Image 材料2icon;
     public TextMeshProUGUI 材料2Count;
     public TextMeshProUGUI 页数;
+    public TextMeshProUGUI 总页数;
     
     private const int 每页数量 = 40;
     private int 页数num = 1;
@@ -50,14 +60,14 @@ public class 法器打造panel : MonoBehaviour
 
     public void Show自动分解()
     {
-        自动分解白.image.sprite = PlayerData.S.法器打造自动分解白 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动分解绿.image.sprite = PlayerData.S.法器打造自动分解绿 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动分解蓝.image.sprite = PlayerData.S.法器打造自动分解蓝 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动分解紫.image.sprite = PlayerData.S.法器打造自动分解紫 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动分解橙.image.sprite = PlayerData.S.法器打造自动分解橙 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动分解粉.image.sprite = PlayerData.S.法器打造自动分解粉 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动分解红.image.sprite = PlayerData.S.法器打造自动分解红 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动分解彩.image.sprite = PlayerData.S.法器打造自动分解彩 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动分解白.image.sprite = PlayerData.S.法器打造自动分解白 ? 自动分解开Sprite : 自动分解关Sprite;
+        自动分解绿.image.sprite = PlayerData.S.法器打造自动分解绿 ? 自动分解开Sprite : 自动分解关Sprite;
+        自动分解蓝.image.sprite = PlayerData.S.法器打造自动分解蓝 ? 自动分解开Sprite : 自动分解关Sprite;
+        自动分解紫.image.sprite = PlayerData.S.法器打造自动分解紫 ? 自动分解开Sprite : 自动分解关Sprite;
+        自动分解橙.image.sprite = PlayerData.S.法器打造自动分解橙 ? 自动分解开Sprite : 自动分解关Sprite;
+        自动分解粉.image.sprite = PlayerData.S.法器打造自动分解粉 ? 自动分解开Sprite : 自动分解关Sprite;
+        自动分解红.image.sprite = PlayerData.S.法器打造自动分解红 ? 自动分解开Sprite : 自动分解关Sprite;
+        自动分解彩.image.sprite = PlayerData.S.法器打造自动分解彩 ? 自动分解开Sprite : 自动分解关Sprite;
     }
     public void Show左Panel()
     {
@@ -86,6 +96,17 @@ public class 法器打造panel : MonoBehaviour
         if (页数num > 最大页数) 页数num = 最大页数;
         if (页数num < 1) 页数num = 1;
         if (页数 != null) 页数.text = 页数num.ToString();
+        if (总页数 != null) 总页数.text = 最大页数.ToString();
+        if (左翻页Button != null)
+        {
+            左翻页Button.interactable = 页数num > 1;
+            左翻页Button.image.sprite = 页数num > 1 ? 上一页常态Sprite : 上一页禁用Sprite;
+        }
+        if (右翻页Button != null)
+        {
+            右翻页Button.interactable = 页数num < 最大页数;
+            右翻页Button.image.sprite = 页数num < 最大页数 ? 下一页常态Sprite : 下一页禁用Sprite;
+        }
 
         int start = 每页数量 * (页数num - 1);
         int end = Mathf.Min(start + 每页数量, 全部法器.Count);
@@ -118,7 +139,9 @@ public class 法器打造panel : MonoBehaviour
     }
     public void Show右panel()
     {
-        if (HeroWindowController.S.法器打造法器Type == 法器Type.None)
+        bool 未选择法器 = HeroWindowController.S.法器打造法器Type == 法器Type.None;
+        数量区域.SetActive(!未选择法器);
+        if (未选择法器)
         {
             数量进度条.gameObject.SetActive(false);
             艺术字.gameObject.SetActive(false);
@@ -126,6 +149,7 @@ public class 法器打造panel : MonoBehaviour
             Name.gameObject.SetActive(false);
             Count.gameObject.SetActive(false);
             材料区域.gameObject.SetActive(false);
+            Show打造区域();
             return;
         }
         材料区域.gameObject.SetActive(true);
@@ -135,14 +159,14 @@ public class 法器打造panel : MonoBehaviour
         icon.gameObject.SetActive(true);
         Name.gameObject.SetActive(true);
         var list = 法器Config.Get打造法器材料(HeroWindowController.S.法器打造法器Type, HeroWindowController.S.法器打造法器阶数);
-        材料1bg.sprite = ResourcesConfig.Get道具背景框Sprite(list[0]);
-        材料2bg.sprite = ResourcesConfig.Get道具背景框Sprite(list[1]);
         材料1icon.sprite = ResourcesConfig.GetPropSprite(list[0]);
         材料1Count.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[list[0]]);
         材料2Count.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[list[1]]);
         材料2icon.sprite = ResourcesConfig.GetPropSprite(list[1]);
         icon.sprite = ResourcesConfig.Get法器Sprite(HeroWindowController.S.法器打造法器Type, HeroWindowController.S.法器打造法器阶数);
-        艺术字.sprite = ResourcesConfig.Get艺术字(法器Config.Get阶数对应品质(HeroWindowController.S.法器打造法器阶数));
+        QualityType 品质 = 法器Config.Get阶数对应品质(HeroWindowController.S.法器打造法器阶数);
+        艺术字.sprite = 品质标牌Sprite[(int)品质 - 1];
+        品质Name.text = 多语言Config.Get多语言品质(品质);
         Name.text = 法器Config.Get多语言法器Name(HeroWindowController.S.法器打造法器Type, HeroWindowController.S.法器打造法器阶数);
         数量进度条.value = 0;
         Count.text = "0";
@@ -161,28 +185,28 @@ public class 法器打造panel : MonoBehaviour
         switch (HeroWindowController.S.法器打造法器类型)
         {
             case 法器类型.武器:
-                武器Button.image.sprite = ResourcesConfig.标签亮;
-                头盔Button.image.sprite = ResourcesConfig.标签暗;
-                衣服Button.image.sprite = ResourcesConfig.标签暗;
-                鞋子Button.image.sprite = ResourcesConfig.标签暗;
+                武器Button.image.sprite = 分类选中Sprite;
+                头盔Button.image.sprite = 分类常态Sprite;
+                衣服Button.image.sprite = 分类常态Sprite;
+                鞋子Button.image.sprite = 分类常态Sprite;
                 break;
             case 法器类型.头盔:
-                武器Button.image.sprite = ResourcesConfig.标签暗;
-                头盔Button.image.sprite = ResourcesConfig.标签亮;
-                衣服Button.image.sprite = ResourcesConfig.标签暗;
-                鞋子Button.image.sprite = ResourcesConfig.标签暗;
+                武器Button.image.sprite = 分类常态Sprite;
+                头盔Button.image.sprite = 分类选中Sprite;
+                衣服Button.image.sprite = 分类常态Sprite;
+                鞋子Button.image.sprite = 分类常态Sprite;
                 break;
             case 法器类型.衣服:
-                武器Button.image.sprite = ResourcesConfig.标签暗;
-                头盔Button.image.sprite = ResourcesConfig.标签暗;
-                衣服Button.image.sprite = ResourcesConfig.标签亮;
-                鞋子Button.image.sprite = ResourcesConfig.标签暗;
+                武器Button.image.sprite = 分类常态Sprite;
+                头盔Button.image.sprite = 分类常态Sprite;
+                衣服Button.image.sprite = 分类选中Sprite;
+                鞋子Button.image.sprite = 分类常态Sprite;
                 break;
             case 法器类型.鞋子:
-                武器Button.image.sprite = ResourcesConfig.标签暗;
-                头盔Button.image.sprite = ResourcesConfig.标签暗;
-                衣服Button.image.sprite = ResourcesConfig.标签暗;
-                鞋子Button.image.sprite = ResourcesConfig.标签亮;
+                武器Button.image.sprite = 分类常态Sprite;
+                头盔Button.image.sprite = 分类常态Sprite;
+                衣服Button.image.sprite = 分类常态Sprite;
+                鞋子Button.image.sprite = 分类选中Sprite;
                 break;
         }
     }

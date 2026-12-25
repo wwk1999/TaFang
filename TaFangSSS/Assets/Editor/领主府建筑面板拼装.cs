@@ -462,18 +462,11 @@ public static class 领主府建筑面板拼装
 
         数量 = 文字("数量_" + 数x, 父, 数x, 109, 110, 31, 26, 数值色);
 
+        // 不用 HorizontalLayoutGroup：首帧 TMP 度量是 0，会把「/道年」压成一团；改由代码按数值宽度排位
         var 速度行 = 节点("速度行_" + 速x, 父, 速x, 146, 130, 23);
-        var 横向 = 速度行.gameObject.AddComponent<HorizontalLayoutGroup>();
-        横向.childAlignment = TextAnchor.MiddleLeft;
-        横向.spacing = 4;
-        横向.childControlWidth = true;
-        横向.childControlHeight = true;
-        横向.childForceExpandWidth = false;
-        横向.childForceExpandHeight = false;
-
         速度 = 文字("速度", 速度行, 0, 0, 62, 23, 20, 提升绿);
         速度.enableWordWrapping = false;
-        var 道年 = 文字("字_道年", 速度行, 0, 0, 54, 23, 20, 灰提示);
+        var 道年 = 文字("字_道年", 速度行, 66, 0, 54, 23, 20, 灰提示);
         道年.enableWordWrapping = false;
         挂多语言(道年, 631);
 
