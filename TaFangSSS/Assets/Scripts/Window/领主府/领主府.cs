@@ -100,6 +100,23 @@ public class 领主府 : MonoBehaviour
    public TextMeshProUGUI[] 领主府概率文字; // 0-3当前 4-7升级后
    public TextMeshProUGUI[] 灵植园等级文字; // 0当前表头 1升级后表头
    public TextMeshProUGUI[] 灵植园数值文字; // 0-2当前值 3-5升级后值
+   // 矿场/玄铁洞/地脉/功德碑：灵植园同款单行表，只有一行产出速度
+   public GameObject 产出表;
+   public TextMeshProUGUI 产出行名;
+   public TextMeshProUGUI 产出当前等级;
+   public TextMeshProUGUI 产出升级后等级;
+   public TextMeshProUGUI 产出当前值;
+   public TextMeshProUGUI 产出升级后值;
+   // 炼丹室/炼器室/灵兽坊：灵植园同款双行表
+   public GameObject 双行表;
+   public TextMeshProUGUI 双行名1;
+   public TextMeshProUGUI 双行名2;
+   public TextMeshProUGUI 双行当前等级;
+   public TextMeshProUGUI 双行升级后等级;
+   public TextMeshProUGUI 双行值1当前;
+   public TextMeshProUGUI 双行值1升级后;
+   public TextMeshProUGUI 双行值2当前;
+   public TextMeshProUGUI 双行值2升级后;
    // 旧表（其它建筑）仍然用动态 item 往这两个容器里塞
    public GameObject 当前效果content;
    public GameObject 升级效果content;
@@ -782,6 +799,8 @@ public class 领主府 : MonoBehaviour
          建筑Type.聚贤阁 => 聚贤阁表,
          建筑Type.领主府 => 领主府表,
          建筑Type.灵植园 => 灵植园表,
+         建筑Type.矿场 or 建筑Type.玄铁洞 or 建筑Type.地脉 or 建筑Type.功德碑 or 建筑Type.仙女阁 => 产出表,
+         建筑Type.炼丹室 or 建筑Type.炼器室 or 建筑Type.灵兽坊 => 双行表,
          _ => null,
       };
       var 有新表 = 表图 != null && 表组 != null;
@@ -791,6 +810,8 @@ public class 领主府 : MonoBehaviour
       if (聚贤阁表 != null) 聚贤阁表.SetActive(有新表 && 建筑 == 建筑Type.聚贤阁);
       if (领主府表 != null) 领主府表.SetActive(有新表 && 建筑 == 建筑Type.领主府);
       if (灵植园表 != null) 灵植园表.SetActive(有新表 && 建筑 == 建筑Type.灵植园);
+      if (产出表 != null) 产出表.SetActive(有新表 && 是产出建筑(建筑));
+      if (双行表 != null) 双行表.SetActive(有新表 && 是双行建筑(建筑));
 
       if (!有新表)
       {
@@ -799,6 +820,8 @@ public class 领主府 : MonoBehaviour
       }
 
       升级表底图.sprite = 表图;
+      // 单行表贴图只有 153 高，底图节点跟着收（三张整表仍是 1391x289）
+      升级表底图.rectTransform.sizeDelta = new Vector2(表图.rect.width, 表图.rect.height);
       switch (建筑)
       {
          case 建筑Type.聚贤阁:
@@ -810,7 +833,124 @@ public class 领主府 : MonoBehaviour
          case 建筑Type.灵植园:
             填充灵植园升级表();
             break;
+         case 建筑Type.矿场:
+         case 建筑Type.玄铁洞:
+         case 建筑Type.地脉:
+         case 建筑Type.功德碑:
+         case 建筑Type.仙女阁:
+            填充产出表();
+            break;
+         case 建筑Type.炼丹室:
+         case 建筑Type.炼器室:
+         case 建筑Type.灵兽坊:
+            填充双行表();
+            break;
       }
+   }
+
+   private static bool 是产出建筑(建筑Type 建筑)
+   {
+      return 建筑 == 建筑Type.矿场 || 建筑 == 建筑Type.玄铁洞 || 建筑 == 建筑Type.地脉 || 建筑 == 建筑Type.功德碑 || 建筑 == 建筑Type.仙女阁;
+   }
+
+   private static bool 是双行建筑(建筑Type 建筑)
+   {
+      return 建筑 == 建筑Type.炼丹室 || 建筑 == 建筑Type.炼器室 || 建筑 == 建筑Type.灵兽坊;
+   }
+
+   /// <summary>炼丹/炼器最高阶数：每 3 级涨 1 阶，封顶 16。</summary>
+   private static int 炼丹阶数(int 等级)
+   {
+      return Math.Min(16, Math.Max(1, (等级 - 1) / 3 + 1));
+   }
+
+   private void 设置等级行(TextMeshProUGUI 当前, TextMeshProUGUI 升级后, int 等级)
+   {
+      当前.text = 多语言Config.Get多语言(778) + "　" + 等级串(等级);
+      升级后.text = 多语言Config.Get多语言(779) + "　" + 等级串(等级 + 1);
+   }
+
+   /// <summary>炼丹室/炼器室/灵兽坊：两行表（速度 + 品质/数量）。</summary>
+   private void 填充双行表()
+   {
+      var 建筑 = HeroWindowController.S.当前显示建筑Type;
+      int 等级 = PlayerData.S.建筑等级Dic[建筑];
+      设置等级行(双行当前等级, 双行升级后等级, 等级);
+
+      switch (建筑)
+      {
+         case 建筑Type.炼丹室:
+            {
+               var 当前 = 道场Config.炼丹室配置[等级];
+               var 升级后 = 道场Config.炼丹室配置.TryGetValue(等级 + 1, out var 下一级) ? 下一级 : 当前;
+               双行名1.text = 多语言Config.Get多语言(611);
+               双行名2.text = 多语言Config.Get多语言(612);
+               双行值1当前.text = 当前.速度加成 + "%";
+               双行值1升级后.text = 升级后.速度加成 + "%";
+               双行值2当前.text = 多语言Config.Get多语言阶数(炼丹阶数(等级));
+               双行值2升级后.text = 多语言Config.Get多语言阶数(炼丹阶数(等级 + 1));
+               break;
+            }
+         case 建筑Type.炼器室:
+            {
+               var 当前 = 道场Config.炼器室配置[等级];
+               var 升级后 = 道场Config.炼器室配置.TryGetValue(等级 + 1, out var 下一级) ? 下一级 : 当前;
+               双行名1.text = 多语言Config.Get多语言(613);
+               双行名2.text = 多语言Config.Get多语言(614);
+               双行值1当前.text = 当前.速度加成 + "%";
+               双行值1升级后.text = 升级后.速度加成 + "%";
+               双行值2当前.text = 多语言Config.Get多语言阶数(当前.最高炼制阶数);
+               双行值2升级后.text = 多语言Config.Get多语言阶数(升级后.最高炼制阶数);
+               break;
+            }
+         default:
+            {
+               var 当前 = 道场Config.灵兽坊配置[等级];
+               var 升级后 = 道场Config.灵兽坊配置.TryGetValue(等级 + 1, out var 下一级) ? 下一级 : 当前;
+               双行名1.text = 多语言Config.Get多语言(615);
+               双行名2.text = 多语言Config.Get多语言(616);
+               双行值1当前.text = 当前.灵兽蛋数量 + 多语言Config.Get多语言(631);
+               双行值1升级后.text = 升级后.灵兽蛋数量 + 多语言Config.Get多语言(631);
+               双行值2当前.text = 当前.孵化池数量.ToString();
+               双行值2升级后.text = 升级后.孵化池数量.ToString();
+               break;
+            }
+      }
+   }
+
+   /// <summary>矿场/玄铁洞/地脉/功德碑：单行产出表，行名与数值按建筑取。</summary>
+   private void 填充产出表()
+   {
+      var 建筑 = HeroWindowController.S.当前显示建筑Type;
+      int 等级 = PlayerData.S.建筑等级Dic[建筑];
+      设置等级行(产出当前等级, 产出升级后等级, 等级);
+
+      if (建筑 == 建筑Type.仙女阁)
+      {
+         var 当前仙子 = 道场Config.仙女殿配置[等级];
+         var 升级后仙子 = 道场Config.仙女殿配置.TryGetValue(等级 + 1, out var 下一级仙子) ? 下一级仙子 : 当前仙子;
+         产出行名.text = 多语言Config.Get多语言(629);
+         产出当前值.text = 当前仙子.仙子个数.ToString();
+         产出升级后值.text = 升级后仙子.仙子个数.ToString();
+         return;
+      }
+
+      Dictionary<int, 建筑配置> 表;
+      int 行名Key;
+      switch (建筑)
+      {
+         case 建筑Type.矿场: 表 = 道场Config.矿场配置; 行名Key = 621; break;
+         case 建筑Type.玄铁洞: 表 = 道场Config.玄铁洞配置; 行名Key = 622; break;
+         case 建筑Type.地脉: 表 = 道场Config.地脉配置; 行名Key = 623; break;
+         default: 表 = 道场Config.功德碑配置; 行名Key = 624; break;
+      }
+
+      var 当前 = 表[等级];
+      var 升级后 = 表.TryGetValue(等级 + 1, out var 下一级) ? 下一级 : 当前;
+
+      产出行名.text = 多语言Config.Get多语言(行名Key);
+      产出当前值.text = PlayerData.S.格式化数字(当前.数值) + 多语言Config.Get多语言(631);
+      产出升级后值.text = PlayerData.S.格式化数字(升级后.数值) + 多语言Config.Get多语言(631);
    }
 
    private static float 取值(List<float> list, int index)

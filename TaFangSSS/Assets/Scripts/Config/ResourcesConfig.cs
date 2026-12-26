@@ -1883,6 +1883,12 @@ public static Sprite 缚霞流光绫藏品;
 
 	public static Sprite 领主府升级表灵植园;
 
+	/// <summary>灵植园表裁掉下面两行的单行版，矿场/玄铁洞/地脉/功德碑/仙女殿共用。</summary>
+	public static Sprite 领主府升级表单行产出;
+
+	/// <summary>灵植园表裁掉最下面一行的双行版，炼丹室/炼器室/灵兽坊共用。</summary>
+	public static Sprite 领主府升级表双行;
+
 	public static Sprite 领主府按钮金色224;
 
 	public static Sprite 领主府按钮金色199;
@@ -7557,7 +7563,7 @@ public static Sprite 缚霞流光绫藏品;
 		return 领主府建筑大图.TryGetValue(type, out var sprite) ? sprite : Get道场建筑Sprite(type);
 	}
 
-	/// <summary>升级效果表底：只有聚贤阁/领主府/灵植园三张新表，其余返回 null 走旧表。</summary>
+	/// <summary>升级效果表底：聚贤阁/领主府/灵植园三张整表，其余按行数用单行/双行裁剪版，未列出的返回 null 走旧表。</summary>
 	public static Sprite Get领主府升级表(建筑Type type)
 	{
 		return (Sprite)(type switch
@@ -7565,6 +7571,14 @@ public static Sprite 缚霞流光绫藏品;
 			建筑Type.聚贤阁 => 领主府升级表聚贤阁, 
 			建筑Type.领主府 => 领主府升级表领主府, 
 			建筑Type.灵植园 => 领主府升级表灵植园, 
+			建筑Type.矿场 => 领主府升级表单行产出, 
+			建筑Type.玄铁洞 => 领主府升级表单行产出, 
+			建筑Type.地脉 => 领主府升级表单行产出, 
+			建筑Type.功德碑 => 领主府升级表单行产出, 
+			建筑Type.仙女阁 => 领主府升级表单行产出, 
+			建筑Type.炼丹室 => 领主府升级表双行, 
+			建筑Type.炼器室 => 领主府升级表双行, 
+			建筑Type.灵兽坊 => 领主府升级表双行, 
 			_ => null, 
 		});
 	}
@@ -10977,6 +10991,8 @@ public static Sprite 缚霞流光绫藏品;
 		领主府升级表聚贤阁 = Resources.Load<Sprite>("Sprite/领主府新/042_升级表_聚贤阁_1391x289");
 		领主府升级表领主府 = Resources.Load<Sprite>("Sprite/领主府新/146_升级表_领主府_1391x289");
 		领主府升级表灵植园 = Resources.Load<Sprite>("Sprite/领主府新/153_升级表_灵植园_1391x289");
+			领主府升级表单行产出 = Resources.Load<Sprite>("Sprite/领主府新/154_升级表_单行产出_1391x153");
+			领主府升级表双行 = Resources.Load<Sprite>("Sprite/领主府新/155_升级表_双行_1391x214");
 		领主府按钮金色224 = Resources.Load<Sprite>("Sprite/领主府新/046_按钮_金色_224x64");
 		领主府按钮金色199 = Resources.Load<Sprite>("Sprite/领主府新/150_按钮_金色_199x64");
 		领主府材料矿石 = Resources.Load<Sprite>("Sprite/领主府新/043_材料_矿石_43x38");
