@@ -3431,6 +3431,16 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
                 丹药Dic[key] = 0;
             }
 
+            // 读档自愈：好感度经验钳制不为负。旧版用 int 存储且由 float 强转，
+            // 后期单级需求超过 int 上限后溢出成负数，需把已污染的存档修回来
+            if (仙女Dic != null)
+            {
+                foreach (var 仙女 in 仙女Dic.Values)
+                {
+                    if (仙女 != null && 仙女.好感度经验 < 0) 仙女.好感度经验 = 0;
+                }
+            }
+
             // 读档自愈：根据仙女殿等级同步仙女解锁状态，解锁后默认好感度等级为1
             阴阳殿Config.同步仙女解锁();
         }

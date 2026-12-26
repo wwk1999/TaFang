@@ -135,7 +135,8 @@ public class 灵植赠送窗口 : MonoBehaviour
     public void 一键赠送(灵植Type 灵植Type, bool 是否变异)
     {
         float 数量 = Get数量(灵植Type, 是否变异);
-        int 份数 = Mathf.FloorToInt(数量);
+        // 后期收获数可超过 int 上限（21 亿），用 long 承接，否则 Mathf.FloorToInt 溢出为负会直接静默返回
+        long 份数 = (long)Math.Floor((double)数量);
         if (份数 <= 0) return;
 
         Set数量(灵植Type, 是否变异, 0f);
@@ -151,7 +152,7 @@ public class 灵植赠送窗口 : MonoBehaviour
         刷新主界面();
     }
 
-    private void 发送赠送Toast(灵植Type 灵植Type, bool 是否变异, int 份数, long 好感)
+    private void 发送赠送Toast(灵植Type 灵植Type, bool 是否变异, long 份数, long 好感)
     {
         string 名称 = (是否变异 ? "变异·" : "") + 灵植园Config.多语言灵植名[灵植Type];
         ObserverModuleManager.S.SendEvent("SendUIToast",
@@ -183,16 +184,17 @@ public class 灵植赠送窗口 : MonoBehaviour
             return;
         }
 
-        float 经验 = 仙女.好感度经验 + 获得;
+        // 全程用 long 累加：float 只有 24 位尾数，经验到千万级后加小数额会被舍入成"没反应"
+        long 经验 = 仙女.好感度经验 + 获得;
         while (仙女.好感度等级 < 最大好感等级)
         {
-            float 需求 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
+            long 需求 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
             if (需求 <= 0 || 经验 < 需求) break;
             经验 -= 需求;
             仙女.好感度等级++;
         }
 
-        仙女.好感度经验 = 仙女.好感度等级 >= 最大好感等级 ? 0 : (int)经验;
+        仙女.好感度经验 = 仙女.好感度等级 >= 最大好感等级 ? 0 : 经验;
     }
 
     private static float Get数量(灵植Type 灵植Type, bool 是否变异)

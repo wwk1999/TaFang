@@ -776,13 +776,21 @@ public class 领主府 : MonoBehaviour
    {
       var 建筑 = HeroWindowController.S.当前显示建筑Type;
       var 表图 = ResourcesConfig.Get领主府升级表(建筑);
-      var 有新表 = 表图 != null;
+      // 新表要底图与该建筑那套表文字都接好才生效：领主府/灵植园两套表文字还没拼，先回退旧表
+      var 表组 = 建筑 switch
+      {
+         建筑Type.聚贤阁 => 聚贤阁表,
+         建筑Type.领主府 => 领主府表,
+         建筑Type.灵植园 => 灵植园表,
+         _ => null,
+      };
+      var 有新表 = 表图 != null && 表组 != null;
 
-      升级表底图.gameObject.SetActive(有新表);
-      旧升级表.SetActive(!有新表);
-      聚贤阁表.SetActive(建筑 == 建筑Type.聚贤阁);
-      领主府表.SetActive(建筑 == 建筑Type.领主府);
-      灵植园表.SetActive(建筑 == 建筑Type.灵植园);
+      if (升级表底图 != null) 升级表底图.gameObject.SetActive(有新表);
+      if (旧升级表 != null) 旧升级表.SetActive(!有新表);
+      if (聚贤阁表 != null) 聚贤阁表.SetActive(有新表 && 建筑 == 建筑Type.聚贤阁);
+      if (领主府表 != null) 领主府表.SetActive(有新表 && 建筑 == 建筑Type.领主府);
+      if (灵植园表 != null) 灵植园表.SetActive(有新表 && 建筑 == 建筑Type.灵植园);
 
       if (!有新表)
       {

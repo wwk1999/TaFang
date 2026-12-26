@@ -86,7 +86,8 @@ public class 仙女
 {
     public 仙子Type 仙子Type;
     public int 好感度等级;
-    public int 好感度经验;
+    /// <summary>好感度经验：后期单级需求可达 1000 亿，必须用 long 存储，int 会在 83 级后溢出成负数</summary>
+    public long 好感度经验;
     public bool 解锁;
 }
 public class 仙子等级解锁属性
@@ -274,13 +275,14 @@ public class 阴阳殿Config
     };
 
     /// <summary>好感度从当前等级升到下一级所需经验（占位公式：等级平方 + 700，112级为13244）</summary>
-    public static float Get好感度升级经验(int 等级)
+    public static long Get好感度升级经验(int 等级)
     {
         if (等级 < 0) 等级 = 0;
         return 仙女等级经验[等级] ;
     }
     
-    public static Dictionary<int, float> 仙女等级经验 = new Dictionary<int, float>()
+    // 后期需求高达 1000 亿，用 long 保证整数精确（float 在 1e11 附近的精度只有千位级）
+    public static Dictionary<int, long> 仙女等级经验 = new Dictionary<int, long>()
     {
         {0,1000},
         {1,1000},

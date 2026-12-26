@@ -160,11 +160,11 @@ public class 仙女殿界面 : MonoBehaviour
         简介.text = 阴阳殿Config.仙子简介Dic[当前选择仙子];
         每级效果.text = 阴阳殿Config.Get每级奖励描述(当前选择仙子);
 
-        float 上限 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
+        long 上限 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
         好感等级.text = "LV." + 仙女.好感度等级;
         当前好感.text = PlayerData.S.格式化数字(仙女.好感度经验);
         最大好感.text = PlayerData.S.格式化数字(上限);
-        好感进度条.fillAmount = 上限 > 0 ? Mathf.Clamp01((float)仙女.好感度经验 / 上限) : 0f;
+        好感进度条.fillAmount = 上限 > 0 ? Mathf.Clamp01((float)((double)仙女.好感度经验 / 上限)) : 0f;
 
         Show等级列表(仙女);
         Show灵植列表();

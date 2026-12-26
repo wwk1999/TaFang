@@ -61,8 +61,8 @@ public class 仙女列表item : MonoBehaviour
         头像.sprite = ResourcesConfig.Get仙子头像(仙子Type);
         name.text = 阴阳殿Config.仙子名Dic[仙子Type];
 
-        float 上限 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
+        long 上限 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
         等级.text = "LV." + 仙女.好感度等级;
-        进度条.fillAmount = 上限 > 0 ? Mathf.Clamp01((float)仙女.好感度经验 / 上限) : 0f;
+        进度条.fillAmount = 上限 > 0 ? Mathf.Clamp01((float)((double)仙女.好感度经验 / 上限)) : 0f;
     }
 }
