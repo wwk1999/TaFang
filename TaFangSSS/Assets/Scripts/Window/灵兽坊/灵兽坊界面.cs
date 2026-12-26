@@ -1091,23 +1091,58 @@ public class 灵兽坊界面 : MonoBehaviour
                 { QualityType.洪品, PlayerData.S.灵兽自动分解洪品 || 开蛋数量 > 灵兽坊Config.默认分解洪品数量 },
                 { QualityType.荒品, PlayerData.S.灵兽自动分解荒品 },
             };
-            // 直接分解为血晶的各品质数量（不生成灵兽对象）
-            Dictionary<QualityType, int> 各品质分解数 = new Dictionary<QualityType, int>();
+            int[] 各品质数量 = new int[灵兽坊Config.灵兽蛋概率.Count];
+            if (开蛋数量 <= 灵兽坊Config.默认分解黄品数量)
+            {
+                // 少量开蛋保留逐次随机，避免影响前期的单抽体验
+                for (int i = 0; i < 开蛋数量; i++)
+                {
+                    各品质数量[(int)抽灵兽品质() - 1]++;
+                }
+            }
+            else
+            {
+                // 大量开蛋直接按权重算出各品质数量，不再逐蛋抽取
+                float 荒品权重倍数 = Mathf.Max(0f, 1f + 属性config.仙子总属性.灵兽蛋荒品概率增加 / 100f);
+                var 概率表 = 灵兽坊Config.灵兽蛋概率;
+                double 总权重 = 0;
+                for (int i = 0; i < 概率表.Count; i++)
+                {
+                    总权重 += (QualityType)(i + 1) == QualityType.荒品 ? 概率表[i] * 荒品权重倍数 : 概率表[i];
+                }
+
+                // 对累计权重取整，末档补齐尾差，保证各品质数量之和严格等于开蛋数量
+                double 累计权重 = 0;
+                int 已分配数量 = 0;
+                for (int i = 0; i < 概率表.Count; i++)
+                {
+                    累计权重 += (QualityType)(i + 1) == QualityType.荒品 ? 概率表[i] * 荒品权重倍数 : 概率表[i];
+                    int 累计分配数量 = i == 概率表.Count - 1
+                        ? 开蛋数量
+                        : (int)Math.Round(开蛋数量 * 累计权重 / 总权重, MidpointRounding.AwayFromZero);
+                    各品质数量[i] = 累计分配数量 - 已分配数量;
+                    已分配数量 = 累计分配数量;
+                }
+            }
 
             Dictionary<灵兽Type, int> 砸蛋字典 = new Dictionary<灵兽Type, int>();
-            for (int i = 0; i < 开蛋数量; i++)
+            long 血晶增量 = 0;
+            for (int i = 0; i < 各品质数量.Length; i++)
             {
-                QualityType qualityType = 抽灵兽品质();
+                QualityType qualityType = (QualityType)(i + 1);
+                int 品质数量 = 各品质数量[i];
+                if (品质数量 == 0) continue;
 
                 if (自动分解[qualityType])
                 {
-                    // 该品质本轮自动分解：不分配对象、不进列表，直接记一笔
-                    各品质分解数.TryGetValue(qualityType, out int c);
-                    各品质分解数[qualityType] = c + 1;
+                    // 自动分解只结算一次乘法，不遍历单只灵兽，也不生成对象
+                    血晶增量 += (long)灵兽坊Config.灵兽分解[qualityType] * 品质数量;
+                    continue;
                 }
-                else
+
+                // 只有保留下来的灵兽需要逐只生成
+                for (int j = 0; j < 品质数量; j++)
                 {
-                    // 正常生成一只灵兽（品质概率不变、数量无上限）
                     灵兽 灵兽 = 灵兽坊Config.砸蛋获得灵兽(qualityType);
                     if (砸蛋字典.ContainsKey(灵兽.灵兽Type))
                     {
@@ -1119,13 +1154,6 @@ public class 灵兽坊界面 : MonoBehaviour
                     }
                     PlayerData.S.灵兽列表.Add(灵兽);
                 }
-            }
-
-            // 结算血晶：用 long 累加避免 int 溢出，再一次性写入
-            long 血晶增量 = 0;
-            foreach (var kv in 各品质分解数)
-            {
-                血晶增量 += (long)灵兽坊Config.灵兽分解[kv.Key] * kv.Value;
             }
             if (血晶增量 > 0)
             {
