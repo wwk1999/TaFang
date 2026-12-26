@@ -6,6 +6,7 @@ using Config;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -123,18 +124,52 @@ public class 储物袋界面 : MonoBehaviour
       Set境界();
    }
 
+   // 背包数据变化（打造完成、分解等）只打标记，等没人悬停道具时再重建列表
+   private bool 背包待刷新;
+   // 低调器中阶法器打造完成每 0.1 秒就会触发一次刷新，节流避免列表反复重建
+   private const float 背包刷新最小间隔 = 0.3f;
+   private float 上次背包刷新时间;
+   private readonly List<RaycastResult> 悬停检测结果 = new List<RaycastResult>();
+
    public void 刷新背包(object[] obj)
    {
-      // 丹药升阶会消耗库存，当前页可能已超出实际页数，先回收到最后一页，避免停在空白页
-      if (显示类型 == 9)
+      // 界面没打开时不用重建，OnEnable 打开时会统一刷新
+      if (!gameObject.activeInHierarchy) return;
+      背包待刷新 = true;
+   }
+
+   private void LateUpdate()
+   {
+      if (!背包待刷新) return;
+      // 鼠标正停在道具格上时先不重建：重建会销毁悬停中的 Grid，
+      // 连带销毁道具信息弹窗，看起来就是弹窗一直闪
+      if (鼠标在背包格子上()) return;
+      if (Time.unscaledTime - 上次背包刷新时间 < 背包刷新最小间隔) return;
+      背包待刷新 = false;
+      刷新背包();
+   }
+
+   // 判断鼠标当前是否落在背包列表的某个格子上
+   private bool 鼠标在背包格子上()
+   {
+      if (BagContent == null) return false;
+      var eventSystem = EventSystem.current;
+      if (eventSystem == null) return false;
+
+      var 指针数据 = new PointerEventData(eventSystem)
       {
-         int 最大页 = Mathf.Max(1, Get丹药最大页数());
-         if (页数Num > 最大页)
+         position = Input.mousePosition
+      };
+      悬停检测结果.Clear();
+      eventSystem.RaycastAll(指针数据, 悬停检测结果);
+      foreach (var 命中 in 悬停检测结果)
+      {
+         if (命中.gameObject != null && 命中.gameObject.transform.IsChildOf(BagContent.transform))
          {
-            页数Num = 最大页;
+            return true;
          }
       }
-      刷新背包();
+      return false;
    }
 
    public void 显示法器材料分解弹窗(object[] obj)
@@ -567,6 +602,8 @@ public class 储物袋界面 : MonoBehaviour
 
    private void OnEnable()
    {
+      背包待刷新 = false;
+      上次背包刷新时间 = Time.unscaledTime;
       Name.text = PlayerData.S.Name;
       显示类型 = 1;
       int 最大页 = Get当前最大页数();
@@ -781,6 +818,7 @@ public class 储物袋界面 : MonoBehaviour
 
    public void 刷新背包()
    {
+      上次背包刷新时间 = Time.unscaledTime;
       Name.text = PlayerData.S.Name;
       // 分页口径按当前分类各自的最大页数算；出售/分解后页数可能越界，先收敛再刷新
       int 最大页 = Get当前最大页数();
