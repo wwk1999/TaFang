@@ -1,22 +1,12 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class 炼器界面 : MonoBehaviour
 {
-    public Button 详情Button;
+    public GameObject 导航;
     public GameObject 详情界面;
     public Button exitButton;
-    public Button 仙石镶嵌Button;
-    public Button 法器洗练Button;
-    public Button 仙石重铸Button;
-    public Button 符文附魔Button;
-    public Button 符文熔炼Button;
-    public Button 法器打造Button;
-    public Button 符文洗练Button;
-    public Button 符文融合Button;
 
     public GameObject 仙石镶嵌Panel;
     public GameObject 法器洗练Panel;
@@ -31,6 +21,10 @@ public class 炼器界面 : MonoBehaviour
     public GameObject 符文确认附魔弹窗;
     public GameObject 洗练确认保留弹窗;
     public GameObject 重铸确认保留弹窗;
+
+    // 通用导航的页签顺序与对应的页面编号
+    static readonly string[] 页签名 = { "法器打造", "法器洗练", "仙石镶嵌", "仙石重铸", "符文附魔", "符文熔炼", "符文洗练", "符文融合" };
+    static readonly int[] 页签类型 = { 6, 2, 1, 3, 4, 5, 7, 8 };
 
 
     private int 显示类型 = 6;
@@ -62,116 +56,6 @@ public class 炼器界面 : MonoBehaviour
         }
     }
 
-    private void 绑定导航(GameObject panel)
-    {
-        Transform root = panel.transform.Find("导航");
-        string[] 页签名 = { "法器打造", "法器洗练", "仙石镶嵌", "仙石重铸", "符文附魔", "符文熔炼", "符文洗练", "符文融合" };
-        int[] 页签类型 = { 6, 2, 1, 3, 4, 5, 7, 8 };
-        for (int i = 0; i < 页签名.Length; i++)
-        {
-            int 类型 = 页签类型[i];
-            root.Find(页签名[i]).GetComponent<Button>().onClick.AddListener(() =>
-            {
-                显示类型 = 类型;
-                Show();
-            });
-        }
-        root.Find("详情").GetComponent<Button>().onClick.AddListener(() => 详情界面.SetActive(true));
-        root.Find("关闭").GetComponent<Button>().onClick.AddListener(() => gameObject.SetActive(false));
-    }
-
-    public void Set按钮()
-    {
-        switch (显示类型)
-        {
-            case 1:
-                仙石镶嵌Button.image.sprite = ResourcesConfig.古朴按钮亮;
-                法器洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                仙石重铸Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文附魔Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文熔炼Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器打造Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文融合Button.image.sprite = ResourcesConfig.古朴按钮暗;
-
-                break;
-            case 2:
-                仙石镶嵌Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器洗练Button.image.sprite = ResourcesConfig.古朴按钮亮;
-                仙石重铸Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文附魔Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文熔炼Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器打造Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文融合Button.image.sprite = ResourcesConfig.古朴按钮暗;
-
-                break;
-            case 3:
-                仙石镶嵌Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                仙石重铸Button.image.sprite = ResourcesConfig.古朴按钮亮;
-                符文附魔Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文熔炼Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器打造Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文融合Button.image.sprite = ResourcesConfig.古朴按钮暗;
-
-                break;
-            case 4:
-                仙石镶嵌Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                仙石重铸Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文附魔Button.image.sprite = ResourcesConfig.古朴按钮亮;
-                符文熔炼Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器打造Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文融合Button.image.sprite = ResourcesConfig.古朴按钮暗;
-
-                break;
-            case 5:
-                仙石镶嵌Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                仙石重铸Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文附魔Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文熔炼Button.image.sprite = ResourcesConfig.古朴按钮亮;
-                法器打造Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文融合Button.image.sprite = ResourcesConfig.古朴按钮暗;
-
-                break;
-            
-            case 6:
-                仙石镶嵌Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                仙石重铸Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文附魔Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文熔炼Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器打造Button.image.sprite = ResourcesConfig.古朴按钮亮;
-                符文洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文融合Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                break;
-            case 7:
-                仙石镶嵌Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                仙石重铸Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文附魔Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文熔炼Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器打造Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文洗练Button.image.sprite = ResourcesConfig.古朴按钮亮;
-                符文融合Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                break;
-            case 8:
-                仙石镶嵌Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                仙石重铸Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文附魔Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文熔炼Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                法器打造Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文洗练Button.image.sprite = ResourcesConfig.古朴按钮暗;
-                符文融合Button.image.sprite = ResourcesConfig.古朴按钮亮;
-                break;
-        }
-    }
     private void OnEnable()
     {
         Show();
@@ -192,68 +76,66 @@ public class 炼器界面 : MonoBehaviour
     private void Start()
     {
         ObserverModuleManager.S.RegisterEvent("显示炼器界面",显示炼器界面);
-        详情Button.onClick.AddListener(() =>
+
+        // 导航只有一份，所有页面共用
+        if (导航 == null)
         {
-            详情界面.SetActive(true);
-        });
-        exitButton.onClick.AddListener(() =>
+            Transform canvas = transform.Find("Canvas");
+            if (canvas != null)
+            {
+                Transform 导航root = canvas.Find("导航");
+                if (导航root != null) 导航 = 导航root.gameObject;
+            }
+        }
+
+        if (exitButton == null)
         {
-            gameObject.SetActive(false);
-        });
-        仙石镶嵌Button.onClick.AddListener(() =>
+            Transform 退出 = transform.Find("Canvas/bg/退出按钮/icon");
+            if (退出 != null) exitButton = 退出.GetComponent<Button>();
+        }
+        if (exitButton != null)
         {
-            显示类型 = 1;
-            Show();
-        });
-        法器洗练Button.onClick.AddListener(() =>
+            exitButton.onClick.AddListener(() =>
+            {
+                gameObject.SetActive(false);
+            });
+        }
+
+        if (导航 != null)
         {
-            显示类型 = 2;
-            Show();
-        });
-        仙石重铸Button.onClick.AddListener(() =>
-        {
-            显示类型 = 3;
-            Show();
-        });
-        符文附魔Button.onClick.AddListener(() =>
-        {
-            显示类型 = 4;
-            Show();
-        });
-        符文熔炼Button.onClick.AddListener(() =>
-        {
-            显示类型 = 5;
-            Show();
-        });
-        法器打造Button.onClick.AddListener(() =>
-        {
-            显示类型 = 6;
-            Show();
-        });
-        符文洗练Button.onClick.AddListener(() =>
-        {
-            显示类型 = 7;
-            Show();
-        });
-        符文融合Button.onClick.AddListener(() =>
-        {
-            显示类型 = 8;
-            Show();
-        });
-        绑定导航(法器打造Panel);
-        绑定导航(法器洗练Panel);
-        绑定导航(仙石镶嵌Panel);
-        绑定导航(仙石重铸Panel);
-        绑定导航(符文附魔Panel);
-        绑定导航(符文熔炼Panel);
-        绑定导航(符文洗练Panel);
-        绑定导航(符文融合Panel);
+            for (int i = 0; i < 页签名.Length; i++)
+            {
+                int 类型 = 页签类型[i];
+                Transform 页签节点 = 导航.transform.Find(页签名[i]);
+                Button 页签 = 页签节点 == null ? null : 页签节点.GetComponent<Button>();
+                if (页签 == null) continue;
+                页签.onClick.AddListener(() =>
+                {
+                    显示类型 = 类型;
+                    Show();
+                });
+            }
+            Transform 详情 = 导航.transform.Find("详情");
+            if (详情 != null && 详情.GetComponent<Button>() != null)
+            {
+                详情.GetComponent<Button>().onClick.AddListener(() =>
+                {
+                    详情界面.SetActive(true);
+                });
+            }
+            Transform 关闭 = 导航.transform.Find("关闭");
+            if (关闭 != null && 关闭.GetComponent<Button>() != null)
+            {
+                关闭.GetComponent<Button>().onClick.AddListener(() =>
+                {
+                    gameObject.SetActive(false);
+                });
+            }
+        }
     }
 
     public void Show()
     {
-        详情Button.gameObject.SetActive(显示类型 != 6);
-        Set按钮();
         仙石镶嵌Panel.SetActive(false);
         法器洗练Panel.SetActive(false);
         仙石重铸Panel.SetActive(false);
