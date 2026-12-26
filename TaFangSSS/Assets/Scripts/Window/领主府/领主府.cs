@@ -102,6 +102,7 @@ public class 领主府 : MonoBehaviour
    public TextMeshProUGUI[] 灵植园数值文字; // 0-2当前值 3-5升级后值
    // 矿场/玄铁洞/地脉/功德碑：灵植园同款单行表，只有一行产出速度
    public GameObject 产出表;
+   public TextMeshProUGUI 产出表标题;
    public TextMeshProUGUI 产出行名;
    public TextMeshProUGUI 产出当前等级;
    public TextMeshProUGUI 产出升级后等级;
@@ -109,6 +110,7 @@ public class 领主府 : MonoBehaviour
    public TextMeshProUGUI 产出升级后值;
    // 炼丹室/炼器室/灵兽坊：灵植园同款双行表
    public GameObject 双行表;
+   public TextMeshProUGUI 双行表标题;
    public TextMeshProUGUI 双行名1;
    public TextMeshProUGUI 双行名2;
    public TextMeshProUGUI 双行当前等级;
@@ -705,9 +707,14 @@ public class 领主府 : MonoBehaviour
 
       if (材料不足 != null)
       {
+         // 只有真正材料不足时才显示提示，够的时候整条隐藏
          bool 够 = 材料是否充足();
-         材料不足.text = 多语言Config.Get多语言(够 ? 788 : 776);
-         材料不足.color = 够 ? 提升字色 : new Color32(155, 73, 47, 255);
+         材料不足.gameObject.SetActive(!够);
+         if (!够)
+         {
+            材料不足.text = 多语言Config.Get多语言(776);
+            材料不足.color = new Color32(155, 73, 47, 255);
+         }
       }
    }
 
@@ -799,7 +806,7 @@ public class 领主府 : MonoBehaviour
          建筑Type.聚贤阁 => 聚贤阁表,
          建筑Type.领主府 => 领主府表,
          建筑Type.灵植园 => 灵植园表,
-         建筑Type.矿场 or 建筑Type.玄铁洞 or 建筑Type.地脉 or 建筑Type.功德碑 or 建筑Type.仙女阁 => 产出表,
+         建筑Type.矿场 or 建筑Type.玄铁洞 or 建筑Type.地脉 or 建筑Type.功德碑 or 建筑Type.仙女阁 or 建筑Type.坊市 => 产出表,
          建筑Type.炼丹室 or 建筑Type.炼器室 or 建筑Type.灵兽坊 => 双行表,
          _ => null,
       };
@@ -838,6 +845,7 @@ public class 领主府 : MonoBehaviour
          case 建筑Type.地脉:
          case 建筑Type.功德碑:
          case 建筑Type.仙女阁:
+         case 建筑Type.坊市:
             填充产出表();
             break;
          case 建筑Type.炼丹室:
@@ -850,7 +858,7 @@ public class 领主府 : MonoBehaviour
 
    private static bool 是产出建筑(建筑Type 建筑)
    {
-      return 建筑 == 建筑Type.矿场 || 建筑 == 建筑Type.玄铁洞 || 建筑 == 建筑Type.地脉 || 建筑 == 建筑Type.功德碑 || 建筑 == 建筑Type.仙女阁;
+      return 建筑 == 建筑Type.矿场 || 建筑 == 建筑Type.玄铁洞 || 建筑 == 建筑Type.地脉 || 建筑 == 建筑Type.功德碑 || 建筑 == 建筑Type.仙女阁 || 建筑 == 建筑Type.坊市;
    }
 
    private static bool 是双行建筑(建筑Type 建筑)
@@ -876,6 +884,13 @@ public class 领主府 : MonoBehaviour
       var 建筑 = HeroWindowController.S.当前显示建筑Type;
       int 等级 = PlayerData.S.建筑等级Dic[建筑];
       设置等级行(双行当前等级, 双行升级后等级, 等级);
+      // 栏头按建筑类别取：炼丹效率/炼器效率/灵兽产出
+      双行表标题.text = 多语言Config.Get多语言(建筑 switch
+      {
+         建筑Type.炼丹室 => 830,
+         建筑Type.炼器室 => 831,
+         _ => 832,
+      });
 
       switch (建筑)
       {
@@ -925,6 +940,15 @@ public class 领主府 : MonoBehaviour
       int 等级 = PlayerData.S.建筑等级Dic[建筑];
       设置等级行(产出当前等级, 产出升级后等级, 等级);
 
+      // 栏头按建筑类别取：开采速度/生成速度/购买阶数/仙子名额
+      产出表标题.text = 多语言Config.Get多语言(建筑 switch
+      {
+         建筑Type.矿场 or 建筑Type.玄铁洞 or 建筑Type.地脉 => 826,
+         建筑Type.功德碑 => 827,
+         建筑Type.坊市 => 828,
+         _ => 829,
+      });
+
       if (建筑 == 建筑Type.仙女阁)
       {
          var 当前仙子 = 道场Config.仙女殿配置[等级];
@@ -932,6 +956,16 @@ public class 领主府 : MonoBehaviour
          产出行名.text = 多语言Config.Get多语言(629);
          产出当前值.text = 当前仙子.仙子个数.ToString();
          产出升级后值.text = 升级后仙子.仙子个数.ToString();
+         return;
+      }
+
+      if (建筑 == 建筑Type.坊市)
+      {
+         var 当前坊市 = 道场Config.坊市配置[等级];
+         var 升级后坊市 = 道场Config.坊市配置.TryGetValue(等级 + 1, out var 下一级坊市) ? 下一级坊市 : 当前坊市;
+         产出行名.text = 多语言Config.Get多语言(620);
+         产出当前值.text = 多语言Config.Get多语言阶数(当前坊市.最高购买阶数);
+         产出升级后值.text = 多语言Config.Get多语言阶数(升级后坊市.最高购买阶数);
          return;
       }
 
