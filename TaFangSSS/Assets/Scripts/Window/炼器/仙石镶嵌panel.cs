@@ -89,18 +89,15 @@ public class 仙石镶嵌panel : MonoBehaviour
         {
             if (HeroWindowController.S.仙石拖拽 && HeroWindowController.S.仙石 != null)
             {
-                PointerEventData eventData = new PointerEventData(EventSystem.current);
-                eventData.position = Input.mousePosition;
-                List<RaycastResult> results = new List<RaycastResult>();
-                EventSystem.current.RaycastAll(eventData, results);
-                foreach (var result in results)
+                // 镶嵌孔item 的根节点只有 RectTransform，射线命中的是子节点 bg，
+                // 对命中结果 GetComponent<镶嵌孔item> 永远是 null，所以改为遍历孔位做矩形判定
+                foreach (Transform item in 孔content.transform)
                 {
-                    var 孔item = result.gameObject.GetComponent<镶嵌孔item>();
-                    if (孔item != null)
-                    {
-                        ObserverModuleManager.S.SendEvent("显示仙石镶嵌确认弹窗", HeroWindowController.S.仙石, 孔item.index, HeroWindowController.S.仙石镶嵌panel当前法器);
-                        break;
-                    }
+                    var 孔item = item.GetComponent<镶嵌孔item>();
+                    if (孔item == null) continue;
+                    if (!RectTransformUtility.RectangleContainsScreenPoint((RectTransform)item, Input.mousePosition, null)) continue;
+                    ObserverModuleManager.S.SendEvent("显示仙石镶嵌确认弹窗", HeroWindowController.S.仙石, 孔item.index, HeroWindowController.S.仙石镶嵌panel当前法器);
+                    break;
                 }
             }
             StartCoroutine(Delay松开());
