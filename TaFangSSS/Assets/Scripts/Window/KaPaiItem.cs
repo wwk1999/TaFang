@@ -30,6 +30,7 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
    [NonSerialized] public float 进度条总时间=0.2f;
 
    public Image 圆环;
+   public GameObject 选中光框;
    
    
    public void OnPointerDown(PointerEventData eventData)
@@ -46,6 +47,11 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
 
    private void Update()
    {
+      if (选中光框 != null)
+      {
+         选中光框.SetActive(HeroWindowController.S.IsDrag && HeroWindowController.S.DragHero == heroType);
+      }
+
       if (Input.GetMouseButton(0)&&Input.mousePosition==MousePos)
       {
          进度条当前时间+=Time.deltaTime;
@@ -103,8 +109,9 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
    {
       int level = PlayerData.S.HeroDataDic[heroType].Level;
       int exp = PlayerData.S.HeroDataDic[heroType].元神;
-      image.sprite=ResourcesConfig.GetHeroSprite(heroType);
-      Name.text=HeroConfig.多语言HeroNameDic[heroType]+" LV."+PlayerData.S.HeroDataDic[heroType].境界;
+      image.sprite=ResourcesConfig.Get英雄平台Sprite(heroType);
+      Name.text=HeroConfig.多语言HeroNameDic[heroType];
+      Level.text=$"Lv.{PlayerData.S.HeroDataDic[heroType].境界} · {HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[heroType].zhiYeType)}";
       if (level<6&&level > 0 && exp >= HeroConfig.Get升星材料(HeroConfig.HeroQualityDic[heroType], PlayerData.S.HeroDataDic[heroType].Level-1).元神)
       {
          升级Obj.SetActive(true);    
@@ -139,9 +146,8 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
          }
       }
 
-      bg.image.sprite = ResourcesConfig.Get编队界面英雄背景框(HeroConfig.HeroQualityDic[heroType]);
-      
-
+      bg.image.sprite = ResourcesConfig.Get英雄编队卡框(heroType);
       职业icon.sprite = ResourcesConfig.Get职业icon(HeroConfig.HeroZhiYeDic[heroType].zhiYeType);
+      职业icon.gameObject.SetActive(false);
    }
 }

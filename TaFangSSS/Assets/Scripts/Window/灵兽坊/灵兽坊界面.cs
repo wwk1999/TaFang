@@ -308,16 +308,19 @@ public class 灵兽坊界面 : MonoBehaviour
         最终伤害当前.text = PlayerData.S.格式化数字(HeroWindowController.S.当前选择灵兽.最终伤害);
         最终伤害最大.text = PlayerData.S.格式化数字(最大资质);
         最终伤害无暇.gameObject.SetActive(HeroWindowController.S.当前选择灵兽.最终伤害无暇);
+        最终伤害当前.transform.parent.gameObject.SetActive(!HeroWindowController.S.当前选择灵兽.最终伤害无暇);
         最终伤害Image.fillAmount = HeroWindowController.S.当前选择灵兽.最终伤害 / 最大资质;
 
         元素伤害当前.text = PlayerData.S.格式化数字(HeroWindowController.S.当前选择灵兽.元素伤害);
         元素伤害最大.text = PlayerData.S.格式化数字(最大资质);
         元素伤害无暇.gameObject.SetActive(HeroWindowController.S.当前选择灵兽.元素伤害无暇);
+        元素伤害当前.transform.parent.gameObject.SetActive(!HeroWindowController.S.当前选择灵兽.元素伤害无暇);
         元素伤害Image.fillAmount = HeroWindowController.S.当前选择灵兽.元素伤害 / 最大资质;
 
         暴击伤害当前.text = PlayerData.S.格式化数字(HeroWindowController.S.当前选择灵兽.暴击伤害);
         暴击伤害最大.text = PlayerData.S.格式化数字(最大资质);
         暴击伤害无暇.gameObject.SetActive(HeroWindowController.S.当前选择灵兽.暴击伤害无暇);
+        暴击伤害当前.transform.parent.gameObject.SetActive(!HeroWindowController.S.当前选择灵兽.暴击伤害无暇);
         暴击伤害Image.fillAmount = HeroWindowController.S.当前选择灵兽.暴击伤害 / 最大资质;
         int 锁Count = 0;
         if (HeroWindowController.S.当前选择灵兽.最终伤害锁) 锁Count++;

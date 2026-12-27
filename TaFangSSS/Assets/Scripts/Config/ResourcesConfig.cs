@@ -7392,6 +7392,17 @@ public static Sprite 缚霞流光绫藏品;
 		});
 	}
 
+	private static Dictionary<HeroType, Sprite> 英雄编队卡框缓存;
+
+	public static Sprite Get英雄编队卡框(HeroType type)
+	{
+		if (英雄编队卡框缓存 == null) 英雄编队卡框缓存 = new Dictionary<HeroType, Sprite>();
+		if (英雄编队卡框缓存.TryGetValue(type, out var sp)) return sp;
+		sp = Resources.Load<Sprite>("Sprite/英雄编队新/卡框/" + type);
+		英雄编队卡框缓存[type] = sp;
+		return sp;
+	}
+
 	public static Sprite Get英雄平台Sprite(HeroType herotype)
 	{
 		return (Sprite)(herotype switch

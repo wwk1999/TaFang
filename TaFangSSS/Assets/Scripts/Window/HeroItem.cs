@@ -15,23 +15,34 @@ public class HeroItem : MonoBehaviour
    public Image image;
    public TextMeshProUGUI tip;
    public TextMeshProUGUI Name;
+   public Image 底座;
+   public Image 铭牌;
+   public Sprite 底座常态;
+   public Sprite 底座换位;
+   public Sprite 铭牌常态;
+   public Sprite 铭牌可放置;
+
+   private static readonly Color 名字常态色 = new Color32(255, 234, 189, 255);
+   private static readonly Color 名字可放置色 = new Color32(91, 61, 25, 255);
 
    private void Update()
    {
-      if (HeroWindowController.S.IsJiaoHuan&&!IsSuo&&HeroWindowController.S.交换HeroItem==this)
-      {
-         交换.gameObject.SetActive(true);
-         箭头.gameObject.SetActive(false);
-      }else if (!IsSuo && HeroWindowController.S.IsDrag)
-      {
-         箭头.gameObject.SetActive(true);
-         交换.gameObject.SetActive(false);
-      }
-      else
-      {
-         箭头.gameObject.SetActive(false);
-         交换.gameObject.SetActive(false);
-      }
+      更新阵位外观();
+   }
+
+   private void 更新阵位外观()
+   {
+      bool 拖动中 = !IsSuo && HeroWindowController.S.IsDrag;
+      bool 换位中 = 拖动中 && HeroWindowController.S.IsJiaoHuan && HeroWindowController.S.交换HeroItem == this;
+      箭头.SetActive(拖动中 && !换位中);
+      交换.SetActive(换位中);
+
+      底座.sprite = 换位中 ? 底座换位 : 底座常态;
+      RectTransform 底座Rect = 底座.rectTransform;
+      底座Rect.anchoredPosition = 换位中 ? new Vector2(-29, -228) : new Vector2(2, -275);
+      底座Rect.sizeDelta = 换位中 ? new Vector2(377, 151) : new Vector2(315, 86);
+      铭牌.sprite = 拖动中 ? 铭牌可放置 : 铭牌常态;
+      Name.color = 拖动中 ? 名字可放置色 : 名字常态色;
    }
 
    public void SetItem()
@@ -61,6 +72,6 @@ public class HeroItem : MonoBehaviour
          tip.gameObject.SetActive(true);
          tip.text = HeroConfig.多语言SuoTipDic[Index];
       }
+      更新阵位外观();
    }
-
 }

@@ -34,10 +34,27 @@ public class HeroWindow : MonoBehaviour
    public ScrollRect  ScrollView;
    public 英雄详情弹窗 英雄详情弹窗;
    public 英雄详情界面 英雄详情界面;
+   public Button 英雄详情Button;
+   public Button 上一页Button;
+   public Button 下一页Button;
+   public Image 上一页Image;
+   public Image 下一页Image;
+   public TextMeshProUGUI 当前页Text;
+   public TextMeshProUGUI 总页数Text;
+   public Sprite 上一页常态;
+   public Sprite 上一页禁用;
+   public Sprite 下一页常态;
+   public Sprite 下一页禁用;
+   private const int 每页英雄数量 = 15;
+   private int 当前页 = 1;
+   private static readonly float[] 卡片列X = { 0, 365, 731, 1096, 1462 };
+   private static readonly float[] 卡片行Y = { 0, -145, -290 };
    private int 引导count = 0;
    
    public void 交换英雄(object[] obj)
    {
+      HeroWindowController.S.IsDrag = false;
+      HeroWindowController.S.IsJiaoHuan = false;
       ResetHeroPanel();
       List<HeroType> list = new List<HeroType>();
       list=(List<HeroType>)obj[0];
@@ -155,6 +172,28 @@ public class HeroWindow : MonoBehaviour
       {
          详情界面.SetActive(true);
       });
+      英雄详情Button.onClick.AddListener(() =>
+      {
+         HeroType heroType = HeroType.丹童;
+         foreach (var item in PlayerData.S.出战英雄List[PlayerData.S.当前出战编队-1])
+         {
+            if (item == HeroType.None) continue;
+            heroType = item;
+            break;
+         }
+         英雄详情界面.当前heroType = heroType;
+         英雄详情界面.gameObject.SetActive(true);
+      });
+      上一页Button.onClick.AddListener(() =>
+      {
+         当前页--;
+         刷新英雄分页();
+      });
+      下一页Button.onClick.AddListener(() =>
+      {
+         当前页++;
+         刷新英雄分页();
+      });
       ExitButton.onClick.AddListener(() =>
       {
          gameObject.SetActive(false);
@@ -210,7 +249,6 @@ public class HeroWindow : MonoBehaviour
       
       if (HeroWindowController.S.IsDrag)
       {
-         ScrollView.vertical=false;
          Vector2 localPoint;
          bool isInside = RectTransformUtility.ScreenPointToLocalPointInRectangle(
             canvasRectTransform, 
@@ -224,7 +262,6 @@ public class HeroWindow : MonoBehaviour
       }
       else
       {
-         ScrollView.vertical=true;
          鼠标Image.gameObject.SetActive(false);
       }
    }
@@ -238,12 +275,45 @@ public class HeroWindow : MonoBehaviour
 
       foreach (var item in PlayerData.S.出战英雄List[PlayerData.S.当前出战编队-1])
       {
-         if (item != HeroType.None)
+         if (item != HeroType.None && HeroList.TryGetValue(item, out var card))
          {
-             HeroList[item].gameObject.transform.SetAsFirstSibling();
+            card.gameObject.transform.SetAsFirstSibling();
          }
       }
+      刷新英雄分页();
    }
+
+   private void 刷新英雄分页()
+   {
+      Transform content = HeroListContent.transform;
+      int 页数 = Mathf.Max(1, Mathf.CeilToInt(content.childCount / (float)每页英雄数量));
+      当前页 = Mathf.Clamp(当前页, 1, 页数);
+      int 起始序号 = (当前页 - 1) * 每页英雄数量;
+      for (int i = 0; i < content.childCount; i++)
+      {
+         Transform card = content.GetChild(i);
+         int 页内序号 = i - 起始序号;
+         bool 显示 = 页内序号 >= 0 && 页内序号 < 每页英雄数量;
+         card.gameObject.SetActive(显示);
+         if (!显示) continue;
+         RectTransform rect = (RectTransform)card;
+         rect.anchoredPosition = new Vector2(卡片列X[页内序号 % 5], 卡片行Y[页内序号 / 5]);
+      }
+
+      当前页Text.text = 当前页.ToString();
+      总页数Text.text = 页数.ToString();
+      设置翻页按钮(上一页Button, 上一页Image, 上一页常态, 上一页禁用, 当前页 > 1);
+      设置翻页按钮(下一页Button, 下一页Image, 下一页常态, 下一页禁用, 当前页 < 页数);
+   }
+
+   private static void 设置翻页按钮(Button button, Image image, Sprite 常态, Sprite 禁用, bool 可用)
+   {
+      button.interactable = 可用;
+      image.sprite = 可用 ? 常态 : 禁用;
+      UI提亮 提亮 = button.GetComponent<UI提亮>();
+      if (提亮 != null) 提亮.enabled = 可用;
+   }
+
    public void ShowHeroList()
    {
       foreach (Transform item in HeroListContent.transform)
@@ -251,6 +321,7 @@ public class HeroWindow : MonoBehaviour
          Destroy(item.gameObject);
       }
 
+      当前页 = 1;
       HeroList.Clear();
       foreach (var item in HeroConfig.HeroNameDic)
       {

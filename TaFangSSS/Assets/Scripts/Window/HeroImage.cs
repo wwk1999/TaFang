@@ -16,7 +16,7 @@ public class HeroImage : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler
         {
             if (heroItem.HeroType != HeroType.None)
             {
-                image.color=Color.gray;
+                image.color=new Color(1f, 1f, 1f, 0.25f);
             }
             HeroWindowController.S.IsJiaoHuan = true;
             HeroWindowController.S.交换HeroItem=heroItem;
