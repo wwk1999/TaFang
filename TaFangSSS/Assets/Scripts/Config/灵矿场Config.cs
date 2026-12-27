@@ -195,6 +195,19 @@ public enum 宝箱物品Type
 }
 public class 灵矿场Config
 {
+    public static Dictionary<int, int> 矿工最大星级 = new Dictionary<int, int>()
+    {
+        { 1, 5 },
+        { 2, 10 },
+        { 3, 15 },
+        { 4, 20 },
+        { 5, 25 },
+        { 6, 30 },
+        { 7, 35 },
+        { 8, 40 },
+        { 9, 45 },
+        { 10, 99999999 },
+    };
     public static List<minmax> 矿工位置 = new List<minmax>()
     {
         new minmax() { min = 0, max = 0 },

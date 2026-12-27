@@ -120,6 +120,13 @@ public class 矿工管理弹窗 : MonoBehaviour
                 return;
             }
 
+            int 最大星级 = 灵矿场Config.矿工最大星级[当前矿工.阶数];
+            if (当前矿工.星级 >= 最大星级)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast","已达当前阶数最大星级");
+                return;
+            }
+
             PlayerData.S.矿工碎片 -= 价格;
             当前矿工.星级++;
             Show矿工信息();

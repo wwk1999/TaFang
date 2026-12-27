@@ -121,7 +121,7 @@ public class 炼丹界面 : MonoBehaviour
         炼丹等级.text = 多语言Config.Get多语言(435)+ "Lv" + PlayerData.S.炼丹等级 + ":";
         炼丹经验条.maxValue = 丹药Config.Get炼丹经验(PlayerData.S.炼丹等级);
         炼丹经验条.value = PlayerData.S.炼丹经验;
-        当前经验.text = PlayerData.S.炼丹经验.ToString("F0");
+        当前经验.text = PlayerData.S.格式化数字(PlayerData.S.炼丹经验);
         最大经验.text = PlayerData.S.格式化数字(丹药Config.Get炼丹经验(PlayerData.S.炼丹等级));
         炼制进度条.maxValue = 0;
         炼制进度条.value = 0;
@@ -158,7 +158,7 @@ public class 炼丹界面 : MonoBehaviour
         炼丹等级.text = 多语言Config.Get多语言(435)+ "Lv" + PlayerData.S.炼丹等级 + ":";
         炼丹经验条.maxValue = 丹药Config.Get炼丹经验(PlayerData.S.炼丹等级);
         炼丹经验条.value = PlayerData.S.炼丹经验;
-        当前经验.text = PlayerData.S.炼丹经验.ToString();
+        当前经验.text = PlayerData.S.格式化数字(PlayerData.S.炼丹经验);
         最大经验.text = PlayerData.S.格式化数字(丹药Config.Get炼丹经验(PlayerData.S.炼丹等级));
 
         float 需要时间 = 丹药Config.Get炼制时间(炼制Item.丹药Type, 炼制Item.阶数);
@@ -178,7 +178,7 @@ public class 炼丹界面 : MonoBehaviour
         炼丹等级.text = 多语言Config.Get多语言(435)+"Lv" + PlayerData.S.炼丹等级 + ":";
         炼丹经验条.maxValue = 丹药Config.Get炼丹经验(PlayerData.S.炼丹等级);
         炼丹经验条.value = PlayerData.S.炼丹经验;
-        当前经验.text = PlayerData.S.炼丹经验.ToString("F0");
+        当前经验.text = PlayerData.S.格式化数字(PlayerData.S.炼丹经验);
         最大经验.text = PlayerData.S.格式化数字(丹药Config.Get炼丹经验(PlayerData.S.炼丹等级));
 
         var 炼制Item = PlayerData.S.丹药炼制List.Count > 0 ? PlayerData.S.丹药炼制List[0] : null;
