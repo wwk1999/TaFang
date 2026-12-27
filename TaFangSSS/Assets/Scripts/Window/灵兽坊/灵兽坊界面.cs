@@ -909,6 +909,20 @@ public class 灵兽坊界面 : MonoBehaviour
     }
 
 
+    private static void 刷新下拉框高度(GameObject 下拉区域, int 选项数量)
+    {
+        const float 选项高度 = 51f;
+        const int 最多显示数量 = 5;
+        float 高度 = Mathf.Min(选项数量, 最多显示数量) * 选项高度;
+        var 下拉框 = (RectTransform)下拉区域.transform;
+        var 视口 = (RectTransform)下拉框.Find("Viewport");
+        下拉框.sizeDelta = new Vector2(下拉框.sizeDelta.x, 高度);
+        视口.sizeDelta = new Vector2(视口.sizeDelta.x, 高度);
+        var 滚动 = 下拉区域.GetComponent<ScrollRect>();
+        滚动.vertical = 选项数量 > 最多显示数量;
+        滚动.content.anchoredPosition = Vector2.zero;
+    }
+
     public void Init筛选()
     {
         foreach (Transform item in 性别下拉区域Content.transform)
@@ -976,6 +990,11 @@ public class 灵兽坊界面 : MonoBehaviour
             品级筛选item.SetItem();
         }
 
+        刷新下拉框高度(性别下拉区域, Enum.GetValues(typeof(性别)).Length);
+        刷新下拉框高度(品级下拉区域, Enum.GetValues(typeof(QualityType)).Length);
+        刷新下拉框高度(血脉下拉区域, Enum.GetValues(typeof(血脉Type)).Length);
+        刷新下拉框高度(阶段下拉区域, Enum.GetValues(typeof(阶段Type)).Length);
+        刷新下拉框高度(元素下拉区域, Enum.GetValues(typeof(YuanSuType)).Length);
     }
 
     public void Init孵化筛选()
@@ -1031,6 +1050,11 @@ public class 灵兽坊界面 : MonoBehaviour
             阶段筛选item.阶段Type = (阶段Type)i;
             阶段筛选item.SetItem();
         }
+
+        刷新下拉框高度(孵化性别下拉区域, Enum.GetValues(typeof(性别)).Length);
+        刷新下拉框高度(孵化品级下拉区域, Enum.GetValues(typeof(QualityType)).Length);
+        刷新下拉框高度(孵化血脉下拉区域, Enum.GetValues(typeof(血脉Type)).Length);
+        刷新下拉框高度(孵化阶段下拉区域, Enum.GetValues(typeof(阶段Type)).Length);
     }
 
     public IEnumerator 砸蛋()
