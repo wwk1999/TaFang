@@ -509,22 +509,42 @@ namespace Config
             };
 
 
+        /// <summary>
+        /// 按概率表抽品质：随机区间取实际总和（不再固定 0~100），跳过 0 概率档，
+        /// 总和不足或档位越界时兜底到最后一个有效档位，避免取到不存在的品质而崩溃
+        /// </summary>
+        private static QualityType 按概率表取品质(List<float> 概率表)
+        {
+            float 总概率 = 0f;
+            int 最后非零档 = -1;
+            for (int i = 0; i < 概率表.Count; i++)
+            {
+                if (概率表[i] <= 0f) continue;
+                总概率 += 概率表[i];
+                最后非零档 = i;
+            }
+            // 整张表都是 0，只能给最低品质兜底
+            if (最后非零档 < 0) return QualityType.黄品;
+            // 品质档位上限为荒品（索引 7），多填的档位不再参与抽取
+            int 上限档 = (int)QualityType.荒品 - 1;
+            if (最后非零档 > 上限档) 最后非零档 = 上限档;
+
+            float random = Random.Range(0f, 总概率);
+            float 累计 = 0f;
+            for (int i = 0; i <= 最后非零档; i++)
+            {
+                if (概率表[i] <= 0f) continue;
+                累计 += 概率表[i];
+                if (random < 累计) return (QualityType)(i + 1);
+            }
+            // 浮点累加误差导致 random 落在累计值之外，兜底到最后一档
+            return (QualityType)(最后非零档 + 1);
+        }
+
         public static PropType NormalZhaoMu()
         {
             var list = 道场Config.聚贤阁配置[PlayerData.S.建筑等级Dic[建筑Type.聚贤阁]].普通招募概率;
-            float random=Random.Range(0, 100f);
-            float count = 0;
-            int quality = 1;
-            foreach (var item in list)
-            {
-                count += item;
-                if (random <= count)
-                {
-                    break;
-                }
-                quality++;
-            }
-            QualityType qualityType=(QualityType)quality;
+            QualityType qualityType = 按概率表取品质(list);
             List<HeroType> herolist=HeroConfig.QualityHeroDic[qualityType].ToList();
             HeroType randomHero = herolist[Random.Range(0, herolist.Count)];
             return HeroConfig.HeroToPropDic[randomHero];
@@ -534,19 +554,7 @@ namespace Config
         public static PropType GaoJiZhaoMu()
         {
             var list = 道场Config.聚贤阁配置[PlayerData.S.建筑等级Dic[建筑Type.聚贤阁]].高级招募概率;
-            float random=Random.Range(0, 100f);
-            float count = 0;
-            int quality = 1;
-            foreach (var item in list)
-            {
-                count += item;
-                if (random <= count)
-                {
-                    break;
-                }
-                quality++;
-            }
-            QualityType qualityType=(QualityType)quality;
+            QualityType qualityType = 按概率表取品质(list);
             List<HeroType> herolist=HeroConfig.QualityHeroDic[qualityType].ToList();
             HeroType randomHero = herolist[Random.Range(0, herolist.Count)];
             return HeroConfig.HeroToPropDic[randomHero];
