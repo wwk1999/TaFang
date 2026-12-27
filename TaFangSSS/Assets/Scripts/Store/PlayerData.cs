@@ -2603,7 +2603,7 @@ public QualityType 当前轮回造化丹药QualityType = QualityType.None;
     //level=0表示未解锁，level=1是星级为0，level=2是星级=1
     public Dictionary<HeroType, HeroData> HeroDataDic = new Dictionary<HeroType, HeroData>()
     {
-        { HeroType.丹童, new HeroData() { Level = 1, 元神 = 0 } },
+        { HeroType.丹童, new HeroData() { Level = 1, 境界 = 1, 技能点 = 1, 元神 = 0 } },
         { HeroType.土地, new HeroData() { Level = 0, 元神 = 0 } },
         { HeroType.河伯, new HeroData() { Level = 0, 元神 = 0 } },
         { HeroType.瑶池仙女, new HeroData() { Level = 0, 元神 = 0 } },

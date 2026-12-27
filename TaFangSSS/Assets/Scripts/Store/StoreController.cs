@@ -1788,6 +1788,13 @@ public class StoreController : XSingleton<StoreController>
             StoreData.Player.ApplyToRuntime(PlayerData.S);
             // 历史存档修复：已镶嵌在法器上的符文可能残留在背包列表中，读档时一次性清掉
             PlayerData.S.清理已装备的符文();
+            // 历史存档修复：已解锁英雄的境界至少为 1（原来 0 级会显示成 Lv.0 且没有技能点）
+            foreach (var hero in PlayerData.S.HeroDataDic.Values)
+            {
+                if (hero == null || hero.Level <= 0 || hero.境界 >= 1) continue;
+                hero.境界 = 1;
+                hero.技能点 += 1;
+            }
             // 以读到的存档作为“道龄只增不减”的基线
             上次存盘道龄年 = data.Player.道龄年;
             上次存盘道龄S = data.Player.道龄S;

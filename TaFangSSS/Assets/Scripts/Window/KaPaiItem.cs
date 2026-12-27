@@ -20,7 +20,6 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
    public TextMeshProUGUI Name;
    public GameObject 合成Obj;
    public Button 合成mask;
-   public GameObject 升级Obj;
    public GameObject ActiveMask;
    [NonSerialized] public bool IsSend = false;
 
@@ -31,10 +30,13 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
 
    public Image 圆环;
    public GameObject 选中光框;
-   
-   
+   [NonSerialized] public bool 已解锁;
+
+   static readonly Color 未解锁icon色 = new Color(0.25f, 0.25f, 0.25f, 1f);
+
    public void OnPointerDown(PointerEventData eventData)
    {
+      if (!已解锁) return;
       MousePos=Input.mousePosition;
    }
 
@@ -52,7 +54,7 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
          选中光框.SetActive(HeroWindowController.S.IsDrag && HeroWindowController.S.DragHero == heroType);
       }
 
-      if (Input.GetMouseButton(0)&&Input.mousePosition==MousePos)
+      if (已解锁 && Input.GetMouseButton(0)&&Input.mousePosition==MousePos)
       {
          进度条当前时间+=Time.deltaTime;
          圆环.fillAmount = (进度条当前时间-进度条显示时间) / 进度条总时间;
@@ -89,6 +91,7 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
    {
       bg.onClick.AddListener(() =>
       {
+         if (!已解锁) return;
          if (PlayerData.S.是否首次进入英雄界面 == true)
          {
             ObserverModuleManager.S.SendEvent("SendUIToast","请先完成新手引导，上阵一名英雄");
@@ -98,36 +101,41 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
       });
       合成mask.onClick.AddListener(() =>
       {
-         PlayerData.S.HeroDataDic[heroType].元神 -= 1;
-         PlayerData.S.HeroDataDic[heroType].Level = 1;
+         // 遮罩覆盖整张卡，只有真的可合成时才响应，否则未解锁卡会被误点成 1 级
+         if (!合成Obj.activeSelf) return;
+         HeroData 数据 = PlayerData.S.HeroDataDic[heroType];
+         if (数据.元神 <= 0) return;
+         数据.元神 -= 1;
+         数据.Level = 1;
+         // 解锁即 1 级，并给一个初始技能点
+         if (数据.境界 < 1)
+         {
+            数据.境界 = 1;
+            数据.技能点 += 1;
+         }
          SetItem();
       });
-      
+
+      // 「可合成」提示框不能挡住点击，否则可合成卡片点了没反应
+      foreach (Image 提示图 in 合成Obj.GetComponentsInChildren<Image>(true))
+      {
+         提示图.raycastTarget = false;
+      }
    }
 
    public void SetItem()
    {
       int level = PlayerData.S.HeroDataDic[heroType].Level;
       int exp = PlayerData.S.HeroDataDic[heroType].元神;
+      已解锁 = level > 0;
       image.sprite=ResourcesConfig.Get英雄平台Sprite(heroType);
+      // 未解锁英雄只显示置黑头像，点击与长按都不响应
+      image.color = 已解锁 ? Color.white : 未解锁icon色;
       Name.text=HeroConfig.多语言HeroNameDic[heroType];
       Level.text=$"Lv.{PlayerData.S.HeroDataDic[heroType].境界} · {HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[heroType].zhiYeType)}";
-      if (level<6&&level > 0 && exp >= HeroConfig.Get升星材料(HeroConfig.HeroQualityDic[heroType], PlayerData.S.HeroDataDic[heroType].Level-1).元神)
-      {
-         升级Obj.SetActive(true);    
-      }
-      else
-      {
-         升级Obj.SetActive(false);
-      }
-      if (level == 0 && exp >= HeroConfig.Get升星材料(HeroConfig.HeroQualityDic[heroType], PlayerData.S.HeroDataDic[heroType].Level-1).元神)
-      {
-         合成Obj.gameObject.SetActive(true);
-      }
-      else
-      {
-         合成Obj.gameObject.SetActive(false);
-      }
+     
+      bool 可合成 = level == 0 && exp >= HeroConfig.Get升星材料(HeroConfig.HeroQualityDic[heroType], PlayerData.S.HeroDataDic[heroType].Level-1).元神;
+      合成Obj.gameObject.SetActive(可合成);
 
       if (level == 0)
       {
@@ -137,6 +145,12 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
       {
          ActiveMask.SetActive(false);
       }
+
+      // 未解锁卡不给悬停/按压提亮，只有可合成时遮罩才允许有反馈
+      UI提亮 卡面提亮 = bg.GetComponent<UI提亮>();
+      if (卡面提亮 != null) 卡面提亮.enabled = 已解锁;
+      UI提亮 遮罩提亮 = 合成mask.GetComponent<UI提亮>();
+      if (遮罩提亮 != null) 遮罩提亮.enabled = !已解锁 && 可合成;
       出战icon.gameObject.SetActive(false);
       foreach (var item in PlayerData.S.出战英雄List[PlayerData.S.当前出战编队-1])
       {

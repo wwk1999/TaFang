@@ -286,17 +286,23 @@ public class HeroWindow : MonoBehaviour
    private void 刷新英雄分页()
    {
       Transform content = HeroListContent.transform;
-      int 页数 = Mathf.Max(1, Mathf.CeilToInt(content.childCount / (float)每页英雄数量));
+      List<KaPaiItem> 卡片列表 = new List<KaPaiItem>();
+      foreach (Transform 子节点 in content)
+      {
+         if (子节点.TryGetComponent(out KaPaiItem 卡片)) 卡片列表.Add(卡片);
+      }
+
+      int 页数 = Mathf.Max(1, Mathf.CeilToInt(卡片列表.Count / (float)每页英雄数量));
       当前页 = Mathf.Clamp(当前页, 1, 页数);
       int 起始序号 = (当前页 - 1) * 每页英雄数量;
-      for (int i = 0; i < content.childCount; i++)
+      for (int i = 0; i < 卡片列表.Count; i++)
       {
-         Transform card = content.GetChild(i);
+         KaPaiItem 卡片 = 卡片列表[i];
          int 页内序号 = i - 起始序号;
          bool 显示 = 页内序号 >= 0 && 页内序号 < 每页英雄数量;
-         card.gameObject.SetActive(显示);
+         卡片.gameObject.SetActive(显示);
          if (!显示) continue;
-         RectTransform rect = (RectTransform)card;
+         RectTransform rect = (RectTransform)卡片.transform;
          rect.anchoredPosition = new Vector2(卡片列X[页内序号 % 5], 卡片行Y[页内序号 / 5]);
       }
 
@@ -316,17 +322,21 @@ public class HeroWindow : MonoBehaviour
 
    public void ShowHeroList()
    {
-      foreach (Transform item in HeroListContent.transform)
+      // Destroy 要等到帧末才生效，同一帧内重复调用会叠出第二套卡片，这里先脱离子节点再销毁
+      for (int i = HeroListContent.transform.childCount - 1; i >= 0; i--)
       {
-         Destroy(item.gameObject);
+         Transform 旧卡片 = HeroListContent.transform.GetChild(i);
+         旧卡片.gameObject.SetActive(false);
+         旧卡片.SetParent(null, false);
+         Destroy(旧卡片.gameObject);
       }
 
       当前页 = 1;
       HeroList.Clear();
+      GameObject 卡片预制体 = Resources.Load<GameObject>("Prefabs/Window/KaPaiItem");
       foreach (var item in HeroConfig.HeroNameDic)
       {
-         var kapaiItem = Instantiate(Resources.Load("Prefabs/Window/KaPaiItem"), HeroListContent.transform)
-            .GetComponent<KaPaiItem>();
+         var kapaiItem = Instantiate(卡片预制体, HeroListContent.transform).GetComponent<KaPaiItem>();
          kapaiItem.heroType = item.Key;
          kapaiItem.SetItem();
          HeroList.Add(kapaiItem.heroType, kapaiItem);

@@ -370,7 +370,6 @@ public static class 英雄编队界面拼装
         item.Name = name;
         item.合成Obj = 可合成.gameObject;
         item.合成mask = 合成按钮;
-        item.升级Obj = 升级.gameObject;
         item.ActiveMask = mask.gameObject;
         item.圆环 = 圆环.GetComponent<Image>();
         item.选中光框 = 光框.gameObject;

@@ -2573,7 +2573,7 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
 
         public Dictionary<HeroType, HeroData> HeroDataDic = new Dictionary<HeroType, HeroData>()
         {
-            { HeroType.丹童, new HeroData() { Level = 1, 元神 = 0 } },
+            { HeroType.丹童, new HeroData() { Level = 1, 境界 = 1, 技能点 = 1, 元神 = 0 } },
             { HeroType.土地, new HeroData() { Level = 0, 元神 = 0 } },
             { HeroType.河伯, new HeroData() { Level = 0, 元神 = 0 } },
             { HeroType.瑶池仙女, new HeroData() { Level = 0, 元神 = 0 } },
