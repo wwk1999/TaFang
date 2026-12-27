@@ -146,6 +146,7 @@ GameObject:
   - component: {fileID: 8593736605160186900}
   - component: {fileID: 1110682907901942035}
   - component: {fileID: 7664805446876041020}
+  - component: {fileID: 780000000000000103}
   m_Layer: 0
   m_Name: bg
   m_TagString: Untagged
@@ -258,6 +259,22 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &780000000000000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2822682178173466151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d61f967c243d34942a6d9c2180543a39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popupPrefabPath: "Prefabs/Window/\u4ED9\u77F3\u4FE1\u606F\u5F39\u7A97"
+  popupOffset: {x: 0, y: 0}
+  destroyOnExit: 1
+  "\u4ED9\u77F3\u91CD\u94F8Item": {fileID: -3826497293273881460}
 --- !u!1 &5136087904760202535
 GameObject:
   m_ObjectHideFlags: 0
