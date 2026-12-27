@@ -3141,6 +3141,18 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             runtime.当前招募矿工列表 = 当前招募矿工列表;
             runtime.灵矿场当前米数=当前米数;
             runtime.矿工列表=矿工列表;
+            //历史存档修复：把矿工星级限制在对应阶数的最大星级内
+            if (runtime.矿工列表 != null)
+            {
+                foreach (var 存档矿工 in runtime.矿工列表)
+                {
+                    if (存档矿工 == null) continue;
+                    int 最大星级;
+                    if (!灵矿场Config.矿工最大星级.TryGetValue(存档矿工.阶数, out 最大星级)) continue;
+                    if (存档矿工.星级 > 最大星级) 存档矿工.星级 = 最大星级;
+                    if (存档矿工.星级 < 0) 存档矿工.星级 = 0;
+                }
+            }
             runtime.矿洞矿工人数等级=矿洞矿工人数等级;
             runtime.矿洞矿工阶数等级=矿洞矿工阶数等级;
             runtime.矿洞宝箱品质概率等级=矿洞宝箱品质概率等级;

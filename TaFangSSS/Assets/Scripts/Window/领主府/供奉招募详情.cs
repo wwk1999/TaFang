@@ -79,8 +79,11 @@ public class 供奉招募详情 : MonoBehaviour
         });
         词条删除Button.onClick.AddListener(() =>
         {
-            PlayerData.S.供奉招募词条List.RemoveAt(PlayerData.S.供奉招募词条List.Count-1);
-            Show词条();
+            if (PlayerData.S.供奉招募词条List.Count > 0)
+            {
+                 PlayerData.S.供奉招募词条List.RemoveAt(PlayerData.S.供奉招募词条List.Count-1);
+                 Show词条();
+            }
         });
         maskButton.onClick.AddListener(() =>
         {
