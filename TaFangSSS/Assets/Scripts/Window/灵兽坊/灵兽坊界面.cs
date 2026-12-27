@@ -25,6 +25,8 @@ public class 灵兽坊界面 : MonoBehaviour
     
     public 灵兽洗髓无暇提示弹窗 灵兽洗髓无暇提示弹窗;
     private bool 当前显示灵兽 = true;
+    private static Sprite 自动分解开;
+    private static Sprite 自动分解关;
     public Button 灵兽Button;
     public Button 孵化Button;
     public GameObject 灵兽Panel;
@@ -117,26 +119,28 @@ public class 灵兽坊界面 : MonoBehaviour
 
     public void Show自动分解()
     {
-        自动分解黄.image.sprite = PlayerData.S.灵兽自动分解黄品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
-        自动分解玄.image.sprite = PlayerData.S.灵兽自动分解玄品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
-        自动分解地.image.sprite = PlayerData.S.灵兽自动分解地品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
-        自动分解天.image.sprite = PlayerData.S.灵兽自动分解天品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
-        自动分解宇.image.sprite = PlayerData.S.灵兽自动分解宇品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
-        自动分解宙.image.sprite = PlayerData.S.灵兽自动分解宙品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
-        自动分解洪.image.sprite = PlayerData.S.灵兽自动分解洪品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
-        自动分解荒.image.sprite = PlayerData.S.灵兽自动分解荒品 ? ResourcesConfig.toggle亮:ResourcesConfig.toggle暗;
+        if (自动分解开 == null) 自动分解开 = Resources.Load<Sprite>("Sprite/灵兽坊新/自动分解_开_38x21");
+        if (自动分解关 == null) 自动分解关 = Resources.Load<Sprite>("Sprite/灵兽坊新/自动分解_关_38x21");
+        自动分解黄.image.sprite = PlayerData.S.灵兽自动分解黄品 ? 自动分解开 : 自动分解关;
+        自动分解玄.image.sprite = PlayerData.S.灵兽自动分解玄品 ? 自动分解开 : 自动分解关;
+        自动分解地.image.sprite = PlayerData.S.灵兽自动分解地品 ? 自动分解开 : 自动分解关;
+        自动分解天.image.sprite = PlayerData.S.灵兽自动分解天品 ? 自动分解开 : 自动分解关;
+        自动分解宇.image.sprite = PlayerData.S.灵兽自动分解宇品 ? 自动分解开 : 自动分解关;
+        自动分解宙.image.sprite = PlayerData.S.灵兽自动分解宙品 ? 自动分解开 : 自动分解关;
+        自动分解洪.image.sprite = PlayerData.S.灵兽自动分解洪品 ? 自动分解开 : 自动分解关;
+        自动分解荒.image.sprite = PlayerData.S.灵兽自动分解荒品 ? 自动分解开 : 自动分解关;
     }
     public void Set切换Button()
     {
-        if (当前显示灵兽)
-        {
-            灵兽Button.image.sprite = ResourcesConfig.红按钮;
-            孵化Button.image.sprite = ResourcesConfig.黑按钮;
-        }else 
-        {
-            灵兽Button.image.sprite = ResourcesConfig.黑按钮;
-            孵化Button.image.sprite = ResourcesConfig.红按钮;
-        }
+        Set页签(灵兽Button, 当前显示灵兽);
+        Set页签(孵化Button, !当前显示灵兽);
+    }
+
+    private static void Set页签(Button button, bool 选中)
+    {
+        var 状态 = button.transform.Find("页签状态");
+        状态.Find("选中").gameObject.SetActive(选中);
+        状态.Find("常态").gameObject.SetActive(!选中);
     }
     public void Show当前血晶()
     {
@@ -145,7 +149,7 @@ public class 灵兽坊界面 : MonoBehaviour
 
     public void Show灵蛋信息()
     {
-        灵蛋count.text = "X" + PlayerData.S.格式化数字(PlayerData.S.灵兽蛋数量);
+        灵蛋count.text = "× " + PlayerData.S.格式化数字(PlayerData.S.灵兽蛋数量);
         Slider.maxValue = PlayerData.S.灵兽蛋数量;
         Slider.value = 当前砸蛋数量;
         砸蛋数量.text = 当前砸蛋数量.ToString();
@@ -199,7 +203,7 @@ public class 灵兽坊界面 : MonoBehaviour
 
         int 总页数 = Mathf.Max(1, Mathf.CeilToInt((float)筛选列表.Count / 每页灵兽数));
         背包页数 = Mathf.Clamp(背包页数, 1, 总页数);
-        页数.text = 背包页数 + "/" + 总页数;
+        页数.text = 背包页数 + " / " + 总页数;
 
         int 开始索引 = (背包页数 - 1) * 每页灵兽数;
         int 本页数量 = Mathf.Min(每页灵兽数, 筛选列表.Count - 开始索引);
@@ -284,32 +288,9 @@ public class 灵兽坊界面 : MonoBehaviour
             return;
         }
 
-        if (HeroWindowController.S.当前选择灵兽.最终伤害锁)
-        {
-            最终伤害锁.image.sprite = ResourcesConfig.锁;
-        }
-        else
-        {
-            最终伤害锁.image.sprite = ResourcesConfig.解锁;
-        }
-
-        if (HeroWindowController.S.当前选择灵兽.元素伤害锁)
-        {
-            元素伤害锁.image.sprite = ResourcesConfig.锁;
-        }
-        else
-        {
-            元素伤害锁.image.sprite = ResourcesConfig.解锁;
-        }
-
-        if (HeroWindowController.S.当前选择灵兽.暴击伤害锁)
-        {
-            暴击伤害锁.image.sprite = ResourcesConfig.锁;
-        }
-        else
-        {
-            暴击伤害锁.image.sprite = ResourcesConfig.解锁;
-        }
+        最终伤害锁.image.sprite = Resources.Load<Sprite>("Sprite/灵兽坊新/" + (HeroWindowController.S.当前选择灵兽.最终伤害锁 ? "资质锁_锁定_40x40" : "资质锁_解锁_19x24"));
+        元素伤害锁.image.sprite = Resources.Load<Sprite>("Sprite/灵兽坊新/" + (HeroWindowController.S.当前选择灵兽.元素伤害锁 ? "资质锁_锁定_40x40" : "资质锁_解锁_19x24"));
+        暴击伤害锁.image.sprite = Resources.Load<Sprite>("Sprite/灵兽坊新/" + (HeroWindowController.S.当前选择灵兽.暴击伤害锁 ? "资质锁_锁定_40x40" : "资质锁_解锁_19x24"));
 
         灵兽信息Content.gameObject.SetActive(true);
         灵兽Type type = HeroWindowController.S.当前选择灵兽.灵兽Type;
@@ -1280,7 +1261,7 @@ public class 灵兽坊界面 : MonoBehaviour
     private 阶段Type 孵化阶段筛选;
 
     private int 孵化背包页数 = 1;
-    private const int 每页孵化灵兽数 = 20;
+    private const int 每页孵化灵兽数 = 30;
     private readonly List<灵兽> 孵化筛选列表 = new List<灵兽>();
     private readonly List<孵化灵兽item> 孵化item池 = new List<孵化灵兽item>();
 
@@ -1349,8 +1330,7 @@ public class 灵兽坊界面 : MonoBehaviour
             else
             {
                 父Content.gameObject.SetActive(true);
-                父bg.image.sprite =
-                    ResourcesConfig.Get道具背景框SpriteByQuality(灵兽坊Config.灵兽品质[HeroWindowController.S.当前选择孵化池.父.灵兽Type]);
+                父bg.image.sprite = Resources.Load<Sprite>("Sprite/灵兽坊新/亲代灵兽_荒品_174x174");
                 父icon.sprite = ResourcesConfig.Get灵兽Sprite(HeroWindowController.S.当前选择孵化池.父.灵兽Type);
                 父Name.text = 灵兽坊Config.多语言灵兽名[HeroWindowController.S.当前选择孵化池.父.灵兽Type];
                 父血脉.text=灵兽坊Config.多语言血脉Name[HeroWindowController.S.当前选择孵化池.父.血脉Type];
@@ -1363,8 +1343,7 @@ public class 灵兽坊界面 : MonoBehaviour
             else
             {
                 母Content.gameObject.SetActive(true);
-                母bg.image.sprite =
-                    ResourcesConfig.Get道具背景框SpriteByQuality(灵兽坊Config.灵兽品质[HeroWindowController.S.当前选择孵化池.母.灵兽Type]);
+                母bg.image.sprite = Resources.Load<Sprite>("Sprite/灵兽坊新/亲代灵兽_荒品_174x174");
                 母icon.sprite = ResourcesConfig.Get灵兽Sprite(HeroWindowController.S.当前选择孵化池.母.灵兽Type);
                 母Name.text = 灵兽坊Config.多语言灵兽名[HeroWindowController.S.当前选择孵化池.母.灵兽Type];
                 母血脉.text=灵兽坊Config.多语言血脉Name[HeroWindowController.S.当前选择孵化池.母.血脉Type];
@@ -1454,6 +1433,6 @@ public class 灵兽坊界面 : MonoBehaviour
                 item.gameObject.SetActive(false);
             }
         }
-        孵化num.text=孵化背包页数.ToString();
+        孵化num.text = 孵化背包页数 + " / " + 总页数;
     }
 }

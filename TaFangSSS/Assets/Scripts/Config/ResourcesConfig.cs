@@ -1129,6 +1129,19 @@ public static Sprite 缚霞流光绫藏品;
 		public static Sprite 仙子列表背景框;
 		public static Sprite 仙子列表背景框亮;
 
+	// 仙女殿 V03 好感度加成行底（达成/未达成）
+	public static Sprite 好感加成达成;
+	public static Sprite 好感加成未达成;
+
+	// 仙女殿赠送弹窗翻页按钮（常态/禁用）
+	public static Sprite 上一页常态;
+	public static Sprite 上一页禁用;
+	public static Sprite 下一页常态;
+	public static Sprite 下一页禁用;
+
+	private static Dictionary<QualityType, Sprite> 喜好灵植框缓存;
+	private static Dictionary<QualityType, Sprite> 赠礼灵植框缓存;
+
 	
 	public static Sprite 铲除;
 
@@ -8102,6 +8115,45 @@ public static Sprite 缚霞流光绫藏品;
 		});
 	}
 
+	/// <summary>品质对应的 V03 切图文件名前缀</summary>
+	private static string 品质切图名(QualityType type)
+	{
+		return (string)(type switch
+		{
+			QualityType.黄品 => "黄品", 
+			QualityType.玄品 => "玄品", 
+			QualityType.地品 => "地品", 
+			QualityType.天品 => "天品", 
+			QualityType.宇品 => "宇品", 
+			QualityType.宙品 => "宙品", 
+			QualityType.洪品 => "洪品", 
+			QualityType.荒品 => "荒品", 
+			_ => "黄品", 
+		});
+	}
+
+	/// <summary>仙女殿喜好灵植格底（按品质，首次加载后缓存）</summary>
+	public static Sprite Get喜好灵植框(QualityType type)
+	{
+		if (喜好灵植框缓存 == null) 喜好灵植框缓存 = new Dictionary<QualityType, Sprite>();
+		Sprite sp;
+		if (喜好灵植框缓存.TryGetValue(type, out sp)) return sp;
+		sp = Resources.Load<Sprite>("Sprite/仙女殿新/喜好灵植_" + 品质切图名(type) + "_70x70");
+		喜好灵植框缓存[type] = sp;
+		return sp;
+	}
+
+	/// <summary>灵植赠送格底（按品质，首次加载后缓存）</summary>
+	public static Sprite Get赠礼灵植框(QualityType type)
+	{
+		if (赠礼灵植框缓存 == null) 赠礼灵植框缓存 = new Dictionary<QualityType, Sprite>();
+		Sprite sp;
+		if (赠礼灵植框缓存.TryGetValue(type, out sp)) return sp;
+		sp = Resources.Load<Sprite>("Sprite/仙女殿新/赠礼灵植_" + 品质切图名(type) + "_140x160");
+		赠礼灵植框缓存[type] = sp;
+		return sp;
+	}
+
 	/// <summary>按序号取道具图标（0 起，对应 Sprite/DaoJu/道具 切图 道具_0~道具_15），首次调用时加载</summary>
 	public static Sprite Get道具Sprite(int 索引)
 	{
@@ -10600,8 +10652,16 @@ public static Sprite 缚霞流光绫藏品;
 		红标签=Resources.Load<Sprite>("Sprite/仙女殿/红标签");
 
 		
-		仙子列表背景框=Resources.Load<Sprite>("Sprite/仙子icon/仙子列表背景框");
-		仙子列表背景框亮=Resources.Load<Sprite>("Sprite/仙子icon/仙子列表背景框亮");
+		仙子列表背景框=Resources.Load<Sprite>("Sprite/仙女殿新/仙女名录行_常态_345x103");
+		仙子列表背景框亮=Resources.Load<Sprite>("Sprite/仙女殿新/仙女名录行_选中_345x103");
+		好感加成达成=Resources.Load<Sprite>("Sprite/仙女殿新/好感加成_达成_577x41");
+		好感加成未达成=Resources.Load<Sprite>("Sprite/仙女殿新/好感加成_未达成_577x41");
+		上一页常态=Resources.Load<Sprite>("Sprite/仙女殿新/上一页_常态_51x42");
+		上一页禁用=Resources.Load<Sprite>("Sprite/仙女殿新/赠送上一页_禁用_51x42");
+		下一页常态=Resources.Load<Sprite>("Sprite/仙女殿新/下一页_常态_51x42");
+		下一页禁用=Resources.Load<Sprite>("Sprite/仙女殿新/下一页_禁用_51x42");
+		喜好灵植框缓存 = null;
+		赠礼灵植框缓存 = null;
 
 		铲除 = Resources.Load<Sprite>("Sprite/灵植icon/铲除");
 		灵植背包格子空 = Resources.Load<Sprite>("Sprite/灵植icon/背包格子/空");

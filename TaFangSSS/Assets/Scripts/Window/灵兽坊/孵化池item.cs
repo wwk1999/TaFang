@@ -10,6 +10,9 @@ public class 孵化池item : MonoBehaviour
 {
     public Button button;
     public GameObject 孵化中OBj;
+    public TextMeshProUGUI 池名称;
+    public TextMeshProUGUI 状态;
+    private static readonly string[] 池序号 = { "零", "一", "二", "三", "四", "五", "六", "七", "八", "九" };
     public TextMeshProUGUI 父血脉;
     public TextMeshProUGUI 父名字;
     public GameObject 父Content;
@@ -25,14 +28,7 @@ public class 孵化池item : MonoBehaviour
 
     public void 孵化池点击(object[] obj)
     {
-        if (HeroWindowController.S.当前选择孵化池 == 孵化池)
-        {
-            button.image.sprite = ResourcesConfig.建筑item亮;
-        }
-        else
-        {
-            button.image.sprite = ResourcesConfig.建筑item暗;
-        }
+        SetItem();
     }
 
     public void 灵兽孵化(object[] obj)
@@ -65,15 +61,12 @@ public class 孵化池item : MonoBehaviour
 
     public void SetItem()
     {
-        if (HeroWindowController.S.当前选择孵化池!=null&&HeroWindowController.S.当前选择孵化池.index == 孵化池.index)
-        {
-            button.image.sprite = ResourcesConfig.建筑item亮;
-        }
-        else
-        {
-           button.image.sprite = ResourcesConfig.建筑item暗; 
-        }
-        孵化中OBj.SetActive(孵化池.孵化中);
+        bool 选中 = HeroWindowController.S.当前选择孵化池 != null && HeroWindowController.S.当前选择孵化池.index == 孵化池.index;
+        string 背景 = !选中 ? "孵化池行_常态_427x188" : 孵化池.孵化中 ? "孵化池行_选中_427x188" : "孵化池行_选中空闲_427x188";
+        button.image.sprite = Resources.Load<Sprite>("Sprite/灵兽坊新/" + 背景);
+        池名称.text = "孵化池 " + (孵化池.index > 0 && 孵化池.index < 池序号.Length ? 池序号[孵化池.index] : 孵化池.index.ToString());
+        孵化中OBj.SetActive(true);
+        状态.text = 孵化池.孵化中 ? "孵化中" : "空闲";
         if (孵化池.需要道年 == 0)
         {
             进度条.fillAmount = 0;
@@ -82,32 +75,15 @@ public class 孵化池item : MonoBehaviour
         else
         {
             进度条.fillAmount = 孵化池.当前道年 / 孵化池.需要道年;
-            count.text = (孵化池.当前道年 / 孵化池.需要道年*100f).ToString("F1") + "%";
+            count.text = (孵化池.当前道年 / 孵化池.需要道年 * 100f).ToString("F1") + "%";
         }
-        if (孵化池.父 != null)
-        {
-            父Content.SetActive(true);
-            父血脉.text = 灵兽坊Config.多语言血脉Name[孵化池.父.血脉Type];
-            父名字.text = 灵兽坊Config.多语言灵兽名[孵化池.父.灵兽Type];
-            父名字.colorGradientPreset = ResourcesConfig.Get品质TMP(孵化池.父.QualityType);
-            父血脉.colorGradientPreset = ResourcesConfig.Get品质TMP((QualityType)孵化池.父.血脉Type);
-        }
-        else
-        {
-            父Content.SetActive(false);
-        }
-        
-        if (孵化池.母 != null)
-        {
-            母Content.SetActive(true);
-            母血脉.text = 灵兽坊Config.多语言血脉Name[孵化池.母.血脉Type];
-            母名字.text = 灵兽坊Config.多语言灵兽名[孵化池.母.灵兽Type];
-            母名字.colorGradientPreset = ResourcesConfig.Get品质TMP(孵化池.母.QualityType);
-            母血脉.colorGradientPreset = ResourcesConfig.Get品质TMP((QualityType)孵化池.母.血脉Type);
-        }
-        else
-        {
-            母Content.SetActive(false);
-        }
+
+        父Content.SetActive(true);
+        父名字.text = 孵化池.父 == null ? "—" : 灵兽坊Config.多语言灵兽名[孵化池.父.灵兽Type];
+        if (孵化池.父 != null) 父血脉.text = 灵兽坊Config.多语言血脉Name[孵化池.父.血脉Type];
+
+        母Content.SetActive(true);
+        母名字.text = 孵化池.母 == null ? "—" : 灵兽坊Config.多语言灵兽名[孵化池.母.灵兽Type];
+        if (孵化池.母 != null) 母血脉.text = 灵兽坊Config.多语言血脉Name[孵化池.母.血脉Type];
     }
 }

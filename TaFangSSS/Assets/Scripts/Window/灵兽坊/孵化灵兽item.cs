@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class 孵化灵兽item : MonoBehaviour
 {
     public Button bg;
+    public Image 品质框;
     public Image icon;
     public TextMeshProUGUI name;
     public Image 性别;
@@ -73,8 +74,12 @@ public class 孵化灵兽item : MonoBehaviour
     {
         头像.SetActive(灵兽.HeroType!=HeroType.None);
         头像Image.sprite = ResourcesConfig.GetHeroSprite(灵兽.HeroType);
-        bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(灵兽.QualityType);
+        var 新版品质格 = Resources.Load<Sprite>("Sprite/灵兽坊新/孵化背包_" + 灵兽.QualityType + "_129x134");
+        品质框.enabled = 新版品质格 == null;
+        bg.image.sprite = 新版品质格 == null ? ResourcesConfig.Get道具背景框SpriteByQuality(灵兽.QualityType) : 新版品质格;
         icon.sprite = ResourcesConfig.Get灵兽Sprite(灵兽.灵兽Type);
+        icon.preserveAspect = true;
+        性别.preserveAspect = true;
         name.text = 灵兽坊Config.多语言灵兽名[灵兽.灵兽Type];
         if (灵兽.性别 == global::性别.母)
         {

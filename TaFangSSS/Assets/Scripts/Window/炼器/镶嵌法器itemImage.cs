@@ -77,7 +77,7 @@ public class 镶嵌法器itemImage : MonoBehaviour, IPointerEnterHandler, IPoint
         cg.blocksRaycasts = false;
         法器信息弹窗 弹窗 = currentPopup.GetComponent<法器信息弹窗>();
         弹窗.法器 = 镶嵌法器item.法器;
-        currentPopup.GetComponent<RectTransform>().pivot = new Vector2(0, 0);
+        currentPopup.GetComponent<RectTransform>().pivot = new Vector2(0, 0.5f);
         弹窗.SetItem();
         // 设置弹窗的位置
         UpdatePopupPosition(mousePosition);

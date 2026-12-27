@@ -19,6 +19,9 @@ public class 仙女列表item : MonoBehaviour
 
     private Button 按钮;
 
+    private static readonly Color32 选中文字色 = new Color32(0xFF, 0xE3, 0xA8, 0xFF);
+    private static readonly Color32 常态文字色 = new Color32(0xFF, 0xED, 0xC6, 0xFF);
+
     public void 刷新仙女列表(object[] obj)
     {
         SetItem();
@@ -60,6 +63,8 @@ public class 仙女列表item : MonoBehaviour
 
         头像.sprite = ResourcesConfig.Get仙子头像(仙子Type);
         name.text = 阴阳殿Config.仙子名Dic[仙子Type];
+        name.color = 是否选中 ? 选中文字色 : 常态文字色;
+        等级.color = 是否选中 ? 选中文字色 : 常态文字色;
 
         long 上限 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
         等级.text = "LV." + 仙女.好感度等级;

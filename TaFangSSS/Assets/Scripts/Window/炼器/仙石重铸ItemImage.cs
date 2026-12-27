@@ -73,7 +73,7 @@ public class 仙石重铸ItemImage : MonoBehaviour, IPointerEnterHandler, IPoint
         currentPopup = Instantiate(popupPrefab, targetCanvas.transform);
         仙石信息弹窗 弹窗 = currentPopup.GetComponent<仙石信息弹窗>();
         弹窗.仙石 = 仙石重铸Item.仙石;
-        currentPopup.GetComponent<RectTransform>().pivot = new Vector2(0, 0);
+        currentPopup.GetComponent<RectTransform>().pivot = new Vector2(0, 0.5f);
         弹窗.SetItem();
         // 设置弹窗的位置
         UpdatePopupPosition(mousePosition);

@@ -427,18 +427,42 @@ public class 阴阳殿Config
     /// <summary>每位仙子好感度每提升1级获得的固定奖励文本，如「每等级+1%炼器速度」</summary>
     public static string Get每级奖励描述(仙子Type 仙子Type)
     {
-        if (!仙子每级固定奖励.ContainsKey(仙子Type)) return string.Empty;
+        string 名称; string 数值;
+        Get每级奖励拆分(仙子Type, out 名称, out 数值);
+        if (string.IsNullOrEmpty(名称)) return string.Empty;
+        return $"每等级{数值}{名称}";
+    }
+
+    /// <summary>拆出每级奖励的属性名与数值文本（如「最终伤害」「+1%」），供界面分行显示</summary>
+    public static void Get每级奖励拆分(仙子Type 仙子Type, out string 属性名, out string 数值文本)
+    {
+        属性名 = string.Empty;
+        数值文本 = string.Empty;
+        if (!仙子每级固定奖励.ContainsKey(仙子Type)) return;
         var 属性 = 仙子每级固定奖励[仙子Type];
         foreach (var 字段 in typeof(仙子属性).GetFields())
         {
             if (字段.FieldType != typeof(float)) continue;
             float 数值 = (float)字段.GetValue(属性);
             if (数值 == 0f) continue;
-            return 仙子数值型属性.Contains(字段.Name)
-                ? $"每等级+{数值:0.##}{字段.Name}"
-                : $"每等级+{数值:0.##}%{字段.Name}";
+            属性名 = 字段.Name;
+            数值文本 = 仙子数值型属性.Contains(字段.Name) ? $"+{数值:0.##}" : $"+{数值:0.##}%";
+            return;
         }
-        return string.Empty;
+    }
+
+    public static string Get每级奖励属性名(仙子Type 仙子Type)
+    {
+        string 名称; string 数值;
+        Get每级奖励拆分(仙子Type, out 名称, out 数值);
+        return 名称;
+    }
+
+    public static string Get每级奖励数值(仙子Type 仙子Type)
+    {
+        string 名称; string 数值;
+        Get每级奖励拆分(仙子Type, out 名称, out 数值);
+        return 数值;
     }
 
     /// <summary>

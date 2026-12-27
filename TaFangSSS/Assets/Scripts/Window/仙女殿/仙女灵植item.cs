@@ -12,7 +12,7 @@ public class 仙女灵植item : MonoBehaviour
 
     public void SetItem()
     {
-        bg.sprite = ResourcesConfig.Get灵植背包格子(灵植园Config.灵植品质Dic[灵植Type]);
+        bg.sprite = ResourcesConfig.Get喜好灵植框(灵植园Config.灵植品质Dic[灵植Type]);
         icon.sprite = ResourcesConfig.Get灵植收获Sprite(灵植Type);
     }
 }

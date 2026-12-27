@@ -21,6 +21,7 @@ public class 仙女殿界面 : MonoBehaviour
     public TextMeshProUGUI 身份;
     public TextMeshProUGUI 性格;
     public TextMeshProUGUI 简介;
+    public TextMeshProUGUI 每级效果标题;
     public TextMeshProUGUI 每级效果;
 
     public TextMeshProUGUI 好感等级;
@@ -158,7 +159,8 @@ public class 仙女殿界面 : MonoBehaviour
         身份.text = 阴阳殿Config.仙子身份Dic[当前选择仙子];
         性格.text = 阴阳殿Config.仙子性格Dic[当前选择仙子];
         简介.text = 阴阳殿Config.仙子简介Dic[当前选择仙子];
-        每级效果.text = 阴阳殿Config.Get每级奖励描述(当前选择仙子);
+        每级效果标题.text = "每提升一级，" + 阴阳殿Config.Get每级奖励属性名(当前选择仙子);
+        每级效果.text = 阴阳殿Config.Get每级奖励数值(当前选择仙子);
 
         long 上限 = 阴阳殿Config.Get好感度升级经验(仙女.好感度等级);
         好感等级.text = "LV." + 仙女.好感度等级;

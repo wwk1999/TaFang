@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class 灵植赠送item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
 {
+    public Image bg;
     public Image icon;
     public TextMeshProUGUI name;
     public TextMeshProUGUI count;
@@ -25,6 +26,7 @@ public class 灵植赠送item : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     {
         if (灵植Tyep == 灵植Type.None) return;
 
+        if (bg != null) bg.sprite = ResourcesConfig.Get赠礼灵植框(灵植园Config.灵植品质Dic[灵植Tyep]);
         icon.sprite = 是否变异
             ? ResourcesConfig.Get灵植变异收获Sprite(灵植Tyep)
             : ResourcesConfig.Get灵植收获Sprite(灵植Tyep);
