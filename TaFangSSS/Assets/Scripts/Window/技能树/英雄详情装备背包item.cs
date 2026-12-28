@@ -13,6 +13,7 @@ public class 英雄详情装备背包item : MonoBehaviour
     public GameObject 已装备icon;
     public GameObject 头像;
     public Image 英雄icon;
+    public Sprite 格位常态;
     [NonSerialized] public 法器 法器;
     [NonSerialized] public bool 已装备;
 
@@ -22,7 +23,7 @@ public class 英雄详情装备背包item : MonoBehaviour
         英雄icon.sprite=ResourcesConfig.GetHeroSprite(法器.HeroType);
         已装备icon.SetActive(法器.HeroType!=HeroType.None);
         gou.SetActive(false);
-        bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(法器.品质);
+        bg.image.sprite = 格位常态 != null ? 格位常态 : ResourcesConfig.Get道具背景框SpriteByQuality(法器.品质);
         icon.sprite = ResourcesConfig.Get法器Sprite(法器.法器Type, 法器.阶数);
     }
 

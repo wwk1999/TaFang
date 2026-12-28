@@ -15,8 +15,13 @@ public class 英雄详情列表Item : MonoBehaviour
     public TextMeshProUGUI 职业;
     public TextMeshProUGUI 元素;
     public TextMeshProUGUI 境界;
+    public Sprite 洪品行;
+    public Sprite 荒品行;
+    public Sprite 黄品行;
+    public Sprite 选中图;
 
     [NonSerialized] public HeroType HeroType;
+    [NonSerialized] public bool 选中;
 
     private void Start()
     {
@@ -38,7 +43,7 @@ public class 英雄详情列表Item : MonoBehaviour
             }
         }
         上阵中.gameObject.SetActive(flag);
-        bg.image.sprite=ResourcesConfig.Get英雄背景框(HeroConfig.HeroQualityDic[HeroType]);
+        刷新选中状态();
         image.sprite=ResourcesConfig.GetHeroSprite(HeroType);
         name.text = HeroConfig.多语言HeroNameDic[HeroType];
         职业.text = HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[HeroType].zhiYeType);
@@ -59,6 +64,32 @@ public class 英雄详情列表Item : MonoBehaviour
                 break;
             case YuanSuType.电:
                 元素.text = 多语言Config.Get多语言(307);
+                break;
+        }
+    }
+
+    /// <summary>只刷新底框：当前选中的英雄用选中态，其余按品级选行框</summary>
+    public void 刷新选中状态()
+    {
+        if (选中 && 选中图 != null)
+        {
+            bg.image.sprite = 选中图;
+            return;
+        }
+        switch (HeroConfig.HeroQualityDic[HeroType])
+        {
+            case QualityType.荒品:
+            case QualityType.宙品:
+            case QualityType.洪品:
+                bg.image.sprite = 洪品行;
+                break;
+            case QualityType.地品:
+            case QualityType.天品:
+            case QualityType.宇品:
+                bg.image.sprite = 荒品行;
+                break;
+            default:
+                bg.image.sprite = 黄品行;
                 break;
         }
     }

@@ -15,6 +15,9 @@ public class 英雄详情灵兽item : MonoBehaviour
    public TextMeshProUGUI 血脉;
    public GameObject 头像;
    public Image 头像icon;
+   public Sprite 洪品卡;
+   public Sprite 荒品卡;
+   public Sprite 宇品卡;
    [NonSerialized] public 灵兽 灵兽;
    [NonSerialized] public HeroType HeroType;
 
@@ -58,7 +61,21 @@ public class 英雄详情灵兽item : MonoBehaviour
       {
          头像icon.sprite = ResourcesConfig.GetHeroSprite(灵兽.HeroType);
       }
-      bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(灵兽.QualityType);
+      switch (灵兽.QualityType)
+      {
+          case QualityType.洪品:
+              bg.image.sprite = 洪品卡 != null ? 洪品卡 : ResourcesConfig.Get道具背景框SpriteByQuality(灵兽.QualityType);
+              break;
+          case QualityType.荒品:
+              bg.image.sprite = 荒品卡 != null ? 荒品卡 : ResourcesConfig.Get道具背景框SpriteByQuality(灵兽.QualityType);
+              break;
+          case QualityType.宇品:
+              bg.image.sprite = 宇品卡 != null ? 宇品卡 : ResourcesConfig.Get道具背景框SpriteByQuality(灵兽.QualityType);
+              break;
+          default:
+              bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(灵兽.QualityType);
+              break;
+      }
       icon.sprite = ResourcesConfig.Get灵兽Sprite(灵兽.灵兽Type);
       name.text = 灵兽坊Config.灵兽名[灵兽.灵兽Type];
       name.colorGradientPreset = ResourcesConfig.Get品质TMP(灵兽.QualityType);

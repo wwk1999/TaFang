@@ -34,6 +34,8 @@ public class 英雄详情界面 : MonoBehaviour
     public TextMeshProUGUI Num;
     public Button 装备Button;
     public GameObject 排序Content;
+    public Sprite 法器分类常态;
+    public Sprite 法器分类选中;
     
     
     
@@ -61,6 +63,7 @@ public class 英雄详情界面 : MonoBehaviour
     public Button 重置Button;
     public Button 提升境界Button;
     public Button 退出Button;
+    public Button 英雄编队Button;
     public Image 经验值icon;
     public TextMeshProUGUI 经验值count;
     public TextMeshProUGUI 经验值text;
@@ -114,6 +117,9 @@ public class 英雄详情界面 : MonoBehaviour
     public TextMeshProUGUI 神通冷却时间;
     public TextMeshProUGUI 神通能量;
     public TextMeshProUGUI 神通介绍;
+    public TextMeshProUGUI 英雄等级;
+    public TextMeshProUGUI 英雄境界;
+    public TextMeshProUGUI 英雄上阵中;
 
     //属性Panel文本：每个英雄属性一个TMP字段
     public Image 属性英雄icon;
@@ -123,6 +129,7 @@ public class 英雄详情界面 : MonoBehaviour
     public TextMeshProUGUI 属性英雄最高境界;
     public Image 属性职业icon;
     public Image 属性元素icon;
+    public TextMeshProUGUI 属性英雄等级;
 
     public TextMeshProUGUI 属性_真灵;
     public TextMeshProUGUI 属性_暴击率;
@@ -148,6 +155,14 @@ public class 英雄详情界面 : MonoBehaviour
         英雄职业.text = HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType);
         英雄元素.text = HeroConfig.Get多语言元素(HeroConfig.HeroZhiYeDic[当前heroType].yuanSuType);
         英雄最高境界.text = 英雄技能树Config.英雄最高境界Dic[HeroConfig.HeroQualityDic[当前heroType]].ToString();
+        英雄等级.text = "Lv." + PlayerData.S.HeroDataDic[当前heroType].Level;
+        英雄境界.text = 英雄技能树Config.Get多语言英雄境界String(英雄技能树Config.Get英雄境界Type(PlayerData.S.HeroDataDic[当前heroType].境界));
+        bool 上阵中 = false;
+        foreach (var item in PlayerData.S.出战英雄List[PlayerData.S.当前出战编队-1])
+        {
+            if (item == 当前heroType) 上阵中 = true;
+        }
+        英雄上阵中.gameObject.SetActive(上阵中);
         职业icon.sprite = ResourcesConfig.Get职业icon(HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType);
         元素icon.sprite = ResourcesConfig.Get元素Sprite(HeroConfig.HeroZhiYeDic[当前heroType].yuanSuType);
         技能icon.sprite = ResourcesConfig.Get技能icon(当前heroType);
@@ -174,6 +189,10 @@ public class 英雄详情界面 : MonoBehaviour
         {
             详情界面.SetActive(true);
         });
+        英雄编队Button.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
     }
 
     public void Show英雄属性()
@@ -183,6 +202,7 @@ public class 英雄详情界面 : MonoBehaviour
         属性英雄职业.text = HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType);
         属性英雄元素.text = HeroConfig.Get多语言元素(HeroConfig.HeroZhiYeDic[当前heroType].yuanSuType);
         属性英雄最高境界.text = 英雄技能树Config.英雄最高境界Dic[HeroConfig.HeroQualityDic[当前heroType]].ToString();
+        属性英雄等级.text = "Lv." + PlayerData.S.HeroDataDic[当前heroType].Level;
         属性职业icon.sprite = ResourcesConfig.Get职业icon(HeroConfig.HeroZhiYeDic[当前heroType].zhiYeType);
         属性元素icon.sprite = ResourcesConfig.Get元素Sprite(HeroConfig.HeroZhiYeDic[当前heroType].yuanSuType);
         var 属性 = 属性config.Get英雄属性(当前heroType);
@@ -458,6 +478,20 @@ public class 英雄详情界面 : MonoBehaviour
         当前heroType = heroType;
         法器背包当前页数 = 1;
         刷新界面();
+        刷新英雄列表选中();
+    }
+
+    /// <summary>切换英雄时只更新列表行的选中底框，不重建列表以免滚动位置被重置</summary>
+    private void 刷新英雄列表选中()
+    {
+        if (英雄列表content == null) return;
+        foreach (Transform 行 in 英雄列表content.transform)
+        {
+            var item = 行.GetComponent<英雄详情列表Item>();
+            if (item == null) continue;
+            item.选中 = item.HeroType == 当前heroType;
+            item.刷新选中状态();
+        }
     }
 
     private void OnDestroy()
@@ -664,10 +698,10 @@ public class 英雄详情界面 : MonoBehaviour
         武器Button.onClick.AddListener(() =>
         {
             法器背包当前页数 = 1;
-            武器Button.image.sprite = ResourcesConfig.标签亮;
-            衣服Button.image.sprite = ResourcesConfig.标签暗;
-            鞋子Button.image.sprite = ResourcesConfig.标签暗;
-            头盔Button.image.sprite = ResourcesConfig.标签暗;
+            武器Button.image.sprite = 法器分类选中;
+            衣服Button.image.sprite = 法器分类常态;
+            鞋子Button.image.sprite = 法器分类常态;
+            头盔Button.image.sprite = 法器分类常态;
             HeroWindowController.S.英雄详情界面当前选择法器 = null;
             if (当前法器类型 != 法器类型.武器)
             {
@@ -679,10 +713,10 @@ public class 英雄详情界面 : MonoBehaviour
         鞋子Button.onClick.AddListener(() =>
         {
             法器背包当前页数 = 1;
-            武器Button.image.sprite = ResourcesConfig.标签暗;
-            衣服Button.image.sprite = ResourcesConfig.标签暗;
-            鞋子Button.image.sprite = ResourcesConfig.标签亮;
-            头盔Button.image.sprite = ResourcesConfig.标签暗;
+            武器Button.image.sprite = 法器分类常态;
+            衣服Button.image.sprite = 法器分类常态;
+            鞋子Button.image.sprite = 法器分类选中;
+            头盔Button.image.sprite = 法器分类常态;
             HeroWindowController.S.英雄详情界面当前选择法器 = null;
             if (当前法器类型 != 法器类型.鞋子)
             {
@@ -694,10 +728,10 @@ public class 英雄详情界面 : MonoBehaviour
         头盔Button.onClick.AddListener(() =>
         {
             法器背包当前页数 = 1;
-            武器Button.image.sprite = ResourcesConfig.标签暗;
-            衣服Button.image.sprite = ResourcesConfig.标签暗;
-            鞋子Button.image.sprite = ResourcesConfig.标签暗;
-            头盔Button.image.sprite = ResourcesConfig.标签亮;
+            武器Button.image.sprite = 法器分类常态;
+            衣服Button.image.sprite = 法器分类常态;
+            鞋子Button.image.sprite = 法器分类常态;
+            头盔Button.image.sprite = 法器分类选中;
             HeroWindowController.S.英雄详情界面当前选择法器 = null;
             if (当前法器类型 != 法器类型.头盔)
             {
@@ -710,10 +744,10 @@ public class 英雄详情界面 : MonoBehaviour
         {
             法器背包当前页数 = 1;
             HeroWindowController.S.英雄详情界面当前选择法器 = null;
-            武器Button.image.sprite = ResourcesConfig.标签暗;
-            衣服Button.image.sprite = ResourcesConfig.标签亮;
-            鞋子Button.image.sprite = ResourcesConfig.标签暗;
-            头盔Button.image.sprite = ResourcesConfig.标签暗;
+            武器Button.image.sprite = 法器分类常态;
+            衣服Button.image.sprite = 法器分类选中;
+            鞋子Button.image.sprite = 法器分类常态;
+            头盔Button.image.sprite = 法器分类常态;
             if (当前法器类型 != 法器类型.衣服)
             {
                 当前法器类型 = 法器类型.衣服;
@@ -900,6 +934,7 @@ public class 英雄详情界面 : MonoBehaviour
                var 英雄列表item = Instantiate(Resources.Load("Prefabs/Window/技能树/英雄详情列表Item"), 英雄列表content.transform)
                                .GetComponent<英雄详情列表Item>();
                 英雄列表item.HeroType = item.Key;
+                英雄列表item.选中 = item.Key == 当前heroType;
                 英雄列表item.SetItem(); 
             }
         }

@@ -12,6 +12,7 @@ public class 英雄详情功法item : MonoBehaviour
     public Image image;
     public TextMeshProUGUI name;
     public TextMeshProUGUI count;
+    public Sprite 格位常态;
 
     [NonSerialized] public 功法Type 功法Type;
     [NonSerialized] public HeroType HeroType;
@@ -27,7 +28,7 @@ public class 英雄详情功法item : MonoBehaviour
 
     public void SetItem()
     {
-        bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(功法Config.功法TypeQualityDic[功法Type]);
+        bg.image.sprite = 格位常态 != null ? 格位常态 : ResourcesConfig.Get道具背景框SpriteByQuality(功法Config.功法TypeQualityDic[功法Type]);
         image.sprite = ResourcesConfig.Get功法Sprite(功法Type);
         name.text = 功法Config.Get多语言功法名(功法Type);
         count.text=PlayerData.S.功法数量Dic[功法Type].ToString();

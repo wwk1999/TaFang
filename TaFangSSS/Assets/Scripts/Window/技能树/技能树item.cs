@@ -15,6 +15,8 @@ public class 技能树item : MonoBehaviour,IPointerEnterHandler,IPointerExitHand
     public TextMeshProUGUI 最大等级;
     public Image 选中框;
     public GameObject content;
+    public Sprite 节点点亮;
+    public Sprite 节点未点亮;
 
     [NonSerialized] public HeroType HeroType;
     [NonSerialized] public int 行;
@@ -74,11 +76,11 @@ public class 技能树item : MonoBehaviour,IPointerEnterHandler,IPointerExitHand
         image.image.sprite = ResourcesConfig.Get英雄技能树Icon(英雄技能树Config.Get英雄技能Type(HeroType, 行, 列));
         if (当前level < 最大level)
         {
-            bg.sprite = ResourcesConfig.圆环暗;
+            bg.sprite = 节点未点亮 != null ? 节点未点亮 : ResourcesConfig.圆环暗;
         }
         else
         {
-            bg.sprite = ResourcesConfig.圆环亮;
+            bg.sprite = 节点点亮 != null ? 节点点亮 : ResourcesConfig.圆环亮;
         }
 
         int 需要等级 = (列-1) * 5;
