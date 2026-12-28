@@ -624,6 +624,21 @@ public class 英雄详情界面 : MonoBehaviour
     {
         装备法器();
     }
+    // 下拉列表最多同时显示 5 行（与灵兽坊一致），超出部分靠滚动
+    private static void 刷新下拉框高度(GameObject 下拉区域, int 选项数量)
+    {
+        const float 选项高度 = 51f;
+        const int 最多显示数量 = 5;
+        float 高度 = Mathf.Min(选项数量, 最多显示数量) * 选项高度;
+        RectTransform 区域 = (RectTransform)下拉区域.transform;
+        区域.sizeDelta = new Vector2(区域.sizeDelta.x, 高度);
+        RectTransform 视口 = (RectTransform)区域.Find("content/Scroll View/Viewport");
+        视口.sizeDelta = new Vector2(视口.sizeDelta.x, 高度);
+        ScrollRect 滚动 = 区域.Find("content/Scroll View").GetComponent<ScrollRect>();
+        滚动.vertical = 选项数量 > 最多显示数量;
+        滚动.content.anchoredPosition = Vector2.zero;
+    }
+
     private void Awake()
     {
         ObserverModuleManager.S.RegisterEvent("右键装备法器",右键装备法器);
@@ -638,21 +653,25 @@ public class 英雄详情界面 : MonoBehaviour
         Init灵兽筛选();
         性别Button.onClick.AddListener(() =>
         {
+            刷新下拉框高度(性别下拉区域, System.Enum.GetValues(typeof(性别)).Length);
             灵兽筛选mask.gameObject.SetActive(true);
             性别下拉区域.gameObject.SetActive(true);
         });
         品级Button.onClick.AddListener(() =>
         {
+            刷新下拉框高度(品级下拉区域, System.Enum.GetValues(typeof(QualityType)).Length);
             灵兽筛选mask.gameObject.SetActive(true);
             品级下拉区域.gameObject.SetActive(true);
         });
         血脉Button.onClick.AddListener(() =>
         {
+            刷新下拉框高度(血脉下拉区域, System.Enum.GetValues(typeof(血脉Type)).Length);
             灵兽筛选mask.gameObject.SetActive(true);
             血脉下拉区域.gameObject.SetActive(true);
         });
         阶段Button.onClick.AddListener(() =>
         {
+            刷新下拉框高度(阶段下拉区域, System.Enum.GetValues(typeof(阶段Type)).Length);
             灵兽筛选mask.gameObject.SetActive(true);
             阶段下拉区域.gameObject.SetActive(true);
         });

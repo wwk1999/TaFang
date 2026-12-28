@@ -1045,13 +1045,14 @@ public static class 英雄详情界面拼装
         文字("text", 性别bgRect, 0, 0, 151, 48, 22, 浅字, TextAlignmentOptions.Center).text = "所有性别";
         性别.gameObject.SetActive(false);
 
+        // 遮罩要排在三个下拉框之前，否则会盖住下拉选项的点击
+        Button mask = 透明按钮("下拉区域mask", 背包, 0, 0, 1920, 1080);
+        mask.gameObject.SetActive(false);
+
         生成下拉框(背包, "性别筛选下拉框", 742);
         生成下拉框(背包, "品级筛选下拉框", 906);
         生成下拉框(背包, "血脉筛选下拉区域", 1070);
         生成下拉框(背包, "阶段下拉区域", 1234);
-
-        Button mask = 透明按钮("下拉区域mask", 背包, 0, 0, 1920, 1080);
-        mask.gameObject.SetActive(false);
 
         RectTransform 底部 = 节点("底部", 背包, 1040, 976, 340, 60);
         图片按钮("左翻页", 底部, "上一页_禁用", 43, 9, 51, 42);
@@ -1059,21 +1060,31 @@ public static class 英雄详情界面拼装
         文字("num", 底部, 118, 10, 70, 31, 24, 浅字, TextAlignmentOptions.Center).text = "1";
     }
 
+    // 与灵兽坊的下拉框一致：宽 174、每行 51 高、最多同时显示 5 行，超出靠滚动
     static void 生成下拉框(Transform 背包, string 名, float x)
     {
-        RectTransform 区域 = 节点(名, 背包, x, 601, 234, 256);
-        RectTransform 底 = 图("content", 区域, "下拉框_234", 0, 0, 234, 256);
-        RectTransform scroll = 节点("Scroll View", 底, 0, 0, 234, 256);
-        RectTransform viewport = 节点("Viewport", scroll, 0, 0, 234, 256);
-        RectTransform content = 节点("Content", viewport, 0, 0, 234, 256);
+        RectTransform 区域 = 节点(名, 背包, x - 11.5f, 601, 174, 255);
+        RectTransform 底 = 节点("content", 区域, 0, 0, 174, 255);
+        RectTransform scroll = 节点("Scroll View", 底, 0, 0, 174, 255);
+        RectTransform viewport = 节点("Viewport", scroll, 0, 0, 174, 255);
+        viewport.gameObject.AddComponent<RectMask2D>();
+        RectTransform content = 节点("Content", viewport, 0, 0, 174, 255);
         VerticalLayoutGroup 布局 = content.gameObject.AddComponent<VerticalLayoutGroup>();
-        布局.spacing = 2f;
+        布局.spacing = 0f;
         布局.childAlignment = TextAnchor.UpperCenter;
         布局.childControlWidth = false;
         布局.childControlHeight = false;
         布局.childForceExpandWidth = false;
         布局.childForceExpandHeight = false;
-        布局.padding = new RectOffset(10, 10, 10, 10);
+        布局.padding = new RectOffset(0, 0, 0, 0);
+        ContentSizeFitter 适配 = content.gameObject.AddComponent<ContentSizeFitter>();
+        适配.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        ScrollRect 滚动 = scroll.gameObject.AddComponent<ScrollRect>();
+        滚动.content = content;
+        滚动.viewport = viewport;
+        滚动.horizontal = false;
+        滚动.vertical = true;
+        滚动.movementType = ScrollRect.MovementType.Clamped;
         区域.gameObject.SetActive(false);
     }
 
