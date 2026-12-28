@@ -214,6 +214,8 @@ public class StoreDefine : XSingleton<StoreController>
         public 主页地图Type 主页地图Type = 主页地图Type.东胜神州;
 
         public string Name = "叶凡";
+        // 反作弊标记：读到被修改过的存档时置为 true，随存档一起保存，不再回落
+        public bool 是否作弊 = false;
         public JingJieType 历史最高境界 = JingJieType.练气;
         public JingJieType 当前轮回境界 = JingJieType.练气;
         public Dictionary<int, 孵化池> 孵化池列表 = new Dictionary<int, 孵化池>()
@@ -2834,6 +2836,7 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
         
         
             Name = runtime.Name;
+            是否作弊 = runtime.是否作弊;
             历史最高境界 = runtime.历史最高境界;
             当前轮回境界 = runtime.当前轮回境界;
             Exp = runtime.Exp;
@@ -3178,6 +3181,7 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             
             runtime.是否自动下一关 = 是否自动下一关;
             runtime.Name = Name;
+            runtime.是否作弊 = 是否作弊;
             runtime.历史最高境界 = 历史最高境界;
             runtime.当前轮回境界 = 当前轮回境界;            
             runtime.Exp = Exp;

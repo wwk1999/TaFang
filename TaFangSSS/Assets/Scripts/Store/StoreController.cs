@@ -119,6 +119,13 @@ public class StoreController : XSingleton<StoreController>
             var tmpPath = SavePath + "." + 本次保存代数 + ".tmp";
             var bakPath = BakPath;
 
+            // 对完整 JSON 字节做签名并写在文件首行；读档时按原始字节校验
+            var 签名 = 存档签名.计算(jsonBytes);
+            var 落盘字节 = 存档签名.封装(jsonBytes, 签名);
+            // 锚点只在主线程写（PlayerPrefs 不能后台调用）；即使本次写盘失败，
+            // 锚点也只用于“本机是否有过签名档”，不会误判当前文件
+            存档签名.记录锚点(签名);
+
             Task.Run(() =>
             {
                 try
@@ -130,7 +137,7 @@ public class StoreController : XSingleton<StoreController>
                         return;
                     }
 
-                    File.WriteAllBytes(tmpPath, jsonBytes);
+                    File.WriteAllBytes(tmpPath, 落盘字节);
 
                     // 落盘校验：临时文件大小必须 > 0，否则不替换主档，防止空文件覆盖正常存档
                     var tmpInfo = new FileInfo(tmpPath);
@@ -226,6 +233,26 @@ public class StoreController : XSingleton<StoreController>
         return true;
     }
 
+    /// <summary>
+    /// 存档完整性校验失败时调用：打上作弊标记并开始每秒提示。
+    /// 只记录，不阻止读档，玩家仍可正常进入游戏。
+    /// </summary>
+    private void 标记作弊(string 原因)
+    {
+        if (StoreData?.Player != null)
+        {
+            StoreData.Player.是否作弊 = true;
+        }
+
+        var runtime = PlayerData.G();
+        if (runtime != null)
+        {
+            runtime.是否作弊 = true;
+        }
+
+        反作弊管理器.S.标记存档修改(原因);
+    }
+
     public bool GetStoreIsEmpty()
     {
         var path1 = SavePath;
@@ -283,6 +310,9 @@ public class StoreController : XSingleton<StoreController>
             StoreData = null;
             上次存盘道龄年 = -1;
             上次存盘道龄S = -1f;
+            // 删档等于清空检测基线：锚点与作弊标记一起清掉，新档不再被判修改
+            存档签名.清除锚点();
+            反作弊管理器.清除全局标记();
             Debug.Log($"[删档] 本地存档已删除，共清理 {删除数} 个文件");
             return true;
         }
@@ -297,7 +327,9 @@ public class StoreController : XSingleton<StoreController>
     public StoreDefine.StoreData GetStoreData()
     {
         var path = SavePath;
-        var json = 修正旧版存档键名(File.ReadAllText(path));
+        var 原始字节 = File.ReadAllBytes(path);
+        存档签名.解析(原始字节, out var 正文, out _);
+        var json = 修正旧版存档键名(存档签名.解码文本(正文));
         var settings = new JsonSerializerSettings
         {
             PreserveReferencesHandling = PreserveReferencesHandling.Objects,
@@ -383,7 +415,9 @@ public class StoreController : XSingleton<StoreController>
             var 本次保存代数 = Interlocked.Increment(ref 保存代数);
             var tmpPath = SavePath + "." + 本次保存代数 + ".tmp";
             var bakPath = BakPath;
-            File.WriteAllBytes(tmpPath, jsonBytes);
+            var 签名 = 存档签名.计算(jsonBytes);
+            var 落盘字节 = 存档签名.封装(jsonBytes, 签名);
+            File.WriteAllBytes(tmpPath, 落盘字节);
             if (new FileInfo(tmpPath).Length == 0)
             {
                 Debug.LogError("[退出存盘] 临时文件为空，跳过替换");
@@ -410,6 +444,8 @@ public class StoreController : XSingleton<StoreController>
             {
                 File.Move(tmpPath, savePath);
             }
+
+            存档签名.记录锚点(签名);
 
             // 成功后临时文件已被 Replace/Move 消费；失败时清理残留
             try
@@ -1775,7 +1811,10 @@ public class StoreController : XSingleton<StoreController>
         if (!File.Exists(path)) return false;
         try
         {
-            var json = 修正旧版存档键名(File.ReadAllText(path));
+            // 必须按原始字节校验签名，再交给“旧版键名修正/反序列化”处理
+            var 原始字节 = File.ReadAllBytes(path);
+            var 校验 = 存档签名.解析(原始字节, out var 正文, out var 签名);
+            var json = 修正旧版存档键名(存档签名.解码文本(正文));
             if (string.IsNullOrWhiteSpace(json)) return false;
             var loadSettings = new JsonSerializerSettings
             {
@@ -1818,6 +1857,41 @@ public class StoreController : XSingleton<StoreController>
             {
                 PlayerData.S.灵药Dic[key] = 0;
             }
+
+            // 存档完整性判定：只打标记并循环提示，不阻断读档
+            if (校验 == 存档签名.校验结果.有效)
+            {
+                存档签名.记录锚点(签名);
+            }
+            else if (校验 == 存档签名.校验结果.无签名)
+            {
+                // 主档签名被整段删掉、但本机还留有历史锚点 → 视为修改
+                if (path == SavePath && 存档签名.存在锚点())
+                {
+                    标记作弊("主存档签名被移除");
+                }
+                else
+                {
+                    // 真·老存档：立即补签并记录锚点，之后任何改动都能被发现
+                    bool 已补签 = 存档签名.补签缺失(path);
+                    if (已补签 && path == SavePath)
+                    {
+                        存档签名.记录锚点(存档签名.计算(正文));
+                    }
+                }
+            }
+            else
+            {
+                标记作弊(校验 == 存档签名.校验结果.头部损坏
+                    ? "存档签名头损坏"
+                    : "存档签名与内容不匹配");
+            }
+
+            if (PlayerData.S.是否作弊)
+            {
+                反作弊管理器.S.标记存档修改("存档内已存在作弊标记");
+            }
+
             return true;
         }
         catch (Exception e)

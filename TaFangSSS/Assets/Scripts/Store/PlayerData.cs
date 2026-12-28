@@ -267,6 +267,8 @@ public class PlayerData : XSingleton<PlayerData>
     public 符文之地Type 符文之地最大关卡 = 符文之地Type.青木林;
     public 主页地图Type 主页地图Type = 主页地图Type.东胜神州;
     public string Name = "叶凡";
+    // 反作弊标记：读到被修改过的存档时置为 true，随存档一起保存，不再回落
+    public bool 是否作弊 = false;
     public JingJieType 历史最高境界 = JingJieType.练气;
     public JingJieType 当前轮回境界 = JingJieType.练气;
     public int 轮回次数 = 0;
