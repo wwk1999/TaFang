@@ -355,23 +355,24 @@ public static class 英雄详情界面拼装
     static void 生成技能树Item()
     {
         GameObject root = new GameObject("技能树item", typeof(RectTransform));
-        放置((RectTransform)root.transform, 0, 0, 134, 134);
+        放置((RectTransform)root.transform, 0, 0, 96, 96);
 
-        RectTransform content = 节点("content", root.transform, 0, 0, 134, 134);
+        RectTransform content = 节点("content", root.transform, 0, 0, 96, 96);
 
-        RectTransform bgRect = 图("bg", content, "境界节点_未点亮", 0, 0, 134, 134);
+        RectTransform bgRect = 图("bg", content, "境界节点_未点亮", 0, 0, 96, 96);
         Image bg = bgRect.GetComponent<Image>();
         bg.preserveAspect = true;
 
-        RectTransform 选中框Rect = 图("选中框", content, "境界节点_点亮", 0, 0, 134, 134);
+        RectTransform 选中框Rect = 图("选中框", content, "境界节点_点亮", 0, 0, 96, 96);
+        选中框Rect.GetComponent<Image>().preserveAspect = true;
         选中框Rect.gameObject.SetActive(false);
 
-        RectTransform 按钮Rect = 贴图("image", content, null, 20, 20, 94, 94, true);
+        RectTransform 按钮Rect = 贴图("image", content, null, 12, 12, 72, 72, true);
         Image 按钮图 = 按钮Rect.GetComponent<Image>();
         按钮图.preserveAspect = true;
         Button image = 完成按钮(按钮图);
 
-        RectTransform 计数底 = 图("计数底", content, "境界计数底", 43, 93, 47, 26);
+        RectTransform 计数底 = 图("计数底", content, "境界计数底", 24.5f, 71, 47, 26);
         计数底.SetAsLastSibling();
         TextMeshProUGUI 当前等级 = 文字("当前等级", 计数底, 0, 1, 21, 24, 18,
             new Color32(255, 236, 196, 255), TextAlignmentOptions.Right);
@@ -400,25 +401,25 @@ public static class 英雄详情界面拼装
 
     static void 生成技能树行Item()
     {
-        const float 间距 = 173.43f;
+        const float 间距 = 165.7f;
         GameObject root = new GameObject("技能树行item", typeof(RectTransform));
-        放置((RectTransform)root.transform, 0, 0, 134 + 间距 * 7f, 134);
+        放置((RectTransform)root.transform, 0, 0, 96 + 间距 * 7f, 96);
 
-        RectTransform content = 节点("content", root.transform, 0, 0, 134 + 间距 * 7f, 134);
+        RectTransform content = 节点("content", root.transform, 0, 0, 96 + 间距 * 7f, 96);
         技能树item[] 技能 = new 技能树item[8];
         for (int i = 0; i < 8; i++)
         {
             GameObject 节点GO = (GameObject)PrefabUtility.InstantiatePrefab(
                 AssetDatabase.LoadAssetAtPath<GameObject>(预制体目录 + "技能树item.prefab"), content);
             RectTransform 节点Rect = (RectTransform)节点GO.transform;
-            放置(节点Rect, i * 间距, 0, 134, 134);
+            放置(节点Rect, i * 间距, 0, 96, 96);
             技能[i] = 节点GO.GetComponent<技能树item>();
         }
 
         GameObject[] 箭头 = new GameObject[7];
         for (int i = 0; i < 7; i++)
         {
-            箭头[i] = 节点("箭头" + (i + 1), content, 134 + i * 间距, 60, 39, 14).gameObject;
+            箭头[i] = 节点("箭头" + (i + 1), content, 96 + i * 间距, 41, 30, 14).gameObject;
         }
 
         技能树行item item = root.AddComponent<技能树行item>();
@@ -445,22 +446,22 @@ public static class 英雄详情界面拼装
     static void 生成装备背包Item()
     {
         GameObject root = new GameObject("英雄详情装备背包item", typeof(RectTransform));
-        放置((RectTransform)root.transform, 0, 0, 105, 105);
+        放置((RectTransform)root.transform, 0, 0, 110, 110);
 
-        RectTransform bgRect = 图("bg", root.transform, "法器格_常态", 0, 0, 105, 105, true);
+        RectTransform bgRect = 图("bg", root.transform, "法器格_常态", 0, 0, 110, 110, true);
         Button bg = 完成按钮(bgRect.GetComponent<Image>());
 
-        Image icon = 贴图("icon", root.transform, null, 6, 6, 93, 93).GetComponent<Image>();
+        Image icon = 贴图("icon", root.transform, null, 7, 7, 96, 96).GetComponent<Image>();
         icon.preserveAspect = true;
 
-        RectTransform gou = 图("gou", root.transform, "法器格_选中", -18, -18, 141, 141);
+        RectTransform gou = 图("gou", root.transform, "法器格_选中", -16, -16, 141, 141);
         gou.gameObject.SetActive(false);
 
-        RectTransform 已装备icon = 图("已装备icon", root.transform, "法器出战角标", 2, 2, 40, 21);
+        RectTransform 已装备icon = 图("已装备icon", root.transform, "法器出战角标", 0, 0, 40, 21);
         已装备icon.gameObject.SetActive(false);
 
-        RectTransform 头像 = 节点("头像", root.transform, 73, 0, 32, 32);
-        Image 英雄icon = 贴图("英雄icon", 头像, null, 0, 0, 32, 32).GetComponent<Image>();
+        RectTransform 头像 = 节点("头像", root.transform, 76, 0, 34, 34);
+        Image 英雄icon = 贴图("英雄icon", 头像, null, 0, 0, 34, 34).GetComponent<Image>();
         英雄icon.preserveAspect = true;
         头像.gameObject.SetActive(false);
 
@@ -480,20 +481,20 @@ public static class 英雄详情界面拼装
     static void 生成功法Item()
     {
         GameObject root = new GameObject("英雄详情功法item", typeof(RectTransform));
-        放置((RectTransform)root.transform, 0, 0, 105, 130);
+        放置((RectTransform)root.transform, 0, 0, 98, 130);
 
-        RectTransform bgRect = 图("bg", root.transform, "功法格_常态", 0, 0, 105, 105, true);
+        RectTransform bgRect = 图("bg", root.transform, "功法格_常态", 0, 0, 98, 98, true);
         Button bg = 完成按钮(bgRect.GetComponent<Image>());
 
-        Image image = 贴图("image", root.transform, null, 6, 6, 93, 93).GetComponent<Image>();
+        Image image = 贴图("image", root.transform, null, 4, 4, 90, 90).GetComponent<Image>();
         image.preserveAspect = true;
 
-        RectTransform 数量底 = 图("数量底", root.transform, "功法数量底", 48, 72, 51, 30);
+        RectTransform 数量底 = 图("数量底", root.transform, "功法数量底", 47, 68, 51, 30);
         TextMeshProUGUI count = 文字("count", 数量底, 0, 0, 51, 30, 19,
             new Color32(255, 236, 196, 255), TextAlignmentOptions.Center);
         count.text = "0";
 
-        TextMeshProUGUI name = 文字("name", root.transform, 0, 106, 105, 22, 17, 浅字, TextAlignmentOptions.Center);
+        TextMeshProUGUI name = 文字("name", root.transform, 0, 104, 98, 24, 20, 浅字, TextAlignmentOptions.Center);
         name.text = "功法";
 
         统一字体(root);
@@ -511,23 +512,25 @@ public static class 英雄详情界面拼装
     static void 生成灵兽Item()
     {
         GameObject root = new GameObject("英雄详情灵兽item", typeof(RectTransform));
-        放置((RectTransform)root.transform, 0, 0, 142, 166);
+        放置((RectTransform)root.transform, 0, 0, 120, 144);
 
-        RectTransform bgRect = 图("bg", root.transform, "英雄背包_荒品", 0, 0, 142, 166, true);
+        RectTransform bgRect = 图("bg", root.transform, "英雄背包_荒品", 0, 0, 120, 144, true);
         Button bg = 完成按钮(bgRect.GetComponent<Image>());
 
-        Image icon = 贴图("icon", root.transform, null, 18, 8, 106, 82).GetComponent<Image>();
+        Image icon = 贴图("icon", root.transform, null, 8, 6, 104, 82).GetComponent<Image>();
         icon.preserveAspect = true;
 
-        TextMeshProUGUI 血脉 = 文字("血脉", root.transform, 6, 88, 130, 18, 15, 浅字, TextAlignmentOptions.Center);
+        TextMeshProUGUI 血脉 = 文字("血脉", root.transform, 4, 92, 52, 18, 14, 浅字, TextAlignmentOptions.Right);
         血脉.text = "上品";
-        TextMeshProUGUI 阶段 = 文字("阶段", root.transform, 6, 106, 130, 18, 15, 浅字, TextAlignmentOptions.Center);
+        TextMeshProUGUI 分隔 = 文字("分隔", root.transform, 56, 92, 8, 18, 14, 浅字, TextAlignmentOptions.Center);
+        分隔.text = "·";
+        TextMeshProUGUI 阶段 = 文字("阶段", root.transform, 64, 92, 52, 18, 14, 浅字, TextAlignmentOptions.Left);
         阶段.text = "成长期";
-        TextMeshProUGUI name = 文字("name", root.transform, 4, 126, 134, 26, 20, 浅字, TextAlignmentOptions.Center);
+        TextMeshProUGUI name = 文字("name", root.transform, 0, 114, 120, 24, 16, 浅字, TextAlignmentOptions.Center);
         name.text = "灵兽";
 
-        RectTransform 头像 = 节点("头像", root.transform, 110, 4, 28, 28);
-        Image 头像icon = 贴图("头像icon", 头像, null, 0, 0, 28, 28).GetComponent<Image>();
+        RectTransform 头像 = 节点("头像", root.transform, 84, 4, 32, 32);
+        Image 头像icon = 贴图("头像icon", 头像, null, 0, 0, 32, 32).GetComponent<Image>();
         头像icon.preserveAspect = true;
         头像.gameObject.SetActive(false);
 
@@ -553,10 +556,10 @@ public static class 英雄详情界面拼装
         GameObject root = new GameObject("英雄详情当前装备item", typeof(RectTransform));
         放置((RectTransform)root.transform, 0, 0, 248, 230);
 
-        Image bg = 贴图("bg", root.transform, null, 42, 0, 164, 164).GetComponent<Image>();
-        Image icon = 贴图("icon", root.transform, null, 52, 10, 144, 144).GetComponent<Image>();
+        Image bg = 贴图("bg", root.transform, null, 0, 0, 175, 175).GetComponent<Image>();
+        Image icon = 贴图("icon", root.transform, null, 18, 16, 140, 140).GetComponent<Image>();
         icon.preserveAspect = true;
-        TextMeshProUGUI name = 文字("name", root.transform, 0, 172, 248, 28, 21, 深字, TextAlignmentOptions.Center);
+        TextMeshProUGUI name = 文字("name", root.transform, 0, 182, 248, 26, 21, 深字, TextAlignmentOptions.Center);
         name.text = "法器";
 
         统一字体(root);
@@ -767,8 +770,8 @@ public static class 英雄详情界面拼装
         Transform bg = 面板("技能panel", win, "境界底图");
         for (int i = 0; i < 8; i++)
         {
-            float x = 590 + 173.43f * i;
-            TextMeshProUGUI 刻度 = 文字("刻度" + i, bg, x - 20, 256, 40, 28, 24, 深金, TextAlignmentOptions.Center);
+            float x = 644 + 165.7f * i;
+            TextMeshProUGUI 刻度 = 文字("刻度" + i, bg, x - 20, 258, 40, 28, 24, 深金, TextAlignmentOptions.Center);
             刻度.text = (i * 5).ToString();
         }
 
@@ -776,9 +779,9 @@ public static class 英雄详情界面拼装
         文字("label", 技能点, 0, 4, 96, 30, 24, 深字).text = "技能点";
         文字("count", 技能点, 96, 4, 80, 30, 24, 深金, TextAlignmentOptions.Left).text = "0";
 
-        RectTransform content = 节点("content", bg, 523, 302, 1348, 610);
+        RectTransform content = 节点("content", bg, 596, 321, 1256, 564);
         VerticalLayoutGroup 布局 = content.gameObject.AddComponent<VerticalLayoutGroup>();
-        布局.spacing = -17f;
+        布局.spacing = 21f;
         布局.childAlignment = TextAnchor.UpperLeft;
         布局.childControlWidth = false;
         布局.childControlHeight = false;
@@ -829,14 +832,16 @@ public static class 英雄详情界面拼装
         TextMeshProUGUI info = 文字("info", content, 797, 324, 460, 78, 22, 深字, TextAlignmentOptions.TopLeft, true);
         info.text = "功法介绍";
 
-        RectTransform 星级 = 节点("星星content", content, 940, 280, 300, 36);
-        HorizontalLayoutGroup 星级布局 = 星级.gameObject.AddComponent<HorizontalLayoutGroup>();
-        星级布局.spacing = 2f;
-        星级布局.childAlignment = TextAnchor.MiddleLeft;
-        星级布局.childControlWidth = false;
-        星级布局.childControlHeight = false;
-        星级布局.childForceExpandWidth = false;
-        星级布局.childForceExpandHeight = false;
+        // 星级：美术稿此处留白，按行排在描述下方，限定在左半栏内换行，避免压到右侧属性列
+        RectTransform 星级 = 节点("星星content", content, 797, 386, 470, 50);
+        GridLayoutGroup 星级布局 = 星级.gameObject.AddComponent<GridLayoutGroup>();
+        星级布局.cellSize = new Vector2(26, 26);
+        星级布局.spacing = new Vector2(2, 2);
+        星级布局.startCorner = GridLayoutGroup.Corner.UpperLeft;
+        星级布局.startAxis = GridLayoutGroup.Axis.Horizontal;
+        星级布局.childAlignment = TextAnchor.UpperLeft;
+        星级布局.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        星级布局.constraintCount = 16;
 
         string[] 词条 = { "基础属性", "每重增幅", "当前重数", "当前加成" };
         string[] 值 = { "战士攻击距离 +4", "英雄最终伤害 +1500%", "2302", "英雄最终伤害 +345万%" };
@@ -874,18 +879,18 @@ public static class 英雄详情界面拼装
         材料提示.text = "需";
         材料提示.gameObject.SetActive(false);
 
-        RectTransform 背包 = 节点("背包", bg, 552, 720, 1310, 340);
-        RectTransform scroll = 节点("Scroll View", 背包, 0, 0, 1310, 340);
-        RectTransform viewport = 节点("Viewport", scroll, 0, 0, 1310, 340);
-        RectTransform 列表 = 节点("Content", viewport, 0, 0, 1310, 340);
+        RectTransform 背包 = 节点("背包", bg, 548, 726, 1300, 340);
+        RectTransform scroll = 节点("Scroll View", 背包, 0, 0, 1300, 340);
+        RectTransform viewport = 节点("Viewport", scroll, 0, 0, 1300, 340);
+        RectTransform 列表 = 节点("Content", viewport, 6, 6, 1300, 340);
         GridLayoutGroup 网格 = 列表.gameObject.AddComponent<GridLayoutGroup>();
-        网格.cellSize = new Vector2(105, 130);
-        网格.spacing = new Vector2(10, 8);
+        网格.cellSize = new Vector2(98, 130);
+        网格.spacing = new Vector2(34, 8);
         网格.startCorner = GridLayoutGroup.Corner.UpperLeft;
         网格.startAxis = GridLayoutGroup.Axis.Horizontal;
         网格.childAlignment = TextAnchor.UpperLeft;
         网格.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        网格.constraintCount = 11;
+        网格.constraintCount = 10;
     }
 
     static void 生成法器panel(Transform win)
@@ -919,10 +924,10 @@ public static class 英雄详情界面拼装
 
         文字("法器背包", 背包bg, 544, 452, 140, 34, 26, 浅字).text = "法器背包";
 
-        Transform 背包contentNode = 节点("content", 背包bg, 544, 523, 1310, 262);
+        Transform 背包contentNode = 节点("content", 背包bg, 548, 532, 1300, 262);
         GridLayoutGroup 背包网格 = 背包contentNode.gameObject.AddComponent<GridLayoutGroup>();
-        背包网格.cellSize = new Vector2(105, 105);
-        背包网格.spacing = new Vector2(28, 18);
+        背包网格.cellSize = new Vector2(110, 110);
+        背包网格.spacing = new Vector2(22, 28);
         背包网格.startCorner = GridLayoutGroup.Corner.UpperLeft;
         背包网格.startAxis = GridLayoutGroup.Axis.Horizontal;
         背包网格.childAlignment = TextAnchor.UpperLeft;
@@ -1009,12 +1014,12 @@ public static class 英雄详情界面拼装
 
         Transform 背包 = 节点("背包", bg, 0, 0, 1920, 1080);
 
-        RectTransform 背包scroll = 节点("Scroll View", 背包, 534, 623, 1334, 344);
+        RectTransform 背包scroll = 节点("Scroll View", 背包, 538, 624, 1334, 344);
         RectTransform 背包viewport = 节点("Viewport", 背包scroll, 0, 0, 1334, 344);
         RectTransform 背包content = 节点("Content", 背包viewport, 0, 0, 1334, 344);
         GridLayoutGroup 灵兽网格 = 背包content.gameObject.AddComponent<GridLayoutGroup>();
-        灵兽网格.cellSize = new Vector2(142, 166);
-        灵兽网格.spacing = new Vector2(6, 6);
+        灵兽网格.cellSize = new Vector2(120, 144);
+        灵兽网格.spacing = new Vector2(24, 28);
         灵兽网格.startCorner = GridLayoutGroup.Corner.UpperLeft;
         灵兽网格.startAxis = GridLayoutGroup.Axis.Horizontal;
         灵兽网格.childAlignment = TextAnchor.UpperLeft;

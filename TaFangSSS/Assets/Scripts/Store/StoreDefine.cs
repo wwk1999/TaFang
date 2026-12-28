@@ -3201,6 +3201,9 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             runtime.城墙道具等级Dic = 城墙道具等级Dic;
             runtime.当前装备城墙道具Dic = 当前装备城墙道具Dic;
             runtime.城墙等级 = 城墙等级;
+            // 读档自愈：城墙等级被异常数据污染成非正数时兜底为1，避免查城墙基础血量Dic越界
+            if (runtime.城墙等级 < 1)
+                runtime.城墙等级 = 1;
             runtime.通天塔英雄派遣Dic = 通天塔英雄派遣Dic;
             runtime.通天塔寻宝Dic = 通天塔寻宝Dic;
             runtime.世界树英雄派遣Dic = 世界树英雄派遣Dic;
