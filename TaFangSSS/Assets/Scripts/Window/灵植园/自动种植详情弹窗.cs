@@ -14,6 +14,7 @@ public class 自动种植详情弹窗 : MonoBehaviour
    public GameObject 延时肥Content;
    public Button maskButton;
    public Button 种植Button;
+   public Image[] 肥料行图标;
 
    private const string 灵植预制体 = "Prefabs/Window/灵植园/自动种植灵植item";
    private const string 催生肥预制体 = "Prefabs/Window/灵植园/自动种植催生肥item";
@@ -33,6 +34,8 @@ public class 自动种植详情弹窗 : MonoBehaviour
 
    private void Start()
    {
+      初始化肥料行图标();
+
       maskButton.onClick.AddListener(() =>
       {
          gameObject.SetActive(false);
@@ -67,6 +70,17 @@ public class 自动种植详情弹窗 : MonoBehaviour
       foreach (Transform item in content.transform)
       {
          Destroy(item.gameObject);
+      }
+   }
+
+   /// <summary>四行肥料抬头图标沿用旧版肥料图标（取宙品那档）</summary>
+   private void 初始化肥料行图标()
+   {
+      if (肥料行图标 == null) return;
+      var 类型 = new[] { 肥料Type.提速, 肥料Type.增产, 肥料Type.异化, 肥料Type.延时 };
+      for (int i = 0; i < 肥料行图标.Length && i < 类型.Length; i++)
+      {
+         if (肥料行图标[i] != null) 肥料行图标[i].sprite = ResourcesConfig.Get肥料Icon(类型[i], QualityType.宙品);
       }
    }
 

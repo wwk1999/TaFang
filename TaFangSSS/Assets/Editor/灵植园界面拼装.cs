@@ -23,8 +23,8 @@ public static class 灵植园界面拼装
     static readonly Color32 数字金 = new Color32(255, 237, 198, 255);
     static readonly Color32 按钮字 = new Color32(255, 242, 208, 255);
 
-    static TMP_FontAsset 字体;
-    static Material 提亮材质;
+    internal static TMP_FontAsset 字体;
+    internal static Material 提亮材质;
 
     /// <summary>新切图清单：源文件 → 目标子目录 / 目标名。</summary>
     static readonly (string 源, string 目录, string 名)[] 切图清单 =
@@ -62,10 +62,76 @@ public static class 灵植园界面拼装
         ("02_土地/02_界面280x140/05_红土地.png", "土地", "05_红土地"),
         ("02_土地/02_界面280x140/09_未解锁.png", "土地", "09_未解锁"),
         ("02_土地/02_界面280x140/10_锁定底色.png", "土地", "10_锁定底色"),
+
+        // 弹窗窗底
+        ("05_窗底/01_自动种植.png", "窗底", "自动种植"),
+        ("05_窗底/02_种植.png", "窗底", "种植"),
+        ("05_窗底/03_施肥.png", "窗底", "施肥"),
+        ("05_窗底/04_背包.png", "窗底", "背包"),
+        ("05_窗底/05_商店.png", "窗底", "商店"),
+        ("05_窗底/06_土地升级.png", "窗底", "土地升级"),
+        ("05_窗底/08_背包_肥料.png", "窗底", "背包_肥料"),
+        ("05_窗底/09_商店_肥料.png", "窗底", "商店_肥料"),
+        ("05_窗底/11_说明底.png", "窗底", "说明底"),
+        ("05_窗底/属性行底A.png", "窗底", "属性行底A"),
+        ("05_窗底/属性行底B.png", "窗底", "属性行底B"),
+        ("05_窗底/肥料行底A.png", "窗底", "肥料行底A"),
+        ("05_窗底/肥料行底B.png", "窗底", "肥料行底B"),
+
+        // 花饰与分隔
+        ("06_花饰与分隔/左下角花.png", "花饰", "左下角花"),
+        ("06_花饰与分隔/右下角花.png", "花饰", "右下角花"),
+        ("06_花饰与分隔/升级前名饰.png", "花饰", "升级前名饰"),
+        ("06_花饰与分隔/升级后名饰.png", "花饰", "升级后名饰"),
+        ("06_花饰与分隔/升级箭头.png", "花饰", "升级箭头"),
+        ("06_花饰与分隔/右键操作.png", "花饰", "右键操作"),
+        ("06_花饰与分隔/小标题分隔.png", "花饰", "小标题分隔"),
+        ("06_花饰与分隔/小标题菱形.png", "花饰", "小标题菱形"),
+        ("06_花饰与分隔/标题幼苗.png", "花饰", "标题幼苗"),
+        ("06_花饰与分隔/标题背包.png", "花饰", "标题背包"),
+        ("06_花饰与分隔/标题金菱.png", "花饰", "标题金菱"),
+        ("06_花饰与分隔/横向分隔.png", "花饰", "横向分隔"),
+        ("06_花饰与分隔/竖线.png", "花饰", "竖线"),
+        ("06_花饰与分隔/等级满足.png", "花饰", "等级满足"),
+        ("06_花饰与分隔/表格边线.png", "花饰", "表格边线"),
+
+        // 按钮与控件
+        ("07_按钮与控件/上一页.png", "按钮", "上一页"),
+        ("07_按钮与控件/下一页.png", "按钮", "下一页"),
+        ("07_按钮与控件/减少.png", "按钮", "减少"),
+        ("07_按钮与控件/增加.png", "按钮", "增加"),
+        ("07_按钮与控件/品级高亮.png", "按钮", "品级高亮"),
+        ("07_按钮与控件/已选方框.png", "按钮", "已选方框"),
+        ("07_按钮与控件/常规_金底.png", "按钮", "常规_金底"),
+        ("07_按钮与控件/数量条底.png", "按钮", "数量条底"),
+        ("07_按钮与控件/未选方框.png", "按钮", "未选方框"),
+        ("07_按钮与控件/激活页签.png", "按钮", "激活页签"),
+        ("07_按钮与控件/补种入口.png", "按钮", "补种入口"),
+        ("07_按钮与控件/选中灵植选项.png", "按钮", "选中灵植选项"),
+        ("07_按钮与控件/默认灵植选项.png", "按钮", "默认灵植选项"),
+
+        // 物品格
+        ("08_物品格/价格底.png", "物品格", "价格底"),
+        ("08_物品格/变异签.png", "物品格", "变异签"),
+        ("08_物品格/物品悬停框.png", "物品格", "物品悬停框"),
+        ("08_物品格/物品选中框.png", "物品格", "物品选中框"),
+        ("08_物品格/选中角标.png", "物品格", "选中角标"),
+        ("08_物品格/黄品_品级签.png", "物品格", "黄品_品级签"),
+        ("08_物品格/黄品_品质底格.png", "物品格", "黄品_品质底格"),
+        ("08_物品格/玄品_品级签.png", "物品格", "玄品_品级签"),
+        ("08_物品格/玄品_品质底格.png", "物品格", "玄品_品质底格"),
+        ("08_物品格/地品_品级签.png", "物品格", "地品_品级签"),
+        ("08_物品格/地品_品质底格.png", "物品格", "地品_品质底格"),
+        ("08_物品格/天品_品级签.png", "物品格", "天品_品级签"),
+        ("08_物品格/天品_品质底格.png", "物品格", "天品_品质底格"),
+        ("08_物品格/宇品_品级签.png", "物品格", "宇品_品级签"),
+        ("08_物品格/宇品_品质底格.png", "物品格", "宇品_品质底格"),
+        ("08_物品格/宙品_品级签.png", "物品格", "宙品_品级签"),
+        ("08_物品格/宙品_品质底格.png", "物品格", "宙品_品质底格"),
     };
 
-    [MenuItem("工具/拼装灵植园界面")]
-    public static void 生成()
+    /// <summary>拼装弹窗脚本也走这里，保证切图、字体、提亮材质都就绪。</summary>
+    internal static void 初始化素材()
     {
         AssetDatabase.Refresh();
         导入切图();
@@ -74,6 +140,12 @@ public static class 灵植园界面拼装
         if (字体 == null) Debug.LogError("找不到 TMP 字体：" + 字体路径);
         提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
         if (提亮材质 == null) Debug.LogError("找不到提亮材质：" + 提亮材质路径);
+    }
+
+    [MenuItem("工具/拼装灵植园界面")]
+    public static void 生成()
+    {
+        初始化素材();
 
         重做土地item();
         重做界面();
@@ -122,7 +194,7 @@ public static class 灵植园界面拼装
         AssetDatabase.Refresh();
     }
 
-    static Sprite 取图(string 目录, string 名)
+    internal static Sprite 取图(string 目录, string 名)
     {
         var s = AssetDatabase.LoadAssetAtPath<Sprite>(贴图目录 + 目录 + "/" + 名 + ".png");
         if (s == null) Debug.LogError("缺少切图：" + 目录 + "/" + 名);
@@ -133,7 +205,7 @@ public static class 灵植园界面拼装
 
     #region 基础节点
 
-    static RectTransform 节点(string 名, Transform 父, float x, float y, float w, float h)
+    internal static RectTransform 节点(string 名, Transform 父, float x, float y, float w, float h)
     {
         var go = new GameObject(名, typeof(RectTransform));
         var rt = (RectTransform)go.transform;
@@ -146,7 +218,7 @@ public static class 灵植园界面拼装
         return rt;
     }
 
-    static RectTransform 铺满(string 名, Transform 父)
+    internal static RectTransform 铺满(string 名, Transform 父)
     {
         var go = new GameObject(名, typeof(RectTransform));
         var rt = (RectTransform)go.transform;
@@ -159,7 +231,7 @@ public static class 灵植园界面拼装
         return rt;
     }
 
-    static Image 贴图(string 名, Transform 父, Sprite sprite, float x, float y, float w, float h)
+    internal static Image 贴图(string 名, Transform 父, Sprite sprite, float x, float y, float w, float h)
     {
         var rt = 节点(名, 父, x, y, w, h);
         var img = rt.gameObject.AddComponent<Image>();
@@ -168,12 +240,12 @@ public static class 灵植园界面拼装
         return img;
     }
 
-    static Image 图(string 名, Transform 父, string 贴图名, float x, float y, float w, float h)
+    internal static Image 图(string 名, Transform 父, string 贴图名, float x, float y, float w, float h)
     {
         return 贴图(名, 父, 取图("控件", 贴图名), x, y, w, h);
     }
 
-    static TextMeshProUGUI 文字(string 名, Transform 父, float x, float y, float w, float h, float 字号, Color 色,
+    internal static TextMeshProUGUI 文字(string 名, Transform 父, float x, float y, float w, float h, float 字号, Color 色,
         TextAlignmentOptions 对齐 = TextAlignmentOptions.Left)
     {
         var rt = 节点(名, 父, x, y, w, h);
@@ -191,7 +263,7 @@ public static class 灵植园界面拼装
     }
 
     /// <summary>可点区域：带 Button + UI提亮，底图可以是透明占位。</summary>
-    static Button 按钮(string 名, Transform 父, float x, float y, float w, float h)
+    internal static Button 按钮(string 名, Transform 父, float x, float y, float w, float h)
     {
         var rt = 节点(名, 父, x, y, w, h);
         var img = rt.gameObject.AddComponent<Image>();
@@ -207,7 +279,7 @@ public static class 灵植园界面拼装
         return btn;
     }
 
-    static Transform 子(Transform 父, string 名)
+    internal static Transform 子(Transform 父, string 名)
     {
         var t = 父.Find(名);
         if (t == null) Debug.LogError("找不到节点：" + 父.name + "/" + 名);

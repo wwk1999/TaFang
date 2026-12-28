@@ -15,12 +15,17 @@ public class 灵植背包窗口 : MonoBehaviour
     public Button 作物Button;
     public Button 种子Button;
     public Button 肥料Button;
+    public Image 作物底;
+    public Image 种子底;
+    public Image 肥料底;
 
     public Button 左翻页;
     public Button 右翻页;
     public TextMeshProUGUI 页数;
+    public TextMeshProUGUI 总页数;
+    public TextMeshProUGUI 数量;
 
-    private const int 每页个数 = 24;
+    private const int 每页个数 = 16;
     private readonly List<灵植背包item数据> 当前列表 = new List<灵植背包item数据>();
     private 灵植背包物品Type 当前类型 = 灵植背包物品Type.作物;
     private int 当前页数 = 1;
@@ -60,8 +65,8 @@ public class 灵植背包窗口 : MonoBehaviour
 
         收集当前类型数据();
 
-        int 总页数 = Mathf.Max(1, Mathf.CeilToInt(当前列表.Count / (float)每页个数));
-        当前页数 = Mathf.Clamp(当前页数, 1, 总页数);
+        int 总页 = Mathf.Max(1, Mathf.CeilToInt(当前列表.Count / (float)每页个数));
+        当前页数 = Mathf.Clamp(当前页数, 1, 总页);
 
         foreach (Transform item in 背包.transform)
         {
@@ -69,8 +74,8 @@ public class 灵植背包窗口 : MonoBehaviour
         }
 
         int 开始 = (当前页数 - 1) * 每页个数;
-        int 数量 = Mathf.Min(每页个数, 当前列表.Count - 开始);
-        for (int i = 0; i < 数量; i++)
+        int 本页数量 = Mathf.Min(每页个数, 当前列表.Count - 开始);
+        for (int i = 0; i < 本页数量; i++)
         {
             var item = Instantiate(Resources.Load("Prefabs/Window/灵植园/灵植背包item"), 背包.transform)
                 .GetComponent<灵植背包item>();
@@ -84,6 +89,8 @@ public class 灵植背包窗口 : MonoBehaviour
         }
 
         页数.text = 当前页数.ToString();
+        总页数.text = 总页.ToString();
+        数量.text = 当前列表.Count.ToString();
     }
 
     private void 收集当前类型数据()
@@ -172,9 +179,9 @@ public class 灵植背包窗口 : MonoBehaviour
 
     private void 刷新Tab样式()
     {
-        作物Button.image.sprite = 当前类型 == 灵植背包物品Type.作物 ? ResourcesConfig.红按钮 : ResourcesConfig.黑按钮;
-        种子Button.image.sprite = 当前类型 == 灵植背包物品Type.种子 ? ResourcesConfig.红按钮 : ResourcesConfig.黑按钮;
-        肥料Button.image.sprite = 当前类型 == 灵植背包物品Type.肥料 ? ResourcesConfig.红按钮 : ResourcesConfig.黑按钮;
+        作物底.enabled = 当前类型 == 灵植背包物品Type.作物;
+        种子底.enabled = 当前类型 == 灵植背包物品Type.种子;
+        肥料底.enabled = 当前类型 == 灵植背包物品Type.肥料;
     }
 }
 

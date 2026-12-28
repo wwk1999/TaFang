@@ -75,6 +75,8 @@ public class 肥料itemImage : MonoBehaviour, IPointerEnterHandler, IPointerExit
         弹窗.QualityType = item.QualityType;
         弹窗.SetItem();
 
+        item.GetComponentInParent<肥料窗口>()?.显示说明(item.肥料Tyep);
+
         UpdatePopupPosition(mousePosition);
         currentPopup.transform.SetAsLastSibling();
     }

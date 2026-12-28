@@ -19,6 +19,7 @@ public class 土地窗口 : MonoBehaviour
     public Button 升级Button;
     public TextMeshProUGUI 需要等级;
     public TextMeshProUGUI 需要青石;
+    public TextMeshProUGUI 青石;
 
     private int 当前index = 1;
 
@@ -74,6 +75,7 @@ public class 土地窗口 : MonoBehaviour
         Set消耗(有下一级, 下一级类型);
 
         升级Button.interactable = 有下一级;
+        青石.text = PlayerData.S.格式化数字(PlayerData.S.青石);
     }
 
     /// <summary>
@@ -90,7 +92,7 @@ public class 土地窗口 : MonoBehaviour
 
         if (需要等级 != null)
         {
-            需要等级.text = 获取所需灵植园等级(下一级类型).ToString();
+            需要等级.text = "Lv." + 获取所需灵植园等级(下一级类型);
         }
 
         if (需要青石 != null)

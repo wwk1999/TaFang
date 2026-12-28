@@ -10,6 +10,8 @@ public class 种植item : MonoBehaviour
 {
     public Button bg;
     public Image icon;
+    public Image 品级签;
+    public TextMeshProUGUI 品级字;
     public TextMeshProUGUI name;
     public TextMeshProUGUI count;
     [NonSerialized] public 灵植Type 灵植Tyep;
@@ -90,7 +92,10 @@ public class 种植item : MonoBehaviour
 
     public void SetItem()
     {
-        bg.image.sprite = ResourcesConfig.Get灵植背包格子(灵植园Config.灵植品质Dic[灵植Tyep]);
+        QualityType 品质 = 灵植园Config.灵植品质Dic[灵植Tyep];
+        bg.image.sprite = 灵植园新图.品质底格(品质);
+        品级签.sprite = 灵植园新图.品级签(品质);
+        品级字.text = 灵植园新图.品级字(品质);
         icon.sprite = ResourcesConfig.Get灵植种子Sprite(灵植Tyep);
         name.text = 灵植园Config.多语言灵植名[灵植Tyep];
         count.text = PlayerData.S.种子Dic[灵植Tyep].ToString();
