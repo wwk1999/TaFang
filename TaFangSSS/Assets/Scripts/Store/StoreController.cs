@@ -951,6 +951,7 @@ public class StoreController : XSingleton<StoreController>
             ObserverModuleManager.S.SendEvent("刷新主页Buff");
             PlayerData.S.道龄S = 0;
             PlayerData.S.道龄年++;
+            Steam排行榜管理器.提交道龄(PlayerData.S.道龄年);
             PlayerData.S.剩余传道次数 += 1 + Mathf.RoundToInt(属性config.仙子总属性.每道年传道次数翻倍);
             坊市Config.刷新坊市列表();
             ObserverModuleManager.S.SendEvent("刷新坊市窗口");

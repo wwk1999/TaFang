@@ -969,29 +969,32 @@ public class 灵植园Config
         { 灵植Type.白玉莲, 15f },
     };
 
+    /// <summary>
+    /// 土地在界面上的中心坐标（1920×1080 左上原点换算成以画布中心为原点的 UI 坐标）。
+    /// 按美术 V25 园景网格：中心 x = 913+140*(i-j)，y = 400+70*(i+j)，index = 5j+i+1。
+    /// </summary>
     public static Dictionary<int, minmax> 植物位置Dic = new Dictionary<int, minmax>()
     {
-        {4,new minmax(){min = 17.35831f,max = 237.6649f}},
-        {3,new minmax(){min = -140.6417f,max = 157.6649f}},
-         {8,new minmax(){min = 177.3583f,max = 158.6649f}},
-         {7,new minmax(){min = 19.35828f,max = 78.66492f}},
-        {12,new minmax(){min = 338.8f,max = 80}},
-         {2,new minmax(){min = -298.4417f,max = 77.66492f}},
-         {11,new minmax(){min = 180.8f,max = 0}}, 
-         {16,new minmax(){min = 497.8f,max = 0}},
-         {6,new minmax(){min = -138.4417f,max = -1.335083f}}, 
-         {1,new minmax(){min = -455.6f,max = 1.4f}},
-          {15,new minmax(){min = 339.8f,max = -80}},
-        {5,new minmax(){min = -296,max = -81}},
-        {10,new minmax(){min = 23,max = -80}},
-        
-       {20,new minmax(){min = 658,max = -79}},
-       {19,new minmax(){min = 500,max = -159}},
-       {14,new minmax(){min = 182,max = -160}},
-        {9,new minmax(){min = -134.5583f,max = -159.6649f}},
-         {18,new minmax(){min = 342.2f,max = -239}},
-        {13,new minmax(){min = 24.44165f,max = -239.6649f}},
-        {17,new minmax(){min = 184.6417f,max = -318.6649f}},
+        {1, new minmax(){min = -47f, max = 140f}},
+        {2, new minmax(){min = 93f, max = 70f}},
+        {3, new minmax(){min = 233f, max = 0f}},
+        {4, new minmax(){min = 373f, max = -70f}},
+        {5, new minmax(){min = 513f, max = -140f}},
+        {6, new minmax(){min = -187f, max = 70f}},
+        {7, new minmax(){min = -47f, max = 0f}},
+        {8, new minmax(){min = 93f, max = -70f}},
+        {9, new minmax(){min = 233f, max = -140f}},
+        {10, new minmax(){min = 373f, max = -210f}},
+        {11, new minmax(){min = -327f, max = 0f}},
+        {12, new minmax(){min = -187f, max = -70f}},
+        {13, new minmax(){min = -47f, max = -140f}},
+        {14, new minmax(){min = 93f, max = -210f}},
+        {15, new minmax(){min = 233f, max = -280f}},
+        {16, new minmax(){min = -467f, max = -70f}},
+        {17, new minmax(){min = -327f, max = -140f}},
+        {18, new minmax(){min = -187f, max = -210f}},
+        {19, new minmax(){min = -47f, max = -280f}},
+        {20, new minmax(){min = 93f, max = -350f}},
     };
 
     /// <summary>

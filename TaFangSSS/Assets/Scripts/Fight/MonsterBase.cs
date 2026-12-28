@@ -1400,6 +1400,7 @@ public class MonsterBase : MonoBehaviour
                if (LevelConfig.当前关卡类型==关卡类型.主线关卡&&LevelConfig.当前主线关卡Type==主线关卡Type.混沌虚空 && LevelConfig.战斗混沌虚空层数 == PlayerData.S.混沌虚空最大层数)
                {
                   PlayerData.S.混沌虚空最大层数++;
+                  Steam排行榜管理器.提交三十三重天(LevelConfig.战斗混沌虚空层数);
                }
                
                if (LevelConfig.当前关卡类型==关卡类型.主线关卡&&LevelConfig.当前主线关卡Type==主线关卡Type.须弥宫 && LevelConfig.战斗须弥宫层数 == PlayerData.S.须弥宫最大层数)

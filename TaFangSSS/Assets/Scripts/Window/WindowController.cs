@@ -21,6 +21,7 @@ public class WindowController : XSingleton<WindowController>
    [NonSerialized]public GameObject 悟道崖Window;
    [NonSerialized]public GameObject 任务Window;
    [NonSerialized]public GameObject 灵矿场Window;
+   [NonSerialized]public GameObject 排行榜Window;
    private void Awake()
    {
       base.Awake();
@@ -49,6 +50,15 @@ public class WindowController : XSingleton<WindowController>
       // 先激活，再延迟刷新：窗口未激活时其 Canvas 不在全局排序列表里，改了也没用
       window.SetActive(true);
       强制刷新画布排序(window);
+   }
+
+   public void 打开排行榜()
+   {
+      if (排行榜Window == null)
+      {
+         排行榜Window = Instantiate(Resources.Load<GameObject>("Prefabs/Window/排行榜界面"));
+      }
+      打开窗口(排行榜Window);
    }
 
    /// <summary>

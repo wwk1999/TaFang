@@ -68,6 +68,7 @@ public class 储物袋界面 : MonoBehaviour
    public GameObject  改名弹窗;
 
    public TextMeshProUGUI  Name;
+   public GameObject 作弊检测;
    public TextMeshProUGUI  跟脚;
    public TextMeshProUGUI  体质;
 
@@ -274,6 +275,8 @@ public class 储物袋界面 : MonoBehaviour
 
    private void Update()
    {
+      刷新作弊检测();
+
       if (Input.GetKeyDown(KeyCode.Escape))
       {
          if (突破弹窗.activeSelf)
@@ -600,11 +603,23 @@ public class 储物袋界面 : MonoBehaviour
    }
    
 
+   private void 刷新作弊检测()
+   {
+      if (作弊检测 == null) return;
+
+      bool 显示 = 反作弊管理器.存在作弊;
+      if (作弊检测.activeSelf != 显示)
+      {
+         作弊检测.SetActive(显示);
+      }
+   }
+
    private void OnEnable()
    {
       背包待刷新 = false;
       上次背包刷新时间 = Time.unscaledTime;
       Name.text = PlayerData.S.Name;
+      刷新作弊检测();
       显示类型 = 1;
       int 最大页 = Get当前最大页数();
       if (页数Num > 最大页)

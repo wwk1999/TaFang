@@ -123,6 +123,7 @@ public class 轮回确认弹窗 : MonoBehaviour
             PlayerData.S.当前轮回造化丹药QualityType = QualityType.None;
             PlayerData.S.轮回次数++;
             StoreController.S.SaveStoreData();
+            Steam排行榜管理器.提交轮回次数(PlayerData.S.轮回次数);
             ObserverModuleManager.S.SendEvent("SendUIToast","轮回成功");
             ObserverModuleManager.S.SendEvent("刷新人物信息");
             ObserverModuleManager.S.SendEvent("刷新背包");

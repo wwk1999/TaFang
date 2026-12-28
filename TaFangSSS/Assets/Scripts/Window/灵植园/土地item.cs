@@ -33,6 +33,8 @@ public class 土地item : MonoBehaviour
    public Canvas canvas;
    public Canvas 进度条canvas;
 
+   public GameObject 锁;
+
    public Image 收获Image;
    [NonSerialized] public int index;
 
@@ -265,9 +267,11 @@ public class 土地item : MonoBehaviour
          植物.gameObject.SetActive(false);
          进度条.gameObject.SetActive(false);
          肥料List.SetActive(false);
+         if (锁 != null) 锁.SetActive(true);
       }
       else
       {
+         if (锁 != null) 锁.SetActive(false);
          成熟icon.gameObject.SetActive(土地.植物成长阶段Type==植物成长阶段Type.成熟);
          进度条imamg.fillAmount = 土地.当前time / 土地.所需time;
          进度Count.text = (土地.当前time / 土地.所需time * 100f).ToString("F1")+"%";

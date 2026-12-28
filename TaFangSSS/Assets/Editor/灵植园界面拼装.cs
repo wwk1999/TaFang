@@ -1,0 +1,434 @@
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// 按美术终版「灵植园_水墨全套拆分_去仙鹤_V25」的 02_布局与交互/00_园景.json 坐标（1920×1080）
+/// 1:1 重拼灵植园主界面外壳，并把 土地item 的地块换成新版 280×140 水墨地块。
+/// 植株、生长条、种子/作物/肥料/收获物 icon 保持旧版不动。
+/// 菜单：工具 / 拼装灵植园界面
+/// </summary>
+public static class 灵植园界面拼装
+{
+    const string 美术根 = "Assets/Art/美术终版/灵植园_水墨全套拆分V25/灵植园_水墨全套拆分_去仙鹤_V25/01_程序用图/";
+    const string 贴图目录 = "Assets/Resources/Sprite/灵植园新/";
+    const string 字体路径 = "Assets/Art/Font/ttf/演示魁本楷书 SDF.asset";
+    const string 提亮材质路径 = "Assets/Shaders/UIBrightness.mat";
+    const string 界面路径 = "Assets/Resources/Prefabs/Window/灵植园/灵植园界面.prefab";
+    const string 土地item路径 = "Assets/Resources/Prefabs/Window/灵植园/土地item.prefab";
+
+    static readonly Color32 标题金 = new Color32(252, 224, 163, 255);
+    static readonly Color32 等级金 = new Color32(245, 213, 151, 255);
+    static readonly Color32 数字金 = new Color32(255, 237, 198, 255);
+    static readonly Color32 按钮字 = new Color32(255, 242, 208, 255);
+
+    static TMP_FontAsset 字体;
+    static Material 提亮材质;
+
+    /// <summary>新切图清单：源文件 → 目标子目录 / 目标名。</summary>
+    static readonly (string 源, string 目录, string 名)[] 切图清单 =
+    {
+        ("01_园景/03_青苔底图_场景对位.png", "园景", "园景底图"),
+        ("01_园景/02_共用田畔草石.png", "园景", "田畔草石"),
+
+        ("04_园景控件/主界面框线与角饰.png", "控件", "主界面框线与角饰"),
+        ("04_园景控件/顶栏底图.png", "控件", "顶栏底图"),
+        ("04_园景控件/底栏渐隐.png", "控件", "底栏渐隐"),
+        ("04_园景控件/标题菱形.png", "控件", "标题菱形"),
+        ("04_园景控件/等级分隔.png", "控件", "等级分隔"),
+        ("04_园景控件/等级条底.png", "控件", "等级条底"),
+        ("04_园景控件/等级条进度.png", "控件", "等级条进度"),
+        ("04_园景控件/等级游标.png", "控件", "等级游标"),
+        ("04_园景控件/青石.png", "控件", "青石"),
+        ("04_园景控件/说明.png", "控件", "说明"),
+        ("04_园景控件/关闭.png", "控件", "关闭"),
+        ("04_园景控件/返回图标.png", "控件", "返回图标"),
+        ("04_园景控件/种植.png", "控件", "工具种植"),
+        ("04_园景控件/铲除.png", "控件", "工具铲除"),
+        ("04_园景控件/施肥.png", "控件", "工具施肥"),
+        ("04_园景控件/背包.png", "控件", "工具背包"),
+        ("04_园景控件/商店.png", "控件", "工具商店"),
+        ("04_园景控件/工具分隔.png", "控件", "工具分隔"),
+        ("04_园景控件/自动种植底.png", "控件", "自动种植底"),
+        ("04_园景控件/一键收获底.png", "控件", "一键收获底"),
+        ("04_园景控件/收获花饰.png", "控件", "收获花饰"),
+        ("04_园景控件/锁.png", "控件", "锁"),
+
+        ("02_土地/02_界面280x140/01_普通土地.png", "土地", "01_普通土地"),
+        ("02_土地/02_界面280x140/02_黑土地.png", "土地", "02_黑土地"),
+        ("02_土地/02_界面280x140/03_紫土地.png", "土地", "03_紫土地"),
+        ("02_土地/02_界面280x140/04_金土地.png", "土地", "04_金土地"),
+        ("02_土地/02_界面280x140/05_红土地.png", "土地", "05_红土地"),
+        ("02_土地/02_界面280x140/09_未解锁.png", "土地", "09_未解锁"),
+        ("02_土地/02_界面280x140/10_锁定底色.png", "土地", "10_锁定底色"),
+    };
+
+    [MenuItem("工具/拼装灵植园界面")]
+    public static void 生成()
+    {
+        AssetDatabase.Refresh();
+        导入切图();
+
+        字体 = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(字体路径);
+        if (字体 == null) Debug.LogError("找不到 TMP 字体：" + 字体路径);
+        提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
+        if (提亮材质 == null) Debug.LogError("找不到提亮材质：" + 提亮材质路径);
+
+        重做土地item();
+        重做界面();
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log("灵植园界面拼装完成");
+    }
+
+    #region 切图
+
+    static void 导入切图()
+    {
+        foreach (var 项 in 切图清单)
+        {
+            string 目录 = 贴图目录 + 项.目录;
+            if (!AssetDatabase.IsValidFolder(目录))
+            {
+                if (!AssetDatabase.IsValidFolder(贴图目录))
+                    AssetDatabase.CreateFolder("Assets/Resources/Sprite", "灵植园新");
+                AssetDatabase.CreateFolder(贴图目录.TrimEnd('/'), 项.目录);
+            }
+
+            string 目标 = 目录 + "/" + 项.名 + ".png";
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(目标) == null)
+                AssetDatabase.CopyAsset(美术根 + 项.源, 目标);
+        }
+        AssetDatabase.Refresh();
+
+        foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { 贴图目录.TrimEnd('/') }))
+        {
+            var path = AssetDatabase.GUIDToAssetPath(guid);
+            if (!(AssetImporter.GetAtPath(path) is TextureImporter ti)) continue;
+            bool 可读 = path.Contains("/土地/");
+            bool 脏 = false;
+            if (ti.textureType != TextureImporterType.Sprite) { ti.textureType = TextureImporterType.Sprite; 脏 = true; }
+            if (ti.spriteImportMode != SpriteImportMode.Single) { ti.spriteImportMode = SpriteImportMode.Single; 脏 = true; }
+            if (!ti.alphaIsTransparency) { ti.alphaIsTransparency = true; 脏 = true; }
+            if (ti.mipmapEnabled) { ti.mipmapEnabled = false; 脏 = true; }
+            if (ti.maxTextureSize < 2048) { ti.maxTextureSize = 2048; 脏 = true; }
+            if (ti.textureCompression != TextureImporterCompression.Uncompressed) { ti.textureCompression = TextureImporterCompression.Uncompressed; 脏 = true; }
+            // 地块要靠 alphaHitTest 精确点击，必须可读
+            if (ti.isReadable != 可读) { ti.isReadable = 可读; 脏 = true; }
+            if (脏) ti.SaveAndReimport();
+        }
+        AssetDatabase.Refresh();
+    }
+
+    static Sprite 取图(string 目录, string 名)
+    {
+        var s = AssetDatabase.LoadAssetAtPath<Sprite>(贴图目录 + 目录 + "/" + 名 + ".png");
+        if (s == null) Debug.LogError("缺少切图：" + 目录 + "/" + 名);
+        return s;
+    }
+
+    #endregion
+
+    #region 基础节点
+
+    static RectTransform 节点(string 名, Transform 父, float x, float y, float w, float h)
+    {
+        var go = new GameObject(名, typeof(RectTransform));
+        var rt = (RectTransform)go.transform;
+        rt.SetParent(父, false);
+        rt.anchorMin = new Vector2(0, 1);
+        rt.anchorMax = new Vector2(0, 1);
+        rt.pivot = new Vector2(0, 1);
+        rt.anchoredPosition = new Vector2(x, -y);
+        rt.sizeDelta = new Vector2(w, h);
+        return rt;
+    }
+
+    static RectTransform 铺满(string 名, Transform 父)
+    {
+        var go = new GameObject(名, typeof(RectTransform));
+        var rt = (RectTransform)go.transform;
+        rt.SetParent(父, false);
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        return rt;
+    }
+
+    static Image 贴图(string 名, Transform 父, Sprite sprite, float x, float y, float w, float h)
+    {
+        var rt = 节点(名, 父, x, y, w, h);
+        var img = rt.gameObject.AddComponent<Image>();
+        img.sprite = sprite;
+        img.raycastTarget = false;
+        return img;
+    }
+
+    static Image 图(string 名, Transform 父, string 贴图名, float x, float y, float w, float h)
+    {
+        return 贴图(名, 父, 取图("控件", 贴图名), x, y, w, h);
+    }
+
+    static TextMeshProUGUI 文字(string 名, Transform 父, float x, float y, float w, float h, float 字号, Color 色,
+        TextAlignmentOptions 对齐 = TextAlignmentOptions.Left)
+    {
+        var rt = 节点(名, 父, x, y, w, h);
+        var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+        t.font = 字体;
+        t.fontSharedMaterial = 字体.material;
+        t.fontSize = 字号;
+        t.color = 色;
+        t.alignment = 对齐;
+        t.enableWordWrapping = false;
+        t.overflowMode = TextOverflowModes.Overflow;
+        t.raycastTarget = false;
+        t.text = "";
+        return t;
+    }
+
+    /// <summary>可点区域：带 Button + UI提亮，底图可以是透明占位。</summary>
+    static Button 按钮(string 名, Transform 父, float x, float y, float w, float h)
+    {
+        var rt = 节点(名, 父, x, y, w, h);
+        var img = rt.gameObject.AddComponent<Image>();
+        img.color = new Color(0, 0, 0, 0);
+        img.raycastTarget = true;
+
+        var btn = rt.gameObject.AddComponent<Button>();
+        btn.targetGraphic = img;
+        btn.transition = Selectable.Transition.None;
+
+        var 提亮 = rt.gameObject.AddComponent<UI提亮>();
+        提亮.提亮材质 = 提亮材质;
+        return btn;
+    }
+
+    static Transform 子(Transform 父, string 名)
+    {
+        var t = 父.Find(名);
+        if (t == null) Debug.LogError("找不到节点：" + 父.name + "/" + 名);
+        return t;
+    }
+
+    #endregion
+
+    #region 土地item
+
+    static void 重做土地item()
+    {
+        var root = PrefabUtility.LoadPrefabContents(土地item路径);
+        try
+        {
+            var 根 = root.GetComponent<RectTransform>();
+            根.sizeDelta = new Vector2(280, 140);
+
+            var 内容 = 子(root.transform, "Canvas");
+
+            // 地块底图：新美术 280×140，一格里只放一张底图
+            var 地块 = 子(内容, "Image (1)");
+            var 地块rt = 地块.GetComponent<RectTransform>();
+            地块rt.anchoredPosition = Vector2.zero;
+            地块rt.sizeDelta = new Vector2(280, 140);
+            地块rt.localScale = Vector3.one;
+            var 地块图 = 地块.GetComponent<Image>();
+            地块图.sprite = 取图("土地", "01_普通土地");
+
+            // 植株与生长条沿用旧素材，按地块缩小比例（280/345.6≈0.81）等比缩，保持与地块的相对比例
+            var 植物 = 内容.Find("植物");
+            if (植物 != null) 植物.localScale = new Vector3(0.49f, 0.49f, 0.49f);
+
+            var 收获 = 内容.Find("收获");
+            if (收获 != null) 收获.localScale = new Vector3(0.81f, 0.81f, 0.81f);
+
+            var 生长条 = 内容.Find("Canvas");
+            if (生长条 != null)
+            {
+                var 生长条rt = (RectTransform)生长条;
+                生长条rt.anchoredPosition = new Vector2(0, -41.8f);
+                生长条rt.localScale = new Vector3(0.81f, 0.81f, 0.81f);
+            }
+
+            // 锁标：未解锁时显示（新版地块不再自带锁）
+            var 锁 = 内容.Find("锁");
+            if (锁 == null)
+            {
+                var 锁图 = 贴图("锁", 内容, 取图("控件", "锁"), 120, 48, 40, 44);
+                锁 = 锁图.transform;
+                锁图.preserveAspect = true;
+            }
+
+            var comp = root.GetComponent<土地item>();
+            if (comp != null)
+            {
+                comp.锁 = 锁.gameObject;
+                锁.gameObject.SetActive(false);
+            }
+
+            PrefabUtility.SaveAsPrefabAsset(root, 土地item路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    #endregion
+
+    #region 主界面
+
+    static void 重做界面()
+    {
+        var root = PrefabUtility.LoadPrefabContents(界面路径);
+        try
+        {
+            var 脚本 = root.GetComponentInChildren<灵植园界面>(true);
+            if (脚本 == null) { Debug.LogError("灵植园界面里找不到 灵植园界面 组件"); return; }
+
+            var bg = root.transform.Find("Canvas/bg");
+            if (bg == null) { Debug.LogError("找不到 Canvas/bg"); return; }
+
+            // 1) 旧主界面收进「旧界面」组隐藏（土地除外）
+            var 旧组 = bg.Find("旧界面");
+            if (旧组 == null)
+            {
+                旧组 = 铺满("旧界面", bg).transform;
+                var 旧节点 = new[] { "背景", "标题", "退出按钮", "返回领地按钮", "一键收获", "按钮区域", "资源栏", "等级" };
+                foreach (var 名 in 旧节点)
+                {
+                    var t = bg.Find(名);
+                    if (t != null) t.SetParent(旧组, false);
+                }
+            }
+            旧组.gameObject.SetActive(false);
+
+            // 旧版留在 Canvas 下的两个按钮一并隐藏
+            var 旧详情 = root.transform.Find("Canvas/详情按钮");
+            if (旧详情 != null) 旧详情.gameObject.SetActive(false);
+            var 旧自动种植 = root.transform.Find("Canvas/自动种植按钮");
+            if (旧自动种植 != null) 旧自动种植.gameObject.SetActive(false);
+
+            // 2) 删掉上次生成的新界面，重建
+            var 旧新界面 = bg.Find("新版界面");
+            if (旧新界面 != null) Object.DestroyImmediate(旧新界面.gameObject);
+            var 画布 = 铺满("新版界面", bg).transform;
+
+            // 3) 园景层
+            贴图("园景底图", 画布, 取图("园景", "园景底图"), 0, 0, 1920, 1080);
+
+            // 4) 土地容器（运行时由 土地item 实例化填充，坐标见 灵植园Config.植物位置Dic）
+            var 土地 = bg.Find("土地") ?? 旧组.Find("土地");
+            if (土地 == null) { Debug.LogError("找不到 土地 容器"); return; }
+            土地.SetParent(画布, false);
+            土地.SetSiblingIndex(1);
+            var 土地rt = (RectTransform)土地;
+            土地rt.anchorMin = new Vector2(0.5f, 0.5f);
+            土地rt.anchorMax = new Vector2(0.5f, 0.5f);
+            土地rt.pivot = new Vector2(0.5f, 0.5f);
+            土地rt.anchoredPosition = Vector2.zero;
+            土地rt.sizeDelta = new Vector2(1920, 1080);
+            for (int i = 土地.childCount - 1; i >= 0; i--)
+                Object.DestroyImmediate(土地.GetChild(i).gameObject);
+
+            // 5) 覆盖层：田畔草石在田块之上，框线/顶栏/底栏再往上
+            贴图("田畔草石", 画布, 取图("园景", "田畔草石"), 0, 0, 1920, 1080);
+            贴图("主界面框线与角饰", 画布, 取图("控件", "主界面框线与角饰"), 0, 0, 1920, 1080);
+            贴图("顶栏底图", 画布, 取图("控件", "顶栏底图"), 0, 0, 1920, 82);
+            贴图("底栏渐隐", 画布, 取图("控件", "底栏渐隐"), 15, 912, 1890, 153);
+
+            // 6) 页眉
+            图("标题菱形", 画布, "标题菱形", 43, 27, 34, 34);
+            var 标题 = 文字("灵植园", 画布, 90, 21, 140, 46, 40, 标题金);
+            标题.text = "灵植园";
+
+            图("等级分隔", 画布, "等级分隔", 258, 24, 1, 40);
+            var 等级 = 文字("等级", 画布, 288, 27, 78, 33, 24, 等级金);
+            等级.text = "LV.1";
+
+            图("等级条底", 画布, "等级条底", 366, 36, 338, 15);
+            var 进度图 = 图("等级条进度", 画布, "等级条进度", 369, 39, 321, 9);
+            进度图.type = Image.Type.Filled;
+            进度图.fillMethod = Image.FillMethod.Horizontal;
+            进度图.fillOrigin = (int)Image.OriginHorizontal.Left;
+            进度图.fillAmount = 1f;
+            图("等级游标", 画布, "等级游标", 674, 28, 31, 31);
+
+            图("青石icon", 画布, "青石", 1596, 28, 25, 29);
+            var 青石 = 文字("青石数量", 画布, 1636, 26, 124, 33, 24, 数字金);
+            青石.text = "0";
+
+            // 说明 / 关闭：美术图小，热区放大
+            var 说明按钮 = 按钮("说明按钮", 画布, 1755, 20, 61, 47);
+            图("说明icon", 说明按钮.transform, "说明", 7, 7, 47, 33);
+            // 美术的「i」是独立文字层，叠在菱形框里
+            var 说明字 = 文字("字_i", 说明按钮.transform, 18, 7, 30, 33, 25, 标题金, TextAlignmentOptions.Center);
+            说明字.text = "i";
+            var 关闭按钮 = 按钮("关闭按钮", 画布, 1818, 24, 44, 44);
+            图("关闭icon", 关闭按钮.transform, "关闭", 12, 10, 20, 20);
+
+            // 7) 工具栏
+            var 分隔x = new[] { 629f, 792f, 955f, 1118f };
+            foreach (var x in 分隔x) 图("工具分隔", 画布, "工具分隔", x, 994, 1, 36);
+
+            var 种植Button = 工具按钮(画布, "种植按钮", "工具种植", 489, 988, 119, 52, 8, 8, 35, 31, 56, 9, "种植");
+            var 铲除Button = 工具按钮(画布, "铲除按钮", "工具铲除", 652, 988, 119, 52, 8, 5, 36, 36, 56, 9, "铲除");
+            var 施肥Button = 工具按钮(画布, "施肥按钮", "工具施肥", 816, 988, 119, 52, 8, 5, 32, 36, 55, 9, "施肥");
+            var 背包Button = 工具按钮(画布, "背包按钮", "工具背包", 979, 988, 119, 52, 8, 5, 34, 36, 55, 9, "背包");
+            var 商店Button = 工具按钮(画布, "商店按钮", "工具商店", 1140, 988, 121, 52, 8, 4, 37, 37, 57, 9, "商店");
+
+            // 8) 底部操作
+            var 返回领地按钮 = 按钮("返回领地按钮", 画布, 55, 990, 163, 50);
+            图("返回图标", 返回领地按钮.transform, "返回图标", 8, 11, 25, 21);
+            var 返回字 = 文字("字_返回领地", 返回领地按钮.transform, 46, 8, 109, 28, 26, 按钮字);
+            返回字.text = "返回领地";
+
+            var 自动种植Button = 按钮("自动种植按钮", 画布, 1438, 977, 201, 72);
+            贴图("底", 自动种植Button.transform, 取图("控件", "自动种植底"), 0, 0, 201, 72);
+            var 自动种植字 = 文字("字_自动种植", 自动种植Button.transform, 46, 21, 109, 28, 26, 数字金);
+            自动种植字.text = "自动种植";
+
+            var 一键收获Button = 按钮("一键收获按钮", 画布, 1643, 975, 223, 74);
+            贴图("底", 一键收获Button.transform, 取图("控件", "一键收获底"), 0, 0, 223, 74);
+            图("收获花饰", 一键收获Button.transform, "收获花饰", 37, 25, 28, 26);
+            var 一键收获字 = 文字("字_一键收获", 一键收获Button.transform, 75, 22, 113, 29, 27, 数字金);
+            一键收获字.text = "一键收获";
+
+            // 9) 重绑字段
+            脚本.退出按钮 = 关闭按钮;
+            脚本.返回领地按钮 = 返回领地按钮;
+            脚本.一键收获Button = 一键收获Button;
+            脚本.自动种植Button = 自动种植Button;
+            脚本.详情Button = 说明按钮;
+            脚本.种植Button = 种植Button;
+            脚本.施肥Button = 施肥Button;
+            脚本.背包Button = 背包Button;
+            脚本.铲除Button = 铲除Button;
+            脚本.商店Button = 商店Button;
+            脚本.等级 = 等级;
+            脚本.等级进度条 = 进度图;
+            脚本.青石 = 青石;
+            脚本.土地 = 土地.gameObject;
+
+            PrefabUtility.SaveAsPrefabAsset(root, 界面路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    static Button 工具按钮(Transform 父, string 名, string 图标, float x, float y, float w, float h,
+        float 图x, float 图y, float 图宽, float 图高, float 字x, float 字y, string 文案)
+    {
+        var btn = 按钮(名, 父, x, y, w, h);
+        图("icon", btn.transform, 图标, 图x, 图y, 图宽, 图高);
+        var t = 文字("字_" + 文案, btn.transform, 字x, 字y, 57, 29, 27, 按钮字);
+        t.text = 文案;
+        return btn;
+    }
+
+    #endregion
+}
