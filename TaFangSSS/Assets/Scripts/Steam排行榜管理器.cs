@@ -53,7 +53,7 @@ public sealed class Steam排行榜管理器 : MonoBehaviour
     public static bool 已连接 => _instance != null && _instance._initialized;
     public event Action 数据变更;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {
         if (FindObjectOfType<Steam排行榜管理器>() != null) return;
@@ -80,12 +80,9 @@ public sealed class Steam排行榜管理器 : MonoBehaviour
 
         try
         {
-            if (SteamAPI.RestartAppIfNecessary(new AppId_t(应用ID)))
-            {
-                Application.Quit();
-                return;
-            }
-
+            // 严禁调用 SteamAPI.RestartAppIfNecessary：它会在 AppID 与启动来源不匹配时
+            // 让 Steam 重启游戏、并让当前进程退出，打断启动与正在进行的存盘，
+            // 曾导致玩家存档损坏后按新档读取。单机游戏只需尝试初始化，失败就降级。
             var result = SteamAPI.InitEx(out string error);
             _initialized = result == ESteamAPIInitResult.k_ESteamAPIInitResult_OK;
             if (!_initialized)

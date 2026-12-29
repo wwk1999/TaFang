@@ -1730,11 +1730,23 @@ public class StoreController : XSingleton<StoreController>
         }
 
         Debug.LogError($"[读档] 主档与备份档均加载失败，创建全新存档！主档存在={File.Exists(SavePath)}, 备份档存在={File.Exists(BakPath)}");
+        bool 存档文件存在 = File.Exists(SavePath) || File.Exists(BakPath);
         留存无法读取的存档();
         StoreData = new StoreDefine.StoreData();
         StoreData.Player.CopyFromRuntime(PlayerData.S);
-        SaveStoreData(StoreData);
-        已成功读档 = true;
+        if (存档文件存在)
+        {
+            // 磁盘上明明有存档却解析失败：绝不能把默认新档写回去覆盖玩家进度。
+            // 本次进程只读降级，玩家退出后原文件仍在，可用旧版本或修好后恢复。
+            已成功读档 = false;
+            禁止存盘 = true;
+            Debug.LogError("[读档] 存档存在但无法解析，已禁用本次进程的所有存盘，原存档保持不变");
+        }
+        else
+        {
+            SaveStoreData(StoreData);
+            已成功读档 = true;
+        }
     }
 
     /// <summary>
