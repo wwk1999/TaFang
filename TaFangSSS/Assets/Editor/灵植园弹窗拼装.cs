@@ -491,7 +491,6 @@ public static class 灵植园弹窗拼装
             脚本.勾选框 = 勾选框;
             脚本.数量 = 种数;
             脚本.一键种植大按钮 = 一键种植钮;
-            脚本.前往商店 = 前往商店;
             脚本.关闭按钮 = 关钮;
 
             PrefabUtility.SaveAsPrefabAsset(root, 界面路径);

@@ -69,6 +69,5 @@ public class 种植窗口 : MonoBehaviour
 
         数量.text = 种子列表.Count.ToString();
         // 种不满 18 格时，最后一格露出「前往商店」
-        前往商店.gameObject.SetActive(种子列表.Count <= 17);
     }
 }

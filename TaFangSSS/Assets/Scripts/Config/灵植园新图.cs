@@ -63,6 +63,9 @@ public static class 灵植园新图
             case QualityType.地品: return "地品";
             case QualityType.天品: return "天品";
             case QualityType.宇品: return "宇品";
+            case QualityType.宙品: return "宙品";
+            case QualityType.洪品: return "洪品";
+            case QualityType.荒品: return "荒品";
             default: return "宙品";
         }
     }
