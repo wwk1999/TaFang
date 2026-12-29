@@ -25,5 +25,21 @@ public class 坊市法器信息弹窗 : MonoBehaviour
       name.colorGradientPreset = ResourcesConfig.Get品质TMP(品质);
       职业.text = HeroConfig.Get多语言职业(法器Config.法器职业Dic[法器Type]);
       desc.text = 法器Config.多语言法器descDic[法器Type];
+      适配高度();
+   }
+
+   // 弹窗高度随描述文字行数变化
+   private void 适配高度()
+   {
+      desc.ForceMeshUpdate();
+      float 高 = Mathf.Max(42f, Mathf.Ceil(desc.preferredHeight) + 2f);
+      ((RectTransform)desc.transform).sizeDelta = new Vector2(296f, 高);
+      ((RectTransform)transform).sizeDelta = new Vector2(461f, 148f + 高 + 17f);
+   }
+
+   // 保证弹窗完整显示在父级（Canvas）范围内，避免贴边超出界面
+   private void LateUpdate()
+   {
+      TipBoundsClamp.Clamp((RectTransform)transform);
    }
 }

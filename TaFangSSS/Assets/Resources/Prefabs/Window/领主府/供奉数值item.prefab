@@ -637,6 +637,9 @@ GameObject:
   m_Component:
   - component: {fileID: 8824258489037262289}
   - component: {fileID: 4359737397156580672}
+  - component: {fileID: 6841748039770510861}
+  - component: {fileID: 3724951822442044109}
+  - component: {fileID: 3318227018598469974}
   m_Layer: 0
   m_Name: "\u4F9B\u5949\u6570\u503Citem"
   m_TagString: Untagged
@@ -686,3 +689,56 @@ MonoBehaviour:
   icon1: {fileID: 5782766588767426836}
   countText: {fileID: 2746765156528861246}
   "countText\u7EFF": {fileID: 2159973612731737383}
+--- !u!222 &6841748039770510861
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7501357417696373485}
+  m_CullTransparentMesh: 1
+--- !u!114 &3724951822442044109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7501357417696373485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3318227018598469974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7501357417696373485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d2bd6af772846f4fa00d126c3323004, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popupOffset: {x: 0, y: 0}
+  destroyOnExit: 1
+  "\u4F9B\u5949\u6570\u503Citem": {fileID: 4359737397156580672}

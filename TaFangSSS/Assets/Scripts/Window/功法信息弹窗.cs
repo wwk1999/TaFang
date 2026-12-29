@@ -43,6 +43,30 @@ public class 功法信息弹窗 : MonoBehaviour
         {
             每重加成.text = $"{多语言Config.Get多语言(153)}+<color=#40564C>{最终伤害}%</color>";
         }
+
+        适配高度();
+    }
+
+    // 弹窗高度随介绍文字行数变化，底部按键提示随之下沉
+    private void 适配高度()
+    {
+        info.ForceMeshUpdate();
+        float 介绍高 = Mathf.Max(44f, Mathf.Ceil(info.preferredHeight) + 2f);
+        ((RectTransform)info.transform).sizeDelta = new Vector2(296f, 介绍高);
+
+        float 总高 = 168f + 介绍高;
+        Transform 提示 = transform.Find("右键提示");
+        if (提示 != null)
+        {
+            var 提示Rect = (RectTransform)提示;
+            提示Rect.anchoredPosition = new Vector2(提示Rect.anchoredPosition.x, -(总高 + 4f));
+            总高 += 4f + 提示Rect.sizeDelta.y + 6f;
+        }
+        else
+        {
+            总高 += 9f;
+        }
+        ((RectTransform)transform).sizeDelta = new Vector2(461f, 总高);
     }
 }
 

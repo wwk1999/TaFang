@@ -41,6 +41,12 @@ public class 丹方信息弹窗 : MonoBehaviour
     private const float 底部留白 = 17f;
     private const float 最低描述高 = 40f;
 
+    // 保证弹窗完整显示在父级（Canvas）范围内，避免贴边超出界面
+    private void LateUpdate()
+    {
+        TipBoundsClamp.Clamp((RectTransform)transform);
+    }
+
     /// <summary>切换语言后按当前语言重新取文本</summary>
     public void 切换语言(object[] obj)
     {

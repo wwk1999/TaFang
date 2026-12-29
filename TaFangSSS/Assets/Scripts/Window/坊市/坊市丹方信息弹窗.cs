@@ -31,5 +31,37 @@ public class 坊市丹方信息弹窗 : MonoBehaviour
       等级.text = $"{多语言Config.Get多语言(128)}Lv{丹药Config.Get炼丹等级要求(丹药Type, 阶数)}";
       丹药名.text = $"{丹药Config.Get多语言丹药名(丹药Type)}·{多语言Config.Get多语言阶数(阶数)}";
       丹药介绍.text = 丹药Config.Get多语言丹药Desc(丹药Type, QualityType.黄品,阶数);
+      适配高度();
+   }
+
+   // 弹窗高度随丹方介绍/丹药介绍的行数变化
+   private void 适配高度()
+   {
+      float 顶部 = 排布文本(info, 146f) + 8f;
+
+      var 名Rect = (RectTransform)丹药名.transform;
+      名Rect.anchoredPosition = new Vector2(名Rect.anchoredPosition.x, -顶部);
+      顶部 += 名Rect.sizeDelta.y + 4f;
+
+      顶部 = 排布文本(丹药介绍, 顶部);
+
+      ((RectTransform)transform).sizeDelta = new Vector2(461f, 顶部 + 11f);
+   }
+
+   // 按实际行数排布多行文字，返回其底部偏移
+   private float 排布文本(TextMeshProUGUI 文本, float 顶部)
+   {
+      文本.ForceMeshUpdate();
+      float 高 = Mathf.Max(20f, Mathf.Ceil(文本.preferredHeight) + 2f);
+      var rect = (RectTransform)文本.transform;
+      rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -顶部);
+      rect.sizeDelta = new Vector2(292f, 高);
+      return 顶部 + 高;
+   }
+
+   // 保证弹窗完整显示在父级（Canvas）范围内，避免贴边超出界面
+   private void LateUpdate()
+   {
+      TipBoundsClamp.Clamp((RectTransform)transform);
    }
 }

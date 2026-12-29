@@ -29,6 +29,12 @@ public class 主线关卡掉落信息弹窗 : MonoBehaviour
       FollowMouse();
    }
 
+   // 保证弹窗完整显示在父级（Canvas）范围内，避免贴边超出界面
+   private void LateUpdate()
+   {
+      TipBoundsClamp.Clamp((RectTransform)transform);
+   }
+
    public void SetItem()
    {
 //      分解tip.gameObject.SetActive(PropConfig.Prop是否为法器材料(PropConfig.道具信息ToPropType[type]));
