@@ -7,6 +7,8 @@ using UnityEngine.UI;
 public class 赌坊item : MonoBehaviour
 {
     public Image bg;
+    public Image 建筑;
+    public GameObject 选中框;
     public TextMeshProUGUI name;
     public TextMeshProUGUI count;
     public GameObject 首仓价格;
@@ -42,9 +44,12 @@ public class 赌坊item : MonoBehaviour
     {
         if (bg == null) return;
 
-        bg.sprite = 是否选中 ? ResourcesConfig.Get赌坊Icon亮(赌坊Type) : ResourcesConfig.Get赌坊Icon(赌坊Type);
+        int 坊 = (int)赌坊Type;
+        bg.sprite = 赌坊新图.列表底框(坊);
+        if (建筑 != null) 建筑.sprite = 赌坊新图.列表建筑(坊);
+        if (选中框 != null) 选中框.SetActive(是否选中);
 
-        // 未选中也显示名称和首仓价格，只有图标区分亮/暗
+        // 未选中也显示名称和首仓价格，只有选中框区分状态
         bool 显示信息 = 赌坊Type != 赌坊Type.None;
         name.gameObject.SetActive(显示信息);
         首仓价格.SetActive(显示信息);
@@ -52,5 +57,10 @@ public class 赌坊item : MonoBehaviour
 
         name.text = 赌坊Config.Get多语言赌坊名(赌坊Type);
         count.text = PlayerData.S.格式化数字(赌坊Config.赌坊配置[赌坊Type].首仓价格);
+
+        // 接入说明：第 4~9 档主文字 #FFF0CC、价格 #FFF1D4，其他档 #F9E8BC / #F4E6C8
+        bool 高档 = 坊 >= 4 && 坊 <= 9;
+        name.color = 高档 ? new Color32(255, 240, 204, 255) : new Color32(249, 232, 188, 255);
+        count.color = 高档 ? new Color32(255, 241, 212, 255) : new Color32(244, 230, 200, 255);
     }
 }

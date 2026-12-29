@@ -45,7 +45,7 @@ public class 赌坊界面 : MonoBehaviour
     public Button 更换赌坊maskbutton;
 
     // 底格每行高度：仓库外框高度 = 行数 × 该值，与藏品背包的每格像素+间距对齐
-    private const float 每行高度 = 96f;
+    private const float 每行高度 = 87f;
 
     private 赌坊Type 待切换赌坊 = 赌坊Type.None;
     private readonly Dictionary<QualityType, List<藏品Type>> 品质候选缓存 = new Dictionary<QualityType, List<藏品Type>>();
@@ -517,8 +517,8 @@ public class 赌坊界面 : MonoBehaviour
             if (视图.背景 != null)
             {
                 视图.背景.sprite = 显示轮廓
-                    ? ResourcesConfig.灵植背包格子空
-                    : ResourcesConfig.Get灵植背包格子(config.QualityType);
+                    ? 赌坊新图.空仓格
+                    : 赌坊新图.仓格(config.QualityType);
             }
 
             if (视图.icon节点 != null)
@@ -582,7 +582,7 @@ public class 赌坊界面 : MonoBehaviour
             name节点 = go.transform.Find("name"),
         };
         视图.icon图 = 视图.icon节点 != null ? 视图.icon节点.GetComponent<Image>() : null;
-        视图.name文本 = 视图.name节点 != null ? 视图.name节点.GetComponent<TextMeshProUGUI>() : null;
+        视图.name文本 = 视图.name节点 != null ? 视图.name节点.GetComponentInChildren<TextMeshProUGUI>(true) : null;
 
         藏品使用中.Add(视图);
         return 视图;

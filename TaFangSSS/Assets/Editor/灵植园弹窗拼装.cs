@@ -187,6 +187,13 @@ public static class 灵植园弹窗拼装
         弹窗rt.anchoredPosition = Vector2.zero;
         弹窗rt.sizeDelta = new Vector2(宽, 高);
 
+        // 弹窗范围内自己吃掉点击：否则点到窗底空白会穿透到 mask，把窗口关掉
+        var 挡点击 = 弹窗.GetComponent<Image>();
+        if (挡点击 == null) 挡点击 = 弹窗.gameObject.AddComponent<Image>();
+        挡点击.sprite = null;
+        挡点击.color = new Color(0, 0, 0, 0);
+        挡点击.raycastTarget = true;
+
         var 旧界面 = 弹窗.Find("旧界面");
         if (旧界面 == null)
         {
