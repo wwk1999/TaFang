@@ -143,6 +143,21 @@ public class 传道item : MonoBehaviour
     {
         // 黄品=1 … 荒品=8，统一换算成切图索引 0~7
         int 品序 = Mathf.Clamp((int)qualityType - 1, 0, 7);
+        Color32 品质色 = qualityType switch
+        {
+            QualityType.黄品 => new Color32(107, 103, 92, 255),
+            QualityType.玄品 => new Color32(85, 122, 61, 255),
+            QualityType.地品 => new Color32(75, 113, 145, 255),
+            QualityType.天品 => new Color32(128, 96, 143, 255),
+            QualityType.宇品 => new Color32(177, 131, 50, 255),
+            QualityType.宙品 => new Color32(166, 83, 126, 255),
+            QualityType.洪品 => new Color32(169, 79, 61, 255),
+            QualityType.荒品 => new Color32(62, 131, 125, 255),
+            _ => new Color32(107, 103, 92, 255),
+        };
+        品阶图.color = 品质色;
+        题饰.color = 品质色;
+        边.color = 品质色;
         bg.sprite = 卡底[品序];
         题饰.sprite = 卡饰[品序];
         品阶图.sprite = 阶字[品序];

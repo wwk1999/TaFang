@@ -23,7 +23,23 @@ public class 丹方信息弹窗 : MonoBehaviour
         name.text = $"{丹药Config.Get多语言丹方名(丹药Type)}·{多语言Config.Get多语言阶数(阶数)}";
         品质.text = $"{多语言Config.Get多语言(128)}Lv{丹药Config.Get炼丹等级要求(丹药Type, 阶数)}";
         desc.text = 丹药Config.多语言丹方DescDic[丹药Type];
+        适配描述高度();
     }
+
+    // 弹窗高度随描述文字行数变化：描述多则加长，描述少则缩短
+    private void 适配描述高度()
+    {
+        desc.ForceMeshUpdate();
+        float 描述高 = Mathf.Max(最低描述高, Mathf.Ceil(desc.preferredHeight) + 2f);
+        var 描述Rect = (RectTransform)desc.transform;
+        描述Rect.sizeDelta = new Vector2(描述Rect.sizeDelta.x, 描述高);
+        ((RectTransform)transform).sizeDelta = new Vector2(弹窗宽, 描述顶部 + 描述高 + 底部留白);
+    }
+
+    private const float 弹窗宽 = 461f;
+    private const float 描述顶部 = 148f;
+    private const float 底部留白 = 17f;
+    private const float 最低描述高 = 40f;
 
     /// <summary>切换语言后按当前语言重新取文本</summary>
     public void 切换语言(object[] obj)
