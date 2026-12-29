@@ -16,7 +16,6 @@ public class 土地item : MonoBehaviour
    public Image 成熟;
    public Image 变异;
    public GameObject 进度条;
-   public Image 品质bg;
    public TextMeshProUGUI 品质;
    public Image 进度条imamg;
    public TextMeshProUGUI 进度Count;
@@ -34,6 +33,9 @@ public class 土地item : MonoBehaviour
    public Canvas 进度条canvas;
 
    public GameObject 锁;
+   public 土地item交互 交互;
+   [NonSerialized] public bool 已选中;
+   public static 土地item 选中地块;
 
    public Image 收获Image;
    [NonSerialized] public int index;
@@ -125,6 +127,8 @@ public class 土地item : MonoBehaviour
             ObserverModuleManager.S.SendEvent("SendUIToast", "土地未解锁");
             return;
          }
+
+         设置选中(true);
 
          var 当前选择灵植 = HeroWindowController.S.当前选择灵植;
          if (HeroWindowController.S.是否铲除)
@@ -249,6 +253,28 @@ public class 土地item : MonoBehaviour
       });
    }
 
+   /// <summary>同一时间只保留一块地显示选中框</summary>
+   public void 设置选中(bool 值)
+   {
+      if (已选中 == 值) return;
+      if (值 && 选中地块 != null && 选中地块 != this) 选中地块.设置选中(false);
+      已选中 = 值;
+      if (值) 选中地块 = this;
+      else if (选中地块 == this) 选中地块 = null;
+      if (交互 != null) 交互.刷新();
+   }
+
+   public static void 清除选中()
+   {
+      var 旧 = 选中地块;
+      选中地块 = null;
+      if (旧 != null)
+      {
+         旧.已选中 = false;
+         if (旧.交互 != null) 旧.交互.刷新();
+      }
+   }
+
    public void SetItem()
    {
       进度条canvas.sortingOrder = (int)(进度条canvas.gameObject.transform.position.y * -10)+16000;
@@ -273,6 +299,9 @@ public class 土地item : MonoBehaviour
       {
          if (锁 != null) 锁.SetActive(false);
          成熟icon.gameObject.SetActive(土地.植物成长阶段Type==植物成长阶段Type.成熟);
+         进度条imamg.sprite = 土地.植物成长阶段Type == 植物成长阶段Type.成熟
+            ? 灵植园新图.成熟进度
+            : 灵植园新图.生长进度;
          进度条imamg.fillAmount = 土地.当前time / 土地.所需time;
          进度Count.text = (土地.当前time / 土地.所需time * 100f).ToString("F1")+"%";
          肥料List.SetActive(true);
@@ -295,7 +324,6 @@ public class 土地item : MonoBehaviour
          else
          {
             品质.colorGradientPreset = ResourcesConfig.Get品质TMP(灵植园Config.灵植品质Dic[土地.灵植Type]);
-            品质bg.sprite = ResourcesConfig.Get作物品质背景框(灵植园Config.灵植品质Dic[土地.灵植Type]);
             植物.gameObject.SetActive(true);
             进度条.gameObject.SetActive(true);
             switch (灵植园Config.灵植品质Dic[土地.灵植Type])
@@ -364,5 +392,6 @@ public class 土地item : MonoBehaviour
             }
          }
       }
+      if (交互 != null) 交互.刷新();
    }
 }

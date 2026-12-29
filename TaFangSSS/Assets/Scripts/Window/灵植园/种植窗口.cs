@@ -15,7 +15,7 @@ public class 种植窗口 : MonoBehaviour
     public Button 一键种植大按钮;
     public Image 勾选框;
     public TextMeshProUGUI 数量;
-    public Button 前往商店;
+    public Button 关闭按钮;
 
     private void OnEnable()
     {
@@ -33,11 +33,8 @@ public class 种植窗口 : MonoBehaviour
             勾选框.sprite = PlayerData.S.一键种植 ? 灵植园新图.已选方框 : 灵植园新图.未选方框;
         });
         一键种植大按钮.onClick.AddListener(() => 一键种植.onClick.Invoke());
-        前往商店.onClick.AddListener(() =>
-        {
-            var 界面 = GetComponentInParent<灵植园界面>();
-            if (界面 != null && 界面.灵植商店窗口 != null) 界面.灵植商店窗口.gameObject.SetActive(true);
-        });
+        关闭按钮.onClick.AddListener(() => gameObject.SetActive(false));
+       
         mask.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);

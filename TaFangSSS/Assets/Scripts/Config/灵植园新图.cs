@@ -34,6 +34,17 @@ public static class 灵植园新图
     public static Sprite 品级高亮 => 取("按钮/品级高亮");
 
     public static Sprite 青石 => 取("控件/青石");
+    public static Sprite 生长条底 => 取("控件/生长条底");
+    public static Sprite 生长进度 => 取("控件/生长进度");
+    public static Sprite 成熟进度 => 取("控件/成熟进度");
+    public static Sprite 成熟花标 => 取("控件/成熟花标");
+
+    public static Sprite 土地悬停 => 取("土地/07_悬停");
+    public static Sprite 土地预选 => 取("土地/11_预选");
+    public static Sprite 土地按下 => 取("土地/12_按下");
+    public static Sprite 土地选中 => 取("土地/08_选中");
+    public static Sprite 土地禁用 => 取("土地/13_禁用");
+    public static Sprite 土地不可操作 => 取("土地/14_不可操作");
 
     static Sprite 取(string 名)
     {

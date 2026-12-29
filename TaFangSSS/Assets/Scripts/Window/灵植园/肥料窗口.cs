@@ -17,6 +17,7 @@ public class 肥料窗口 : MonoBehaviour
     public TextMeshProUGUI 数量;
     public TextMeshProUGUI 说明名称;
     public TextMeshProUGUI 说明内容;
+    public Button 关闭按钮;
 
     private void OnEnable()
     {
@@ -35,6 +36,7 @@ public class 肥料窗口 : MonoBehaviour
                  勾选框.sprite = PlayerData.S.一键施肥 ? 灵植园新图.已选方框 : 灵植园新图.未选方框;
              });
         一键施肥大按钮.onClick.AddListener(() => 一键施肥.onClick.Invoke());
+        关闭按钮.onClick.AddListener(() => gameObject.SetActive(false));
         mask.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);

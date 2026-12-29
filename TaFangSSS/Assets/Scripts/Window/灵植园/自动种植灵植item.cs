@@ -12,6 +12,7 @@ public class 自动种植灵植item : MonoBehaviour
    public Image 方框;
    public TextMeshProUGUI name;
    public Button btn;
+   public Image icon;
 
    public void SetItem()
    {
@@ -19,6 +20,7 @@ public class 自动种植灵植item : MonoBehaviour
       底.sprite = 选中 ? 灵植园新图.灵植选项选中底 : 灵植园新图.灵植选项默认底;
       方框.sprite = 选中 ? 灵植园新图.已选方框 : 灵植园新图.未选方框;
       name.text = 灵植园Config.多语言灵植名[灵植Type];
+      icon.sprite = ResourcesConfig.Get灵植成熟Sprite(灵植Type);
    }
 
    public void 自动种植灵植点击(object[] obj)

@@ -20,12 +20,14 @@ public class 土地窗口 : MonoBehaviour
     public TextMeshProUGUI 需要等级;
     public TextMeshProUGUI 需要青石;
     public TextMeshProUGUI 青石;
+    public Button 关闭按钮;
 
     private int 当前index = 1;
 
     private void Start()
     {
         if (mask != null) mask.onClick.AddListener(关闭);
+        关闭按钮.onClick.AddListener(关闭);
         升级Button.onClick.AddListener(升级);
     }
 
@@ -48,6 +50,7 @@ public class 土地窗口 : MonoBehaviour
     private void 关闭()
     {
         gameObject.SetActive(false);
+        土地item.清除选中();
     }
 
     public void SetItem()

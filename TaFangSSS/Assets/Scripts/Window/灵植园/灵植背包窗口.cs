@@ -24,6 +24,7 @@ public class 灵植背包窗口 : MonoBehaviour
     public TextMeshProUGUI 页数;
     public TextMeshProUGUI 总页数;
     public TextMeshProUGUI 数量;
+    public Button 关闭按钮;
 
     private const int 每页个数 = 16;
     private readonly List<灵植背包item数据> 当前列表 = new List<灵植背包item数据>();
@@ -39,6 +40,7 @@ public class 灵植背包窗口 : MonoBehaviour
     private void Start()
     {
         mask.onClick.AddListener(() => { gameObject.SetActive(false); });
+        关闭按钮.onClick.AddListener(() => { gameObject.SetActive(false); });
 
         作物Button.onClick.AddListener(() => { 当前类型 = 灵植背包物品Type.作物; 当前页数 = 1; Show背包(); });
         种子Button.onClick.AddListener(() => { 当前类型 = 灵植背包物品Type.种子; 当前页数 = 1; Show背包(); });

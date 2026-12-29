@@ -14,6 +14,7 @@ public class 自动种植详情弹窗 : MonoBehaviour
    public GameObject 延时肥Content;
    public Button maskButton;
    public Button 种植Button;
+   public Button 关闭按钮;
    public Image[] 肥料行图标;
 
    private const string 灵植预制体 = "Prefabs/Window/灵植园/自动种植灵植item";
@@ -40,6 +41,7 @@ public class 自动种植详情弹窗 : MonoBehaviour
       {
          gameObject.SetActive(false);
       });
+      关闭按钮.onClick.AddListener(() => gameObject.SetActive(false));
       种植Button.onClick.AddListener(() =>
       {
          if (PlayerData.S.自动种植灵植 == 灵植Type.None)

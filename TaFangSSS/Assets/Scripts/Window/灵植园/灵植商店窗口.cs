@@ -25,6 +25,7 @@ public class 灵植商店窗口 : MonoBehaviour
     public TextMeshProUGUI 数量;
     public TextMeshProUGUI 合计;
     public Button 购买Button;
+    public Button 关闭按钮;
 
     private const int 每页个数 = 16;
     private const int 最大数量 = 99;
@@ -61,6 +62,7 @@ public class 灵植商店窗口 : MonoBehaviour
         {
             gameObject.SetActive(false);
         });
+        关闭按钮.onClick.AddListener(() => gameObject.SetActive(false));
         左Button.onClick.AddListener(() =>
         {
             if (页数 > 1)

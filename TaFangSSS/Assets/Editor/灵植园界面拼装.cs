@@ -54,6 +54,10 @@ public static class 灵植园界面拼装
         ("04_园景控件/一键收获底.png", "控件", "一键收获底"),
         ("04_园景控件/收获花饰.png", "控件", "收获花饰"),
         ("04_园景控件/锁.png", "控件", "锁"),
+        ("04_园景控件/生长条底.png", "控件", "生长条底"),
+        ("04_园景控件/生长进度.png", "控件", "生长进度"),
+        ("04_园景控件/成熟进度.png", "控件", "成熟进度"),
+        ("04_园景控件/成熟花标.png", "控件", "成熟花标"),
 
         ("02_土地/02_界面280x140/01_普通土地.png", "土地", "01_普通土地"),
         ("02_土地/02_界面280x140/02_黑土地.png", "土地", "02_黑土地"),
@@ -62,6 +66,12 @@ public static class 灵植园界面拼装
         ("02_土地/02_界面280x140/05_红土地.png", "土地", "05_红土地"),
         ("02_土地/02_界面280x140/09_未解锁.png", "土地", "09_未解锁"),
         ("02_土地/02_界面280x140/10_锁定底色.png", "土地", "10_锁定底色"),
+        ("02_土地/02_界面280x140/07_悬停.png", "土地", "07_悬停"),
+        ("02_土地/02_界面280x140/11_预选.png", "土地", "11_预选"),
+        ("02_土地/02_界面280x140/12_按下.png", "土地", "12_按下"),
+        ("02_土地/02_界面280x140/08_选中.png", "土地", "08_选中"),
+        ("02_土地/02_界面280x140/13_禁用.png", "土地", "13_禁用"),
+        ("02_土地/02_界面280x140/14_不可操作.png", "土地", "14_不可操作"),
 
         // 弹窗窗底
         ("05_窗底/01_自动种植.png", "窗底", "自动种植"),
@@ -309,6 +319,16 @@ public static class 灵植园界面拼装
             var 地块图 = 地块.GetComponent<Image>();
             地块图.sprite = 取图("土地", "01_普通土地");
 
+            // 状态叠层：悬停/预选/按下/选中/禁用/不可操作，同尺寸铺在地块上、植株之下
+            var 状态框 = 内容.Find("状态框") as RectTransform;
+            if (状态框 == null) 状态框 = 节点("状态框", 内容, 0, 0, 280, 140);
+            状态框.SetSiblingIndex(1);
+            var 状态图 = 状态框.GetComponent<Image>();
+            if (状态图 == null) 状态图 = 状态框.gameObject.AddComponent<Image>();
+            状态图.sprite = 取图("土地", "07_悬停");
+            状态图.raycastTarget = false;
+            状态框.gameObject.SetActive(false);
+
             // 植株与生长条沿用旧素材，按地块缩小比例（280/345.6≈0.81）等比缩，保持与地块的相对比例
             var 植物 = 内容.Find("植物");
             if (植物 != null) 植物.localScale = new Vector3(0.49f, 0.49f, 0.49f);
@@ -316,12 +336,69 @@ public static class 灵植园界面拼装
             var 收获 = 内容.Find("收获");
             if (收获 != null) 收获.localScale = new Vector3(0.81f, 0.81f, 0.81f);
 
+            // 生长条按 复用与交互.json / growth 的坐标重排：以地块中心为原点，y 向下
             var 生长条 = 内容.Find("Canvas");
             if (生长条 != null)
             {
                 var 生长条rt = (RectTransform)生长条;
-                生长条rt.anchoredPosition = new Vector2(0, -41.8f);
-                生长条rt.localScale = new Vector3(0.81f, 0.81f, 0.81f);
+                生长条rt.anchoredPosition = Vector2.zero;
+                生长条rt.sizeDelta = new Vector2(280, 140);
+                生长条rt.localScale = Vector3.one;
+                var 条缩放 = 生长条.GetComponent<CanvasScaler>();
+                if (条缩放 != null) 条缩放.enabled = false;
+
+                var 条组 = (RectTransform)生长条.Find("进度条");
+                条组.anchoredPosition = Vector2.zero;
+                条组.sizeDelta = new Vector2(280, 140);
+                条组.localScale = Vector3.one;
+
+                // 品质：只用独立文字，旧紫框透明化（脚本仍会写 sprite）
+                var 品质 = (RectTransform)条组.Find("品质");
+                品质.anchorMin = new Vector2(0.5f, 0.5f);
+                品质.anchorMax = new Vector2(0.5f, 0.5f);
+                品质.pivot = new Vector2(0.5f, 0.5f);
+                品质.anchoredPosition = new Vector2(-59, -29);
+                品质.sizeDelta = new Vector2(28, 28);
+                var 品质字 = 品质.GetComponentInChildren<TextMeshProUGUI>(true);
+                品质字.alignment = TextAlignmentOptions.Center;
+                品质字.fontSize = 22;
+                var 品质底 = 品质.Find("bg");
+                if (品质底 != null) 品质底.GetComponent<Image>().color = new Color(1, 1, 1, 0);
+
+                // 生长条底
+                var 条底 = (RectTransform)条组.Find("bg");
+                条底.anchoredPosition = new Vector2(-11, -31);
+                条底.sizeDelta = new Vector2(124, 28);
+                条底.GetComponent<Image>().sprite = 取图("控件", "生长条底");
+
+                // 进度填充：默认生长进度，成熟时脚本换成成熟进度
+                var 填充 = (RectTransform)条底.Find("image");
+                填充.anchoredPosition = new Vector2(1, -29.5f);
+                填充.sizeDelta = new Vector2(94, 5);
+                var 填充图 = 填充.GetComponent<Image>();
+                填充图.sprite = 取图("控件", "生长进度");
+                填充图.type = Image.Type.Filled;
+                填充图.fillMethod = Image.FillMethod.Horizontal;
+                填充图.fillOrigin = 0;
+                填充图.fillAmount = 1;
+
+                var 百分比 = 填充.Find("count");
+                if (百分比 != null) 百分比.gameObject.SetActive(false);
+
+                // 成熟花标
+                var 成熟花 = (RectTransform)条组.Find("成熟icon");
+                成熟花.anchoredPosition = new Vector2(60, -29);
+                成熟花.sizeDelta = new Vector2(26, 26);
+                成熟花.GetComponent<Image>().sprite = 取图("控件", "成熟花标");
+
+                // 植株名设计稿里不显示，字段保留但隐藏
+                var 名称 = 条组.Find("name");
+                if (名称 != null) 名称.gameObject.SetActive(false);
+
+                // 施肥图标缩到 20×20，贴在地块左下
+                var 肥料 = (RectTransform)生长条.Find("施肥icon队列");
+                肥料.anchoredPosition = new Vector2(-46, -47);
+                foreach (Transform 图标 in 肥料) ((RectTransform)图标).sizeDelta = new Vector2(20, 20);
             }
 
             // 锁标：未解锁时显示（新版地块不再自带锁）
@@ -338,6 +415,12 @@ public static class 灵植园界面拼装
             {
                 comp.锁 = 锁.gameObject;
                 锁.gameObject.SetActive(false);
+
+                var 交互组件 = 地块.gameObject.GetComponent<土地item交互>();
+                if (交互组件 == null) 交互组件 = 地块.gameObject.AddComponent<土地item交互>();
+                交互组件.土地 = comp;
+                交互组件.状态框 = 状态图;
+                comp.交互 = 交互组件;
             }
 
             PrefabUtility.SaveAsPrefabAsset(root, 土地item路径);
