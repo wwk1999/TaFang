@@ -98,6 +98,7 @@ public class MainWindow : MonoBehaviour
     public Button 符文之地按钮;
     public 符文之地窗口 符文之地窗口;
     public Button 设置按钮;
+    public Button 排行榜按钮;
     public Button 游戏设置按钮;
     public GameObject 更多菜单;
     public Canvas canvas;
@@ -969,6 +970,10 @@ public class MainWindow : MonoBehaviour
         设置按钮.onClick.AddListener(() =>
         {
             激活窗口(更多菜单);
+        });
+        排行榜按钮.onClick.AddListener(() =>
+        {
+            WindowController.S.打开排行榜();
         });
         游戏设置按钮.onClick.AddListener(() =>
         {
