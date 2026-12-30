@@ -22,9 +22,9 @@ public class 矿工招募词条item : MonoBehaviour
         bg.onClick.AddListener(() =>
         {
             if (!可交互) return;
-            if (PlayerData.S.自动招募矿工词条.Count >= 3)
+            if (PlayerData.S.自动招募矿工词条.Count >= 4)
             {
-                ObserverModuleManager.S.SendEvent("SendUIToast","最多3个矿工词条");
+                ObserverModuleManager.S.SendEvent("SendUIToast","最多4个矿工词条");
                 return;
             }
             PlayerData.S.自动招募矿工词条.Add(矿工词条类型);

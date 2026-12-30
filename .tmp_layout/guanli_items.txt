@@ -1,0 +1,71 @@
+##### 矿工管理item
+矿工管理item | p=0,0 s=401x148 | 矿工管理item,
+  bg | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+    icon | p=-124,1 s=135x127 | CanvasRenderer,Image,
+    name | p=24,46 s=146x38 | CanvasRenderer,TextMeshProUGUI,
+    类型 | p=51,11 s=200x27 | CanvasRenderer,TextMeshProUGUI,
+    阶数 | p=146,47 s=88x29 | CanvasRenderer,TextMeshProUGUI,
+    等级 | p=51,-21 s=200x27 | CanvasRenderer,TextMeshProUGUI,
+    星级 | p=73,-55 s=243x32 | HorizontalLayoutGroup,
+      星级item | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (1) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (2) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (3) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (4) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (5) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (6) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (7) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (8) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (9) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (10) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+      星级item (11) | p=0,0 s=20x20 | 
+        icon | p=0,0 s=0x0 | CanvasRenderer,Image,
+    选中 | p=0,0 s=0x0 | CanvasRenderer,Image,
+  改名Button | p=114,46 s=33x30 | CanvasRenderer,Image,Button,
+  F 矿工管理item.bg = bg
+  F 矿工管理item.icon = icon
+  F 矿工管理item.name = name
+  F 矿工管理item.类型 = 类型
+  F 矿工管理item.阶数 = 阶数
+  F 矿工管理item.等级 = 等级
+  F 矿工管理item.星级 = 星级
+  F 矿工管理item.改名Button = 改名Button
+  F 矿工管理item.选中 = 选中
+##### 当前装备item
+当前装备item | p=0,0 s=0x0 | 当前装备item,
+  bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+    icon | p=0,0 s=-24x-24 | CanvasRenderer,Image,
+    阶数 | p=-2,34 s=100x26 | CanvasRenderer,TextMeshProUGUI,
+  name | p=1,-76 s=106x26 | CanvasRenderer,TextMeshProUGUI,
+  F 当前装备item.bg = bg
+  F 当前装备item.icon = icon
+  F 当前装备item.阶数 = 阶数
+  F 当前装备item.name = name
+##### 矿工装备背包item
+矿工装备背包item | p=0,0 s=0x0 | 矿工装备背包item,
+  bg | p=0,0 s=0x0 | CanvasRenderer,Image,Button,矿工装备背包itemImage111,
+    icon | p=0,0 s=-20x-20 | CanvasRenderer,Image,
+    阶数 | p=5,35 s=82x25 | CanvasRenderer,TextMeshProUGUI,
+    选中 | p=0,0 s=115x115 | CanvasRenderer,Image,
+    矿工 | p=-31,32 s=100x28 | 
+      bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+        Text (TMP) | p=-1,0 s=-25x0 | CanvasRenderer,TextMeshProUGUI,
+  name | p=0,-67 s=119x34 | CanvasRenderer,TextMeshProUGUI,
+  F 矿工装备背包item.bg = bg
+  F 矿工装备背包item.icon = icon
+  F 矿工装备背包item.阶数 = 阶数
+  F 矿工装备背包item.选中 = 选中
+  F 矿工装备背包item.name = name
+  F 矿工装备背包item.矿工 = 矿工
+  F 矿工装备背包item.矿工名 = Text (TMP)

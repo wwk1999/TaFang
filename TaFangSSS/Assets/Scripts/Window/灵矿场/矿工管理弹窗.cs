@@ -44,7 +44,14 @@ public class 矿工管理弹窗 : MonoBehaviour
     public Button 右翻页;
     public TextMeshProUGUI 页数;
     public TextMeshProUGUI 矿工碎片;
-    private const int 每页个数 = 20;
+    public TextMeshProUGUI 矿工名称;
+
+    public Button 开采页签;
+    public Button 招募页签;
+    public Button 矿洞页签;
+    public Button 背包页签;
+    public Button 宝物页签;
+    private const int 每页个数 = 14;
     private readonly List<矿工装备> 当前列表 = new List<矿工装备>();
     private 矿工装备Type 当前类型 = 矿工装备Type.None;
     private int 当前页数 = 1;
@@ -176,6 +183,28 @@ public class 矿工管理弹窗 : MonoBehaviour
         {
             一键穿戴Button.onClick.AddListener(一键穿戴所有装备);
         }
+        接顶部导航();
+    }
+
+    /// <summary>顶部导航与主页页眉保持同一套入口，切页时先关掉矿工管理页。</summary>
+    private void 接顶部导航()
+    {
+        灵矿场界面 主界面 = GetComponentInParent<灵矿场界面>();
+        void 绑(Button 页签, GameObject 目标界面)
+        {
+            if (页签 == null) return;
+            页签.onClick.AddListener(() =>
+            {
+                gameObject.SetActive(false);
+                if (目标界面 != null) 目标界面.SetActive(true);
+            });
+        }
+
+        绑(开采页签, null);
+        绑(招募页签, 主界面 != null ? 主界面.招募界面 : null);
+        绑(矿洞页签, 主界面 != null ? 主界面.矿洞界面 : null);
+        绑(背包页签, 主界面 != null ? 主界面.背包界面 : null);
+        绑(宝物页签, 主界面 != null ? 主界面.宝物界面 : null);
     }
 
     private void OnDestroy()
@@ -258,8 +287,11 @@ public class 矿工管理弹窗 : MonoBehaviour
         if (当前矿工 == null)
         {
             矿工信息Content.gameObject.SetActive(false);
+            if (矿工名称 != null) 矿工名称.text = string.Empty;
             return;
         }
+
+        if (矿工名称 != null) 矿工名称.text = 当前矿工.name;
 
         矿工升星碎片.text = PlayerData.S.格式化数字(灵矿场Config.Get矿工升星价格(当前矿工.阶数, 当前矿工.QualityType));
         矿工分解碎片.text = PlayerData.S.格式化数字(灵矿场Config.Get矿工分解价格(当前矿工.阶数, 当前矿工.QualityType));
@@ -278,7 +310,6 @@ public class 矿工管理弹窗 : MonoBehaviour
         {
             var item = Instantiate(Resources.Load<GameObject>("Prefabs/Window/灵矿场/矿工词条item"), 特性content.transform)
                 .GetComponent<矿工词条item>();
-            item.GetComponent<RectTransform>().sizeDelta = new Vector2(150,43.5f);
             item.矿工词条类型 = data;
             item.quality = 当前矿工.QualityType;
             item.SetItem();
@@ -321,7 +352,7 @@ public class 矿工管理弹窗 : MonoBehaviour
             item.选中.SetActive(data == 当前选择矿工装备);
         }
 
-        页数.text = 当前页数.ToString();
+        页数.text = 当前页数 + " / " + 总页数;
         刷新筛选按钮();
     }
 

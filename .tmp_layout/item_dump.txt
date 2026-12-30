@@ -1,0 +1,55 @@
+##### Assets/Resources/Prefabs/Window/灵矿场/招募item.prefab
+招募item | p=0,0 s=275x595 | 招募item,
+  bg | p=-15,-36 s=17x116 | CanvasRenderer,Image,
+    icon | p=0,128 s=251x234 | CanvasRenderer,Image,
+    属性 | p=1,-23 s=218x72 | 
+      挖掘速度 | p=46,-22 s=100x35 | 
+        count | p=107,-3 s=120x35 | CanvasRenderer,TextMeshProUGUI,
+        text | p=12,-3 s=124x35 | CanvasRenderer,TextMeshProUGUI,多语言Tool,
+        横线 | p=60,-19 s=219x8 | CanvasRenderer,Image,
+      固定收益 | p=46,-55 s=100x35 | 
+        count | p=107,-3 s=120x35 | CanvasRenderer,TextMeshProUGUI,
+        text | p=12,-3 s=124x35 | CanvasRenderer,TextMeshProUGUI,多语言Tool,
+        横线 | p=60,-19 s=219x8 | CanvasRenderer,Image,
+      成长速度 | p=46,-90 s=100x35 | 
+        count | p=107,-3 s=120x35 | CanvasRenderer,TextMeshProUGUI,
+        text | p=12,-3 s=124x35 | CanvasRenderer,TextMeshProUGUI,多语言Tool,
+        横线 | p=60,-19 s=219x8 | CanvasRenderer,Image,
+      挖矿速度 | p=46,-124 s=100x35 | 
+        count | p=107,-3 s=120x35 | CanvasRenderer,TextMeshProUGUI,
+        text | p=12,-3 s=124x35 | CanvasRenderer,TextMeshProUGUI,多语言Tool,
+        横线 | p=60,-19 s=219x8 | CanvasRenderer,Image,
+    词条 | p=27,-157 s=229x28 | VerticalLayoutGroup,
+      矿工词条item | p=0,0 s=176x33 | 
+        bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+          name | p=0,0 s=0x0 | CanvasRenderer,TextMeshProUGUI,
+      词条item1 (1) | p=0,0 s=176x33 | 
+        bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+          name | p=0,0 s=0x0 | CanvasRenderer,TextMeshProUGUI,
+      词条item1 (2) | p=0,0 s=176x33 | 
+        bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+          name | p=0,0 s=0x0 | CanvasRenderer,TextMeshProUGUI,
+    招募按钮 | p=74,-306 s=105x49 | CanvasRenderer,Image,Button,
+      countent | p=0,0 s=0x0 | HorizontalLayoutGroup,ContentSizeFitter,
+        Text (TMP) | p=22,-11 s=44x0 | CanvasRenderer,TextMeshProUGUI,ContentSizeFitter,多语言Tool,
+    名称 | p=-3,313 s=245x54 | 
+      bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+      Text (TMP) | p=3,-1 s=200x40 | CanvasRenderer,TextMeshProUGUI,
+    类型 | p=-1,266 s=279x43 | CanvasRenderer,TextMeshProUGUI,
+    灵魂 | p=-56,-304 s=153x42 | 
+      count | p=1,0 s=155x42 | CanvasRenderer,TextMeshProUGUI,
+    已招募 | p=75,-308 s=100x39 | 
+      bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+        Text (TMP) | p=0,0 s=0x0 | CanvasRenderer,TextMeshProUGUI,
+##### Assets/Resources/Prefabs/Window/灵矿场/矿工词条item.prefab
+矿工词条item | p=0,0 s=176x33 | 矿工词条item,
+  bg | p=0,0 s=0x0 | CanvasRenderer,Image,矿工词条itemImage,
+    name | p=0,0 s=0x0 | CanvasRenderer,TextMeshProUGUI,
+##### Assets/Resources/Prefabs/Window/灵矿场/矿工招募词条item.prefab
+矿工招募词条item | p=0,0 s=176x40 | 矿工招募词条item,
+  bg | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+    name | p=0,0 s=0x0 | CanvasRenderer,TextMeshProUGUI,
+##### Assets/Resources/Prefabs/Window/灵矿场/矿工列表item.prefab
+矿工列表item | p=0,0 s=187x64 | 矿工列表item,
+  Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+    Text (TMP) | p=0,0 s=0x0 | CanvasRenderer,TextMeshProUGUI,

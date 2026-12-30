@@ -42,13 +42,13 @@ public class 矿工列表item : MonoBehaviour
         name.text = 多语言Config.Get多语言阶数(阶数);
         if (HeroWindowController.S.灵矿场当前招募阶数 == 阶数)
         {
-            bg.image.sprite = ResourcesConfig.灵矿场按钮亮;
-            name.color = Color.white;
+            bg.image.sprite = ResourcesConfig.灵矿场阶位亮;
+            name.color = new Color(1f, 0.945f, 0.77f);
         }
         else
         {
-            bg.image.sprite = ResourcesConfig.灵矿场按钮暗;
-            name.color = Color.black;
+            bg.image.sprite = ResourcesConfig.灵矿场阶位暗;
+            name.color = new Color(0.96f, 0.91f, 0.78f);
         }
     }
 }

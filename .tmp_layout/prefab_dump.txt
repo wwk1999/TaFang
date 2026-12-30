@@ -1,0 +1,208 @@
+##### 矿工招募弹窗
+矿工招募弹窗 | p=0,0 s=0x0 | 矿工招募弹窗, (off)
+  Image | p=0,0 s=0x0 | CanvasRenderer,Image, (off)
+  mask | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+  弹窗 | p=1,-10 s=1706x996 | CanvasRenderer,Image,
+    矿工列表 | p=-736,-105 s=187x857 | VerticalLayoutGroup,
+      矿工列表item | p=94,-32 s=187x64 | 矿工列表item,
+        Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+      矿工列表item (1) | p=94,-96 s=187x64 | 矿工列表item,
+        Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+      矿工列表item (2) | p=94,-160 s=187x64 | 矿工列表item,
+        Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+      矿工列表item (3) | p=94,-224 s=187x64 | 矿工列表item,
+        Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+      矿工列表item (4) | p=94,-288 s=187x64 | 矿工列表item,
+        Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+      矿工列表item (5) | p=94,-352 s=187x64 | 矿工列表item,
+        Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+      矿工列表item (6) | p=94,-416 s=187x64 | 矿工列表item,
+        Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+      矿工列表item (7) | p=94,-480 s=187x64 | 矿工列表item,
+        Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+      矿工列表item (8) | p=94,-543 s=187x64 | 矿工列表item,
+        Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+      矿工列表item (9) | p=94,-607 s=187x64 | 矿工列表item,
+        Button | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+    招募列表 | p=75,-2 s=1379x599 | HorizontalLayoutGroup,
+      招募item (1) | p=138,-297 s=275x595 | 招募item,
+        bg | p=-15,-36 s=17x116 | CanvasRenderer,Image,
+          ...(8 子节点)
+      招募item (2) | p=434,-297 s=275x595 | 招募item,
+        bg | p=-15,-36 s=17x116 | CanvasRenderer,Image,
+          ...(8 子节点)
+      招募item (3) | p=730,-297 s=275x595 | 招募item,
+        bg | p=-15,-36 s=17x116 | CanvasRenderer,Image,
+          ...(8 子节点)
+      招募item (4) | p=1027,-297 s=275x595 | 招募item,
+        bg | p=-15,-36 s=17x116 | CanvasRenderer,Image,
+          ...(8 子节点)
+      招募item (5) | p=1323,-297 s=275x595 | 招募item,
+        bg | p=-15,-36 s=17x116 | CanvasRenderer,Image,
+          ...(8 子节点)
+    刷新按钮 | p=78,-439 s=158x55 | CanvasRenderer,Image,Button,
+      countent | p=0,0 s=-118x-35 | HorizontalLayoutGroup,ContentSizeFitter,
+        Text (TMP) | p=20,-10 s=40x20 | CanvasRenderer,TextMeshProUGUI,ContentSizeFitter,多语言Tool,
+      灵魂 (1) | p=-200,-3 s=225x42 | 
+        count | p=18,0 s=189x42 | CanvasRenderer,TextMeshProUGUI,
+    招募十次 | p=438,-439 s=158x55 | CanvasRenderer,Image,Button,
+      countent | p=0,0 s=-78x-35 | HorizontalLayoutGroup,ContentSizeFitter,
+        Text (TMP) | p=40,-10 s=80x20 | CanvasRenderer,TextMeshProUGUI,ContentSizeFitter,多语言Tool,
+    招募百次 | p=649,-439 s=158x55 | CanvasRenderer,Image,Button,
+      countent | p=0,0 s=-78x-35 | HorizontalLayoutGroup,ContentSizeFitter,
+        Text (TMP) | p=40,-10 s=80x20 | CanvasRenderer,TextMeshProUGUI,ContentSizeFitter,多语言Tool,
+    标题 | p=2,438 s=430x100 | 
+      bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+      Text (TMP) | p=-1,-1 s=-85x-29 | CanvasRenderer,TextMeshProUGUI,多语言Tool,
+    顶部 | p=93,370 s=1456x62 | 
+      bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+      矿工人数 | p=-581,-2 s=270x49 | 
+        text | p=112,0 s=200x0 | CanvasRenderer,TextMeshProUGUI,多语言Tool,
+        count | p=131,0 s=158x50 | CanvasRenderer,TextMeshProUGUI,
+      自动招募 | p=-339,0 s=160x47 | CanvasRenderer,Image,Button,
+        Text (TMP) | p=0,0 s=0x0 | CanvasRenderer,TextMeshProUGUI,多语言Tool,
+    灵魂 | p=575,442 s=287x55 | 
+      bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+      Text (TMP) | p=-77,-1 s=63x48 | CanvasRenderer,TextMeshProUGUI,多语言Tool,
+      count | p=29,-1 s=148x48 | CanvasRenderer,TextMeshProUGUI,
+    退出按钮 | p=792,447 s=51x48 | CanvasRenderer,Image,Button,
+      X | p=0,0 s=-14x-14 | CanvasRenderer,Image,
+    Text (TMP) | p=801,-128 s=200x50 | CanvasRenderer,TextMeshProUGUI,
+    自动解雇 | p=408,370 s=839x62 | HorizontalLayoutGroup,
+      普通 | p=80,-29 s=159x35 | 
+        icon | p=36,-17 s=72x35 | CanvasRenderer,Image,Button,
+        Text (TMP) | p=116,-18 s=87x36 | CanvasRenderer,TextMeshProUGUI,
+      稀有 | p=239,-29 s=159x35 | 
+        icon | p=36,-17 s=72x35 | CanvasRenderer,Image,Button,
+        Text (TMP) | p=116,-18 s=87x36 | CanvasRenderer,TextMeshProUGUI,
+      罕见 | p=399,-29 s=159x35 | 
+        icon | p=36,-17 s=72x35 | CanvasRenderer,Image,Button,
+        Text (TMP) | p=116,-18 s=87x36 | CanvasRenderer,TextMeshProUGUI,
+      神话 | p=558,-29 s=159x35 | 
+        icon | p=36,-17 s=72x35 | CanvasRenderer,Image,Button,
+        Text (TMP) | p=116,-18 s=87x36 | CanvasRenderer,TextMeshProUGUI,
+      永恒 | p=717,-29 s=159x35 | 
+        icon | p=36,-17 s=72x35 | CanvasRenderer,Image,Button,
+        Text (TMP) | p=116,-18 s=87x36 | CanvasRenderer,TextMeshProUGUI,
+  F m_Script = 矿工招募弹窗(MonoScript)
+  F exitButton = 退出按钮(Button)
+  F maskButton = mask(Button)
+  F 灵魂 = count(TextMeshProUGUI)
+  F 阶数列表 = 矿工列表(GameObject)
+  F 招募列表 = 招募列表(GameObject)
+  F 矿工人数 = count(TextMeshProUGUI)
+  F 自动招募 = 自动招募(Button)
+  F 矿工招募详情弹窗 = 矿工招募详情弹窗(矿工招募详情弹窗)
+  F 刷新灵魂 = count(TextMeshProUGUI)
+  F 刷新 = 刷新按钮(Button)
+  F 招募item1 = 招募item (1)(招募item)
+  F 招募item2 = 招募item (2)(招募item)
+  F 招募item3 = 招募item (3)(招募item)
+  F 招募item4 = 招募item (4)(招募item)
+  F 招募item5 = 招募item (5)(招募item)
+  F 招募十次 = 招募十次(Button)
+  F 招募百次 = 招募百次(Button)
+  F 自动解雇白 = icon(Button)
+  F 自动解雇蓝 = icon(Button)
+  F 自动解雇橙 = icon(Button)
+  F 自动解雇红 = icon(Button)
+  F 自动解雇彩 = icon(Button)
+##### 矿工招募详情弹窗
+矿工招募详情弹窗 |  | 矿工招募详情弹窗, (off)
+  Canvas | p=0,0 s=1920x1080 | Canvas,CanvasScaler,GraphicRaycaster,
+    mask | p=0,0 s=0x0 | CanvasRenderer,Image,Button,
+    bg | p=0,-101 s=1161x550 | CanvasRenderer,Image,
+      品质 | p=53,217 s=936x62 | 
+        bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+        toggle | p=5,0 s=926x62 | HorizontalLayoutGroup,
+          ...(5 子节点)
+        Text (TMP) | p=-527,0 s=115x50 | CanvasRenderer,TextMeshProUGUI,多语言Tool,
+      数值 | p=53,130 s=936x62 | 
+        bg | p=0,-63 s=0x126 | CanvasRenderer,Image,
+        Text (TMP) | p=-527,0 s=115x50 | CanvasRenderer,TextMeshProUGUI,多语言Tool,
+        挖掘速度 | p=-235,-20 s=469x75 | 
+          ...(10 子节点)
+        固定收益 | p=236,-20 s=469x75 | 
+          ...(10 子节点)
+        挖宝速度 | p=236,-106 s=469x75 | 
+          ...(10 子节点)
+        成长速度 | p=-235,-106 s=469x75 | 
+          ...(10 子节点)
+      词条 | p=53,-76 s=936x62 | 
+        bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+        所选词条 | p=5,0 s=926x62 | HorizontalLayoutGroup,
+          ...(3 子节点)
+        Text (TMP) | p=-552,0 s=146x50 | CanvasRenderer,TextMeshProUGUI,
+        删除按钮 | p=250,0 s=147x45 | CanvasRenderer,Image,Button,
+          ...(1 子节点)
+        词条 | p=5,-75 s=926x62 | HorizontalLayoutGroup,
+          ...(4 子节点)
+      矿工类型 | p=53,52 s=936x62 | 
+        bg | p=0,0 s=0x0 | CanvasRenderer,Image,
+        toggle | p=-17,0 s=926x62 | HorizontalLayoutGroup,
+          ...(5 子节点)
+        Text (TMP) | p=-551,0 s=143x50 | CanvasRenderer,TextMeshProUGUI,
+  F m_Script = 矿工招募详情弹窗(MonoScript)
+  F 普通品质 = icon(Button)
+  F 稀有品质 = icon(Button)
+  F 罕见品质 = icon(Button)
+  F 神话品质 = icon(Button)
+  F 永恒品质 = icon(Button)
+  F 挖掘速度Text = count(TextMeshProUGUI)
+  F 固定收益Text = count(TextMeshProUGUI)
+  F 挖宝速度Text = count(TextMeshProUGUI)
+  F 成长速度Text = count(TextMeshProUGUI)
+  F 挖掘速度加1 = 加1(Button)
+  F 挖掘速度加10 = 加10(Button)
+  F 挖掘速度加100 = 加100(Button)
+  F 挖掘速度加1000 = 加1000(Button)
+  F 挖掘速度减1 = 减1(Button)
+  F 挖掘速度减10 = 减10(Button)
+  F 挖掘速度减100 = 减100(Button)
+  F 挖掘速度减1000 = 减1000(Button)
+  F 固定收益加1 = 加1(Button)
+  F 固定收益加10 = 加10(Button)
+  F 固定收益加100 = 加100(Button)
+  F 固定收益加1000 = 加1000(Button)
+  F 固定收益减1 = 减1(Button)
+  F 固定收益减10 = 减10(Button)
+  F 固定收益减100 = 减100(Button)
+  F 固定收益减1000 = 减1000(Button)
+  F 成长速度加1 = 加1(Button)
+  F 成长速度加10 = 加10(Button)
+  F 成长速度加100 = 加100(Button)
+  F 成长速度加1000 = 加1000(Button)
+  F 成长速度减1 = 减1(Button)
+  F 成长速度减10 = 减10(Button)
+  F 成长速度减100 = 减100(Button)
+  F 成长速度减1000 = 减1000(Button)
+  F 挖宝速度加1 = 加1(Button)
+  F 挖宝速度加10 = 加10(Button)
+  F 挖宝速度加100 = 加100(Button)
+  F 挖宝速度加1000 = 加1000(Button)
+  F 挖宝速度减1 = 减1(Button)
+  F 挖宝速度减10 = 减10(Button)
+  F 挖宝速度减100 = 减100(Button)
+  F 挖宝速度减1000 = 减1000(Button)
+  F 词条Content = 所选词条(GameObject)
+  F 删除Button = 删除按钮(Button)
+  F 挖掘速度词条 = bg(Button)
+  F 固定收益词条 = bg(Button)
+  F 挖宝速度词条 = bg(Button)
+  F 成长速度词条 = bg(Button)
+  F 疾行矿工 = icon(Button)
+  F 多宝矿工 = icon(Button)
+  F 秀灵矿工 = icon(Button)
+  F 守脉矿工 = icon(Button)
+  F 全脉矿工 = icon(Button)
+  F maskButton = mask(Button)

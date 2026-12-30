@@ -47,6 +47,27 @@ public class ResourcesConfig : MonoBehaviour
 	public static Sprite 灵矿场名册条目橙;
 	public static Sprite 灵矿场名册条目红;
 	public static Sprite 灵矿场名册条目彩;
+	public static Sprite 灵矿场装备格白;
+	public static Sprite 灵矿场装备格蓝;
+	public static Sprite 灵矿场装备格橙;
+	public static Sprite 灵矿场装备格红;
+	public static Sprite 灵矿场装备格彩;
+	public static Sprite 灵矿场装备格空;
+	public static Sprite 灵矿场物品底框白;
+	public static Sprite 灵矿场物品底框蓝;
+	public static Sprite 灵矿场物品底框橙;
+	public static Sprite 灵矿场物品底框红;
+	public static Sprite 灵矿场物品底框彩;
+	public static Sprite 灵矿场物品品质图框白;
+	public static Sprite 灵矿场物品品质图框蓝;
+	public static Sprite 灵矿场物品品质图框橙;
+	public static Sprite 灵矿场物品品质图框红;
+	public static Sprite 灵矿场物品品质图框彩;
+	public static Sprite 灵矿场物品名称条白;
+	public static Sprite 灵矿场物品名称条蓝;
+	public static Sprite 灵矿场物品名称条橙;
+	public static Sprite 灵矿场物品名称条红;
+	public static Sprite 灵矿场物品名称条彩;
 	public static Sprite[] 矿工装备稿子;
 	public static Sprite[] 矿工装备衣服;
 	public static Sprite[] 矿工装备护手;
@@ -56,6 +77,13 @@ public class ResourcesConfig : MonoBehaviour
 	public static Sprite 灵矿场按钮暗;
 	public static Sprite 灵矿场勾选框亮;
 	public static Sprite 灵矿场勾选框暗;
+	public static Sprite 灵矿场开关亮;
+	public static Sprite 灵矿场开关暗;
+	public static Sprite 灵矿场阶位亮;
+	public static Sprite 灵矿场阶位暗;
+	public static Sprite 灵矿场词条签;
+	public static Sprite 灵矿场删除亮;
+	public static Sprite 灵矿场删除暗;
 
 	public static Dictionary<矿工类型, Sprite[,]> 矿工头像SpriteCache = new Dictionary<矿工类型, Sprite[,]>();
 	public static Dictionary<矿工类型, Sprite[,]> 矿工立绘SpriteCache = new Dictionary<矿工类型, Sprite[,]>();
@@ -9378,6 +9406,58 @@ public static Sprite 缚霞流光绫藏品;
 		return null;
 	}
 
+	public static Sprite Get灵矿场装备格(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场装备格白;
+			case QualityType.地品: return 灵矿场装备格蓝;
+			case QualityType.宇品: return 灵矿场装备格橙;
+			case QualityType.洪品: return 灵矿场装备格红;
+			case QualityType.荒品: return 灵矿场装备格彩;
+		}
+		return 灵矿场装备格白;
+	}
+
+	public static Sprite Get灵矿场物品底框(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场物品底框白;
+			case QualityType.地品: return 灵矿场物品底框蓝;
+			case QualityType.宇品: return 灵矿场物品底框橙;
+			case QualityType.洪品: return 灵矿场物品底框红;
+			case QualityType.荒品: return 灵矿场物品底框彩;
+		}
+		return 灵矿场物品底框白;
+	}
+
+	public static Sprite Get灵矿场物品品质图框(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场物品品质图框白;
+			case QualityType.地品: return 灵矿场物品品质图框蓝;
+			case QualityType.宇品: return 灵矿场物品品质图框橙;
+			case QualityType.洪品: return 灵矿场物品品质图框红;
+			case QualityType.荒品: return 灵矿场物品品质图框彩;
+		}
+		return 灵矿场物品品质图框白;
+	}
+
+	public static Sprite Get灵矿场物品名称条(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场物品名称条白;
+			case QualityType.地品: return 灵矿场物品名称条蓝;
+			case QualityType.宇品: return 灵矿场物品名称条橙;
+			case QualityType.洪品: return 灵矿场物品名称条红;
+			case QualityType.荒品: return 灵矿场物品名称条彩;
+		}
+		return 灵矿场物品名称条白;
+	}
+
 	private static Sprite[] 灵矿Sprites;
 	private static Sprite[] 宝箱Sprites;
 	private static Sprite[] 宝物Sprites;
@@ -9600,6 +9680,34 @@ public static Sprite 缚霞流光绫藏品;
 		灵矿场按钮暗=Resources.Load<Sprite>("Sprite/灵矿场/按钮暗");
 		灵矿场勾选框亮=Resources.Load<Sprite>("Sprite/灵矿场/勾选框亮");
 		灵矿场勾选框暗=Resources.Load<Sprite>("Sprite/灵矿场/勾选框暗");
+		灵矿场开关亮=Resources.Load<Sprite>("Sprite/灵矿场/开关亮");
+		灵矿场开关暗=Resources.Load<Sprite>("Sprite/灵矿场/开关暗");
+		灵矿场阶位亮=Resources.Load<Sprite>("Sprite/灵矿场/阶位亮");
+		灵矿场阶位暗=Resources.Load<Sprite>("Sprite/灵矿场/阶位暗");
+		灵矿场词条签=Resources.Load<Sprite>("Sprite/灵矿场/词条签");
+		灵矿场删除亮=Resources.Load<Sprite>("Sprite/灵矿场/删除底亮");
+		灵矿场删除暗=Resources.Load<Sprite>("Sprite/灵矿场/删除底暗");
+		灵矿场装备格白=Resources.Load<Sprite>("Sprite/灵矿场/装备格白");
+		灵矿场装备格蓝=Resources.Load<Sprite>("Sprite/灵矿场/装备格蓝");
+		灵矿场装备格橙=Resources.Load<Sprite>("Sprite/灵矿场/装备格橙");
+		灵矿场装备格红=Resources.Load<Sprite>("Sprite/灵矿场/装备格红");
+		灵矿场装备格彩=Resources.Load<Sprite>("Sprite/灵矿场/装备格彩");
+		灵矿场装备格空=Resources.Load<Sprite>("Sprite/灵矿场/装备格空");
+		灵矿场物品底框白=Resources.Load<Sprite>("Sprite/灵矿场/物品底框白");
+		灵矿场物品底框蓝=Resources.Load<Sprite>("Sprite/灵矿场/物品底框蓝");
+		灵矿场物品底框橙=Resources.Load<Sprite>("Sprite/灵矿场/物品底框橙");
+		灵矿场物品底框红=Resources.Load<Sprite>("Sprite/灵矿场/物品底框红");
+		灵矿场物品底框彩=Resources.Load<Sprite>("Sprite/灵矿场/物品底框彩");
+		灵矿场物品品质图框白=Resources.Load<Sprite>("Sprite/灵矿场/物品品质图框白");
+		灵矿场物品品质图框蓝=Resources.Load<Sprite>("Sprite/灵矿场/物品品质图框蓝");
+		灵矿场物品品质图框橙=Resources.Load<Sprite>("Sprite/灵矿场/物品品质图框橙");
+		灵矿场物品品质图框红=Resources.Load<Sprite>("Sprite/灵矿场/物品品质图框红");
+		灵矿场物品品质图框彩=Resources.Load<Sprite>("Sprite/灵矿场/物品品质图框彩");
+		灵矿场物品名称条白=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条白");
+		灵矿场物品名称条蓝=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条蓝");
+		灵矿场物品名称条橙=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条橙");
+		灵矿场物品名称条红=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条红");
+		灵矿场物品名称条彩=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条彩");
 
 		锻造石=Get道具2Sprite(14);
 		职业经验=Get道具Sprite(12);

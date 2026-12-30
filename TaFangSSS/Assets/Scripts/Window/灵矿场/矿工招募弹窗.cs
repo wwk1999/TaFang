@@ -33,18 +33,24 @@ public class 矿工招募弹窗 : MonoBehaviour
     public Button 自动解雇红;
     public Button 自动解雇彩;
 
+    public Button 开采页签;
+    public Button 矿工页签;
+    public Button 矿洞页签;
+    public Button 背包页签;
+    public Button 宝物页签;
+
     public void Show自动解雇()
     {
-        自动解雇白.image.sprite = PlayerData.S.自动解雇白 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动解雇蓝.image.sprite = PlayerData.S.自动解雇蓝 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动解雇橙.image.sprite = PlayerData.S.自动解雇橙 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动解雇红.image.sprite = PlayerData.S.自动解雇红 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
-        自动解雇彩.image.sprite = PlayerData.S.自动解雇彩 ? ResourcesConfig.toggle亮 : ResourcesConfig.toggle暗;
+        自动解雇白.image.sprite = PlayerData.S.自动解雇白 ? ResourcesConfig.灵矿场开关亮 : ResourcesConfig.灵矿场开关暗;
+        自动解雇蓝.image.sprite = PlayerData.S.自动解雇蓝 ? ResourcesConfig.灵矿场开关亮 : ResourcesConfig.灵矿场开关暗;
+        自动解雇橙.image.sprite = PlayerData.S.自动解雇橙 ? ResourcesConfig.灵矿场开关亮 : ResourcesConfig.灵矿场开关暗;
+        自动解雇红.image.sprite = PlayerData.S.自动解雇红 ? ResourcesConfig.灵矿场开关亮 : ResourcesConfig.灵矿场开关暗;
+        自动解雇彩.image.sprite = PlayerData.S.自动解雇彩 ? ResourcesConfig.灵矿场开关亮 : ResourcesConfig.灵矿场开关暗;
     }
     private void OnEnable()
     {
         Show自动解雇();
-        矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
+        矿工人数.text = PlayerData.S.矿工列表.Count + " / " + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
         if (PlayerData.S.当前招募矿工列表 == null || PlayerData.S.当前招募矿工列表.Count == 0)
         {
             灵矿场Config.刷新招募列表(1);
@@ -62,7 +68,7 @@ public class 矿工招募弹窗 : MonoBehaviour
 
     public void 矿工招募(object[] obj)
     {
-        矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
+        矿工人数.text = PlayerData.S.矿工列表.Count + " / " + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
         灵魂.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
     }
 
@@ -73,7 +79,7 @@ public class 矿工招募弹窗 : MonoBehaviour
 
     public void 矿工列表item点击(object[] obj)
     {
-        刷新灵魂.text = "灵魂"+PlayerData.S.格式化数字(灵矿场Config.Get刷新价格(HeroWindowController.S.灵矿场当前招募阶数));
+        刷新灵魂.text = PlayerData.S.格式化数字(灵矿场Config.Get刷新价格(HeroWindowController.S.灵矿场当前招募阶数));
     }
     private void Start()
     {
@@ -130,7 +136,28 @@ public class 矿工招募弹窗 : MonoBehaviour
         {
             刷新招募();
         });
-      
+        接顶部导航();
+    }
+
+    /// <summary>顶部导航与主页页眉保持同一套入口，切页时先关掉招募页。</summary>
+    private void 接顶部导航()
+    {
+        灵矿场界面 主界面 = GetComponentInParent<灵矿场界面>();
+        void 绑(Button 页签, GameObject 目标界面)
+        {
+            if (页签 == null) return;
+            页签.onClick.AddListener(() =>
+            {
+                gameObject.SetActive(false);
+                if (目标界面 != null) 目标界面.SetActive(true);
+            });
+        }
+
+        绑(开采页签, null);
+        绑(矿工页签, 主界面 != null ? 主界面.矿工界面 : null);
+        绑(矿洞页签, 主界面 != null ? 主界面.矿洞界面 : null);
+        绑(背包页签, 主界面 != null ? 主界面.背包界面 : null);
+        绑(宝物页签, 主界面 != null ? 主界面.宝物界面 : null);
     }
 
     public void 刷新招募()
@@ -146,7 +173,7 @@ public class 矿工招募弹窗 : MonoBehaviour
         ShowToast自动解雇(获得碎片);
         Show招募列表();
         PlayerData.S.PropListDic[PropType.灵魂] -= 价格;
-        矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
+        矿工人数.text = PlayerData.S.矿工列表.Count + " / " + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
         灵魂.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
     }
     
@@ -168,7 +195,7 @@ public class 矿工招募弹窗 : MonoBehaviour
         ShowToast自动解雇(获得碎片);
         Show招募列表();
         PlayerData.S.PropListDic[PropType.灵魂] -= 价格;
-        矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
+        矿工人数.text = PlayerData.S.矿工列表.Count + " / " + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
         灵魂.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
     }
     
@@ -190,7 +217,7 @@ public class 矿工招募弹窗 : MonoBehaviour
         ShowToast自动解雇(获得碎片);
         Show招募列表();
         PlayerData.S.PropListDic[PropType.灵魂] -= 价格;
-        矿工人数.text = PlayerData.S.矿工列表.Count + "/" + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
+        矿工人数.text = PlayerData.S.矿工列表.Count + " / " + 灵矿场Config.矿工人数上限配置[PlayerData.S.矿洞矿工人数等级].人数;
         灵魂.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.灵魂]);
     }
 
@@ -369,7 +396,7 @@ public class 矿工招募弹窗 : MonoBehaviour
 
     public void Show招募列表()
     {
-        刷新灵魂.text = "灵魂"+PlayerData.S.格式化数字(灵矿场Config.Get刷新价格(HeroWindowController.S.灵矿场当前招募阶数));
+        刷新灵魂.text = PlayerData.S.格式化数字(灵矿场Config.Get刷新价格(HeroWindowController.S.灵矿场当前招募阶数));
         招募item1.矿工 = PlayerData.S.当前招募矿工列表[0];
         招募item1.SetItem();
         招募item2.矿工 = PlayerData.S.当前招募矿工列表[1];

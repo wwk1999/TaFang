@@ -55,7 +55,7 @@ public class 招募item : MonoBehaviour
     {
         招募Button.gameObject.SetActive(!矿工.已被招募);
         已招募.gameObject.SetActive(矿工.已被招募);
-        灵魂.text = 多语言Config.Get多语言(36)+PlayerData.S.格式化数字(灵矿场Config.Get矿工价格(矿工.阶数, 矿工.QualityType));
+        灵魂.text = PlayerData.S.格式化数字(灵矿场Config.Get矿工价格(矿工.阶数, 矿工.QualityType));
         类型.text = 灵矿场Config.多语言矿工类型string[矿工.矿工类型];
         标签.text = 多语言Config.Get多语言阶数(矿工.阶数) + "·" + 灵矿场Config.多语言矿工品质string[矿工.QualityType];
         icon.sprite = ResourcesConfig.Get矿工头像(矿工.矿工类型, 矿工.阶数, 矿工.QualityType);

@@ -57,6 +57,8 @@ public class 矿工招募详情弹窗 : MonoBehaviour
 
     public GameObject 词条Content;
     public Button 删除Button;
+    public TextMeshProUGUI 删除文字;
+    public GameObject 不限词条提示;
     
     public Button 挖掘速度词条;
     public Button 固定收益词条;
@@ -70,6 +72,7 @@ public class 矿工招募详情弹窗 : MonoBehaviour
     public Button 全脉矿工;
 
     public Button maskButton;
+    public Button 关闭Button;
 
     private void OnEnable()
     {
@@ -85,11 +88,18 @@ public class 矿工招募详情弹窗 : MonoBehaviour
         {
             gameObject.SetActive(false);
         });
+        if (关闭Button != null)
+        {
+            关闭Button.onClick.AddListener(() =>
+            {
+                gameObject.SetActive(false);
+            });
+        }
         挖掘速度词条.onClick.AddListener(() =>
         {
-            if (PlayerData.S.自动招募矿工词条.Count >= 3)
+            if (PlayerData.S.自动招募矿工词条.Count >= 4)
             {
-                ObserverModuleManager.S.SendEvent("SendUIToast","最多3个矿工词条");
+                ObserverModuleManager.S.SendEvent("SendUIToast","最多4个矿工词条");
                 return;
             }
             PlayerData.S.自动招募矿工词条.Add(矿工词条类型.百分比加挖掘速度);
@@ -98,9 +108,9 @@ public class 矿工招募详情弹窗 : MonoBehaviour
         
         挖宝速度词条.onClick.AddListener(() =>
         {
-            if (PlayerData.S.自动招募矿工词条.Count >= 3)
+            if (PlayerData.S.自动招募矿工词条.Count >= 4)
             {
-                ObserverModuleManager.S.SendEvent("SendUIToast","最多3个矿工词条");
+                ObserverModuleManager.S.SendEvent("SendUIToast","最多4个矿工词条");
                 return;
             }
             PlayerData.S.自动招募矿工词条.Add(矿工词条类型.百分比加挖宝速度);
@@ -109,9 +119,9 @@ public class 矿工招募详情弹窗 : MonoBehaviour
         
         成长速度词条.onClick.AddListener(() =>
         {
-            if (PlayerData.S.自动招募矿工词条.Count >= 3)
+            if (PlayerData.S.自动招募矿工词条.Count >= 4)
             {
-                ObserverModuleManager.S.SendEvent("SendUIToast","最多3个矿工词条");
+                ObserverModuleManager.S.SendEvent("SendUIToast","最多4个矿工词条");
                 return;
             }
             PlayerData.S.自动招募矿工词条.Add(矿工词条类型.百分比加成长速度);
@@ -120,9 +130,9 @@ public class 矿工招募详情弹窗 : MonoBehaviour
         
         固定收益词条.onClick.AddListener(() =>
         {
-            if (PlayerData.S.自动招募矿工词条.Count >= 3)
+            if (PlayerData.S.自动招募矿工词条.Count >= 4)
             {
-                ObserverModuleManager.S.SendEvent("SendUIToast","最多3个矿工词条");
+                ObserverModuleManager.S.SendEvent("SendUIToast","最多4个矿工词条");
                 return;
             }
             PlayerData.S.自动招募矿工词条.Add(矿工词条类型.百分比加固定收益);
@@ -401,6 +411,15 @@ public class 矿工招募详情弹窗 : MonoBehaviour
         {
             Destroy(item.gameObject);
         }
+
+        int 个数 = PlayerData.S.自动招募矿工词条.Count;
+        if (不限词条提示 != null) 不限词条提示.SetActive(个数 == 0);
+        if (删除Button != null)
+        {
+            删除Button.interactable = 个数 > 0;
+            删除Button.image.sprite = 个数 > 0 ? ResourcesConfig.灵矿场删除亮 : ResourcesConfig.灵矿场删除暗;
+        }
+        if (删除文字 != null) 删除文字.color = 个数 > 0 ? new Color(1f, 0.94f, 0.82f) : new Color(0.47f, 0.47f, 0.42f);
 
         foreach (var item in PlayerData.S.自动招募矿工词条)
         {
