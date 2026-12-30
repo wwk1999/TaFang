@@ -113,7 +113,7 @@ public class 符文洗练panel : MonoBehaviour
     {
         foreach (Transform item in 符文筛选Content.transform)
         {
-            Destroy(item.gameObject);
+            DestroyImmediate(item.gameObject);
         }
         var item0 = Instantiate(Resources.Load("Prefabs/Window/炼器/符文洗练筛选选项item") as GameObject, 符文筛选Content.transform)
             .GetComponent<符文洗练筛选选项item>();
@@ -129,13 +129,14 @@ public class 符文洗练panel : MonoBehaviour
                 item.SetItem();
             }
         }
+        下拉框工具.刷新下拉框高度(符文筛选Content);
     }
 
     public void Set品质筛选()
     {
         foreach (Transform item in 品质筛选Content.transform)
         {
-            Destroy(item.gameObject);
+            DestroyImmediate(item.gameObject);
         }
         var item0 = Instantiate(Resources.Load("Prefabs/Window/炼器/符文洗练品质筛选Item") as GameObject, 品质筛选Content.transform)
             .GetComponent<符文洗练品质筛选Item>();
@@ -148,6 +149,7 @@ public class 符文洗练panel : MonoBehaviour
             item.qualityType = (QualityType)i;
             item.SetItem();
         }
+        下拉框工具.刷新下拉框高度(品质筛选Content);
     }
 
     public int Get最大页数()

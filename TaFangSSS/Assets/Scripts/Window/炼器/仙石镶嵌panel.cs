@@ -54,7 +54,7 @@ public class 仙石镶嵌panel : MonoBehaviour
     {
         foreach (Transform Item in 英雄筛选Content.transform)
         {
-            Destroy(Item.gameObject);
+            DestroyImmediate(Item.gameObject);
         }
         var 出战英雄筛选Item1 = Instantiate(Resources.Load("Prefabs/Window/炼器/仙石镶嵌英雄筛选Item"), 英雄筛选Content.transform)
             .GetComponent<仙石镶嵌英雄筛选Item>();
@@ -71,8 +71,9 @@ public class 仙石镶嵌panel : MonoBehaviour
                 出战英雄筛选Item.SetItem();
             }
         }
+        下拉框工具.刷新下拉框高度(英雄筛选Content);
     }
-    
+
     private void OnEnable()
     {
         Set出战英雄筛选();
@@ -183,11 +184,11 @@ public class 仙石镶嵌panel : MonoBehaviour
     {
         foreach (Transform item in 筛选区域Content.transform)
         {
-            Destroy(item.gameObject);
+            DestroyImmediate(item.gameObject);
         }
         foreach (Transform item in 排序区域Content.transform)
         {
-            Destroy(item.gameObject);
+            DestroyImmediate(item.gameObject);
         }
         var 筛选item1 = Instantiate(Resources.Load("Prefabs/Window/炼器/仙石筛选选项item"),筛选区域Content.transform).GetComponent<仙石筛选选项item>();
         筛选item1.仙石Type=仙石Type.None;
@@ -205,6 +206,8 @@ public class 仙石镶嵌panel : MonoBehaviour
             筛选item.法器附加属性Type=item.Key;
             筛选item.SetItem();
         }
+        下拉框工具.刷新下拉框高度(筛选区域Content);
+        下拉框工具.刷新下拉框高度(排序区域Content);
     }
 
     public void 隐藏筛选选项(object[] obj)

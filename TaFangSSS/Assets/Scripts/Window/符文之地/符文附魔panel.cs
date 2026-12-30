@@ -47,7 +47,7 @@ public class 符文附魔panel : MonoBehaviour
     {
         foreach (Transform Item in 英雄筛选Content.transform)
         {
-            Destroy(Item.gameObject);
+            DestroyImmediate(Item.gameObject);
         }
         var 出战英雄筛选Item1 = Instantiate(Resources.Load("Prefabs/Window/炼器/符文附魔英雄筛选Item"), 英雄筛选Content.transform)
             .GetComponent<符文附魔英雄筛选Item>();
@@ -64,13 +64,14 @@ public class 符文附魔panel : MonoBehaviour
                 出战英雄筛选Item.SetItem();
             }
         }
+        下拉框工具.刷新下拉框高度(英雄筛选Content);
     }
-    
+
     public void Set符文排序()
     {
         foreach (Transform Item in 符文排序Content.transform)
         {
-            Destroy(Item.gameObject);
+            DestroyImmediate(Item.gameObject);
         }
         var 符文排序Item = Instantiate(Resources.Load("Prefabs/Window/符文之地/符文附魔排序选项item"), 符文排序Content.transform)
             .GetComponent<符文附魔排序选项item>();
@@ -87,6 +88,7 @@ public class 符文附魔panel : MonoBehaviour
                 符文排序Item1.SetItem();
             }
         }
+        下拉框工具.刷新下拉框高度(符文排序Content);
     }
     private void OnEnable()
     {

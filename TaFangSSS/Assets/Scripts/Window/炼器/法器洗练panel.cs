@@ -222,7 +222,7 @@ public class 法器洗练panel : MonoBehaviour
     {
         foreach (Transform Item in 英雄筛选Content.transform)
         {
-            Destroy(Item.gameObject);
+            DestroyImmediate(Item.gameObject);
         }
         var 出战英雄筛选Item1 = Instantiate(Resources.Load("Prefabs/Window/炼器/法器洗练英雄筛选Item"), 英雄筛选Content.transform)
             .GetComponent<法器洗练英雄筛选Item>();
@@ -239,6 +239,7 @@ public class 法器洗练panel : MonoBehaviour
                 出战英雄筛选Item.SetItem();
             }
         }
+        下拉框工具.刷新下拉框高度(英雄筛选Content);
     }
     private void OnEnable()
     {
