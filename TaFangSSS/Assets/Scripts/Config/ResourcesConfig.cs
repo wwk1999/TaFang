@@ -2070,6 +2070,44 @@ public static Sprite 缚霞流光绫藏品;
 
 	public static Dictionary<符文Type, Sprite[]> 符文SpriteCache = new Dictionary<符文Type, Sprite[]>();
 
+	// 符文图集：每张PNG按4行4列切成16张子图，_0~_7是第一个符文的黄~荒8品质，_8~_15是第二个符文的8品质
+	// 值依次为图集文件名、品质子图起始索引（0=第一个符文，8=第二个符文）
+	private static readonly Dictionary<符文Type, (string 图名, int 起点)> 符文图集索引 = new Dictionary<符文Type, (string, int)>()
+	{
+		{ 符文Type.元素每有一个不同增伤, ("万象白道", 0) },
+		{ 符文Type.职业每有一个不同增伤, ("万象白道", 8) },
+		{ 符文Type.物理同气连枝, ("体脉战魂", 0) },
+		{ 符文Type.战士同气连枝, ("体脉战魂", 8) },
+		{ 符文Type.击杀怪物获得神通能量, ("噬魂斩业", 0) },
+		{ 符文Type.击杀怪物减少神通冷却, ("噬魂斩业", 8) },
+		{ 符文Type.辅助印记增伤, ("圣灵燃身", 0) },
+		{ 符文Type.献祭自身加强相邻英雄, ("圣灵燃身", 8) },
+		{ 符文Type.冰减速效果, ("寒滞万厄", 0) },
+		{ 符文Type.每有一个异常状态增伤, ("寒滞万厄", 8) },
+		{ 符文Type.射手同气连枝, ("射星禁锁", 0) },
+		{ 符文Type.控制同气连枝, ("射星禁锁", 8) },
+		{ 符文Type.黑暗同气连枝, ("幽暗紫雷", 0) },
+		{ 符文Type.雷电同气连枝, ("幽暗紫雷", 8) },
+		{ 符文Type.增强易电效果, ("引雷碎霜", 0) },
+		{ 符文Type.取消冰冻每冰冻概率增伤, ("引雷碎霜", 8) },
+		{ 符文Type.没有异常状态增伤, ("无垢清道", 0) },
+		{ 符文Type.清除异常状态增伤, ("无垢清道", 8) },
+		{ 符文Type.法师同气连枝, ("灵法辅道", 0) },
+		{ 符文Type.辅助同气连枝, ("灵法辅道", 8) },
+		{ 符文Type.每层火焰灼烧加伤, ("焚身暗印", 0) },
+		{ 符文Type.每层黑暗印记加伤, ("焚身暗印", 8) },
+		{ 符文Type.引爆时造成范围爆炸, ("爆印雷引", 0) },
+		{ 符文Type.雷属性打易电状态加伤害, ("爆印雷引", 8) },
+		{ 符文Type.对怪物的第一次伤害增加, ("破煞重诛", 0) },
+		{ 符文Type.对怪物攻击次数越多越加伤害, ("破煞重诛", 8) },
+		{ 符文Type.技能伤害减少神通伤害增加, ("舍末禁法", 0) },
+		{ 符文Type.技能伤害增加不能释放神通, ("舍末禁法", 8) },
+		{ 符文Type.加强碎甲效果, ("裂甲碎魂", 0) },
+		{ 符文Type.碎甲为0时加伤害, ("裂甲碎魂", 8) },
+		{ 符文Type.火同气连枝, ("赤炎玄冰", 0) },
+		{ 符文Type.冰同气连枝, ("赤炎玄冰", 8) },
+	};
+
 	// 道具图标：Sprite/DaoJu/道具 切图，索引 0~15 依次为 道具_0~道具_15
 	public static Sprite[] 道具Sprites;
 
@@ -6374,6 +6412,18 @@ public static Sprite 缚霞流光绫藏品;
 			return result;
 		}
 		return int.MaxValue;
+	}
+
+	// 从符文图集中截取8个品质子图：起点0为第一个符文，8为第二个符文
+	private static Sprite[] 取品质子图(Sprite[] 图集, int 起点)
+	{
+		if (图集 == null || 图集.Length < 起点 + 8)
+		{
+			return (Sprite[])(object)new Sprite[0];
+		}
+		Sprite[] array = new Sprite[8];
+		Array.Copy(图集, 起点, array, 0, 8);
+		return array;
 	}
 
 	public static Sprite Get法器Sprite(法器Type 法器Type, int 阶数 = 1)
@@ -11165,9 +11215,15 @@ public static Sprite 缚霞流光绫藏品;
 		女供奉28 = Resources.Load<Sprite>("Sprite/RenWu/供奉/女/28");
 		女供奉29 = Resources.Load<Sprite>("Sprite/RenWu/供奉/女/29");
 		女供奉30 = Resources.Load<Sprite>("Sprite/RenWu/供奉/女/30");
-		foreach (var kv in 符文Config.符文名Dic)
+		Dictionary<string, Sprite[]> 已载入符文图集 = new Dictionary<string, Sprite[]>();
+		foreach (var kv in 符文图集索引)
 		{
-			符文SpriteCache[kv.Key] = Load阶数Sprites("Sprite/符文/" + kv.Value);
+			if (!已载入符文图集.TryGetValue(kv.Value.图名, out Sprite[] 图集))
+			{
+				图集 = Load阶数Sprites("Sprite/符文/" + kv.Value.图名);
+				已载入符文图集[kv.Value.图名] = 图集;
+			}
+			符文SpriteCache[kv.Key] = 取品质子图(图集, kv.Value.起点);
 		}
 		编队界面英雄背景框白 = Resources.Load<Sprite>("Sprite/编队界面英雄背景框/白");
 		编队界面英雄背景框绿 = Resources.Load<Sprite>("Sprite/编队界面英雄背景框/绿");
