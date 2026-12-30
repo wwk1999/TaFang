@@ -30,12 +30,20 @@ public class 藏品百科面板 : MonoBehaviour
     public TextMeshProUGUI 品质标题;
     public TextMeshProUGUI 轮廓标题;
 
-    // 筛选状态：None 表示不筛选（显示全部）
-    private QualityType 当前品质 = QualityType.荒品;
-    private 藏品尺寸Type 当前轮廓 = 藏品尺寸Type.C1x1;
+    [Header("结果计数：共 N 件（美术 w02_t0125，右上对齐 857,372）")]
+    public TextMeshProUGUI 计数标题;
 
-    // 品质筛选按钮（按 黄玄地天宇宙洪荒 顺序）
+    [Header("「全部藏品」清除筛选按钮（美术 w02_clear/w04_clear）")]
+    public Button 全部藏品Button;
+
+    // 筛选状态：None 表示不筛选（显示全部）
+    // 美术 W2/W3/W4 默认选中：荒品 + 第4个轮廓 1×3（见 控件热区 w04_grade0 / w04_shape3）
+    private QualityType 当前品质 = QualityType.荒品;
+    private 藏品尺寸Type 当前轮廓 = 藏品尺寸Type.C1x3;
+
+    // 品质筛选按钮：与 品质类型/品质gou 一一对应，按美术顺序 荒洪宙宇天地玄黄
     private readonly List<Button> 品质按钮 = new List<Button>();
+    private readonly List<QualityType> 品质类型 = new List<QualityType>();
     private readonly List<GameObject> 品质gou = new List<GameObject>();
 
     // 轮廓筛选按钮
@@ -53,6 +61,17 @@ public class 藏品百科面板 : MonoBehaviour
         缓存全部藏品();
         初始化品质筛选();
         初始化轮廓筛选();
+        if (全部藏品Button != null) 全部藏品Button.onClick.AddListener(显示全部藏品);
+        刷新列表();
+    }
+
+    /// <summary>「全部藏品」：清空品质与轮廓筛选，展示全部藏品（美术 clear 动作）。</summary>
+    private void 显示全部藏品()
+    {
+        当前品质 = QualityType.None;
+        当前轮廓 = 藏品尺寸Type.None;
+        更新品质选中状态();
+        更新轮廓选中状态();
         刷新列表();
     }
 
@@ -74,47 +93,59 @@ public class 藏品百科面板 : MonoBehaviour
     {
         if (品质筛选Content == null) return;
 
-        // 目标品质顺序：从高到低 荒洪宙宇天地玄黄
+        // 目标品质顺序：从高到低 荒洪宙宇天地玄黄（美术 W2 品质行从左到右）
         QualityType[] 顺序 =
         {
             QualityType.荒品, QualityType.洪品, QualityType.宙品, QualityType.宇品,
             QualityType.天品, QualityType.地品, QualityType.玄品, QualityType.黄品
         };
 
-        // 收集所有子按钮，并按品质从高到低重排显示顺序
-        List<Transform> children = new List<Transform>();
-        for (int i = 0; i < 品质筛选Content.childCount; i++)
-        {
-            children.Add(品质筛选Content.GetChild(i));
-        }
-        // 预制体里默认顺序是 黄玄地天宇宙洪荒（低到高），反转为 荒洪宙宇天地玄黄（高到低）
-        children.Reverse();
-        for (int i = 0; i < children.Count; i++)
-        {
-            children[i].SetSiblingIndex(i);
-        }
+        // 清空缓存：域重载关闭或重复 Start 时避免重复绑定/列表错位
+        品质按钮.Clear();
+        品质类型.Clear();
+        品质gou.Clear();
 
-        for (int i = 0; i < children.Count && i < 顺序.Length; i++)
+        for (int i = 0; i < 顺序.Length; i++)
         {
-            Transform child = children[i];
-            // Button 可能在子节点（如 黄Button）上，用 GetComponentInChildren 查找
+            QualityType q = 顺序[i];
+
+            // 严格按节点名「品质筛选荒品」匹配，不再依赖预制体兄弟顺序或 Reverse 假设
+            Transform child = 品质筛选Content.Find("品质筛选" + q);
+            if (child == null)
+            {
+                // 兜底：按按钮单字文案匹配（荒/洪/宙/宇/天/地/玄/黄）
+                string 单字 = q.ToString().Substring(0, 1);
+                foreach (Transform c in 品质筛选Content)
+                {
+                    TextMeshProUGUI tmp = c.GetComponentInChildren<TextMeshProUGUI>();
+                    if (tmp != null && tmp.text == 单字) { child = c; break; }
+                }
+            }
+            if (child == null) continue;
+
+            // 显式固化显示顺序，与美术一致（绝对坐标布局下仅影响层级/导航）
+            child.SetSiblingIndex(i);
+
+            // Button 可能在子节点上，用 GetComponentInChildren 查找
             Button btn = child.GetComponentInChildren<Button>();
             if (btn == null) continue;
 
-            QualityType q = 顺序[i];
-            品质按钮.Add(btn);
-
-            // gou 选中标记：优先在直接子节点找，找不到就在后代找
+            // gou 选中标记：优先直接子节点，找不到再遍历后代（含未激活节点）
             Transform gouT = child.Find("gou");
             if (gouT == null)
             {
-                foreach (Transform c in child.GetComponentsInChildren<Transform>())
+                foreach (Transform c in child.GetComponentsInChildren<Transform>(true))
                 {
                     if (c.name == "gou") { gouT = c; break; }
                 }
             }
+
+            品质按钮.Add(btn);
+            品质类型.Add(q);
             品质gou.Add(gouT != null ? gouT.gameObject : null);
 
+            // 清掉历史运行时监听后重绑，保证每个节点只映射到自己的品质
+            btn.onClick.RemoveAllListeners();
             btn.onClick.AddListener(() => 点击品质(q));
         }
 
@@ -131,29 +162,17 @@ public class 藏品百科面板 : MonoBehaviour
 
     private void 更新品质选中状态()
     {
-        // 标题放在最前刷新：未选中任何品质时提前返回，也要显示"品质：所有"
+        // 标题放在最前刷新：未选中任何品质时显示"所有"
         if (品质标题 != null)
         {
-            品质标题.text = 当前品质 == QualityType.None ? "所有" : $"{当前品质}";
+            品质标题.text = 当前品质 == QualityType.None ? "所有" : 当前品质.ToString();
         }
 
-        for (int i = 0; i < 品质按钮.Count; i++)
+        // 按节点实际绑定的品质切换 gou，不再依赖下标与顺序数组
+        for (int i = 0; i < 品质类型.Count && i < 品质gou.Count; i++)
         {
-            if (i >= 品质gou.Count) break;
-            if (品质gou[i] != null) 品质gou[i].SetActive(false);
-        }
-
-        if (当前品质 == QualityType.None) return;
-
-        QualityType[] 顺序 =
-        {
-            QualityType.荒品, QualityType.洪品, QualityType.宙品, QualityType.宇品,
-            QualityType.天品, QualityType.地品, QualityType.玄品, QualityType.黄品
-        };
-        int idx = Array.IndexOf(顺序, 当前品质);
-        if (idx >= 0 && idx < 品质gou.Count && 品质gou[idx] != null)
-        {
-            品质gou[idx].SetActive(true);
+            if (品质gou[i] != null)
+                品质gou[i].SetActive(当前品质 != QualityType.None && 品质类型[i] == 当前品质);
         }
     }
 
@@ -247,6 +266,9 @@ public class 藏品百科面板 : MonoBehaviour
 
         // 筛选
         List<KeyValuePair<藏品Type, 藏品配置>> 显示列表 = 获取筛选结果();
+
+        // 美术 w02_t0125：右上结果计数
+        if (计数标题 != null) 计数标题.text = $"共 {显示列表.Count} 件";
 
         int 序号 = 0;
         foreach (KeyValuePair<藏品Type, 藏品配置> kv in 显示列表)

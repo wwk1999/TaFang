@@ -1,0 +1,20 @@
+panel count on window=1
+ panel go=藏品百科 active=True id=-5982400
+品质按钮 count=8 品质gou count=8
+  [0] btn='黄' gou=gou active=True
+  [1] btn='玄' gou=gou active=False
+  [2] btn='地' gou=gou active=False
+  [3] btn='天' gou=gou active=False
+  [4] btn='宇' gou=gou active=False
+  [5] btn='宙' gou=gou active=False
+  [6] btn='洪' gou=gou active=False
+  [7] btn='荒' gou=gou active=False
+after manual 更新:
+  child[0]=品质筛选黄品 gou=True
+  child[1]=品质筛选玄品 gou=False
+  child[2]=品质筛选地品 gou=False
+  child[3]=品质筛选天品 gou=False
+  child[4]=品质筛选宇品 gou=False
+  child[5]=品质筛选宙品 gou=False
+  child[6]=品质筛选洪品 gou=False
+  child[7]=品质筛选荒品 gou=False

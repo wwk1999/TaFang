@@ -1,0 +1,28 @@
+详情Button = 详情按钮
+详情界面 = 详情窗口 (1)
+开仓1000次Button = 10000次
+藏品仓库Obj = 藏品仓库
+藏品百科mask = icon
+藏品百科Obj = 藏品百科
+确认更换赌坊提示弹窗 = 确认更换赌坊提示弹窗
+更换赌坊maskbutton = mask
+赌坊列表页签字 = Text (TMP)
+藏品百科页签字 = Text (TMP)
+主界面主体 = 主界面主体
+--- Canvas children ---
+bg active=True
+确认更换赌坊提示弹窗 active=False
+藏品百科 active=False
+藏品仓库 active=False
+详情窗口 (1) active=False
+--- detail popup ---
+detail active=False
+comp: 详情窗口 enabled=True
+  mask
+  bg
+  bg children:
+    弹窗底
+    弹窗标题底
+    标题
+    content
+    知道了按钮

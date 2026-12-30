@@ -31,6 +31,19 @@ public class 赌坊界面 : MonoBehaviour
     public Button 返回button;
     public GameObject 确认更换赌坊提示弹窗;
 
+    [Header("退出赌坊确认弹窗（美术窗口9）")]
+    public GameObject 退出确认弹窗;
+    public Button 退出返回button;
+    public Button 退出确认button;
+    public Button 退出maskbutton;
+
+    [Header("赌坊详情弹窗（美术窗口8）")]
+    public Button 详情知道了按钮;
+    public Button 详情mask按钮;
+
+    [Header("页眉仓库按钮文本（藏品仓库 / 返回开仓）")]
+    public TextMeshProUGUI 仓库页签字;
+
     public GameObject 赌坊列表Content;
     public GameObject 商店Content;
     public GameObject 道具信息Content;
@@ -42,10 +55,34 @@ public class 赌坊界面 : MonoBehaviour
     public TextMeshProUGUI 仓库价格;
     public TextMeshProUGUI 当前灵石;
     public TextMeshProUGUI 藏品总价值;
+    public TextMeshProUGUI 当前赌坊名;
     public Button 更换赌坊maskbutton;
+
+    // 页眉页签与赌坊列表分页
+    public Button 赌坊列表按钮;
+    public TextMeshProUGUI 赌坊列表页签字;
+    public TextMeshProUGUI 藏品百科页签字;
+    public RectTransform 激活页签图;
+    public ScrollRect 赌坊列表滚动;
+    public Button 上一页按钮;
+    public Button 下一页按钮;
+    public TextMeshProUGUI 列表页码;
+    public GameObject 主界面主体;
+    public GameObject 仓盘节点;
+
+    // W1 专属但未归入「主界面主体」的节点：美术 W2/W3/W4 不显示赌坊列表标题、场地竖线与分页器
+    private GameObject 赌坊列表标题节点;
+    private GameObject 场地竖线节点;
+    private bool 主界面附属节点已缓存;
 
     // 底格每行高度：仓库外框高度 = 行数 × 该值，与藏品背包的每格像素+间距对齐
     private const float 每行高度 = 87f;
+    // 赌坊列表按美术 W1/W5 两页模型：每页 7 行，相邻页重叠 2 行（下一页从第 6 行开始）
+    // 行距 = 99 + 12 = 111，翻页位移 = 翻页步长(5) × 111
+    private const int 每页行数 = 7;
+    private const int 翻页步长 = 5;
+    private const float 列表行距 = 111f;
+    private int 列表页码值;
 
     private 赌坊Type 待切换赌坊 = 赌坊Type.None;
     private readonly Dictionary<QualityType, List<藏品Type>> 品质候选缓存 = new Dictionary<QualityType, List<藏品Type>>();
@@ -109,31 +146,50 @@ public class 赌坊界面 : MonoBehaviour
         {
             详情界面.SetActive(true);
         });
-        藏品仓库.onClick.AddListener(() =>
-        {
-            藏品仓库Obj.gameObject.SetActive(true);
-        });
+        if (详情知道了按钮 != null)
+            详情知道了按钮.onClick.AddListener(() => 详情界面.SetActive(false));
+        if (详情mask按钮 != null)
+            详情mask按钮.onClick.AddListener(() => 详情界面.SetActive(false));
+
+        藏品仓库.onClick.AddListener(切换仓库窗口);
+        var 仓库面板 = 藏品仓库Obj != null ? 藏品仓库Obj.GetComponent<藏品仓库>() : null;
+        if (仓库面板 != null && 仓库面板.exitButton != null) 仓库面板.exitButton.onClick.AddListener(刷新页签);
         if (退出按钮 != null)
         {
-            退出按钮.onClick.AddListener(() =>
-            {
-                隐藏确认弹窗();
-                gameObject.SetActive(false);
-            });
+            退出按钮.onClick.AddListener(打开退出确认);
         }
+        if (退出返回button != null) 退出返回button.onClick.AddListener(关闭退出确认);
+        if (退出确认button != null) 退出确认button.onClick.AddListener(确认退出赌坊);
+        if (退出maskbutton != null) 退出maskbutton.onClick.AddListener(关闭退出确认);
 
         更换赌坊maskbutton.onClick.AddListener(() =>
         {
             确认更换赌坊提示弹窗.gameObject.SetActive(false);
         });
-        藏品百科.onClick.AddListener(() =>
-        {
-            藏品百科Obj.SetActive(true);
-        });
+        藏品百科.onClick.AddListener(切换百科窗口);
         藏品百科mask.onClick.AddListener(() =>
         {
             藏品百科Obj.SetActive(false);
+            刷新页签();
         });
+        if (赌坊列表按钮 != null)
+        {
+            赌坊列表按钮.onClick.AddListener(() =>
+            {
+                if (藏品百科Obj != null) 藏品百科Obj.SetActive(false);
+                if (藏品仓库Obj != null) 藏品仓库Obj.SetActive(false);
+                刷新页签();
+            });
+        }
+        if (上一页按钮 != null) 上一页按钮.onClick.AddListener(() => 赌坊列表翻页(-1));
+        if (下一页按钮 != null) 下一页按钮.onClick.AddListener(() => 赌坊列表翻页(1));
+        if (赌坊列表滚动 != null)
+        {
+            // 美术稿只有上一页/下一页两页翻页（W1↔W5），不允许自由拖拽/惯性滚动，避免页码与位置不同步
+            赌坊列表滚动.vertical = false;
+            赌坊列表滚动.horizontal = false;
+            赌坊列表滚动.movementType = ScrollRect.MovementType.Clamped;
+        }
         if (下一轮按钮 != null) 下一轮按钮.onClick.AddListener(下一轮);
         if (买下按钮 != null) 买下按钮.onClick.AddListener(买下);
         if (换仓按钮 != null) 换仓按钮.onClick.AddListener(换仓);
@@ -168,17 +224,33 @@ public class 赌坊界面 : MonoBehaviour
     private void OnEnable()
     {
         显示界面();
+        刷新页签();
         // 动态生成的列表首次打开容易出现布局错乱，延迟一帧再强制重建
         StartCoroutine(延迟刷新布局());
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (!Input.GetKeyDown(KeyCode.Escape)) return;
+
+        // Esc 等价于弹窗的取消键：先关最上层弹窗，最后才打开 W9 退出确认
+        if (退出确认弹窗 != null && 退出确认弹窗.activeSelf)
+        {
+            关闭退出确认();
+            return;
+        }
+        if (确认更换赌坊提示弹窗 != null && 确认更换赌坊提示弹窗.activeSelf)
         {
             隐藏确认弹窗();
-            gameObject.SetActive(false);
+            return;
         }
+        if (详情界面 != null && 详情界面.activeSelf)
+        {
+            详情界面.SetActive(false);
+            return;
+        }
+
+        打开退出确认();
     }
 
     private IEnumerator 延迟刷新布局()
@@ -186,6 +258,7 @@ public class 赌坊界面 : MonoBehaviour
         yield return null;
         if (!gameObject.activeInHierarchy) yield break;
         刷新布局();
+        赌坊列表应用页码();
     }
 
     private void 刷新布局()
@@ -197,6 +270,162 @@ public class 赌坊界面 : MonoBehaviour
         {
             LayoutRebuilder.ForceRebuildLayoutImmediate(布局组[i].GetComponent<RectTransform>());
         }
+    }
+
+    /// <summary>缓存直接挂在 Canvas/bg 下、未归入「主界面主体」的 W1 装饰节点（幂等）。</summary>
+    private void 缓存主界面附属节点()
+    {
+        if (主界面附属节点已缓存) return;
+        主界面附属节点已缓存 = true;
+        Transform bg = transform.Find("Canvas/bg");
+        if (bg == null) return;
+        Transform 标题 = bg.Find("赌坊列表标题");
+        if (标题 != null) 赌坊列表标题节点 = 标题.gameObject;
+        Transform 竖线 = bg.Find("场地竖线");
+        if (竖线 != null) 场地竖线节点 = 竖线.gameObject;
+    }
+
+    /// <summary>页眉页签：藏品百科打开时高亮百科页签，否则高亮赌坊列表页签。</summary>
+    private void 刷新页签()
+    {
+        bool 百科开 = 藏品百科Obj != null && 藏品百科Obj.activeSelf;
+        bool 仓库开 = 藏品仓库Obj != null && 藏品仓库Obj.activeSelf;
+        bool 主界面可见 = !百科开 && !仓库开;
+        if (主界面主体 != null) 主界面主体.SetActive(主界面可见);
+        if (仓盘节点 != null) 仓盘节点.SetActive(!仓库开);
+
+        // W2/W3/W4：隐藏 W1 的赌坊列表花饰标题、场地竖线与左下分页器（美术这些窗口无 w01_prev/nexthouse）
+        缓存主界面附属节点();
+        if (赌坊列表标题节点 != null) 赌坊列表标题节点.SetActive(主界面可见);
+        if (场地竖线节点 != null) 场地竖线节点.SetActive(主界面可见);
+        if (上一页按钮 != null) 上一页按钮.gameObject.SetActive(主界面可见);
+        if (下一页按钮 != null) 下一页按钮.gameObject.SetActive(主界面可见);
+        if (列表页码 != null) 列表页码.gameObject.SetActive(主界面可见);
+        // 美术 W4（藏品仓库与百科）画面中没有下一轮/开仓/换仓三个底部操作按钮
+        if (下一轮按钮 != null) 下一轮按钮.gameObject.SetActive(!仓库开);
+        if (买下按钮 != null) 买下按钮.gameObject.SetActive(!仓库开);
+        if (换仓按钮 != null) 换仓按钮.gameObject.SetActive(!仓库开);
+        if (激活页签图 != null)
+            激活页签图.anchoredPosition = 百科开 ? new Vector2(447, -11) : new Vector2(259, -11);
+        if (赌坊列表页签字 != null)
+            赌坊列表页签字.color = 百科开 ? new Color32(228, 227, 205, 255) : new Color32(255, 227, 171, 255);
+        if (藏品百科页签字 != null)
+            藏品百科页签字.color = 百科开 ? new Color32(255, 227, 171, 255) : new Color32(228, 227, 205, 255);
+
+        // 美术 W4：仓库与百科同屏时，页眉仓库按钮文案变为「返回开仓」（w04_t0011），其余窗口为「藏品仓库」
+        if (仓库页签字 != null)
+            仓库页签字.text = 仓库开 ? "返回开仓" : "藏品仓库";
+    }
+
+    /// <summary>页眉仓库按钮（美术 store 动作）：
+    /// W1/W2/W3 点击进入 W4（藏品仓库 + 藏品百科同屏）；W4 中显示「返回开仓」，回到 W3（关仓库、保留百科对照）。</summary>
+    private void 切换仓库窗口()
+    {
+        bool 仓库开 = 藏品仓库Obj != null && 藏品仓库Obj.activeSelf;
+        if (仓库开)
+        {
+            藏品仓库Obj.SetActive(false);
+        }
+        else
+        {
+            藏品仓库Obj.SetActive(true);
+            if (藏品百科Obj != null && !藏品百科Obj.activeSelf) 藏品百科Obj.SetActive(true);
+        }
+        刷新页签();
+    }
+
+    /// <summary>页眉百科页签（美术 tab1 动作）：W4 中点击回到 W2（关仓库、百科保持打开）；其余状态切换百科显隐。</summary>
+    private void 切换百科窗口()
+    {
+        if (藏品仓库Obj != null && 藏品仓库Obj.activeSelf)
+        {
+            藏品仓库Obj.SetActive(false);
+            if (藏品百科Obj != null) 藏品百科Obj.SetActive(true);
+        }
+        else if (藏品百科Obj != null)
+        {
+            藏品百科Obj.SetActive(!藏品百科Obj.activeSelf);
+        }
+        刷新页签();
+    }
+
+    /// <summary>打开 W9 退出赌坊确认窗（页眉 X 与 Esc 均走此入口，对应美术 w01_close → 窗口9）。</summary>
+    private void 打开退出确认()
+    {
+        if (退出确认弹窗 != null) 退出确认弹窗.SetActive(true);
+    }
+
+    private void 关闭退出确认()
+    {
+        if (退出确认弹窗 != null) 退出确认弹窗.SetActive(false);
+    }
+
+    /// <summary>W9「退出」（w09_leave）：关闭所有弹窗并真正关闭赌坊界面，回到进入前的界面。</summary>
+    private void 确认退出赌坊()
+    {
+        关闭退出确认();
+        隐藏确认弹窗();
+        if (详情界面 != null) 详情界面.SetActive(false);
+        gameObject.SetActive(false);
+    }
+
+    /// <summary>赌坊列表分页：美术 W1[1-7] / W5[6-12] 两页模型，页间重叠 2 行，由按钮翻页。</summary>
+    private void 赌坊列表翻页(int 方向)
+    {
+        列表页码值 = Mathf.Clamp(列表页码值 + 方向, 0, 赌坊列表最大页码());
+        赌坊列表应用页码();
+    }
+
+    private int 赌坊列表最大页码()
+    {
+        if (赌坊列表Content == null) return 0;
+        int 总行 = 赌坊列表Content.transform.childCount;
+        if (总行 <= 每页行数) return 0;
+        return Mathf.CeilToInt((总行 - 每页行数) / (float)翻页步长);
+    }
+
+    private void 赌坊列表应用页码()
+    {
+        // 直接移动 Content：Content 的 pivot 与 anchor 均为左上，anchoredPosition.y 正向向上。
+        // 第 0 页 y=0（第 1-7 行），第 1 页 y=+5×111=+555（第 6-12 行，恰好到列表底部）。
+        // 不使用 ScrollRect.normalizedPosition：ContentSizeFitter 重建时序会让归一化赋值失效。
+        if (赌坊列表Content != null)
+        {
+            RectTransform 内容 = (RectTransform)赌坊列表Content.transform;
+            float 目标 = 列表页码值 * 翻页步长 * 列表行距;
+            Vector2 位置 = 内容.anchoredPosition;
+            内容.anchoredPosition = new Vector2(位置.x, 目标);
+        }
+
+        刷新页码文本();
+        刷新翻页按钮状态();
+    }
+
+    private void 刷新页码文本()
+    {
+        if (列表页码 == null) return;
+        int 总 = 赌坊列表Content != null ? 赌坊列表Content.transform.childCount : 0;
+        int 起 = Mathf.Min(列表页码值 * 翻页步长, Mathf.Max(0, 总 - 1)) + 1;
+        int 止 = Mathf.Min(列表页码值 * 翻页步长 + 每页行数, 总);
+        列表页码.text = $"{起} – {止} / {总}";
+    }
+
+    private void 刷新翻页按钮状态()
+    {
+        int 最大页码 = 赌坊列表最大页码();
+        设置翻页按钮(上一页按钮, 列表页码值 > 0);
+        设置翻页按钮(下一页按钮, 列表页码值 < 最大页码);
+    }
+
+    /// <summary>美术 locked 按钮不接受输入；箭头在「符号_常态」（深青绿）与「符号_禁用」（淡灰）两套校对图标间切换。</summary>
+    private static void 设置翻页按钮(Button 按钮, bool 可点)
+    {
+        if (按钮 == null) return;
+        按钮.interactable = 可点;
+        Transform 常态 = 按钮.transform.Find("符号_常态");
+        Transform 禁用 = 按钮.transform.Find("符号_禁用");
+        if (常态 != null) 常态.gameObject.SetActive(可点);
+        if (禁用 != null) 禁用.gameObject.SetActive(!可点);
     }
 
     #region 显示
@@ -262,6 +491,32 @@ public class 赌坊界面 : MonoBehaviour
             item.是否选中 = type == 存档.当前赌坊Type;
             item.SetItem();
         }
+
+        // 打开/更换赌坊后定位到包含当前选中坊的页，避免选中金框落在不可见页
+        列表页码值 = 取当前坊页码();
+        赌坊列表应用页码();
+    }
+
+    /// <summary>第 p 页覆盖索引 [p*步长, p*步长+6]，求首个包含当前选中坊的页并钳制在总页数内。</summary>
+    private int 取当前坊页码()
+    {
+        if (赌坊列表Content == null) return 0;
+        int 最大页码 = 赌坊列表最大页码();
+        if (最大页码 <= 0) return 0;
+
+        赌坊Type 当前 = PlayerData.S.赌坊存档.当前赌坊Type;
+        Transform 内容根 = 赌坊列表Content.transform;
+        for (int i = 0; i < 内容根.childCount; i++)
+        {
+            赌坊item item = 内容根.GetChild(i).GetComponent<赌坊item>();
+            if (item != null && item.赌坊Type == 当前)
+            {
+                int 页 = Mathf.CeilToInt(Mathf.Max(0, i - (每页行数 - 1)) / (float)翻页步长);
+                return Mathf.Clamp(页, 0, 最大页码);
+            }
+        }
+
+        return 0;
     }
 
     private void 刷新底格()
@@ -326,6 +581,7 @@ public class 赌坊界面 : MonoBehaviour
         赌坊存档 存档 = PlayerData.S.赌坊存档;
 
         if (当前轮数 != null) 当前轮数.text = 存档.轮数.ToString();
+        if (当前赌坊名 != null) 当前赌坊名.text = 赌坊Config.Get多语言赌坊名(存档.当前赌坊Type);
         if (仓库价格 != null) 仓库价格.text = PlayerData.S.格式化数字(计算价格());
 
         // 藏品总价值：开仓（买下）后显示本仓藏品的总灵石价值；换仓/重新生成仓库后重置为 0
@@ -766,7 +1022,7 @@ public class 赌坊界面 : MonoBehaviour
         赌坊Type type = (赌坊Type)obj[0];
         if (type == PlayerData.S.赌坊存档.当前赌坊Type)
         {
-            刷新赌坊列表();
+            // 已是当前赌坊：美术稿点击当前坊无跳转；不能重建列表，否则用户翻到第 2 页会被重置回第 1 页
             return;
         }
 

@@ -55,6 +55,8 @@ public class 藏品仓库item : MonoBehaviour
         if (效果Count == null) 效果Count = 找<TextMeshProUGUI>("效果Count");
         if (轮廓text == null) 轮廓text = 找<TextMeshProUGUI>("轮廓text");
         if (轮廓Count == null) 轮廓Count = 找<TextMeshProUGUI>("轮廓Count");
+        if (bg == null) bg = 找<Image>("bg");
+        if (Count == null) Count = 找<TextMeshProUGUI>("Count");
     }
 
     private T 找<T>(string childName) where T : Component
@@ -83,7 +85,7 @@ public class 藏品仓库item : MonoBehaviour
         }
         if (数据 == null) return;
 
-        if (bg != null) bg.sprite = ResourcesConfig.Get灵植背包格子(数据.品质);
+        if (bg != null) bg.sprite = 赌坊新图.藏品条目(数据.品质);
         if (Count != null) Count.text = PlayerData.S.藏品仓库Dic.TryGetValue(type, out int 数量) ? 数量.ToString() : "0";
 
         // 名称

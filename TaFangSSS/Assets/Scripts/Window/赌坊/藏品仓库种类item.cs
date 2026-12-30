@@ -47,16 +47,22 @@ public class 藏品仓库种类item : MonoBehaviour
         switch (QualityType)
         {
             case QualityType.荒品:
-                title.colorGradientPreset = ResourcesConfig.荒TMP;
-                标签背景.sprite = ResourcesConfig.道宝标签彩;
+                title.colorGradientPreset = null;
+                title.color = new Color32(32, 59, 54, 255);
+                标签背景.sprite = 赌坊新图.品级菱形;
+                标签背景.color = new Color32(94, 92, 129, 255);
                 break;
             case QualityType.洪品:
-                title.colorGradientPreset = ResourcesConfig.洪TMP;
-                标签背景.sprite = ResourcesConfig.道宝标签红;
+                title.colorGradientPreset = null;
+                title.color = new Color32(32, 59, 54, 255);
+                标签背景.sprite = 赌坊新图.品级菱形;
+                标签背景.color = new Color32(134, 67, 56, 255);
                 break;
             case QualityType.宙品:
-                title.colorGradientPreset = ResourcesConfig.宙TMP;
-                标签背景.sprite = ResourcesConfig.道宝标签粉;
+                title.colorGradientPreset = null;
+                title.color = new Color32(32, 59, 54, 255);
+                标签背景.sprite = 赌坊新图.品级菱形;
+                标签背景.color = new Color32(151, 92, 120, 255);
                 break;
         }
     }

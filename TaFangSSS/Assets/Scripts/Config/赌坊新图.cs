@@ -22,13 +22,13 @@ public static class 赌坊新图
         "", "黄品", "玄品", "地品", "天品", "宇品", "宙品", "洪品", "荒品",
     };
 
-    public static Sprite 通用底图 => 取("底图/通用底图");
+    public static Sprite 通用底图 => 取("底图/赌坊_通用底图");
     public static Sprite 仓盘底图 => 取("底图/仓盘底图");
     public static Sprite 资源栏底 => 取("底图/资源栏底");
 
     public static Sprite 列表底框(int 坊) => 取("十二坊/列表底框/" + 坊名名(坊));
     public static Sprite 列表建筑(int 坊) => 取("十二坊/列表建筑/" + 坊名名(坊));
-    public static Sprite 选中框 => 取("十二坊/选中框");
+    public static Sprite 选中框 => 取("十二坊/选中金框_四周外扩8px");
 
     public static Sprite 金色主按钮 => 取("控件/金色主按钮");
     public static Sprite 青色次按钮 => 取("控件/青色次按钮");

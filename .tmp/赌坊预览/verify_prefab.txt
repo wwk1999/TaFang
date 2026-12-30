@@ -1,0 +1,19 @@
+道具信息标题 count=1 (期望1); 花饰 count=0 (期望1)
+== 下一轮按钮  btnPos=(1051.00, -981.00) btnSize=(226.00, 75.00)
+   icon: active=True pos=(55.00, -26.00) size=(20.00, 20.00) sprite=0027_原界面控件符号_20x20
+   label: text='下一轮' pos=(90.00, -22.00) size=(83.00, 27.00) fs=27 auto=False align=Center
+== 买下按钮 btnPos=(1295.00, -979.00) btnSize=(276.00, 79.00)
+   icon: active=True pos=(93.00, -29.00) size=(22.00, 18.00) sprite=0028_原界面控件符号_22x18
+   label: text='开仓' pos=(129.00, -24.00) size=(55.00, 27.00) fs=27 auto=False align=Center
+== 换仓 btnPos=(1589.00, -981.00) btnSize=(226.00, 75.00)
+   icon: active=True pos=(68.00, -25.00) size=(22.00, 22.00) sprite=0029_原界面控件符号_22x22
+   label: text='换仓' pos=(104.00, -22.00) size=(55.00, 27.00) fs=27 auto=False align=Center
+TXT '灵石' fs=25 auto=False color=173D36FF pos=(0.00, 0.00) size=(50.00, 34.00) active=False parent=当前灵气
+TXT '仓库价格' fs=25 auto=False color=173D36FF pos=(0.00, 0.00) size=(100.00, 34.00) active=False parent=仓库价格
+TXT '藏品总价值：' fs=28 auto=False color=FCE0A3FF pos=(0.00, 0.00) size=(0.00, 0.00) active=False parent=标题
+TXT '藏品总价值' fs=26 auto=False color=203B36FF pos=(23.00, 48.00) size=(140.00, 26.00) active=False parent=当前仓库
+Button total=31, missingUI提亮=0
+ScrollRect 'Canvas/bg/主界面主体/赌坊列表/Scroll View' size=(323.00, 765.00) active=True
+ScrollRect 'Canvas/bg/主界面主体/商店/商店content/Scroll View' size=(0.00, 0.00) active=True
+ScrollRect 'Canvas/bg/当前仓库/仓库/bg/content/Scroll View' size=(0.00, 0.00) active=True
+ScrollRect 'Canvas/藏品仓库/Scroll View' size=(881.00, 746.00) active=True

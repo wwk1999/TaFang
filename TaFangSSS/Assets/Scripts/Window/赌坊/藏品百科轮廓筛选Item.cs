@@ -22,7 +22,16 @@ public class 藏品百科轮廓筛选Item : MonoBehaviour
         if (btn == null) btn = GetComponentInChildren<Button>();
         if (gou == null)
         {
+            // gou 选中底可能在根节点，也可能在「底图」内作为最底层（保证轮廓示意渲染在其上）
             Transform gouT = transform.Find("gou");
+            if (gouT == null) gouT = transform.Find("底图/gou");
+            if (gouT == null)
+            {
+                foreach (Transform c in GetComponentsInChildren<Transform>(true))
+                {
+                    if (c.name == "gou") { gouT = c; break; }
+                }
+            }
             if (gouT != null) gou = gouT.GetComponent<Image>();
         }
 

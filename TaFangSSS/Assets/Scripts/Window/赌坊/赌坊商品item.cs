@@ -28,11 +28,10 @@ public class 赌坊商品item : MonoBehaviour, IPointerClickHandler
         }
         count.text = PlayerData.S.格式化数字(赌坊Config.Get道具价格(PlayerData.S.赌坊存档.当前赌坊Type, 道具Type));
 
-        // 黄品底框是米色浅底，文字改深墨色保证可读；其余品质底框较深用浅金
+        // 美术 CSV w01_t0070/71：黄品浅底用深墨名 #20352E + 褐金价格 #68462A；其余品质深底用浅金名 #FFF1D1 + 价格 #FFE5A9
         bool 浅底 = config.QualityType == QualityType.黄品;
-        Color 主色 = 浅底 ? new Color32(58, 50, 38, 255) : new Color32(255, 237, 198, 255);
-        name.color = 主色;
-        count.color = 主色;
+        name.color = 浅底 ? new Color32(32, 53, 46, 255) : new Color32(255, 241, 209, 255);
+        count.color = 浅底 ? new Color32(104, 70, 42, 255) : new Color32(255, 229, 169, 255);
     }
 
     public void OnPointerClick(PointerEventData eventData)
