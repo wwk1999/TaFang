@@ -23,6 +23,7 @@ public class 矿工item : MonoBehaviour
 
   public Image 进度条;
   public TextMeshProUGUI name;
+  public TextMeshProUGUI Lv;
   public GameObject 星级Content;
 
   private bool 已随机动画相位;
@@ -32,8 +33,14 @@ public class 矿工item : MonoBehaviour
     矿工类型 矿工类型 = 矿工.矿工类型;
     int 阶数 = 矿工.阶数;
 
-    name.text = "LV."+ 矿工.等级+" "+矿工.name;
-    name.colorGradientPreset = ResourcesConfig.Get品质TMP(矿工.QualityType);
+    // 洪荒新美术：名字与等级分两段，颜色按美术样稿固定
+    name.text = 矿工.name;
+    name.color = new Color32(0xFF, 0xF1, 0xC9, 0xFF);
+    if (Lv != null)
+    {
+      Lv.text = "Lv." + 矿工.等级;
+      Lv.color = new Color32(0xF9, 0xD7, 0x8F, 0xFF);
+    }
 
     刷新挖宝进度();
     Set矿工动画(矿工类型, 阶数, 矿工.QualityType);
@@ -113,6 +120,8 @@ public class 矿工item : MonoBehaviour
 
   private void Set功法星级()
   {
+    if (星级Content == null) return;
+
     foreach (Transform item in 星级Content.transform)
     {
       Destroy(item.gameObject);
