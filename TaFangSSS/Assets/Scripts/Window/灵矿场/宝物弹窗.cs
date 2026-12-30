@@ -274,22 +274,22 @@ public class 宝物弹窗 : MonoBehaviour
         ObserverModuleManager.S.RegisterEvent("宝物背包item点击",宝物背包item点击);
         方案一改名Button.onClick.AddListener(() =>
         {
-            宝物方案改名弹窗.index = 1;
+            宝物方案改名弹窗.index = PlayerData.S.当前宝物方案;
             宝物方案改名弹窗.gameObject.SetActive(true);
         });
         方案二改名Button.onClick.AddListener(() =>
         {
-            宝物方案改名弹窗.index = 2;
+            宝物方案改名弹窗.index = PlayerData.S.当前宝物方案;
             宝物方案改名弹窗.gameObject.SetActive(true);
         });
         方案三改名Button.onClick.AddListener(() =>
         {
-            宝物方案改名弹窗.index = 3;
+            宝物方案改名弹窗.index = PlayerData.S.当前宝物方案;
             宝物方案改名弹窗.gameObject.SetActive(true);
         });
         方案四改名Button.onClick.AddListener(() =>
         {
-            宝物方案改名弹窗.index = 4;
+            宝物方案改名弹窗.index = PlayerData.S.当前宝物方案;
             宝物方案改名弹窗.gameObject.SetActive(true);
         });
         方案一Button.onClick.AddListener(() =>

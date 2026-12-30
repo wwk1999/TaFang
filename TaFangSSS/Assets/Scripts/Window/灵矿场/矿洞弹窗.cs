@@ -10,18 +10,21 @@ public class 矿洞弹窗 : MonoBehaviour
     public TextMeshProUGUI 矿工人数上限当前;
     public TextMeshProUGUI 矿工人数上限升级后;
     public TextMeshProUGUI 矿工人数上限灵魂;
+    public Image 矿工人数上限灵魂图标;
     public Button 矿工人数上限升级Button;
 
     public TextMeshProUGUI 矿工阶数上限等级;
     public TextMeshProUGUI 矿工阶数上限当前;
     public TextMeshProUGUI 矿工阶数上限升级后;
     public TextMeshProUGUI 矿工阶数上限灵魂;
+    public Image 矿工阶数上限灵魂图标;
     public Button 矿工阶数上限升级Button;
     
     public TextMeshProUGUI 宝物佩戴上限等级;
     public TextMeshProUGUI 宝物佩戴上限当前;
     public TextMeshProUGUI 宝物佩戴上限升级后;
     public TextMeshProUGUI 宝物佩戴上限灵魂;
+    public Image 宝物佩戴上限灵魂图标;
     public Button 宝物佩戴上限升级Button;
     
     public TextMeshProUGUI 招募刷新概率等级;
@@ -36,6 +39,7 @@ public class 矿洞弹窗 : MonoBehaviour
     public TextMeshProUGUI 招募刷新概率升级后神话概率;
     public TextMeshProUGUI 招募刷新概率升级后永恒概率;
     public TextMeshProUGUI 招募刷新概率灵魂;
+    public Image 招募刷新概率灵魂图标;
     public Button 招募刷新概率升级Button;
     
     
@@ -47,11 +51,18 @@ public class 矿洞弹窗 : MonoBehaviour
     public TextMeshProUGUI 宝箱品质概率升级后卓越概率;
     public TextMeshProUGUI 宝箱品质概率升级后至尊概率;
     public TextMeshProUGUI 宝箱品质概率灵魂;
+    public Image 宝箱品质概率灵魂图标;
     public Button 宝箱品质概率升级Button;
     
     public Button ExitButton;
     public Button maskButton;
     public TextMeshProUGUI 灵魂;
+
+    public Button 开采页签;
+    public Button 招募页签;
+    public Button 矿工页签;
+    public Button 背包页签;
+    public Button 宝物页签;
 
     private void OnEnable()
     {
@@ -67,6 +78,28 @@ public class 矿洞弹窗 : MonoBehaviour
         宝箱品质概率升级Button.onClick.AddListener(升级宝箱品质概率);
         ExitButton.onClick.AddListener(关闭);
         maskButton.onClick.AddListener(关闭);
+        接顶部导航();
+    }
+
+    /// <summary>顶部导航与主页页眉保持同一套入口，切页时先关掉矿洞页。</summary>
+    private void 接顶部导航()
+    {
+        灵矿场界面 主界面 = GetComponentInParent<灵矿场界面>();
+        void 绑(Button 页签, GameObject 目标界面)
+        {
+            if (页签 == null) return;
+            页签.onClick.AddListener(() =>
+            {
+                gameObject.SetActive(false);
+                if (目标界面 != null) 目标界面.SetActive(true);
+            });
+        }
+
+        绑(开采页签, null);
+        绑(招募页签, 主界面 != null ? 主界面.招募界面 : null);
+        绑(矿工页签, 主界面 != null ? 主界面.矿工界面 : null);
+        绑(背包页签, 主界面 != null ? 主界面.背包界面 : null);
+        绑(宝物页签, 主界面 != null ? 主界面.宝物界面 : null);
     }
 
     private void 关闭()
@@ -98,7 +131,8 @@ public class 矿洞弹窗 : MonoBehaviour
         矿工人数上限等级.text = 多语言Config.Get多语言(132)+" " + 等级;
         矿工人数上限当前.text = 配置[等级].人数 + 多语言Config.Get多语言(430);
         矿工人数上限升级后.text = 配置[有下一级 ? 等级 + 1 : 等级].人数 + 多语言Config.Get多语言(430);
-        矿工人数上限灵魂.text = 有下一级 ? 多语言Config.Get多语言(36) + PlayerData.S.格式化数字(配置[等级].升级灵魂) : 多语言Config.Get多语言(431);
+        if (矿工人数上限灵魂图标 != null) 矿工人数上限灵魂图标.gameObject.SetActive(有下一级);
+        矿工人数上限灵魂.text = 有下一级 ? PlayerData.S.格式化数字(配置[等级].升级灵魂) : 多语言Config.Get多语言(431);
         矿工人数上限升级Button.interactable = 有下一级;
     }
 
@@ -130,7 +164,8 @@ public class 矿洞弹窗 : MonoBehaviour
         矿工阶数上限等级.text = 多语言Config.Get多语言(132)+" " + 等级;
         矿工阶数上限当前.text = 配置[等级].阶数 + 多语言Config.Get多语言(433);
         矿工阶数上限升级后.text = 配置[有下一级 ? 等级 + 1 : 等级].阶数 + 多语言Config.Get多语言(433);
-        矿工阶数上限灵魂.text = 有下一级 ? 多语言Config.Get多语言(36) + PlayerData.S.格式化数字(配置[等级].升级灵魂) : 多语言Config.Get多语言(431);
+        if (矿工阶数上限灵魂图标 != null) 矿工阶数上限灵魂图标.gameObject.SetActive(有下一级);
+        矿工阶数上限灵魂.text = 有下一级 ? PlayerData.S.格式化数字(配置[等级].升级灵魂) : 多语言Config.Get多语言(431);
         矿工阶数上限升级Button.interactable = 有下一级;
     }
 
@@ -162,7 +197,8 @@ public class 矿洞弹窗 : MonoBehaviour
         宝物佩戴上限等级.text = 多语言Config.Get多语言(132)+" " + 等级;
         宝物佩戴上限当前.text = 配置[等级].个数 + "个";
         宝物佩戴上限升级后.text = 配置[有下一级 ? 等级 + 1 : 等级].个数 + "个";
-        宝物佩戴上限灵魂.text = 有下一级 ? 多语言Config.Get多语言(36) + PlayerData.S.格式化数字(配置[等级].升级灵魂) : "已满级";
+        if (宝物佩戴上限灵魂图标 != null) 宝物佩戴上限灵魂图标.gameObject.SetActive(有下一级);
+        宝物佩戴上限灵魂.text = 有下一级 ? PlayerData.S.格式化数字(配置[等级].升级灵魂) : 多语言Config.Get多语言(431);
         宝物佩戴上限升级Button.interactable = 有下一级;
     }
 
@@ -204,7 +240,8 @@ public class 矿洞弹窗 : MonoBehaviour
         招募刷新概率升级后罕见概率.text = 概率文本(升级后概率, 2);
         招募刷新概率升级后神话概率.text = 概率文本(升级后概率, 3);
         招募刷新概率升级后永恒概率.text = 概率文本(升级后概率, 4);
-        招募刷新概率灵魂.text = 有下一级 ? 多语言Config.Get多语言(36) + PlayerData.S.格式化数字(配置[等级].升级灵魂) : "已满级";
+        if (招募刷新概率灵魂图标 != null) 招募刷新概率灵魂图标.gameObject.SetActive(有下一级);
+        招募刷新概率灵魂.text = 有下一级 ? PlayerData.S.格式化数字(配置[等级].升级灵魂) : 多语言Config.Get多语言(431);
         招募刷新概率升级Button.interactable = 有下一级;
     }
 
@@ -242,7 +279,8 @@ public class 矿洞弹窗 : MonoBehaviour
         宝箱品质概率升级后普通概率.text = 概率文本(升级后概率, 0);
         宝箱品质概率升级后卓越概率.text = 概率文本(升级后概率, 1);
         宝箱品质概率升级后至尊概率.text = 概率文本(升级后概率, 2);
-        宝箱品质概率灵魂.text = 有下一级 ? 多语言Config.Get多语言(36) + PlayerData.S.格式化数字(配置[等级].升级灵魂) : "已满级";
+        if (宝箱品质概率灵魂图标 != null) 宝箱品质概率灵魂图标.gameObject.SetActive(有下一级);
+        宝箱品质概率灵魂.text = 有下一级 ? PlayerData.S.格式化数字(配置[等级].升级灵魂) : 多语言Config.Get多语言(431);
         宝箱品质概率升级Button.interactable = 有下一级;
     }
 

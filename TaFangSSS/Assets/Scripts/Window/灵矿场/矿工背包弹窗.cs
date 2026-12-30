@@ -73,7 +73,7 @@ public class 矿工背包弹窗 : MonoBehaviour
         QualityType.黄品, QualityType.地品, QualityType.宇品, QualityType.洪品, QualityType.荒品,
     };
 
-    private const int 每页数量 = 32;
+    private const int 每页数量 = 18;
 
     private 背包类型 当前类型 = 背包类型.灵矿;
     private int 阶数筛选;

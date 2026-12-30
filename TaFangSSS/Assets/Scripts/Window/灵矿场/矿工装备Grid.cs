@@ -8,6 +8,8 @@ public class 矿工装备Grid : MonoBehaviour
 {
     public Button bg;
     public Image icon;
+    public Image 品质图框;
+    public Image 名称条;
     public TextMeshProUGUI 阶数;
     public TextMeshProUGUI name;
     public GameObject 选中;
@@ -19,6 +21,8 @@ public class 矿工装备Grid : MonoBehaviour
     {
         锁.SetActive(矿工装备.锁);
         bg.image.sprite = ResourcesConfig.Get灵植背包格子(矿工装备.QualityType);
+        if (品质图框 != null) 品质图框.sprite = ResourcesConfig.Get灵矿场物品品质图框(矿工装备.QualityType);
+        if (名称条 != null) 名称条.sprite = ResourcesConfig.Get灵矿场物品名称条(矿工装备.QualityType);
         icon.sprite = ResourcesConfig.Get矿工装备Sprite(矿工装备.矿工装备Type, 矿工装备.阶数);
         阶数.text = 多语言Config.Get多语言阶数(矿工装备.阶数);
         阶数.colorGradientPreset = ResourcesConfig.Get品质TMP(矿工装备.QualityType);

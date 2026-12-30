@@ -1,0 +1,280 @@
+宝物弹窗 act=False
+宝物弹窗 | ap=(0.00, 0.00) sd=(0.00, 0.00) | 宝物弹窗 
+  mask | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=UISprite] Button 
+  弹窗 | ap=(0.00, 0.00) sd=(1572.16, 924.68) | CanvasRenderer Image [img=宝物佩戴_结构底板_无格无按钮_1360x850] 
+    bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物界面_文字排版示意_无物品图标_1360x850] 
+    标题 | ap=(5.13, 387.65) sd=(541.34, 89.18) | 
+      bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=标题底_黑墨刷_无字] 
+      Text (TMP) | ap=(-0.56, -1.00) sd=(-85.32, -29.40) | CanvasRenderer TextMeshProUGUI [tmp="宝物佩戴" s=52]多语言Tool 
+    退出按钮 | ap=(-85.00, -65.00) sd=(60.46, 60.27) | CanvasRenderer Image [img=按钮_方按钮底_48x48] Button 
+      X | ap=(0.00, 0.00) sd=(-14.00, -14.00) | CanvasRenderer Image [img=关闭符号_32x32] 
+    宝物碎片 | ap=(512.00, 392.00) sd=(287.43, 55.06) | 
+      bg | ap=(-29.62, 0.00) sd=(59.24, 0.00) | CanvasRenderer Image [img=小标题底_黑墨刷_无字] 
+      Text (TMP) | ap=(-90.70, -1.21) sd=(122.88, 47.57) | CanvasRenderer TextMeshProUGUI [tmp="宝物碎片" s=30]多语言Tool 
+      count | ap=(28.88, -1.21) sd=(148.10, 47.57) | CanvasRenderer TextMeshProUGUI [tmp="99999999" s=30]
+    横线 | ap=(-309.01, -418.00) sd=(174.26, 9.27) | CanvasRenderer Image [img=分隔线_横向_645x8] 
+    横线 (2) | ap=(1.23, -382.30) sd=(1485.20, 9.27) | CanvasRenderer Image [img=分隔线_横向_645x8] 
+    横线 (1) | ap=(297.00, -418.00) sd=(174.26, 9.27) | CanvasRenderer Image [img=分隔线_横向_645x8] 
+    tip | ap=(-9.41, -417.50) sd=(380.32, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="宝物提升开采效率" s=40]多语言Tool 
+    当前佩戴 | ap=(-391.59, 128.26) sd=(678.62, 318.35) | 
+      Text (TMP) | ap=(-226.82, 132.79) sd=(197.64, 48.43) | CanvasRenderer TextMeshProUGUI [tmp="当前佩戴" s=36]多语言Tool 
+      content | ap=(-3.67, -14.00) sd=(663.66, 273.86) | GridLayoutGroup 
+        当前佩戴宝物Item | ap=(67.50, -68.50) sd=(95.00, 95.00) | 当前佩戴宝物Item 
+          bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=空] Button 当前佩戴宝物ItemImage 
+          锁 | ap=(0.00, 7.60) sd=(-50.00, -50.00) | CanvasRenderer Image [img=属性锁定_32x32] 
+            bg | ap=(-0.34, -39.70) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+              name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          icon | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物1_9] 
+          name | ap=(-0.34, -32.10) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+            name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          等级 | ap=(6.80, 29.85) sd=(66.77, 19.23) | CanvasRenderer TextMeshProUGUI [tmp="LV.588" s=20]
+          强化 | ap=(0.00, -63.25) sd=(95.00, 28.88) | CanvasRenderer Image [img=按钮亮] Button 
+            content | ap=(0.00, -0.50) sd=(-40.02, -11.88) | HorizontalLayoutGroup ContentSizeFitter 
+              Image | ap=(8.50, -8.50) sd=(17.00, 17.00) | CanvasRenderer Image [img=功法经验] 
+              Text (TMP) | ap=(35.99, -8.50) sd=(37.98, 17.00) | CanvasRenderer TextMeshProUGUI [tmp="9强化" s=15]ContentSizeFitter 
+        当前佩戴宝物Item | ap=(195.99, -68.50) sd=(95.00, 95.00) | 当前佩戴宝物Item 
+          bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=空] Button 当前佩戴宝物ItemImage 
+          锁 | ap=(0.00, 7.60) sd=(-50.00, -50.00) | CanvasRenderer Image [img=属性锁定_32x32] 
+            bg | ap=(-0.34, -39.70) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+              name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          icon | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物1_9] 
+          name | ap=(-0.34, -32.10) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+            name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          等级 | ap=(6.80, 29.85) sd=(66.77, 19.23) | CanvasRenderer TextMeshProUGUI [tmp="LV.588" s=20]
+          强化 | ap=(0.00, -63.25) sd=(95.00, 28.88) | CanvasRenderer Image [img=按钮亮] Button 
+            content | ap=(0.00, -0.50) sd=(-40.02, -11.88) | HorizontalLayoutGroup ContentSizeFitter 
+              Image | ap=(8.50, -8.50) sd=(17.00, 17.00) | CanvasRenderer Image [img=功法经验] 
+              Text (TMP) | ap=(35.99, -8.50) sd=(37.98, 17.00) | CanvasRenderer TextMeshProUGUI [tmp="9强化" s=15]ContentSizeFitter 
+        当前佩戴宝物Item | ap=(324.48, -68.50) sd=(95.00, 95.00) | 当前佩戴宝物Item 
+          bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=空] Button 当前佩戴宝物ItemImage 
+          锁 | ap=(0.00, 7.60) sd=(-50.00, -50.00) | CanvasRenderer Image [img=属性锁定_32x32] 
+            bg | ap=(-0.34, -39.70) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+              name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          icon | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物1_9] 
+          name | ap=(-0.34, -32.10) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+            name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          等级 | ap=(6.80, 29.85) sd=(66.77, 19.23) | CanvasRenderer TextMeshProUGUI [tmp="LV.588" s=20]
+          强化 | ap=(0.00, -63.25) sd=(95.00, 28.88) | CanvasRenderer Image [img=按钮亮] Button 
+            content | ap=(0.00, -0.50) sd=(-40.02, -11.88) | HorizontalLayoutGroup ContentSizeFitter 
+              Image | ap=(8.50, -8.50) sd=(17.00, 17.00) | CanvasRenderer Image [img=功法经验] 
+              Text (TMP) | ap=(35.99, -8.50) sd=(37.98, 17.00) | CanvasRenderer TextMeshProUGUI [tmp="9强化" s=15]ContentSizeFitter 
+        当前佩戴宝物Item | ap=(452.97, -68.50) sd=(95.00, 95.00) | 当前佩戴宝物Item 
+          bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=空] Button 当前佩戴宝物ItemImage 
+          锁 | ap=(0.00, 7.60) sd=(-50.00, -50.00) | CanvasRenderer Image [img=属性锁定_32x32] 
+            bg | ap=(-0.34, -39.70) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+              name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          icon | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物1_9] 
+          name | ap=(-0.34, -32.10) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+            name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          等级 | ap=(6.80, 29.85) sd=(66.77, 19.23) | CanvasRenderer TextMeshProUGUI [tmp="LV.588" s=20]
+          强化 | ap=(0.00, -63.25) sd=(95.00, 28.88) | CanvasRenderer Image [img=按钮亮] Button 
+            content | ap=(0.00, -0.50) sd=(-40.02, -11.88) | HorizontalLayoutGroup ContentSizeFitter 
+              Image | ap=(8.50, -8.50) sd=(17.00, 17.00) | CanvasRenderer Image [img=功法经验] 
+              Text (TMP) | ap=(35.99, -8.50) sd=(37.98, 17.00) | CanvasRenderer TextMeshProUGUI [tmp="9强化" s=15]ContentSizeFitter 
+        当前佩戴宝物Item | ap=(581.46, -68.50) sd=(95.00, 95.00) | 当前佩戴宝物Item 
+          bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=空] Button 当前佩戴宝物ItemImage 
+          锁 | ap=(0.00, 7.60) sd=(-50.00, -50.00) | CanvasRenderer Image [img=属性锁定_32x32] 
+            bg | ap=(-0.34, -39.70) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+              name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          icon | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物1_9] 
+          name | ap=(-0.34, -32.10) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+            name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          等级 | ap=(6.80, 29.85) sd=(66.77, 19.23) | CanvasRenderer TextMeshProUGUI [tmp="LV.588" s=20]
+          强化 | ap=(0.00, -63.25) sd=(95.00, 28.88) | CanvasRenderer Image [img=按钮亮] Button 
+            content | ap=(0.00, -0.50) sd=(-40.02, -11.88) | HorizontalLayoutGroup ContentSizeFitter 
+              Image | ap=(8.50, -8.50) sd=(17.00, 17.00) | CanvasRenderer Image [img=功法经验] 
+              Text (TMP) | ap=(35.99, -8.50) sd=(37.98, 17.00) | CanvasRenderer TextMeshProUGUI [tmp="9强化" s=15]ContentSizeFitter 
+        当前佩戴宝物Item | ap=(67.50, -199.90) sd=(95.00, 95.00) | 当前佩戴宝物Item 
+          bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=空] Button 当前佩戴宝物ItemImage 
+          锁 | ap=(0.00, 7.60) sd=(-50.00, -50.00) | CanvasRenderer Image [img=属性锁定_32x32] 
+            bg | ap=(-0.34, -39.70) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+              name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          icon | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物1_9] 
+          name | ap=(-0.34, -32.10) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+            name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          等级 | ap=(6.80, 29.85) sd=(66.77, 19.23) | CanvasRenderer TextMeshProUGUI [tmp="LV.588" s=20]
+          强化 | ap=(0.00, -63.25) sd=(95.00, 28.88) | CanvasRenderer Image [img=按钮亮] Button 
+            content | ap=(0.00, -0.50) sd=(-40.02, -11.88) | HorizontalLayoutGroup ContentSizeFitter 
+              Image | ap=(8.50, -8.50) sd=(17.00, 17.00) | CanvasRenderer Image [img=功法经验] 
+              Text (TMP) | ap=(35.99, -8.50) sd=(37.98, 17.00) | CanvasRenderer TextMeshProUGUI [tmp="9强化" s=15]ContentSizeFitter 
+        当前佩戴宝物Item | ap=(195.99, -199.90) sd=(95.00, 95.00) | 当前佩戴宝物Item 
+          bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=空] Button 当前佩戴宝物ItemImage 
+          锁 | ap=(0.00, 7.60) sd=(-50.00, -50.00) | CanvasRenderer Image [img=属性锁定_32x32] 
+            bg | ap=(-0.34, -39.70) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+              name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          icon | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物1_9] 
+          name | ap=(-0.34, -32.10) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+            name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          等级 | ap=(6.80, 29.85) sd=(66.77, 19.23) | CanvasRenderer TextMeshProUGUI [tmp="LV.588" s=20]
+          强化 | ap=(0.00, -63.25) sd=(95.00, 28.88) | CanvasRenderer Image [img=按钮亮] Button 
+            content | ap=(0.00, -0.50) sd=(-40.02, -11.88) | HorizontalLayoutGroup ContentSizeFitter 
+              Image | ap=(8.50, -8.50) sd=(17.00, 17.00) | CanvasRenderer Image [img=功法经验] 
+              Text (TMP) | ap=(35.99, -8.50) sd=(37.98, 17.00) | CanvasRenderer TextMeshProUGUI [tmp="9强化" s=15]ContentSizeFitter 
+        当前佩戴宝物Item | ap=(324.48, -199.90) sd=(95.00, 95.00) | 当前佩戴宝物Item 
+          bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=空] Button 当前佩戴宝物ItemImage 
+          锁 | ap=(0.00, 7.60) sd=(-50.00, -50.00) | CanvasRenderer Image [img=属性锁定_32x32] 
+            bg | ap=(-0.34, -39.70) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+              name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          icon | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物1_9] 
+          name | ap=(-0.34, -32.10) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+            name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          等级 | ap=(6.80, 29.85) sd=(66.77, 19.23) | CanvasRenderer TextMeshProUGUI [tmp="LV.588" s=20]
+          强化 | ap=(0.00, -63.25) sd=(95.00, 28.88) | CanvasRenderer Image [img=按钮亮] Button 
+            content | ap=(0.00, -0.50) sd=(-40.02, -11.88) | HorizontalLayoutGroup ContentSizeFitter 
+              Image | ap=(8.50, -8.50) sd=(17.00, 17.00) | CanvasRenderer Image [img=功法经验] 
+              Text (TMP) | ap=(35.99, -8.50) sd=(37.98, 17.00) | CanvasRenderer TextMeshProUGUI [tmp="9强化" s=15]ContentSizeFitter 
+        当前佩戴宝物Item | ap=(452.97, -199.90) sd=(95.00, 95.00) | 当前佩戴宝物Item 
+          bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=空] Button 当前佩戴宝物ItemImage 
+          锁 | ap=(0.00, 7.60) sd=(-50.00, -50.00) | CanvasRenderer Image [img=属性锁定_32x32] 
+            bg | ap=(-0.34, -39.70) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+              name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          icon | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物1_9] 
+          name | ap=(-0.34, -32.10) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+            name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          等级 | ap=(6.80, 29.85) sd=(66.77, 19.23) | CanvasRenderer TextMeshProUGUI [tmp="LV.588" s=20]
+          强化 | ap=(0.00, -63.25) sd=(95.00, 28.88) | CanvasRenderer Image [img=按钮亮] Button 
+            content | ap=(0.00, -0.50) sd=(-40.02, -11.88) | HorizontalLayoutGroup ContentSizeFitter 
+              Image | ap=(8.50, -8.50) sd=(17.00, 17.00) | CanvasRenderer Image [img=功法经验] 
+              Text (TMP) | ap=(35.99, -8.50) sd=(37.98, 17.00) | CanvasRenderer TextMeshProUGUI [tmp="9强化" s=15]ContentSizeFitter 
+        当前佩戴宝物Item | ap=(581.46, -199.90) sd=(95.00, 95.00) | 当前佩戴宝物Item 
+          bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=空] Button 当前佩戴宝物ItemImage 
+          锁 | ap=(0.00, 7.60) sd=(-50.00, -50.00) | CanvasRenderer Image [img=属性锁定_32x32] 
+            bg | ap=(-0.34, -39.70) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+              name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          icon | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=宝物1_9] 
+          name | ap=(-0.34, -32.10) sd=(81.05, 18.85) | CanvasRenderer Image [img=已佩戴标签底_无字_92x20] 
+            name | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="未开启" s=15]
+          等级 | ap=(6.80, 29.85) sd=(66.77, 19.23) | CanvasRenderer TextMeshProUGUI [tmp="LV.588" s=20]
+          强化 | ap=(0.00, -63.25) sd=(95.00, 28.88) | CanvasRenderer Image [img=按钮亮] Button 
+            content | ap=(0.00, -0.50) sd=(-40.02, -11.88) | HorizontalLayoutGroup ContentSizeFitter 
+              Image | ap=(8.50, -8.50) sd=(17.00, 17.00) | CanvasRenderer Image [img=功法经验] 
+              Text (TMP) | ap=(35.99, -8.50) sd=(37.98, 17.00) | CanvasRenderer TextMeshProUGUI [tmp="9强化" s=15]ContentSizeFitter 
+      方案1 | ap=(-113.10, 134.50) sd=(132.15, 43.79) | CanvasRenderer Image [img=按钮亮] Button 
+        Text (TMP) | ap=(-14.74, 0.00) sd=(-42.57, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="方案一" s=25]
+        Button | ap=(42.96, -0.30) sd=(25.82, 24.66) | CanvasRenderer Image [img=修改名称icon] Button 
+      方案2 | ap=(18.50, 134.50) sd=(132.15, 43.79) | CanvasRenderer Image [img=按钮亮] Button 
+        Text (TMP) | ap=(-14.74, 0.00) sd=(-42.57, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="方案二" s=25]
+        Button | ap=(42.96, -0.30) sd=(25.82, 24.66) | CanvasRenderer Image [img=修改名称icon] Button 
+      方案3 | ap=(150.10, 134.50) sd=(132.15, 43.79) | CanvasRenderer Image [img=按钮亮] Button 
+        Text (TMP) | ap=(-14.74, 0.00) sd=(-42.57, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="方案三" s=25]
+        Button | ap=(42.96, -0.30) sd=(25.82, 24.66) | CanvasRenderer Image [img=修改名称icon] Button 
+      方案4 | ap=(282.40, 134.50) sd=(132.15, 43.79) | CanvasRenderer Image [img=按钮亮] Button 
+        Text (TMP) | ap=(-14.74, 0.00) sd=(-42.57, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="方案四" s=25]
+        Button | ap=(42.96, -0.30) sd=(25.82, 24.66) | CanvasRenderer Image [img=修改名称icon] Button 
+    宝物背包 | ap=(365.65, 73.26) sd=(731.31, 428.34) | 
+      Text (TMP) | ap=(-226.00, 188.60) sd=(200.00, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="宝物背包" s=36]多语言Tool 
+      content | ap=(-4.89, -25.00) sd=(741.10, 390.30) | GridLayoutGroup 
+      Scroll View | ap=(4.88, -30.37) sd=(741.08, 401.05) | CanvasRenderer Image [img=Background] ScrollRect 
+        Viewport | ap=(0.00, 0.00) sd=(-17.00, 0.00) | CanvasRenderer Image [img=UIMask] Mask 
+          Content | ap=(0.00, 0.00) sd=(-12.83, 239.40) | GridLayoutGroup ContentSizeFitter 
+            宝物背包item | ap=(89.50, -60.50) sd=(95.00, 95.00) | 宝物背包item 
+              bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=橙] Button 
+                icon | ap=(0.00, 0.00) sd=(-10.00, -10.00) | CanvasRenderer Image [img=宝物1_3] 
+                count | ap=(5.37, -27.86) sd=(65.83, 22.27) | CanvasRenderer TextMeshProUGUI [tmp="666" s=20]
+                选中 | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=选中光_物品格子_128x128] 
+              name | ap=(0.00, -61.10) sd=(95.00, 21.81) | CanvasRenderer TextMeshProUGUI [tmp="啊啊撒" s=22]
+            宝物背包item (1) | ap=(204.35, -60.50) sd=(95.00, 95.00) | 宝物背包item 
+              bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=橙] Button 
+                icon | ap=(0.00, 0.00) sd=(-10.00, -10.00) | CanvasRenderer Image [img=宝物1_3] 
+                count | ap=(5.37, -27.86) sd=(65.83, 22.27) | CanvasRenderer TextMeshProUGUI [tmp="666" s=20]
+                选中 | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=选中光_物品格子_128x128] 
+              name | ap=(0.00, -61.10) sd=(95.00, 21.81) | CanvasRenderer TextMeshProUGUI [tmp="啊啊撒" s=22]
+            宝物背包item (2) | ap=(319.20, -60.50) sd=(95.00, 95.00) | 宝物背包item 
+              bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=橙] Button 
+                icon | ap=(0.00, 0.00) sd=(-10.00, -10.00) | CanvasRenderer Image [img=宝物1_3] 
+                count | ap=(5.37, -27.86) sd=(65.83, 22.27) | CanvasRenderer TextMeshProUGUI [tmp="666" s=20]
+                选中 | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=选中光_物品格子_128x128] 
+              name | ap=(0.00, -61.10) sd=(95.00, 21.81) | CanvasRenderer TextMeshProUGUI [tmp="啊啊撒" s=22]
+            宝物背包item (3) | ap=(434.05, -60.50) sd=(95.00, 95.00) | 宝物背包item 
+              bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=橙] Button 
+                icon | ap=(0.00, 0.00) sd=(-10.00, -10.00) | CanvasRenderer Image [img=宝物1_3] 
+                count | ap=(5.37, -27.86) sd=(65.83, 22.27) | CanvasRenderer TextMeshProUGUI [tmp="666" s=20]
+                选中 | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=选中光_物品格子_128x128] 
+              name | ap=(0.00, -61.10) sd=(95.00, 21.81) | CanvasRenderer TextMeshProUGUI [tmp="啊啊撒" s=22]
+            宝物背包item (4) | ap=(548.90, -60.50) sd=(95.00, 95.00) | 宝物背包item 
+              bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=橙] Button 
+                icon | ap=(0.00, 0.00) sd=(-10.00, -10.00) | CanvasRenderer Image [img=宝物1_3] 
+                count | ap=(5.37, -27.86) sd=(65.83, 22.27) | CanvasRenderer TextMeshProUGUI [tmp="666" s=20]
+                选中 | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=选中光_物品格子_128x128] 
+              name | ap=(0.00, -61.10) sd=(95.00, 21.81) | CanvasRenderer TextMeshProUGUI [tmp="啊啊撒" s=22]
+            宝物背包item (5) | ap=(663.75, -60.50) sd=(95.00, 95.00) | 宝物背包item 
+              bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=橙] Button 
+                icon | ap=(0.00, 0.00) sd=(-10.00, -10.00) | CanvasRenderer Image [img=宝物1_3] 
+                count | ap=(5.37, -27.86) sd=(65.83, 22.27) | CanvasRenderer TextMeshProUGUI [tmp="666" s=20]
+                选中 | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=选中光_物品格子_128x128] 
+              name | ap=(0.00, -61.10) sd=(95.00, 21.81) | CanvasRenderer TextMeshProUGUI [tmp="啊啊撒" s=22]
+            宝物背包item (6) | ap=(89.50, -191.90) sd=(95.00, 95.00) | 宝物背包item 
+              bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=橙] Button 
+                icon | ap=(0.00, 0.00) sd=(-10.00, -10.00) | CanvasRenderer Image [img=宝物1_3] 
+                count | ap=(5.37, -27.86) sd=(65.83, 22.27) | CanvasRenderer TextMeshProUGUI [tmp="666" s=20]
+                选中 | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=选中光_物品格子_128x128] 
+              name | ap=(0.00, -61.10) sd=(95.00, 21.81) | CanvasRenderer TextMeshProUGUI [tmp="啊啊撒" s=22]
+        Scrollbar Vertical | ap=(0.00, 0.00) sd=(20.00, 0.00) | CanvasRenderer Image [img=Background] Scrollbar 
+          Sliding Area | ap=(0.00, 0.00) sd=(-20.00, -20.00) | 
+            Handle | ap=(0.00, 0.00) sd=(20.00, 20.00) | CanvasRenderer Image [img=名册滚动条_滑块_16x252] 
+    详情Button | ap=(-623.00, 388.00) sd=(200.34, 61.10) | CanvasRenderer Image [img=按钮亮] Button 
+      Text (TMP) | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="详情" s=33]
+    宝物信息 | ap=(397.71, -266.73) sd=(715.51, 221.88) | 
+      图片 | ap=(-298.10, 40.00) sd=(100.00, 100.00) | 
+        bg | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer Image [img=红] 
+        icon | ap=(0.00, 0.00) sd=(-10.00, -10.00) | CanvasRenderer Image [img=宝物1_1] 
+      name | ap=(-118.90, 70.00) sd=(200.00, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="阿萨的" s=36]
+      品质 | ap=(-118.90, 26.00) sd=(200.00, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="卓越" s=25]
+      desc | ap=(51.00, -10.10) sd=(539.80, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="挖掘速度+50%" s=25]
+      佩戴Button | ap=(205.00, -75.00) sd=(200.34, 61.10) | CanvasRenderer Image [img=按钮亮] Button 
+        Text (TMP) | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="佩戴" s=33]多语言Tool 
+      分解Button | ap=(205.00, -13.00) sd=(200.34, 61.10) | CanvasRenderer Image [img=按钮亮] Button 
+        Text (TMP) | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="分解" s=33]多语言Tool 
+      一键分解Button | ap=(205.00, 52.00) sd=(200.34, 61.10) | CanvasRenderer Image [img=按钮亮] Button 
+        Text (TMP) | ap=(0.00, 0.00) sd=(0.00, 0.00) | CanvasRenderer TextMeshProUGUI [tmp="一键分解" s=33]多语言Tool 
+    全局效果 | ap=(-387.32, -209.84) sd=(708.12, 335.65) | 
+      Text (TMP) | ap=(-135.13, 134.00) sd=(391.74, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="已生效的全局效果" s=36]多语言Tool 
+      Scroll View | ap=(4.04, -25.74) sd=(716.19, 293.47) | CanvasRenderer Image [img=Background] ScrollRect 
+        Viewport | ap=(0.00, 0.00) sd=(-17.00, 0.00) | CanvasRenderer Image [img=UIMask] Mask 
+          Content | ap=(0.00, 0.00) sd=(-4.80, 300.00) | VerticalLayoutGroup ContentSizeFitter 
+            全局效果item | ap=(347.20, -50.00) sd=(694.39, 100.00) | 全局效果item 
+              竖线 | ap=(-318.83, -0.20) sd=(3.81, 94.08) | CanvasRenderer Image [img=效果强调线_3x88] 
+              name | ap=(-198.70, 21.00) sd=(200.00, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="全局效果名称" s=27]
+              desc | ap=(19.57, -24.40) sd=(636.54, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="哇据速度+50%" s=27]
+            全局效果item (1) | ap=(347.20, -150.00) sd=(694.39, 100.00) | 全局效果item 
+              竖线 | ap=(-318.83, -0.20) sd=(3.81, 94.08) | CanvasRenderer Image [img=效果强调线_3x88] 
+              name | ap=(-198.70, 21.00) sd=(200.00, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="全局效果名称" s=27]
+              desc | ap=(19.57, -24.40) sd=(636.54, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="哇据速度+50%" s=27]
+            全局效果item (2) | ap=(347.20, -250.00) sd=(694.39, 100.00) | 全局效果item 
+              竖线 | ap=(-318.83, -0.20) sd=(3.81, 94.08) | CanvasRenderer Image [img=效果强调线_3x88] 
+              name | ap=(-198.70, 21.00) sd=(200.00, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="全局效果名称" s=27]
+              desc | ap=(19.57, -24.40) sd=(636.54, 50.00) | CanvasRenderer TextMeshProUGUI [tmp="哇据速度+50%" s=27]
+        Scrollbar Vertical | ap=(0.00, 0.00) sd=(20.00, 0.00) | CanvasRenderer Image [img=Background] Scrollbar 
+          Sliding Area | ap=(0.00, 0.00) sd=(-20.00, -20.00) | 
+            Handle | ap=(0.00, 0.00) sd=(20.00, 20.00) | CanvasRenderer Image [img=名册滚动条_滑块_16x252] 
+=== FIELDS ===
+m_Script = 宝物弹窗
+分解Button = 分解Button:Button
+一键分解Button = 一键分解Button:Button
+方案一Text = Text (TMP):TextMeshProUGUI
+方案二Text = Text (TMP):TextMeshProUGUI
+方案三Text = Text (TMP):TextMeshProUGUI
+方案四Text = Text (TMP):TextMeshProUGUI
+方案一改名Button = Button:Button
+方案二改名Button = Button:Button
+方案三改名Button = Button:Button
+方案四改名Button = Button:Button
+宝物方案改名弹窗 = 宝物方案改名弹窗:宝物方案改名弹窗
+方案一Button = 方案1:Button
+方案二Button = 方案2:Button
+方案三Button = 方案3:Button
+方案四Button = 方案4:Button
+详情Button = 详情Button:Button
+exitbutton = 退出按钮:Button
+maskButton = mask:Button
+当前佩戴obj = content
+宝物背包obj = Content
+全局效果obj = Content
+bg = bg:Image
+icon = icon:Image
+name = name:TextMeshProUGUI
+品质 = 品质:TextMeshProUGUI
+效果 = desc:TextMeshProUGUI
+宝物信息Obj = 宝物信息
+宝物碎片 = count:TextMeshProUGUI
+佩戴Button = 佩戴Button:Button

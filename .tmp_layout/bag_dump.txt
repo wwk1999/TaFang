@@ -1,0 +1,179 @@
+矿工背包弹窗  [0,0 0x0] act=False
+  Image  [0,0 0x0]  img=灵矿背包 act=True
+  mask  [0,0 0x0]  img=UISprite  BTN act=True
+  弹窗  [0,-10 1723x972]  img=面板_主窗口_1728x968_九宫格边距64 act=True
+    标题  [2,412 430x100] act=True
+      bg  [0,0 0x0]  img=标题底_黑墨刷_无字 act=True
+      Text (TMP)  [-1,-1 -85x-29]  tmp="背包" s=52 act=True
+    退出按钮  [795,413 60x60]  img=按钮_方按钮底_48x48  BTN act=True
+      X  [0,0 -14x-14]  img=关闭符号_32x32 act=True
+    灵石  [576,410 287x55] act=True
+      bg  [0,0 0x0]  img=小标题底_黑墨刷_无字 act=True
+      Text (TMP)  [-77,-1 63x48]  tmp="灵石" s=30 act=True
+      count  [29,-1 148x48]  tmp="99999999" s=30 act=True
+    content  [16,-7 1692x739] act=True
+      bg  [-11,0 -22x0]  img=招募卡片_常态_296x712 act=True
+      按钮  [-214,307 630x84] act=True
+        灵矿  [109,-43 190x61]  img=按钮亮  BTN act=True
+          Text (TMP)  [0,0 0x0]  tmp="灵矿" s=35 act=True
+        装备  [310,-43 190x61]  img=按钮暗  BTN act=True
+          Text (TMP)  [0,0 0x0]  tmp="装备" s=35 act=True
+        宝箱  [511,-43 190x61]  img=按钮暗  BTN act=True
+          Text (TMP)  [0,0 0x0]  tmp="宝箱" s=35 act=True
+        宝物  [711,-43 190x61]  img=按钮暗  BTN act=True
+          Text (TMP)  [0,0 0x0]  tmp="宝物" s=35 act=True
+      左panel  [-690,0 311x739] act=True
+        筛选标题  [-44,303 191x65] act=True
+          bg  [0,0 0x0]  img=标题底_黑墨刷_无字 act=True
+          Text (TMP)  [0,0 0x0]  tmp="筛选" s=35 act=True
+        排序标题  [-44,55 191x65] act=True
+          bg  [0,0 0x0]  img=标题底_黑墨刷_无字 act=True
+          Text (TMP)  [0,0 0x0]  tmp="排序" s=35 act=True
+        阶数  [-2,222 294x66] act=True
+          text  [-96,-1 101x53]  tmp="阶数" s=36 act=True
+          Button  [43,-1 178x53]  img=下拉框_无字_192x56  BTN act=True
+            Text (TMP)  [0,0 0x0]  tmp="所有" s=30 act=True
+            icon  [63,0 37x41]  img=下拉箭头_24x24 act=True
+        品质  [-2,148 294x66] act=True
+          text  [-96,-1 101x53]  tmp="品质" s=36 act=True
+          Button  [43,-1 178x53]  img=下拉框_无字_192x56  BTN act=True
+            Text (TMP)  [0,0 0x0]  tmp="所有" s=30 act=True
+            icon  [63,0 37x41]  img=下拉箭头_24x24 act=True
+        排序  [-2,-38 294x66] act=True
+          text  [-96,-1 101x53]  tmp="排序" s=36 act=True
+          Button  [43,-1 178x53]  img=下拉框_无字_192x56  BTN act=True
+            Text (TMP)  [0,0 0x0]  tmp="所有" s=30 act=True
+            icon  [63,0 37x41]  img=下拉箭头_24x24 act=True
+      背包  [-40,-22 989x600] act=True
+      装饰  [0,0 100x100] act=True
+        竖线 (1)  [459,0 13x700]  img=分隔线_纵向_8x645 act=True
+        竖线  [-541,0 13x700]  img=分隔线_纵向_8x645 act=True
+      底部  [-41,-411 278x56] act=True
+        左箭头  [-95,3 60x60]  img=按钮_方按钮底_48x48  BTN act=True
+          icon  [0,0 -6x-6]  img=翻页箭头_左_24x24 act=True
+        右箭头   [107,2 60x60]  img=按钮_方按钮底_48x48  BTN act=True
+          icon  [0,0 -6x-6]  img=翻页箭头_右_24x24 act=True
+        num  [2,4 200x36]  tmp="5" s=40 act=True
+      右panel  [645,-10 359x719] act=True
+        横线 (3)  [-1,-264 325x10]  img=分隔线_横向_645x8 act=True
+        横线 (2)  [-1,-202 325x10]  img=分隔线_横向_645x8 act=True
+        横线 (1)  [-1,-133 325x10]  img=分隔线_横向_645x8 act=True
+        横线  [-1,-5 325x10]  img=分隔线_横向_645x8 act=True
+        类型  [-4,27 200x37]  tmp="灵矿·一阶" s=30 act=True
+        icon  [7,234 263x230]  img=null act=True
+        标题  [0,79 430x100] act=True
+          bg  [0,0 0x0]  img=标题底_黑墨刷_无字 act=True
+          name  [-1,-1 -85x-29]  tmp="灵矿" s=52 act=True
+        描述  [-1,-73 330x104]  tmp="矿脉中采集的原矿，可出售换取灵石" s=32 act=True
+        持有数量  [-1,-232 313x64] act=True
+          Text (TMP)  [-57,0 200x50]  tmp="持有数量" s=30 act=True
+          count  [58,0 200x50]  tmp="999" s=30 act=True
+        品质  [-1,-172 313x64] act=True
+          Text (TMP)  [-57,0 200x50]  tmp="品质" s=30 act=True
+          count  [58,0 200x50]  tmp="普通" s=30 act=True
+      灵矿分解Button  [1531,-40 177x70]  img=按钮亮  BTN act=True
+        Text (TMP)  [0,0 0x0]  tmp="分解全部" s=35 act=True
+      装备分解Button  [1531,-40 177x70]  img=按钮亮  BTN act=True
+        Text (TMP)  [0,0 0x0]  tmp="分解" s=35 act=True
+      装备洗练Button (1)  [1346,-40 177x70]  img=按钮亮  BTN act=True
+        Text (TMP)  [0,0 0x0]  tmp="洗练" s=35 act=True
+  下拉区域mask  [0,0 0x0]  img=UISprite  BTN act=False
+  阶数下拉区域  [-634,68 178x217] act=False
+    bg  [5,3 10x0]  img=招募卡片_常态_296x712 act=True
+    content  [-2,4 173x208] act=True
+      Scroll View  [7,0 14x0]  img=Background act=True
+        Viewport  [0,0 -13x0]  img=UIMask act=True
+          Content  [0,0 1x238] act=True
+            阶数Item  [89,-25 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="一阶" s=26 act=True
+            阶数Item (1)  [89,-72 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="一阶" s=26 act=True
+            阶数Item (2)  [89,-119 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="一阶" s=26 act=True
+            阶数Item (3)  [89,-167 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="一阶" s=26 act=True
+            阶数Item (4)  [89,-214 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="一阶" s=26 act=True
+        Scrollbar Vertical  [-4,-3 16x-3]  img=Background act=True
+          Sliding Area  [0,0 -20x-20] act=True
+            Handle  [0,0 19x20]  img=名册滚动条_滑块_16x252 act=True
+  品质下拉区域  [-634,-5 178x217] act=False
+    bg  [5,3 10x0]  img=招募卡片_常态_296x712 act=True
+    content  [-2,4 173x208] act=True
+      Scroll View  [7,0 14x0]  img=Background act=True
+        Viewport  [0,0 -13x0]  img=UIMask act=True
+          Content  [0,0 1x238] act=True
+            品质Item  [89,-25 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="一阶" s=26 act=True
+            阶数Item (1)  [89,-72 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="一阶" s=26 act=True
+            阶数Item (2)  [89,-119 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="一阶" s=26 act=True
+            阶数Item (3)  [89,-167 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="一阶" s=26 act=True
+            阶数Item (4)  [89,-214 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="一阶" s=26 act=True
+        Scrollbar Vertical  [-4,-3 16x-3]  img=Background act=True
+          Sliding Area  [0,0 -20x-20] act=True
+            Handle  [0,0 19x20]  img=名册滚动条_滑块_16x252 act=True
+  排序下拉区域  [-634,-191 178x217] act=False
+    bg  [5,60 10x-115]  img=招募卡片_常态_296x712 act=True
+    content  [-2,59 173x99] act=True
+      Scroll View  [7,0 14x0]  img=Background act=True
+        Viewport  [0,0 -13x0]  img=UIMask act=True
+          Content  [0,0 1x96] act=True
+            品质  [89,-25 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="品质" s=26 act=True
+            阶数  [89,-72 173x47] act=True
+              Button  [-3,0 -5x0]  img=下拉框_无字_192x56  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="阶数" s=26 act=True
+        Scrollbar Vertical  [-4,-3 16x-3]  img=Background act=True
+          Sliding Area  [0,0 -20x-20] act=True
+            Handle  [0,0 19x20]  img=名册滚动条_滑块_16x252 act=True
+=== FIELDS ===
+Button exitButton = 退出按钮  (弹窗/退出按钮)
+Button maskButton = mask  (矿工背包弹窗/mask)
+Image icon = icon  (右panel/icon)
+TextMeshProUGUI name = name  (标题/name)
+TextMeshProUGUI 标签 = 类型  (右panel/类型)
+TextMeshProUGUI 描述 = 描述  (右panel/描述)
+TextMeshProUGUI 品质 = count  (品质/count)
+TextMeshProUGUI 数量 = count  (持有数量/count)
+Button 阶数筛选Button = Button  (阶数/Button)
+Button 品质筛选Button = Button  (品质/Button)
+Button 排序Button = Button  (排序/Button)
+Button 灵矿Button = 灵矿  (按钮/灵矿)
+Button 装备Button = 装备  (按钮/装备)
+Button 宝箱Button = 宝箱  (按钮/宝箱)
+Button 宝物Button = 宝物  (按钮/宝物)
+GameObject 背包 = 背包
+Button 左箭头 = 左箭头  (底部/左箭头)
+Button 右箭头 = 右箭头   (底部/右箭头 )
+TextMeshProUGUI num = num  (底部/num)
+Button 分解Button = 灵矿分解Button  (content/灵矿分解Button)
+Button 下拉区域mask = 下拉区域mask  (矿工背包弹窗/下拉区域mask)
+GameObject 阶数下拉区域 = 阶数下拉区域
+GameObject 品质下拉区域 = 品质下拉区域
+GameObject 排序下拉区域 = 排序下拉区域
+GameObject 阶数下拉区域Content = Content
+GameObject 品质下拉区域Content = Content
+Button 排序品质Button = Button  (品质/Button)
+Button 排序阶数Button = Button  (阶数/Button)
+GameObject 右panel = 右panel
+TextMeshProUGUI 灵石 = count  (灵石/count)
+Button 灵矿分解Button = 灵矿分解Button  (content/灵矿分解Button)
+Button 装备分解Button = 装备分解Button  (content/装备分解Button)
+Button 装备洗练Button = 装备洗练Button (1)  (content/装备洗练Button (1))
+GameObject 装备分解弹窗 = 矿工装备分解弹窗
+矿工装备洗练弹窗 装备洗练弹窗 = 矿工装备洗练弹窗  (Canvas/矿工装备洗练弹窗)

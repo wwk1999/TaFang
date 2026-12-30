@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using Config;
 using Spine.Unity;
 using TMPro;
 using UnityEditor;
@@ -1619,6 +1620,1667 @@ public static class 灵矿场主页拼装
         {
             PrefabUtility.UnloadPrefabContents(root);
         }
+    }
+
+    // ---------------------------------------------------------------- 矿洞升级
+
+    const string 升级图标根 = "Assets/Art/新界面/灵矿场_最终交付/11_补充图标与品质框_20261115/01_矿洞升级图标/";
+
+    [MenuItem("工具/灵矿场矿洞拼装")]
+    public static void 菜单执行矿洞()
+    {
+        Debug.Log(执行矿洞());
+    }
+
+    /// <summary>矿洞升级整页：5 条升级项 + 页眉导航，全部按 layout 窗口15 坐标 1:1 重建。</summary>
+    public static string 执行矿洞()
+    {
+        字体 = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(字体路径);
+        提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
+        StringBuilder log = new StringBuilder();
+        if (字体 == null) log.AppendLine("字体缺失");
+        if (提亮材质 == null) log.AppendLine("提亮材质缺失");
+
+        导入改动 = 0;
+        规范切图导入(log);
+        if (导入改动 > 0)
+        {
+            log.AppendLine("切图刚重新导入，为避免引用丢失，请再执行一次");
+            return log.ToString();
+        }
+
+        GameObject root = PrefabUtility.LoadPrefabContents(预制体路径);
+        try
+        {
+            Transform canvas = root.transform.GetChild(0);
+            重建矿洞页(canvas, log);
+            PrefabUtility.SaveAsPrefabAsset(root, 预制体路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        log.AppendLine("完成");
+        return log.ToString();
+    }
+
+    static void 重建矿洞页(Transform canvas, StringBuilder log)
+    {
+        Transform win = canvas.Find("矿洞弹窗");
+        if (win == null)
+        {
+            log.AppendLine("缺节点：矿洞弹窗");
+            return;
+        }
+
+        RectTransform 根 = win as RectTransform;
+        根.anchorMin = Vector2.zero;
+        根.anchorMax = Vector2.one;
+        根.pivot = new Vector2(0.5f, 0.5f);
+        根.offsetMin = Vector2.zero;
+        根.offsetMax = Vector2.zero;
+        清空(win);
+
+        图(win, "固定底图", "01_固定底图/0001_固定底图_1920x1080.png", 0, 0, 1920, 1080);
+        Button 遮罩 = 按钮(win, "mask", 0, 0, 1920, 1080, null);
+
+        // ---------- 页眉导航
+        Transform 页眉 = 容器(win, "页眉导航");
+        图(页眉, "页眉底", "01_固定底图/0005_页眉底_1920x82.png", 0, 0, 1920, 82);
+        图(页眉, "页眉云纹", "02_独立花饰与分隔线/0006_页眉云纹_534x67.png", 1371, 14, 534, 67);
+        图(页眉, "页眉分隔线", "02_独立花饰与分隔线/0007_横向分隔线_1920x1.png", 0, 81, 1920, 1);
+        图(页眉, "主标题金菱", "02_独立花饰与分隔线/0008_主标题金菱_34x34.png", 43, 27, 34, 34);
+        文(页眉, "标题", "灵矿场", 93, 24, 124, 40, 40, 色("#FCE0A3"), 338);
+
+        string[] 页签名 = { "开采", "招募", "矿工", "矿洞", "背包", "宝物" };
+        float[] 页签x = { 276, 420, 564, 708, 852, 996 };
+        string[] 页签图标 = { "0043_开采图标_26x23", "0076_招募图标_25x23", "0046_矿工图标_24x25", "0090_矿洞图标_26x23", "0048_背包图标_22x24", "0049_宝物图标_26x22" };
+        float[] 图标x = { 303, 447, 592, 735, 881, 1023 };
+        float[] 图标y = { 34, 35, 33, 32, 34, 36 };
+        float[] 图标宽 = { 26, 25, 24, 26, 22, 26 };
+        float[] 图标高 = { 23, 23, 25, 23, 24, 22 };
+        float[] 文字x = { 339, 483, 627, 771, 915, 1059 };
+        float[] 文字y = { 32, 32, 32, 30, 32, 32 };
+        float[] 文字高 = { 27, 27, 27, 28, 27, 27 };
+        int[] 页签Key = { 861, 351, 352, 353, 354, 355 };
+        const int 高亮页签 = 3;
+
+        图(页眉, "页签底", "03_按钮与状态/0089_页签_144x85.png", 708, 10, 144, 85);
+        Button[] 页签按钮 = new Button[6];
+        for (int i = 0; i < 6; i++)
+        {
+            页签按钮[i] = 按钮(页眉, 页签名[i] + "页签", 页签x[i], 10, 145, 71, null);
+            图(页签按钮[i].transform, "图标", "03_按钮与状态/" + 页签图标[i] + ".png",
+                图标x[i] - 页签x[i], 图标y[i], 图标宽[i], 图标高[i]);
+            文(页签按钮[i].transform, "文字", 页签名[i], 文字x[i] - 页签x[i], 文字y[i], 56, 文字高[i],
+                27, 色(i == 高亮页签 ? "#FFE3AB" : "#E4E3CD"), 页签Key[i]);
+        }
+
+        文(页眉, "灵魂标签", "灵魂", 1546, 28, 49, 29, 24, 色("#FFEDC6"), 36);
+        图(页眉, "灵气图标", "图标/灵气_19x20.png", 1616, 33, 19, 20);
+        TextMeshProUGUI 灵魂 = 文(页眉, "灵魂数值", "145亿", 1643, 25, 78, 35, 29, 色("#F5D48B"));
+        灵魂.alignment = TextAlignmentOptions.Left;
+        Button 详情 = 按钮(页眉, "详情", 1752, 20, 52, 47, null);
+        图(详情.transform, "详情按钮图", "03_按钮与状态/0025_详情按钮_33x33.png", 10, 7, 33, 33);
+        文(详情.transform, "详情标识", "i", 0, 0, 52, 47, 25, 色("#F2D899"));
+        图(页眉, "详情装饰线", "02_独立花饰与分隔线/0010_装饰分隔线_1x16.png", 1808, 36, 1, 16);
+        Button 关闭 = 按钮(页眉, "关闭", 1814, 20, 52, 47, null);
+        图(关闭.transform, "关闭按钮图", "03_按钮与状态/0026_关闭按钮_20x20.png", 16, 14, 20, 20);
+
+        // ---------- 标题
+        Transform 标题 = 容器(win, "标题");
+        图(标题, "标题底", "01_固定底图/0023_标题底_1876x101.png", 22, 93, 1876, 101);
+        图(标题, "标题两侧花饰", "02_独立花饰与分隔线/0020_标题两侧花饰_322x11.png", 799, 136, 322, 11);
+        文(标题, "大标题", "矿洞升级", 892, 124, 136, 34, 33, 色("#FFDFA0"), 870);
+        文(标题, "副标题", "升级矿洞，提升开采效率", 1610, 127, 231, 26, 21, 色("#D5D9C7"), 871);
+
+        // ---------- 五条升级项
+        string[] 条目名 = { "矿工人数上限", "矿工阶数上限", "宝物佩戴上限", "招募刷新概率", "宝箱品质概率" };
+        int[] 条目Key = { 384, 385, 386, 387, 388 };
+        float[] 条目y = { 182, 355, 528, 702, 875 };
+        float[] 条目高 = { 186, 186, 186, 185, 185 };
+        string[] 条目底图 =
+        {
+            "01_固定底图/0024_矿洞升级底_1876x186.png", "01_固定底图/0025_矿洞升级底_1876x186.png",
+            "01_固定底图/0026_矿洞升级底_1876x186.png", "01_固定底图/0027_矿洞升级底_1876x185.png",
+            "01_固定底图/0028_矿洞升级底_1876x185.png",
+        };
+        string[] 插画底图 =
+        {
+            "05_面板与条目/0019_矿洞插画底_333x160.png", "05_面板与条目/0020_矿洞插画底_333x160.png",
+            "05_面板与条目/0021_矿洞插画底_333x161.png", "05_面板与条目/0022_矿洞插画底_333x160.png",
+            "05_面板与条目/0025_矿洞插画底_333x160.png",
+        };
+        string[] 按钮底图 =
+        {
+            "03_按钮与状态/0084_操作按钮_146x70.png", "03_按钮与状态/0085_操作按钮_146x70.png",
+            "03_按钮与状态/0086_操作按钮_150x74.png", "03_按钮与状态/0087_操作按钮_146x70.png",
+            "03_按钮与状态/0088_操作按钮_150x74.png",
+        };
+
+        TextMeshProUGUI[] 等级文本 = new TextMeshProUGUI[5];
+        TextMeshProUGUI[] 灵魂文本 = new TextMeshProUGUI[5];
+        Image[] 灵魂图标 = new Image[5];
+        Button[] 升级按钮 = new Button[5];
+        TextMeshProUGUI[] 当前值 = new TextMeshProUGUI[3];
+        TextMeshProUGUI[] 升级后值 = new TextMeshProUGUI[3];
+        TextMeshProUGUI[] 招募当前 = new TextMeshProUGUI[5];
+        TextMeshProUGUI[] 招募升级后 = new TextMeshProUGUI[5];
+        TextMeshProUGUI[] 宝箱当前 = new TextMeshProUGUI[3];
+        TextMeshProUGUI[] 宝箱升级后 = new TextMeshProUGUI[3];
+
+        for (int i = 0; i < 5; i++)
+        {
+            RectTransform 条目 = 节点(win, 条目名[i]);
+            定位(条目, 22, 条目y[i], 1876, 条目高[i]);
+
+            图(条目, "矿洞升级底", 条目底图[i], 0, 0, 1876, 条目高[i]);
+            图(条目, "矿洞插画底", 插画底图[i], 14, 10, 333, 条目高[i] - 25);
+
+            if (i == 0)
+            {
+                图美术(条目, "原图标", 升级图标根 + "升级图标_矿工人数_768x448.png", 61, 24, 242, 136);
+            }
+            else if (i == 1)
+            {
+                图美术(条目, "原图标", 升级图标根 + "升级图标_矿工人数_768x448.png", 69, 23, 226, 135);
+            }
+            else if (i == 2)
+            {
+                图共享(条目, "宝物1", "宝物1", 63, 47, 76, 86).preserveAspect = true;
+                图共享(条目, "宝物2", "宝物2", 151, 46, 59, 90).preserveAspect = true;
+                图共享(条目, "宝箱", "宝箱", 229, 52, 66, 84).preserveAspect = true;
+            }
+            else if (i == 3)
+            {
+                图美术(条目, "原图标", 升级图标根 + "升级图标_招募品质概率_768x448.png", 94, 30, 178, 117);
+            }
+            else
+            {
+                图美术(条目, "原图标", 升级图标根 + "升级图标_宝箱品质概率_768x448.png", 67, 19, 231, 140);
+            }
+
+            文(条目, "名称", 条目名[i], 348, 54, 310, 31, 30, 色("#95642D"), 条目Key[i]);
+            等级文本[i] = 文(条目, "等级", "等级 10", 457, 97, 92, 27, 22, 色("#95642D"));
+
+            if (i < 3)
+            {
+                文(条目, "当前标签", "当前", 834, 50, 43, 26, 21, 色("#587062"), 389);
+                当前值[i] = 文(条目, "当前", "31 人", 816, 89, 78, 39, 33, 色("#885B29"));
+                图(条目, "箭头", "03_按钮与状态/0083_当前31人升级后31人图标_38x13.png", 1054, 81, 38, 13);
+                文(条目, "升级后标签", "升级后", 1258, 50, 64, 26, 21, 色("#587062"), 390);
+                升级后值[i] = 文(条目, "升级后", "31 人", 1251, 89, 78, 39, 33, 色("#206B51"));
+            }
+            else if (i == 3)
+            {
+                图(条目, "表头面板", "05_面板与条目/0023_面板_761x40.png", 692, 30, 761, 40);
+                图(条目, "表头分隔线", "02_独立花饰与分隔线/0030_横向分隔线_761x1.png", 692, 69, 761, 1);
+                string[] 品质名 = { "普通", "稀有", "罕见", "神话", "永恒" };
+                int[] 品质Key = { 174, 175, 176, 177, 178 };
+                float[] 品质x = { 861, 993, 1114, 1241, 1374 };
+                float[] 品质宽 = { 31, 32, 43, 43, 31 };
+                for (int q = 0; q < 5; q++)
+                {
+                    文(条目, "表头" + q, 品质名[q], 品质x[q] + (品质宽[q] - 43) * 0.5f, 36, 43, 26, 21,
+                        色("#233F3B"), 品质Key[q]);
+                }
+
+                图(条目, "当前分隔线", "02_独立花饰与分隔线/0030_横向分隔线_761x1.png", 692, 109, 761, 1);
+                文(条目, "当前标签", "当前", 734, 76, 43, 26, 21, 色("#233F3B"), 389);
+                for (int q = 0; q < 5; q++)
+                {
+                    招募当前[q] = 文(条目, "当前" + q, "0%", 品质x[q], 76, 品质宽[q], 26, 21, 色("#233F3B"));
+                }
+
+                图(条目, "升级后面板", "05_面板与条目/0024_面板_761x40.png", 692, 110, 761, 40);
+                图(条目, "升级后分隔线", "02_独立花饰与分隔线/0030_横向分隔线_761x1.png", 692, 149, 761, 1);
+                文(条目, "升级后标签", "升级后", 723, 116, 64, 26, 21, 色("#155C49"), 390);
+                for (int q = 0; q < 5; q++)
+                {
+                    招募升级后[q] = 文(条目, "升级后" + q, "0%", 品质x[q], 116, 品质宽[q], 26, 21, 色("#155C49"));
+                }
+            }
+            else
+            {
+                图(条目, "表头面板", "05_面板与条目/0023_面板_761x40.png", 692, 30, 761, 40);
+                图(条目, "表头分隔线", "02_独立花饰与分隔线/0030_横向分隔线_761x1.png", 692, 69, 761, 1);
+                string[] 品质名 = { "普通", "卓越", "至尊" };
+                int[] 品质Key = { 397, 398, 399 };
+                float[] 品质x = { 956, 1146, 1336 };
+                for (int q = 0; q < 3; q++)
+                {
+                    文(条目, "表头" + q, 品质名[q], 品质x[q], 36, 43, 26, 21, 色("#233F3B"), 品质Key[q]);
+                }
+
+                图(条目, "当前分隔线", "02_独立花饰与分隔线/0030_横向分隔线_761x1.png", 692, 109, 761, 1);
+                文(条目, "当前标签", "当前", 766, 76, 43, 26, 21, 色("#233F3B"), 389);
+                宝箱当前[0] = 文(条目, "当前0", "16%", 956, 76, 43, 26, 21, 色("#233F3B"));
+                宝箱当前[1] = 文(条目, "当前1", "80%", 1146, 76, 43, 26, 21, 色("#233F3B"));
+                宝箱当前[2] = 文(条目, "当前2", "4%", 1342, 76, 32, 26, 21, 色("#233F3B"));
+
+                图(条目, "升级后面板", "05_面板与条目/0024_面板_761x40.png", 692, 110, 761, 40);
+                图(条目, "升级后分隔线", "02_独立花饰与分隔线/0030_横向分隔线_761x1.png", 692, 149, 761, 1);
+                文(条目, "升级后标签", "升级后", 755, 116, 64, 26, 21, 色("#155C49"), 390);
+                宝箱升级后[0] = 文(条目, "升级后0", "12%", 956, 116, 43, 26, 21, 色("#155C49"));
+                宝箱升级后[1] = 文(条目, "升级后1", "82%", 1146, 116, 43, 26, 21, 色("#155C49"));
+                宝箱升级后[2] = 文(条目, "升级后2", "6%", 1342, 116, 32, 26, 21, 色("#155C49"));
+            }
+
+            图(条目, "竖向分隔线", "02_独立花饰与分隔线/0029_竖向分隔线_1x94.png", 1487, 43, 1, 94);
+            灵魂图标[i] = 图(条目, "灵魂图标", "图标/灵气_19x20.png", 1550, 78, 19, 20);
+            灵魂文本[i] = 文(条目, "灵魂消耗", "120亿", 1574, 72, 96, 30, 23, 色("#233F3B"));
+            灵魂文本[i].alignment = TextAlignmentOptions.Left;
+
+            图(条目, "升级按钮底", 按钮底图[i], 1656, 58, 148, 72);
+            升级按钮[i] = 按钮(条目, "升级", 1663, 62, 132, 56, null);
+            文(升级按钮[i].transform, "文字", "升级", 0, 14, 132, 27, 26, 色("#FFEDC6"), 775);
+        }
+
+        图(win, "界面外框", "02_独立花饰与分隔线/0011_界面外框_1902x1062.png", 9, 9, 1902, 1062);
+
+        // ---------- 接线
+        矿洞弹窗 组件 = win.GetComponent<矿洞弹窗>();
+        if (组件 == null)
+        {
+            log.AppendLine("缺组件：矿洞弹窗");
+            return;
+        }
+
+        SerializedObject so = new SerializedObject(组件);
+        void 设(string 字段名, Object 值)
+        {
+            SerializedProperty p = so.FindProperty(字段名);
+            if (p == null) log.AppendLine("矿洞缺字段：" + 字段名);
+            else p.objectReferenceValue = 值;
+        }
+
+        设("ExitButton", 关闭);
+        设("maskButton", 遮罩);
+        设("灵魂", 灵魂);
+
+        设("矿工人数上限等级", 等级文本[0]);
+        设("矿工人数上限当前", 当前值[0]);
+        设("矿工人数上限升级后", 升级后值[0]);
+        设("矿工人数上限灵魂", 灵魂文本[0]);
+        设("矿工人数上限灵魂图标", 灵魂图标[0]);
+        设("矿工人数上限升级Button", 升级按钮[0]);
+
+        设("矿工阶数上限等级", 等级文本[1]);
+        设("矿工阶数上限当前", 当前值[1]);
+        设("矿工阶数上限升级后", 升级后值[1]);
+        设("矿工阶数上限灵魂", 灵魂文本[1]);
+        设("矿工阶数上限灵魂图标", 灵魂图标[1]);
+        设("矿工阶数上限升级Button", 升级按钮[1]);
+
+        设("宝物佩戴上限等级", 等级文本[2]);
+        设("宝物佩戴上限当前", 当前值[2]);
+        设("宝物佩戴上限升级后", 升级后值[2]);
+        设("宝物佩戴上限灵魂", 灵魂文本[2]);
+        设("宝物佩戴上限灵魂图标", 灵魂图标[2]);
+        设("宝物佩戴上限升级Button", 升级按钮[2]);
+
+        设("招募刷新概率等级", 等级文本[3]);
+        设("招募刷新概率当前普通概率", 招募当前[0]);
+        设("招募刷新概率当前稀有概率", 招募当前[1]);
+        设("招募刷新概率当前罕见概率", 招募当前[2]);
+        设("招募刷新概率当前神话概率", 招募当前[3]);
+        设("招募刷新概率当前永恒概率", 招募当前[4]);
+        设("招募刷新概率升级后普通概率", 招募升级后[0]);
+        设("招募刷新概率升级后稀有概率", 招募升级后[1]);
+        设("招募刷新概率升级后罕见概率", 招募升级后[2]);
+        设("招募刷新概率升级后神话概率", 招募升级后[3]);
+        设("招募刷新概率升级后永恒概率", 招募升级后[4]);
+        设("招募刷新概率灵魂", 灵魂文本[3]);
+        设("招募刷新概率灵魂图标", 灵魂图标[3]);
+        设("招募刷新概率升级Button", 升级按钮[3]);
+
+        设("宝箱品质概率等级", 等级文本[4]);
+        设("宝箱品质概率当前普通概率", 宝箱当前[0]);
+        设("宝箱品质概率当前卓越概率", 宝箱当前[1]);
+        设("宝箱品质概率当前至尊概率", 宝箱当前[2]);
+        设("宝箱品质概率升级后普通概率", 宝箱升级后[0]);
+        设("宝箱品质概率升级后卓越概率", 宝箱升级后[1]);
+        设("宝箱品质概率升级后至尊概率", 宝箱升级后[2]);
+        设("宝箱品质概率灵魂", 灵魂文本[4]);
+        设("宝箱品质概率灵魂图标", 灵魂图标[4]);
+        设("宝箱品质概率升级Button", 升级按钮[4]);
+
+        设("开采页签", 页签按钮[0]);
+        设("招募页签", 页签按钮[1]);
+        设("矿工页签", 页签按钮[2]);
+        设("背包页签", 页签按钮[4]);
+        设("宝物页签", 页签按钮[5]);
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // ---------------------------------------------------------------- 装备背包
+
+    const string 格子预制体根 = "Assets/Resources/Prefabs/Window/灵矿场/";
+    [MenuItem("工具/灵矿场背包拼装")]
+    public static void 菜单执行背包()
+    {
+        Debug.Log(执行背包());
+    }
+
+    /// <summary>装备背包整页（窗口15 背包 + 窗口16 筛选下拉）：重建 矿工背包弹窗，并重建 4 个背包格子与 2 个下拉 item。</summary>
+    public static string 执行背包()
+    {
+        字体 = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(字体路径);
+        提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
+        StringBuilder log = new StringBuilder();
+        if (字体 == null) log.AppendLine("字体缺失");
+        if (提亮材质 == null) log.AppendLine("提亮材质缺失");
+
+        导入改动 = 0;
+        规范切图导入(log);
+        规范共享导入(log);
+        if (导入改动 > 0)
+        {
+            log.AppendLine("切图刚重新导入，为避免引用丢失，请再执行一次");
+            return log.ToString();
+        }
+
+        重建背包格子(log);
+        重建下拉item(log);
+
+        GameObject root = PrefabUtility.LoadPrefabContents(预制体路径);
+        try
+        {
+            Transform canvas = root.transform.GetChild(0);
+            重建背包页(canvas, log);
+            PrefabUtility.SaveAsPrefabAsset(root, 预制体路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        log.AppendLine("完成");
+        return log.ToString();
+    }
+
+    [MenuItem("工具/灵矿场背包截图")]
+    public static void 菜单截图背包()
+    {
+        Debug.Log(截图背包("D:/TFSSS"));
+    }
+
+    /// <summary>背包页对照截图：默认（装备页）与阶数下拉展开两张。</summary>
+    public static string 截图背包(string 输出目录)
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(预制体路径);
+        GameObject go = Object.Instantiate(prefab);
+        Transform canvas = go.transform.GetChild(0);
+        foreach (Transform c in canvas) c.gameObject.SetActive(c.name == "矿工背包弹窗");
+        Transform win = canvas.Find("矿工背包弹窗");
+        win.gameObject.SetActive(true);
+
+        Sprite 取框(string q) => AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Sprite/灵矿场/物品品质图框" + q + ".png");
+        Sprite 取条(string q) => AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Sprite/灵矿场/物品名称条" + q + ".png");
+        Sprite[] 稿子 = Resources.LoadAll<Sprite>("Sprite/灵矿场/矿工装备/稿子");
+        Sprite[] 衣服 = Resources.LoadAll<Sprite>("Sprite/灵矿场/矿工装备/衣服");
+        Sprite[] 护手 = Resources.LoadAll<Sprite>("Sprite/灵矿场/矿工装备/护手");
+        Sprite[] 罗盘 = Resources.LoadAll<Sprite>("Sprite/灵矿场/矿工装备/罗盘");
+
+        Transform 列表 = win.Find("背包列表");
+        列表.Find("件数").GetComponent<TextMeshProUGUI>().text = "18 件";
+        win.Find("页眉导航/灵石数值").GetComponent<TextMeshProUGUI>().text = "2406京";
+
+        GameObject 格子prefab = AssetDatabase.LoadAssetAtPath<GameObject>(格子预制体根 + "矿工装备Grid.prefab");
+        string[] 名 = { "太虚定乾坤盘", "紫霄灵甲", "紫霄通天盘", "太虚道袍", "太虚开天镐", "太虚缚龙护手" };
+        string[] 品 = { "彩", "蓝", "红", "蓝", "红", "彩" };
+        int[] 阶 = { 9, 8, 9, 9, 9, 9 };
+        Sprite[][] 图标 = { 罗盘, 衣服, 罗盘, 衣服, 稿子, 护手 };
+        Transform 背包 = 列表.Find("背包");
+        for (int i = 0; i < 18; i++)
+        {
+            GameObject 格 = Object.Instantiate(格子prefab, 背包);
+            int k = i % 6;
+            格.transform.Find("icon").GetComponent<Image>().sprite = 图标[k][Mathf.Clamp(阶[k] - 1, 0, 9)];
+            格.transform.Find("品质图框").GetComponent<Image>().sprite = 取框(品[k]);
+            格.transform.Find("名称条").GetComponent<Image>().sprite = 取条(品[k]);
+            格.transform.Find("阶数").GetComponent<TextMeshProUGUI>().text = 多语言Config.Get多语言阶数(阶[k]);
+            格.transform.Find("name").GetComponent<TextMeshProUGUI>().text = 名[k];
+            格.transform.Find("选中").gameObject.SetActive(i == 0);
+        }
+
+        Transform 详情 = win.Find("右panel");
+        详情.Find("icon").GetComponent<Image>().sprite = 罗盘[8];
+        详情.Find("name").GetComponent<TextMeshProUGUI>().text = "太虚定乾坤盘";
+        详情.Find("标签").GetComponent<TextMeshProUGUI>().text = "装备　·　罗盘";
+        详情.Find("品质值").GetComponent<TextMeshProUGUI>().text = "荒品";
+        详情.Find("阶数值").GetComponent<TextMeshProUGUI>().text = "九阶";
+        详情.Find("矿洞值").GetComponent<TextMeshProUGUI>().text = "1";
+        详情.Find("灵矿分解Button").gameObject.SetActive(false);
+
+        void 置层(Transform t)
+        {
+            t.gameObject.layer = 5;
+            foreach (Transform c in t) 置层(c);
+        }
+        置层(go.transform);
+
+        GameObject 相机节点 = new GameObject("背包截图相机", typeof(Camera));
+        Camera 相机 = 相机节点.GetComponent<Camera>();
+        相机.orthographic = true;
+        相机.orthographicSize = 5.4f;
+        相机.cullingMask = 1 << 5;
+        相机.clearFlags = CameraClearFlags.SolidColor;
+        相机.backgroundColor = new Color(0.08f, 0.1f, 0.09f, 1);
+        相机节点.transform.position = new Vector3(0, 0, -10);
+        相机节点.transform.rotation = Quaternion.identity;
+
+        Canvas 画布 = canvas.GetComponent<Canvas>();
+        画布.renderMode = RenderMode.ScreenSpaceCamera;
+        画布.worldCamera = 相机;
+        画布.planeDistance = 20;
+        画布.scaleFactor = 1;
+        CanvasScaler 缩放 = canvas.GetComponent<CanvasScaler>();
+        if (缩放 != null)
+        {
+            缩放.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            缩放.scaleFactor = 1;
+        }
+
+        void 出图(string 文件名)
+        {
+            Canvas.ForceUpdateCanvases();
+            RenderTexture rt = new RenderTexture(1920, 1080, 24);
+            相机.targetTexture = rt;
+            相机.Render();
+            RenderTexture.active = rt;
+            Texture2D tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+            tex.Apply();
+            System.IO.File.WriteAllBytes(输出目录 + "/" + 文件名, tex.EncodeToPNG());
+            RenderTexture.active = null;
+            相机.targetTexture = null;
+            Object.DestroyImmediate(rt);
+            Object.DestroyImmediate(tex);
+        }
+
+        出图("灵矿场背包页_拼装对照.png");
+
+        Transform 下拉 = win.Find("阶数下拉区域");
+        win.Find("下拉区域mask").gameObject.SetActive(true);
+        下拉.gameObject.SetActive(true);
+        Transform 内容 = 下拉.Find("Scroll View/Content");
+        GameObject 项prefab = AssetDatabase.LoadAssetAtPath<GameObject>(格子预制体根 + "阶数Item.prefab");
+        Sprite 首项底 = 载图("03_按钮与状态/0099_所有阶数底_216x48.png");
+        for (int i = 0; i <= 10; i++)
+        {
+            GameObject 项 = Object.Instantiate(项prefab, 内容);
+            TextMeshProUGUI 文本 = 项.transform.Find("文字").GetComponent<TextMeshProUGUI>();
+            文本.text = i == 0 ? "所有阶数" : 多语言Config.Get多语言阶数(i);
+            文本.color = i == 0 ? 色("#FFF2D5") : 色("#203C37");
+            if (i == 0) 项.transform.Find("bg").GetComponent<Image>().sprite = 首项底;
+        }
+        置层(go.transform);
+        出图("灵矿场背包筛选_拼装对照.png");
+
+        Object.DestroyImmediate(go);
+        Object.DestroyImmediate(相机节点);
+        return "截图完成";
+    }
+
+    static void 重建背包页(Transform canvas, StringBuilder log)
+    {
+        Transform win = canvas.Find("矿工背包弹窗");
+        if (win == null)
+        {
+            log.AppendLine("缺节点：矿工背包弹窗");
+            return;
+        }
+
+        RectTransform 根 = win as RectTransform;
+        根.anchorMin = Vector2.zero;
+        根.anchorMax = Vector2.one;
+        根.pivot = new Vector2(0.5f, 0.5f);
+        根.offsetMin = Vector2.zero;
+        根.offsetMax = Vector2.zero;
+        清空(win);
+
+        图(win, "固定底图", "01_固定底图/0001_固定底图_1920x1080.png", 0, 0, 1920, 1080);
+        Button 遮罩 = 按钮(win, "mask", 0, 0, 1920, 1080, null);
+
+        // ---------- 页眉导航（背包高亮）
+        Transform 页眉 = 容器(win, "页眉导航");
+        图(页眉, "页眉底", "01_固定底图/0005_页眉底_1920x82.png", 0, 0, 1920, 82);
+        图(页眉, "页眉云纹", "02_独立花饰与分隔线/0006_页眉云纹_534x67.png", 1371, 14, 534, 67);
+        图(页眉, "页眉分隔线", "02_独立花饰与分隔线/0007_横向分隔线_1920x1.png", 0, 81, 1920, 1);
+        图(页眉, "主标题金菱", "02_独立花饰与分隔线/0008_主标题金菱_34x34.png", 43, 27, 34, 34);
+        文(页眉, "标题", "灵矿场", 93, 24, 124, 40, 40, 色("#FCE0A3"), 338);
+
+        string[] 页签名 = { "开采", "招募", "矿工", "矿洞", "背包", "宝物" };
+        float[] 页签x = { 276, 420, 564, 708, 852, 996 };
+        string[] 页签图标 =
+        {
+            "0043_开采图标_26x23", "0076_招募图标_25x23", "0046_矿工图标_24x25",
+            "0047_矿洞图标_26x23", "0098_背包图标_22x24", "0049_宝物图标_26x22"
+        };
+        float[] 图标x = { 303, 447, 592, 735, 881, 1023 };
+        float[] 图标y = { 34, 35, 33, 34, 32, 36 };
+        float[] 图标宽 = { 26, 25, 24, 26, 22, 26 };
+        float[] 图标高 = { 23, 23, 25, 23, 24, 22 };
+        float[] 文字x = { 339, 483, 627, 771, 915, 1059 };
+        float[] 文字y = { 32, 32, 32, 32, 30, 32 };
+        float[] 文字高 = { 27, 27, 27, 27, 28, 27 };
+        int[] 页签Key = { 861, 351, 352, 353, 354, 355 };
+        const int 高亮页签 = 4;
+
+        图(页眉, "页签底", "03_按钮与状态/0097_页签_144x85.png", 852, 10, 144, 85);
+        for (int i = 0; i < 6; i++)
+        {
+            Button 页签 = 按钮(页眉, 页签名[i] + "页签", 页签x[i], 10, 145, 71, null);
+            图(页签.transform, "图标", "03_按钮与状态/" + 页签图标[i] + ".png",
+                图标x[i] - 页签x[i], 图标y[i], 图标宽[i], 图标高[i]);
+            文(页签.transform, "文字", 页签名[i], 文字x[i] - 页签x[i], 文字y[i], 56, 文字高[i],
+                27, 色(i == 高亮页签 ? "#FFE3AB" : "#E4E3CD"), 页签Key[i]);
+        }
+
+        文(页眉, "灵石标签", "灵石", 1530, 28, 49, 29, 24, 色("#FFEDC6"), 179);
+        图(页眉, "灵石图标", "图标/灵石_19x20.png", 1600, 33, 19, 20);
+        TextMeshProUGUI 灵石文本 = 文(页眉, "灵石数值", "2406京", 1627, 25, 94, 35, 29, 色("#F5D48B"));
+        灵石文本.alignment = TextAlignmentOptions.Left;
+        Button 详情 = 按钮(页眉, "详情", 1752, 20, 52, 47, null);
+        图(详情.transform, "详情按钮图", "03_按钮与状态/0025_详情按钮_33x33.png", 10, 7, 33, 33);
+        文(详情.transform, "详情标识", "i", 0, 0, 52, 47, 25, 色("#F2D899"));
+        图(页眉, "详情装饰线", "02_独立花饰与分隔线/0010_装饰分隔线_1x16.png", 1808, 36, 1, 16);
+        Button 关闭 = 按钮(页眉, "关闭", 1814, 20, 52, 47, null);
+        图(关闭.transform, "关闭按钮图", "03_按钮与状态/0026_关闭按钮_20x20.png", 16, 14, 20, 20);
+
+        // ---------- 筛选区
+        Transform 筛选 = 容器(win, "筛选区");
+        图(筛选, "筛选区底", "01_固定底图/0029_筛选区底_292x967.png", 22, 93, 292, 967);
+        图(筛选, "标题两侧花饰", "02_独立花饰与分隔线/0031_标题两侧花饰_216x11.png", 60, 141, 216, 11);
+        文(筛选, "背包筛选", "背包筛选", 106, 131, 124, 30, 30, 色("#FFE8B1"), 872);
+
+        Button 阶数筛选 = 下拉筛选行(筛选, "阶数", 209, 249, 91, "所有阶数");
+        Button 品质筛选 = 下拉筛选行(筛选, "品质", 333, 373, 90, "所有品质");
+        Button 排序筛选 = 下拉筛选行(筛选, "排序", 458, 498, 813, "默认排序");
+
+        Button 重置筛选 = 按钮(筛选, "重置筛选", 60, 597, 216, 50, null);
+        图(重置筛选.transform, "重置筛选底", "03_按钮与状态/0093_重置筛选底_216x50.png", 0, 0, 216, 50);
+        文(重置筛选.transform, "文字", "重置筛选", 62, 10, 92, 28, 23, 色("#FAE4A6"), 874);
+
+        // ---------- 背包列表区
+        Transform 列表 = 容器(win, "背包列表");
+        图(列表, "背包列表底", "01_固定底图/0030_背包列表底_1142x967.png", 306, 93, 1142, 967);
+        图(列表, "顶部分隔线", "02_独立花饰与分隔线/0032_横向分隔线_1068x1.png", 343, 179, 1068, 1);
+        图(列表, "底部分隔线", "02_独立花饰与分隔线/0032_横向分隔线_1068x1.png", 343, 957, 1068, 1);
+
+        Button 灵矿页 = 类型页签(列表, "灵矿", 343, 378, 色("#233F3B"), "按钮暗");
+        Button 装备页 = 类型页签(列表, "装备", 494, 379, 色("#835020"), "按钮亮");
+        Button 宝箱页 = 类型页签(列表, "宝箱", 645, 157, 色("#233F3B"), "按钮暗");
+        Button 宝物页 = 类型页签(列表, "宝物", 796, 355, 色("#233F3B"), "按钮暗");
+        文(列表, "件数", "18 件", 1354, 131, 49, 26, 21, 色("#445D52"));
+
+        RectTransform 背包 = 节点(列表, "背包");
+        定位(背包, 306, 93, 1142, 967);
+        GridLayoutGroup 排布 = 背包.gameObject.AddComponent<GridLayoutGroup>();
+        排布.cellSize = new Vector2(166, 213);
+        排布.spacing = new Vector2(14, 20);
+        排布.padding = new RectOffset(37, 0, 107, 0);
+        排布.startCorner = GridLayoutGroup.Corner.UpperLeft;
+        排布.startAxis = GridLayoutGroup.Axis.Horizontal;
+        排布.childAlignment = TextAnchor.UpperLeft;
+        排布.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        排布.constraintCount = 6;
+
+        Button 左箭头 = 按钮(列表, "左箭头", 787, 978, 45, 41, null);
+        图(左箭头.transform, "翻页底", "03_按钮与状态/0021_队伍翻页底_45x41.png", 0, 0, 45, 41);
+        图(左箭头.transform, "箭头", "03_按钮与状态/0022_翻页箭头_9x17.png", 18, 12, 9, 17);
+        TextMeshProUGUI 页码 = 文(列表, "num", "1/2", 848, 981, 60, 28, 23, 色("#233F3B"));
+        Button 右箭头 = 按钮(列表, "右箭头", 922, 978, 45, 41, null);
+        图(右箭头.transform, "翻页底", "03_按钮与状态/0023_队伍翻页底_45x41.png", 0, 0, 45, 41);
+        图(右箭头.transform, "箭头", "03_按钮与状态/0024_翻页箭头_9x17.png", 18, 12, 9, 17);
+
+        // ---------- 物品详情
+        Transform 右panel = 容器(win, "右panel");
+        图(右panel, "详情区底", "01_固定底图/0031_详情区底_458x967.png", 1440, 93, 458, 967);
+        图(右panel, "物品展示底", "04_品质与物品/0079_物品展示底_430x502.png", 1454, 103, 430, 502);
+        图(右panel, "标题两侧花饰", "02_独立花饰与分隔线/0033_标题两侧花饰_302x11.png", 1518, 138, 302, 11);
+        文(右panel, "物品详情", "物品详情", 1611, 129, 116, 28, 28, 色("#FCE9BC"), 875);
+        图(右panel, "光晕", "05_面板与条目/0026_光晕_299x299.png", 1520, 173, 299, 299);
+        Image 物品图标 = 空图(右panel, "icon", 1544, 201, 253, 253);
+        TextMeshProUGUI 物品名 = 文(右panel, "name", "太虚定乾坤盘", 1557, 486, 224, 36, 36, 色("#FCE9BC"));
+        TextMeshProUGUI 物品标签 = 文(右panel, "标签", "装备　·　罗盘", 1603, 536, 132, 25, 21, 色("#F2E5C9"));
+
+        图(右panel, "分隔线1", "02_独立花饰与分隔线/0034_横向分隔线_362x1.png", 1488, 675, 362, 1);
+        文(右panel, "品质标签", "品质", 1488, 632, 46, 28, 23, 色("#233F3B"), 90);
+        TextMeshProUGUI 品质值 = 文(右panel, "品质值", "荒品", 1800, 632, 50, 29, 25, 色("#1D544C"));
+        图(右panel, "分隔线2", "02_独立花饰与分隔线/0034_横向分隔线_362x1.png", 1488, 733, 362, 1);
+        文(右panel, "阶数标签", "阶数", 1488, 690, 46, 28, 23, 色("#233F3B"), 91);
+        文(右panel, "阶数值", "九阶", 1800, 690, 50, 29, 25, 色("#1D544C"));
+        图(右panel, "分隔线3", "02_独立花饰与分隔线/0034_横向分隔线_362x1.png", 1488, 791, 362, 1);
+        文(右panel, "矿洞标签", "矿洞", 1488, 748, 46, 28, 23, 色("#233F3B"), 353);
+        TextMeshProUGUI 矿洞值 = 文(右panel, "矿洞值", "1", 1780, 748, 70, 29, 25, 色("#1D544C"));
+        矿洞值.alignment = TextAlignmentOptions.Right;
+        TextMeshProUGUI 描述文本 = 文(右panel, "描述", "盘转乾坤，能定地下矿脉之根本。", 1488, 818, 362, 80, 22, 色("#233F3B"));
+        描述文本.enableWordWrapping = true;
+        描述文本.alignment = TextAlignmentOptions.TopLeft;
+
+        Button 灵矿分解 = 按钮(右panel, "灵矿分解Button", 1488, 954, 180, 70, null);
+        图(灵矿分解.transform, "操作按钮", "03_按钮与状态/0095_操作按钮_180x70.png", 0, 0, 180, 70);
+        文(灵矿分解.transform, "文字", "分解全部", 62, 19, 92, 26, 26, 色("#FFEDC6"));
+        Button 装备分解 = 按钮(右panel, "装备分解Button", 1488, 954, 180, 70, null);
+        图(装备分解.transform, "操作按钮", "03_按钮与状态/0095_操作按钮_180x70.png", 0, 0, 180, 70);
+        文(装备分解.transform, "文字", "分解", 62, 19, 55, 26, 26, 色("#FFEDC6"), 78);
+        Button 装备洗练 = 按钮(右panel, "装备洗练Button", 1669, 952, 184, 74, null);
+        图(装备洗练.transform, "操作按钮", "03_按钮与状态/0096_操作按钮_184x74.png", 0, 0, 184, 74);
+        文(装备洗练.transform, "文字", "洗炼", 64, 21, 55, 26, 26, 色("#FFEDC6"), 877);
+
+        图(win, "界面外框", "02_独立花饰与分隔线/0011_界面外框_1902x1062.png", 9, 9, 1902, 1062);
+
+        // ---------- 三个下拉区域
+        Button 下拉mask = 按钮(win, "下拉区域mask", 0, 0, 1920, 1080, null);
+        GameObject 阶数下拉 = 建下拉容器(win, "阶数下拉区域", 42, 293);
+        GameObject 品质下拉 = 建下拉容器(win, "品质下拉区域", 42, 417);
+        GameObject 排序下拉 = 建下拉容器(win, "排序下拉区域", 42, 542);
+
+        Transform 阶数Content节点 = 阶数下拉.transform.Find("Scroll View/Content");
+        Transform 品质Content节点 = 品质下拉.transform.Find("Scroll View/Content");
+        Transform 排序Content节点 = 排序下拉.transform.Find("Scroll View/Content");
+        Button 排序品质 = 下拉选项(排序Content节点, "品质", 90);
+        Button 排序阶数 = 下拉选项(排序Content节点, "阶数", 91);
+
+        // ---------- 接线
+        矿工背包弹窗 组件 = win.GetComponent<矿工背包弹窗>();
+        if (组件 == null)
+        {
+            log.AppendLine("缺组件：矿工背包弹窗");
+            return;
+        }
+
+        SerializedObject so = new SerializedObject(组件);
+        void 设(string 字段名, Object 值)
+        {
+            SerializedProperty p = so.FindProperty(字段名);
+            if (p == null) log.AppendLine("背包缺字段：" + 字段名);
+            else p.objectReferenceValue = 值;
+        }
+
+        设("exitButton", 关闭);
+        设("maskButton", 遮罩);
+        设("icon", 物品图标);
+        设("name", 物品名);
+        设("标签", 物品标签);
+        设("描述", 描述文本);
+        设("品质", 品质值);
+        设("数量", 矿洞值);
+        设("阶数筛选Button", 阶数筛选);
+        设("品质筛选Button", 品质筛选);
+        设("排序Button", 排序筛选);
+        设("灵矿Button", 灵矿页);
+        设("装备Button", 装备页);
+        设("宝箱Button", 宝箱页);
+        设("宝物Button", 宝物页);
+        设("背包", 背包.gameObject);
+        设("左箭头", 左箭头);
+        设("右箭头", 右箭头);
+        设("num", 页码);
+        设("分解Button", 灵矿分解);
+        设("下拉区域mask", 下拉mask);
+        设("阶数下拉区域", 阶数下拉);
+        设("品质下拉区域", 品质下拉);
+        设("排序下拉区域", 排序下拉);
+        设("阶数下拉区域Content", 阶数Content节点.gameObject);
+        设("品质下拉区域Content", 品质Content节点.gameObject);
+        设("排序品质Button", 排序品质);
+        设("排序阶数Button", 排序阶数);
+        设("右panel", 右panel.gameObject);
+        设("灵石", 灵石文本);
+        设("灵矿分解Button", 灵矿分解);
+        设("装备分解Button", 装备分解);
+        设("装备洗练Button", 装备洗练);
+
+        Transform 分解弹窗节点 = canvas.Find("矿工装备分解弹窗");
+        设("装备分解弹窗", 分解弹窗节点 == null ? null : 分解弹窗节点.gameObject);
+        Transform 洗练弹窗节点 = canvas.Find("矿工装备洗练弹窗");
+        设("装备洗练弹窗", 洗练弹窗节点 == null ? null : 洗练弹窗节点.GetComponent<矿工装备洗练弹窗>());
+
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    static Button 下拉筛选行(Transform parent, string 名, float 标签y, float 按钮y, int 标签Key, string 占位)
+    {
+        文(parent, 名 + "标签", 名, 60, 标签y, 44, 26, 22, 色("#F5DFAF"), 标签Key);
+        Button btn = 按钮(parent, 名 + "筛选", 60, 按钮y, 216, 55, null);
+        图(btn.transform, "底", "03_按钮与状态/0091_所有阶数底_216x55.png", 0, 0, 216, 55);
+        TextMeshProUGUI 文本 = 文(btn.transform, "文字", 占位, 20, 13, 150, 27, 22, 色("#203C37"));
+        文本.alignment = TextAlignmentOptions.Left;
+        图(btn.transform, "箭头", "03_按钮与状态/0092_所有阶数图标_14x7.png", 179, 24, 14, 7);
+        return btn;
+    }
+
+    static Button 类型页签(Transform parent, string 名, float x, int 文字Key, Color 文字色, string 底板)
+    {
+        Button btn = 按钮(parent, 名, x, 112, 143, 71, null);
+        btn.image.sprite = 载共享(底板);
+        btn.image.color = Color.white;
+        文(btn.transform, "文字", 名, 46, 19, 51, 25, 25, 文字色, 文字Key);
+        return btn;
+    }
+
+    static Button 下拉选项(Transform parent, string 文本, int 多语言Key)
+    {
+        Button btn = 按钮(parent, 文本, 0, 0, 216, 48, null);
+        btn.image.sprite = 载图("03_按钮与状态/0100_一阶底_216x48.png");
+        btn.image.color = Color.white;
+        文(btn.transform, "文字", 文本, 0, 10, 216, 27, 22, 色("#203C37"), 多语言Key);
+        图(btn.transform, "分隔线", "02_独立花饰与分隔线/0035_横向分隔线_216x1.png", 0, 47, 216, 1);
+        return btn;
+    }
+
+    static GameObject 建下拉容器(Transform parent, string 名, float x, float y)
+    {
+        RectTransform 区 = 节点(parent, 名);
+        定位(区, x, y, 252, 433);
+        图(区, "bg", "05_面板与条目/0027_筛选菜单_252x433.png", 0, 0, 252, 433);
+
+        RectTransform 滚动 = 节点(区, "Scroll View");
+        定位(滚动, 18, 11, 216, 411);
+        Image 滚动图 = 滚动.gameObject.AddComponent<Image>();
+        滚动图.color = new Color(1, 1, 1, 0);
+        滚动图.raycastTarget = true;
+        滚动.gameObject.AddComponent<RectMask2D>();
+        ScrollRect 拖拽 = 滚动.gameObject.AddComponent<ScrollRect>();
+        拖拽.horizontal = false;
+        拖拽.vertical = true;
+        拖拽.movementType = ScrollRect.MovementType.Clamped;
+        拖拽.scrollSensitivity = 30;
+        拖拽.viewport = 滚动;
+
+        RectTransform 内容 = 节点(滚动, "Content");
+        内容.anchorMin = new Vector2(0, 1);
+        内容.anchorMax = new Vector2(1, 1);
+        内容.pivot = new Vector2(0.5f, 1);
+        内容.anchoredPosition = Vector2.zero;
+        内容.sizeDelta = Vector2.zero;
+        VerticalLayoutGroup 竖排 = 内容.gameObject.AddComponent<VerticalLayoutGroup>();
+        竖排.spacing = 0;
+        竖排.childAlignment = TextAnchor.UpperCenter;
+        竖排.childControlWidth = false;
+        竖排.childControlHeight = false;
+        竖排.childForceExpandWidth = false;
+        竖排.childForceExpandHeight = false;
+        ContentSizeFitter 适配 = 内容.gameObject.AddComponent<ContentSizeFitter>();
+        适配.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        拖拽.content = 内容;
+
+        区.gameObject.SetActive(false);
+        return 区.gameObject;
+    }
+
+    // ---------------------------------------------------------------- 背包格子/下拉item
+
+    static void 重建背包格子(StringBuilder log)
+    {
+        建背包格子("灵矿Grid", true, true, false, log);
+        建背包格子("矿工装备Grid", true, false, true, log);
+        建背包格子("宝箱Grid", false, true, false, log);
+        建背包格子("宝物Grid", false, true, false, log);
+    }
+
+    static void 建背包格子(string 预制体名, bool 有阶数, bool 有数量, bool 有锁, StringBuilder log)
+    {
+        string 路径 = 格子预制体根 + 预制体名 + ".prefab";
+        GameObject root = PrefabUtility.LoadPrefabContents(路径);
+        if (root == null)
+        {
+            log.AppendLine("缺预制体：" + 路径);
+            return;
+        }
+
+        try
+        {
+            清空(root.transform);
+            RectTransform 根 = root.GetComponent<RectTransform>();
+            根.anchorMin = new Vector2(0, 1);
+            根.anchorMax = new Vector2(0, 1);
+            根.pivot = new Vector2(0, 1);
+            根.sizeDelta = new Vector2(166, 213);
+
+            // 旧脚本会把旧格子美术赋到 bg 上，这里让 bg 保持透明，只当整卡热区
+            Button bg = 按钮(根, "bg", -15, -12, 196, 243, null);
+            Image 底 = 纯色(根, "底", -15, -12, 196, 243, 色("#2A2130"));
+            纯色(根, "边框上", -15, -12, 196, 2, 色("#C9A660"));
+            纯色(根, "边框下", -15, 229, 196, 2, 色("#C9A660"));
+            纯色(根, "边框左", -15, -12, 2, 243, 色("#C9A660"));
+            纯色(根, "边框右", 179, -12, 2, 243, 色("#C9A660"));
+            Image 品质图框 = 图(根, "品质图框", "04_品质与物品/0041_品质图框_164x166.png", 1, 1, 164, 166);
+            Image icon = 空图(根, "icon", 20, 25, 127, 127);
+
+            TextMeshProUGUI 阶数文本 = null;
+            if (有阶数)
+            {
+                图(根, "阶数角标", "04_品质与物品/0042_阶数角标_51x27.png", 4, 4, 51, 27);
+                阶数文本 = 文(根, "阶数", "九阶", 12, 6, 34, 20, 17, 色("#FFEBAE"));
+            }
+
+            Image 名称条 = 图(根, "名称条", "04_品质与物品/0043_物品名称条_164x45.png", 1, 167, 164, 45);
+            TextMeshProUGUI 名称文本 = 文(根, "name", "太虚定乾坤盘", 22, 178, 121, 24, 20, 色("#FFF0CC"));
+
+            TextMeshProUGUI 数量文本 = null;
+            if (有数量)
+            {
+                数量文本 = 文(根, "count", "999", 100, 8, 56, 22, 18, 色("#FFF4D4"));
+                数量文本.alignment = TextAlignmentOptions.Right;
+            }
+
+            GameObject 锁节点 = null;
+            if (有锁)
+            {
+                RectTransform 锁 = 节点(根, "锁");
+                定位(锁, 105, 8, 44, 44);
+                锁节点 = 锁.gameObject;
+                锁节点.SetActive(false);
+            }
+
+            RectTransform 选中 = 节点(根, "选中");
+            定位(选中, -15, -12, 196, 243);
+            纯色(选中, "上", 0, 0, 196, 2, 色("#FFD98A"));
+            纯色(选中, "下", 0, 241, 196, 2, 色("#FFD98A"));
+            纯色(选中, "左", 0, 0, 2, 243, 色("#FFD98A"));
+            纯色(选中, "右", 194, 0, 2, 243, 色("#FFD98A"));
+            选中.gameObject.SetActive(false);
+
+            MonoBehaviour 组件 = null;
+            foreach (MonoBehaviour 候选 in root.GetComponents<MonoBehaviour>())
+            {
+                if (候选 != null && 候选.GetType().Name == 预制体名) 组件 = 候选;
+            }
+            if (组件 == null)
+            {
+                log.AppendLine("缺组件：" + 预制体名);
+                return;
+            }
+
+            SerializedObject so = new SerializedObject(组件);
+            void 设(string 字段名, Object 值)
+            {
+                SerializedProperty p = so.FindProperty(字段名);
+                if (p != null) p.objectReferenceValue = 值;
+            }
+
+            设("bg", bg);
+            设("icon", icon);
+            设("品质图框", 品质图框);
+            设("名称条", 名称条);
+            设("阶数", 阶数文本);
+            设("count", 数量文本);
+            设("name", 名称文本);
+            设("锁", 锁节点);
+            设("选中", 选中.gameObject);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            PrefabUtility.SaveAsPrefabAsset(root, 路径);
+            log.AppendLine("格子重建：" + 预制体名);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    static void 重建下拉item(StringBuilder log)
+    {
+        建下拉项("阶数Item", "所有阶数", log);
+        建下拉项("品质Item", "所有品质", log);
+    }
+
+    static void 建下拉项(string 预制体名, string 占位文本, StringBuilder log)
+    {
+        string 路径 = 格子预制体根 + 预制体名 + ".prefab";
+        GameObject root = PrefabUtility.LoadPrefabContents(路径);
+        if (root == null)
+        {
+            log.AppendLine("缺预制体：" + 路径);
+            return;
+        }
+
+        try
+        {
+            清空(root.transform);
+            RectTransform 根 = root.GetComponent<RectTransform>();
+            根.anchorMin = new Vector2(0, 1);
+            根.anchorMax = new Vector2(0, 1);
+            根.pivot = new Vector2(0, 1);
+            根.sizeDelta = new Vector2(216, 48);
+
+            Button btn = 按钮(根, "bg", 0, 0, 216, 48, null);
+            btn.image.sprite = 载图("03_按钮与状态/0100_一阶底_216x48.png");
+            btn.image.color = Color.white;
+            TextMeshProUGUI 文本 = 文(根, "文字", 占位文本, 0, 10, 216, 27, 22, 色("#203C37"));
+            图(根, "分隔线", "02_独立花饰与分隔线/0035_横向分隔线_216x1.png", 0, 47, 216, 1);
+
+            MonoBehaviour 组件 = null;
+            foreach (MonoBehaviour 候选 in root.GetComponents<MonoBehaviour>())
+            {
+                if (候选 != null && 候选.GetType().Name == 预制体名) 组件 = 候选;
+            }
+            if (组件 == null)
+            {
+                log.AppendLine("缺组件：" + 预制体名);
+                return;
+            }
+
+            SerializedObject so = new SerializedObject(组件);
+            void 设(string 字段名, Object 值)
+            {
+                SerializedProperty p = so.FindProperty(字段名);
+                if (p != null) p.objectReferenceValue = 值;
+            }
+
+            设("btn", btn);
+            设("text", 文本);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            PrefabUtility.SaveAsPrefabAsset(root, 路径);
+            log.AppendLine("下拉item重建：" + 预制体名);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    // ---------------------------------------------------------------- 宝物佩戴（窗口22）
+
+    const string 宝物佩戴item路径 = 格子预制体根 + "当前佩戴宝物Item.prefab";
+    const string 宝物背包item路径 = 格子预制体根 + "宝物背包item.prefab";
+    const string 全局效果item路径 = 格子预制体根 + "全局效果item.prefab";
+    const string 碎片图标路径 = "Assets/Resources/Sprite/DaoJu/功法经验.png";
+
+    [MenuItem("工具/灵矿场宝物佩戴拼装")]
+    public static void 菜单执行宝物()
+    {
+        Debug.Log(执行宝物());
+    }
+
+    /// <summary>宝物佩戴整页（窗口22）：重建 宝物弹窗，并重建 当前佩戴/宝物背包/全局效果 三个 item。</summary>
+    public static string 执行宝物()
+    {
+        字体 = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(字体路径);
+        提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
+        StringBuilder log = new StringBuilder();
+        if (字体 == null) log.AppendLine("字体缺失");
+        if (提亮材质 == null) log.AppendLine("提亮材质缺失");
+
+        导入改动 = 0;
+        规范切图导入(log);
+        规范共享导入(log);
+        if (导入改动 > 0)
+        {
+            log.AppendLine("切图刚重新导入，为避免引用丢失，请再执行一次");
+            return log.ToString();
+        }
+
+        重建当前佩戴宝物item(log);
+        重建宝物背包item(log);
+        重建全局效果item(log);
+
+        GameObject root = PrefabUtility.LoadPrefabContents(预制体路径);
+        try
+        {
+            Transform canvas = root.transform.GetChild(0);
+            重建宝物页(canvas, log);
+            PrefabUtility.SaveAsPrefabAsset(root, 预制体路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        log.AppendLine("完成");
+        return log.ToString();
+    }
+
+    static void 重建宝物页(Transform canvas, StringBuilder log)
+    {
+        Transform win = canvas.Find("宝物弹窗");
+        if (win == null)
+        {
+            log.AppendLine("缺节点：宝物弹窗");
+            return;
+        }
+
+        RectTransform 根 = win as RectTransform;
+        根.anchorMin = Vector2.zero;
+        根.anchorMax = Vector2.one;
+        根.pivot = new Vector2(0.5f, 0.5f);
+        根.offsetMin = Vector2.zero;
+        根.offsetMax = Vector2.zero;
+        清空(win);
+
+        // ---------- 底图
+        图(win, "固定底图", "01_固定底图/0001_固定底图_1920x1080.png", 0, 0, 1920, 1080);
+        图(win, "佩戴山水底", "01_固定底图/0037_佩戴山水底_1920x998.png", 0, 82, 1920, 998);
+        图(win, "宝物分界线", "02_独立花饰与分隔线/0043_宝物分界线_10x922.png", 919, 112, 10, 922);
+        图(win, "装饰", "05_面板与条目/0031_装饰_12x44.png", 918, 551, 12, 44);
+        Button 遮罩 = 按钮(win, "mask", 0, 0, 1920, 1080, null);
+
+        // ---------- 页眉导航（宝物高亮）
+        Transform 页眉 = 容器(win, "页眉导航");
+        图(页眉, "页眉底", "01_固定底图/0005_页眉底_1920x82.png", 0, 0, 1920, 82);
+        图(页眉, "页眉云纹", "02_独立花饰与分隔线/0006_页眉云纹_534x67.png", 1371, 14, 534, 67);
+        图(页眉, "页眉分隔线", "02_独立花饰与分隔线/0007_横向分隔线_1920x1.png", 0, 81, 1920, 1);
+        图(页眉, "主标题金菱", "02_独立花饰与分隔线/0008_主标题金菱_34x34.png", 43, 27, 34, 34);
+        文(页眉, "标题", "灵矿场", 93, 24, 124, 40, 40, 色("#FCE0A3"), 338);
+
+        string[] 页签名 = { "开采", "招募", "矿工", "矿洞", "背包", "宝物" };
+        float[] 页签x = { 276, 420, 564, 708, 852, 996 };
+        string[] 页签图标 =
+        {
+            "0043_开采图标_26x23", "0076_招募图标_25x23", "0046_矿工图标_24x25",
+            "0047_矿洞图标_26x23", "0048_背包图标_22x24", "0122_宝物图标_26x22"
+        };
+        float[] 图标x = { 303, 447, 592, 735, 881, 1023 };
+        float[] 图标y = { 34, 35, 33, 34, 32, 34 };
+        float[] 图标宽 = { 26, 25, 24, 26, 22, 26 };
+        float[] 图标高 = { 23, 23, 25, 23, 24, 22 };
+        float[] 文字x = { 339, 483, 627, 771, 915, 1059 };
+        float[] 文字y = { 32, 32, 32, 32, 30, 30 };
+        float[] 文字高 = { 27, 27, 27, 27, 28, 28 };
+        int[] 页签Key = { 861, 351, 352, 353, 354, 355 };
+        const int 高亮页签 = 5;
+
+        图(页眉, "页签底", "03_按钮与状态/0121_页签_144x85.png", 996, 10, 144, 85);
+        for (int i = 0; i < 6; i++)
+        {
+            Button 页签 = 按钮(页眉, 页签名[i] + "页签", 页签x[i], 10, 145, 71, null);
+            图(页签.transform, "图标", "03_按钮与状态/" + 页签图标[i] + ".png",
+                图标x[i] - 页签x[i], 图标y[i], 图标宽[i], 图标高[i]);
+            文(页签.transform, "文字", 页签名[i], 文字x[i] - 页签x[i], 文字y[i], 56, 文字高[i],
+                27, 色(i == 高亮页签 ? "#FFE3AB" : "#E4E3CD"), 页签Key[i]);
+        }
+
+        文(页眉, "宝物碎片标签", "宝物碎片", 1482, 28, 97, 29, 24, 色("#FFEDC6"), 405);
+        图美术(页眉, "宝物碎片图标", 碎片图标路径, 1600, 33, 19, 20);
+        TextMeshProUGUI 碎片数值 = 文(页眉, "碎片数值", "9999万", 1627, 25, 94, 35, 29, 色("#F5D48B"));
+        碎片数值.alignment = TextAlignmentOptions.Left;
+        Button 详情 = 按钮(页眉, "详情", 1752, 20, 52, 47, null);
+        图(详情.transform, "详情按钮图", "03_按钮与状态/0025_详情按钮_33x33.png", 10, 7, 33, 33);
+        文(详情.transform, "详情标识", "i", 0, 0, 52, 47, 25, 色("#F2D899"));
+        图(页眉, "详情装饰线", "02_独立花饰与分隔线/0010_装饰分隔线_1x16.png", 1808, 36, 1, 16);
+        Button 关闭 = 按钮(页眉, "关闭", 1814, 20, 52, 47, null);
+        图(关闭.transform, "关闭按钮图", "03_按钮与状态/0026_关闭按钮_20x20.png", 16, 14, 20, 20);
+
+        // ---------- 当前佩戴
+        图(win, "当前佩戴标题线", "02_独立花饰与分隔线/0044_标题金线与菱形_822x13.png", 58, 175, 822, 13);
+        文(win, "当前佩戴标题", "当前佩戴", 60, 119, 145, 35, 35, 色("#133B34"), 401);
+        文(win, "已佩戴数", "6", 223, 121, 15, 31, 25, 色("#284E44"));
+        文(win, "佩戴斜杠", "/", 245, 121, 13, 31, 25, 色("#976A34"));
+        文(win, "佩戴上限", "7", 265, 121, 15, 31, 25, 色("#284E44"));
+
+        float[] 方案x = { 407, 515, 623, 731 };
+        string[] 方案名 = { "方案一", "方案二", "方案三", "方案四" };
+        图(win, "方案页签底", "03_按钮与状态/0113_页签_105x85.png", 407, 103, 105, 85);
+        Button[] 方案按钮 = new Button[4];
+        TextMeshProUGUI[] 方案文本 = new TextMeshProUGUI[4];
+        for (int i = 0; i < 4; i++)
+        {
+            方案按钮[i] = 按钮(win, 方案名[i] + "页签", 方案x[i], 100, 105, 82, null);
+            方案文本[i] = 文(方案按钮[i].transform, "文字", 方案名[i], 14, 27, 77, 26, 25,
+                色(i == 0 ? "#704014" : "#284E44"));
+        }
+
+        // 重命名：设计稿只有一个图标，统一改当前方案的名称
+        Button 改名 = 按钮(win, "重命名方案", 844, 106, 36, 70, null);
+        图(改名.transform, "图标", "03_按钮与状态/0114_重命名方案图标_20x20.png", 8, 25, 20, 20);
+
+        Transform 佩戴格 = 容器(win, "当前佩戴格子");
+        GridLayoutGroup 佩戴排布 = 佩戴格.gameObject.AddComponent<GridLayoutGroup>();
+        佩戴排布.cellSize = new Vector2(165, 229);
+        佩戴排布.spacing = Vector2.zero;
+        佩戴排布.padding = new RectOffset(71, 0, 203, 0);
+        佩戴排布.startCorner = GridLayoutGroup.Corner.UpperLeft;
+        佩戴排布.startAxis = GridLayoutGroup.Axis.Horizontal;
+        佩戴排布.childAlignment = TextAnchor.UpperLeft;
+        佩戴排布.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        佩戴排布.constraintCount = 5;
+
+        // ---------- 全局效果
+        Transform 全局 = 容器(win, "全局效果");
+        图(全局, "装饰分隔线", "02_独立花饰与分隔线/0046_装饰分隔线_818x87.png", 61, 644, 818, 87);
+        图(全局, "标题两侧花饰", "02_独立花饰与分隔线/0047_标题两侧花饰_600x11.png", 170, 684, 600, 11);
+        文(全局, "已生效的全局效果", "已生效的全局效果", 345, 674, 250, 31, 30, 色("#163C32"), 402);
+
+        RectTransform 效果滚动 = 节点(全局, "Scroll View");
+        定位(效果滚动, 53, 712, 834, 334);
+        Image 效果滚动图 = 效果滚动.gameObject.AddComponent<Image>();
+        效果滚动图.color = new Color(1, 1, 1, 0);
+        效果滚动图.raycastTarget = true;
+        效果滚动.gameObject.AddComponent<RectMask2D>();
+        ScrollRect 效果拖拽 = 效果滚动.gameObject.AddComponent<ScrollRect>();
+        效果拖拽.horizontal = false;
+        效果拖拽.vertical = true;
+        效果拖拽.movementType = ScrollRect.MovementType.Clamped;
+        效果拖拽.scrollSensitivity = 30;
+        效果拖拽.viewport = 效果滚动;
+
+        RectTransform 效果内容 = 节点(效果滚动, "Content");
+        效果内容.anchorMin = new Vector2(0, 1);
+        效果内容.anchorMax = new Vector2(1, 1);
+        效果内容.pivot = new Vector2(0.5f, 1);
+        效果内容.anchoredPosition = Vector2.zero;
+        效果内容.sizeDelta = Vector2.zero;
+        VerticalLayoutGroup 效果排布 = 效果内容.gameObject.AddComponent<VerticalLayoutGroup>();
+        效果排布.spacing = 0;
+        效果排布.padding = new RectOffset(0, 0, 5, 0);
+        效果排布.childAlignment = TextAnchor.UpperCenter;
+        效果排布.childControlWidth = false;
+        效果排布.childControlHeight = false;
+        效果排布.childForceExpandWidth = false;
+        效果排布.childForceExpandHeight = false;
+        ContentSizeFitter 效果适配 = 效果内容.gameObject.AddComponent<ContentSizeFitter>();
+        效果适配.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        效果拖拽.content = 效果内容;
+
+        // ---------- 宝物背包
+        Transform 背包 = 容器(win, "宝物背包");
+        图(背包, "标题金线与菱形", "02_独立花饰与分隔线/0053_标题金线与菱形_895x13.png", 965, 175, 895, 13);
+        文(背包, "宝物背包", "宝物背包", 967, 119, 145, 35, 35, 色("#133B34"), 406);
+        文(背包, "件数", "18 件", 1130, 121, 62, 31, 25, 色("#284E44"));
+        Button 一键分解 = 按钮(背包, "一键分解Button", 1698, 108, 169, 63, null);
+        图(一键分解.transform, "操作按钮", "03_按钮与状态/0118_操作按钮_169x63.png", 0, 0, 169, 63);
+        文(一键分解.transform, "文字", "一键分解", 30, 18, 108, 27, 26, 色("#FFEDC6"), 878);
+
+        RectTransform 背包滚动 = 节点(背包, "Scroll View");
+        定位(背包滚动, 960, 199, 912, 590);
+        Image 背包滚动图 = 背包滚动.gameObject.AddComponent<Image>();
+        背包滚动图.color = new Color(1, 1, 1, 0);
+        背包滚动图.raycastTarget = true;
+        背包滚动.gameObject.AddComponent<RectMask2D>();
+        ScrollRect 背包拖拽 = 背包滚动.gameObject.AddComponent<ScrollRect>();
+        背包拖拽.horizontal = false;
+        背包拖拽.vertical = true;
+        背包拖拽.movementType = ScrollRect.MovementType.Clamped;
+        背包拖拽.scrollSensitivity = 30;
+        背包拖拽.viewport = 背包滚动;
+
+        RectTransform 背包内容 = 节点(背包滚动, "Content");
+        背包内容.anchorMin = new Vector2(0, 1);
+        背包内容.anchorMax = new Vector2(1, 1);
+        背包内容.pivot = new Vector2(0.5f, 1);
+        背包内容.anchoredPosition = Vector2.zero;
+        背包内容.sizeDelta = Vector2.zero;
+        GridLayoutGroup 背包排布 = 背包内容.gameObject.AddComponent<GridLayoutGroup>();
+        背包排布.cellSize = new Vector2(152, 199);
+        背包排布.spacing = Vector2.zero;
+        背包排布.padding = new RectOffset(0, 0, 10, 0);
+        背包排布.startCorner = GridLayoutGroup.Corner.UpperLeft;
+        背包排布.startAxis = GridLayoutGroup.Axis.Horizontal;
+        背包排布.childAlignment = TextAnchor.UpperLeft;
+        背包排布.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        背包排布.constraintCount = 6;
+        ContentSizeFitter 背包适配 = 背包内容.gameObject.AddComponent<ContentSizeFitter>();
+        背包适配.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        背包拖拽.content = 背包内容;
+
+        // ---------- 宝物详情
+        Transform 详情区 = 容器(win, "宝物详情");
+        图(详情区, "详情底框", "05_面板与条目/0034_详情底框_907x225.png", 960, 808, 907, 225);
+        图(详情区, "详情圆托", "04_品质与物品/0175_详情圆托_168x168.png", 990, 838, 168, 168);
+        Image 详情bg = 纯色(详情区, "bg", 960, 808, 907, 225, new Color(1, 1, 1, 0));
+        Image 详情icon = 空图(详情区, "icon", 1026, 858, 94, 131);
+        TextMeshProUGUI 详情名 = 文(详情区, "name", "聚灵葫芦", 1180, 854, 149, 37, 36, 色("#1D413B"));
+        图(详情区, "品级签", "04_品质与物品/0176_详情品级签_62x30.png", 1346, 858, 62, 30);
+        TextMeshProUGUI 详情品质 = 文(详情区, "品质", "稀有", 1346, 860, 62, 24, 20, 色("#65320B"));
+        TextMeshProUGUI 详情效果 = 文(详情区, "效果", "全局灵气收益 +8%", 1180, 908, 320, 32, 25, 色("#173E34"));
+        详情效果.alignment = TextAlignmentOptions.Left;
+        文(详情区, "合计", "已佩戴 2 件　合计 +16%", 1180, 956, 260, 26, 21, 色("#365047"));
+        Button 分解 = 按钮(详情区, "分解Button", 1509, 883, 149, 78, null);
+        图(分解.transform, "底", "03_按钮与状态/0119_操作按钮_149x78.png", 0, 0, 149, 78);
+        文(分解.transform, "文字", "分解", 47, 26, 55, 27, 26, 色("#F1DDB1"), 78);
+        Button 佩戴 = 按钮(详情区, "佩戴Button", 1660, 881, 179, 82, null);
+        图(佩戴.transform, "底", "03_按钮与状态/0120_操作按钮_179x82.png", 0, 0, 179, 82);
+        文(佩戴.transform, "文字", "佩戴", 62, 28, 55, 27, 26, 色("#F1DDB1"), 404);
+
+        图(win, "界面外框", "02_独立花饰与分隔线/0011_界面外框_1902x1062.png", 9, 9, 1902, 1062);
+
+        // ---------- 接线
+        宝物弹窗 组件 = win.GetComponent<宝物弹窗>();
+        if (组件 == null)
+        {
+            log.AppendLine("缺组件：宝物弹窗");
+            return;
+        }
+
+        SerializedObject so = new SerializedObject(组件);
+        void 设(string 字段名, Object 值)
+        {
+            SerializedProperty p = so.FindProperty(字段名);
+            if (p == null) log.AppendLine("宝物缺字段：" + 字段名);
+            else p.objectReferenceValue = 值;
+        }
+
+        设("exitbutton", 关闭);
+        设("maskButton", 遮罩);
+        设("详情Button", 详情);
+        设("分解Button", 分解);
+        设("一键分解Button", 一键分解);
+        设("佩戴Button", 佩戴);
+        设("宝物碎片", 碎片数值);
+        for (int i = 0; i < 4; i++)
+        {
+            设("方案" + "一二三四"[i] + "Text", 方案文本[i]);
+            设("方案" + "一二三四"[i] + "Button", 方案按钮[i]);
+            设("方案" + "一二三四"[i] + "改名Button", 改名);
+        }
+        设("当前佩戴obj", 佩戴格.gameObject);
+        设("宝物背包obj", 背包内容.gameObject);
+        设("全局效果obj", 效果内容.gameObject);
+        设("宝物信息Obj", 详情区.gameObject);
+        设("bg", 详情bg);
+        设("icon", 详情icon);
+        设("name", 详情名);
+        设("品质", 详情品质);
+        设("效果", 详情效果);
+
+        Transform 改名弹窗节点 = canvas.Find("宝物方案改名弹窗");
+        设("宝物方案改名弹窗", 改名弹窗节点 == null ? null : 改名弹窗节点.GetComponent<宝物方案改名弹窗>());
+
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // ---------------------------------------------------------------- 宝物 item
+
+    static void 重建当前佩戴宝物item(StringBuilder log)
+    {
+        GameObject root = PrefabUtility.LoadPrefabContents(宝物佩戴item路径);
+        if (root == null)
+        {
+            log.AppendLine("缺预制体：当前佩戴宝物Item");
+            return;
+        }
+
+        try
+        {
+            清空(root.transform);
+            RectTransform 根 = root.GetComponent<RectTransform>();
+            根.anchorMin = new Vector2(0, 1);
+            根.anchorMax = new Vector2(0, 1);
+            根.pivot = new Vector2(0, 1);
+            根.sizeDelta = new Vector2(165, 229);
+
+            Button bg = 按钮(根, "bg", 0, 0, 165, 229, null);
+
+            Transform 满 = 容器(根, "满");
+            Image 圆托 = 图(满, "圆托", "04_品质与物品/0137_佩戴圆托_138x138.png", 0, 0, 138, 138);
+            Image icon = 空图(满, "icon", 28, 14, 82, 93);
+            Image 等级牌 = 图(满, "等级牌", "04_品质与物品/0138_等级牌_119x29.png", 10, 105, 119, 29);
+            TextMeshProUGUI 品质名 = 文(满, "品质名", "稀有", 24, 109, 35, 21, 17, 色("#FFEFCE"));
+            图(满, "竖向分隔线", "02_独立花饰与分隔线/0045_竖向分隔线_1x16.png", 65, 112, 1, 16);
+            TextMeshProUGUI 等级 = 文(满, "等级", "LV.88", 73, 108, 45, 22, 18, 色("#FFEFCE"));
+            TextMeshProUGUI 名称 = 文(满, "name", "镇脉印", 0, 146, 138, 29, 24, 色("#16372F"));
+            Button 强化 = 按钮(满, "强化", 3, 178, 133, 40, null);
+            图(强化.transform, "底", "03_按钮与状态/0115_强化按钮_133x40.png", 0, 0, 133, 40);
+            图美术(强化.transform, "碎片图标", 碎片图标路径, 25, 11, 16, 16);
+            TextMeshProUGUI 强化count = 文(强化.transform, "count", "9", 44, 7, 20, 24, 20, 色("#163C32"));
+            文(强化.transform, "文字", "强化", 65, 5, 43, 26, 21, 色("#163C32"), 58);
+
+            Transform 空位 = 容器(根, "空位");
+            图(空位, "圆托", "04_品质与物品/0147_佩戴圆托_124x124.png", 7, 7, 124, 124);
+            图(空位, "加号", "03_按钮与状态/0116_空位加号_31x2.png", 54, 61, 31, 2);
+            文(空位, "可佩戴", "可佩戴", 32, 142, 74, 29, 24, 色("#71421B"), 879);
+
+            Transform 锁组 = 容器(根, "锁");
+            图(锁组, "圆托", "04_品质与物品/0148_佩戴圆托_124x124.png", 7, 7, 124, 124);
+            图(锁组, "锁标", "03_按钮与状态/0117_锁标_25x31.png", 57, 47, 25, 31);
+            文(锁组, "未开启", "未开启", 32, 142, 74, 29, 24, 色("#3C564A"), 880);
+
+            当前佩戴宝物Item 组件 = root.GetComponent<当前佩戴宝物Item>();
+            if (组件 == null)
+            {
+                log.AppendLine("缺组件：当前佩戴宝物Item");
+                return;
+            }
+
+            SerializedObject so = new SerializedObject(组件);
+            void 设(string 字段名, Object 值)
+            {
+                SerializedProperty p = so.FindProperty(字段名);
+                if (p == null) log.AppendLine("当前佩戴宝物Item缺字段：" + 字段名);
+                else p.objectReferenceValue = 值;
+            }
+
+            设("bg", bg);
+            设("icon", icon);
+            设("name", 名称);
+            设("nameobj", 名称.gameObject);
+            设("等级", 等级);
+            设("强化button", 强化);
+            设("强化count", 强化count);
+            设("锁", 锁组.gameObject);
+            设("满", 满.gameObject);
+            设("空位", 空位.gameObject);
+            设("圆托", 圆托);
+            设("等级牌", 等级牌);
+            设("品质名", 品质名);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            当前佩戴宝物ItemImage 格子图 = bg.gameObject.AddComponent<当前佩戴宝物ItemImage>();
+            格子图.当前佩戴宝物Item = 组件;
+            格子图.enabled = true;
+
+            PrefabUtility.SaveAsPrefabAsset(root, 宝物佩戴item路径);
+            log.AppendLine("item重建：当前佩戴宝物Item");
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    static void 重建宝物背包item(StringBuilder log)
+    {
+        GameObject root = PrefabUtility.LoadPrefabContents(宝物背包item路径);
+        if (root == null)
+        {
+            log.AppendLine("缺预制体：宝物背包item");
+            return;
+        }
+
+        try
+        {
+            清空(root.transform);
+            RectTransform 根 = root.GetComponent<RectTransform>();
+            根.anchorMin = new Vector2(0, 1);
+            根.anchorMax = new Vector2(0, 1);
+            根.pivot = new Vector2(0, 1);
+            根.sizeDelta = new Vector2(152, 199);
+
+            Button bg = 按钮(根, "bg", 0, 0, 152, 199, null);
+            Image 品质底 = 图(根, "品质底", "04_品质与物品/0162_宝物品质底_147x147.png", 2, 0, 147, 147);
+            Image icon = 空图(根, "icon", 36, 0, 109, 141);
+            Image 品质角标 = 图(根, "品质角标", "04_品质与物品/0155_品质角标_52x26.png", 12, 9, 52, 26);
+            TextMeshProUGUI 品质名 = 文(根, "品质名", "稀有", 17, 11, 36, 21, 18, 色("#FFEFCE"));
+            图(根, "数量底", "04_品质与物品/0153_数量底_51x28.png", 84, 104, 51, 28);
+            TextMeshProUGUI 数量 = 文(根, "count", "66", 84, 104, 51, 26, 22, 色("#FFEFCE"));
+            TextMeshProUGUI 名称 = 文(根, "name", "混元珠", 0, 147, 152, 28, 24, 色("#16372F"));
+            Image 选中 = 图(根, "选中", "04_品质与物品/0156_选中金框_143x143.png", 2, 0, 143, 143);
+            选中.gameObject.SetActive(false);
+
+            宝物背包item 组件 = root.GetComponent<宝物背包item>();
+            if (组件 == null)
+            {
+                log.AppendLine("缺组件：宝物背包item");
+                return;
+            }
+
+            SerializedObject so = new SerializedObject(组件);
+            void 设(string 字段名, Object 值)
+            {
+                SerializedProperty p = so.FindProperty(字段名);
+                if (p == null) log.AppendLine("宝物背包item缺字段：" + 字段名);
+                else p.objectReferenceValue = 值;
+            }
+
+            设("bg", bg);
+            设("icon", icon);
+            设("name", 名称);
+            设("count", 数量);
+            设("选中", 选中.gameObject);
+            设("品质底", 品质底);
+            设("品质角标", 品质角标);
+            设("品质名", 品质名);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            PrefabUtility.SaveAsPrefabAsset(root, 宝物背包item路径);
+            log.AppendLine("item重建：宝物背包item");
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    static void 重建全局效果item(StringBuilder log)
+    {
+        GameObject root = PrefabUtility.LoadPrefabContents(全局效果item路径);
+        if (root == null)
+        {
+            log.AppendLine("缺预制体：全局效果item");
+            return;
+        }
+
+        try
+        {
+            清空(root.transform);
+            RectTransform 根 = root.GetComponent<RectTransform>();
+            根.anchorMin = new Vector2(0, 1);
+            根.anchorMax = new Vector2(0, 1);
+            根.pivot = new Vector2(0, 1);
+            根.sizeDelta = new Vector2(834, 78);
+
+            图(根, "词条框", "05_面板与条目/0032_全局词条框_834x82.png", 0, -2, 834, 82);
+            Image icon = 空图(根, "icon", 35, 7, 54, 59);
+            TextMeshProUGUI 名称 = 文(根, "name", "镇脉印", 108, 26, 81, 26, 26, 色("#193F34"));
+            文(根, "×2", "×2", 201, 26, 24, 26, 21, 色("#365341"));
+            TextMeshProUGUI 描述 = 文(根, "desc", "全体挖掘速度", 429, 25, 284, 28, 23, 色("#244736"));
+            描述.alignment = TextAlignmentOptions.Left;
+            图(根, "数值分隔菱形", "02_独立花饰与分隔线/0048_数值分隔菱形_17x42.png", 657, 18, 17, 42);
+            TextMeshProUGUI 数值 = 文(根, "数值", "+10%", 712, 16, 84, 40, 28, 色("#704419"));
+            数值.alignment = TextAlignmentOptions.Left;
+
+            全局效果item 组件 = root.GetComponent<全局效果item>();
+            if (组件 == null)
+            {
+                log.AppendLine("缺组件：全局效果item");
+                return;
+            }
+
+            SerializedObject so = new SerializedObject(组件);
+            void 设(string 字段名, Object 值)
+            {
+                SerializedProperty p = so.FindProperty(字段名);
+                if (p == null) log.AppendLine("全局效果item缺字段：" + 字段名);
+                else p.objectReferenceValue = 值;
+            }
+
+            设("name", 名称);
+            设("desc", 描述);
+            设("数值", 数值);
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            PrefabUtility.SaveAsPrefabAsset(root, 全局效果item路径);
+            log.AppendLine("item重建：全局效果item");
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    [MenuItem("工具/灵矿场宝物截图")]
+    public static void 菜单截图宝物()
+    {
+        Debug.Log(截图宝物("D:/TFSSS"));
+    }
+
+    /// <summary>宝物佩戴页对照截图（默认态：已佩戴6格/可佩戴1格/未开启3格 + 背包与详情）。</summary>
+    public static string 截图宝物(string 输出目录)
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(预制体路径);
+        GameObject go = Object.Instantiate(prefab);
+        Transform canvas = go.transform.GetChild(0);
+        foreach (Transform c in canvas) c.gameObject.SetActive(c.name == "宝物弹窗");
+        Transform win = canvas.Find("宝物弹窗");
+        win.gameObject.SetActive(true);
+
+        Sprite 取图(string 名) => AssetDatabase.LoadAssetAtPath<Sprite>(切图根 + 名);
+        int 编号(string 名)
+        {
+            int k = 名.LastIndexOf('_');
+            int v;
+            return k >= 0 && int.TryParse(名.Substring(k + 1), out v) ? v : 0;
+        }
+        Sprite[] 宝物图组 = Resources.LoadAll<Sprite>("Sprite/灵矿场/宝物1");
+        System.Array.Sort(宝物图组, (a, b) => 编号(a.name).CompareTo(编号(b.name)));
+        Sprite 取宝物(int 序号) => 序号 < 宝物图组.Length ? 宝物图组[序号] : null;
+
+        win.Find("页眉导航/碎片数值").GetComponent<TextMeshProUGUI>().text = "9999万";
+
+        // ---------- 当前佩戴 10 格
+        GameObject 佩戴prefab = AssetDatabase.LoadAssetAtPath<GameObject>(宝物佩戴item路径);
+        Transform 佩戴 = win.Find("当前佩戴格子");
+        string[] 佩戴名 = { "镇脉印", "聚灵葫芦", "寻珍镜", "混元珠", "镇脉印", "聚灵葫芦" };
+        string[] 佩戴品质 = { "卓越", "稀有", "传说", "永恒", "卓越", "稀有" };
+        int[] 佩戴等级 = { 88, 68, 36, 97, 80, 66 };
+        string[] 圆托图 = { "0135_佩戴圆托_138x138", "0137_佩戴圆托_138x138", "0139_佩戴圆托_138x138", "0141_佩戴圆托_138x138", "0143_佩戴圆托_138x138", "0145_佩戴圆托_138x138" };
+        string[] 等级牌图 = { "0136_等级牌_119x29", "0138_等级牌_119x29", "0140_等级牌_119x29", "0142_等级牌_119x29", "0144_等级牌_119x29", "0146_等级牌_119x29" };
+        int[] 宝物图标 = { 8, 2, 4, 6, 8, 2 };
+        for (int i = 0; i < 10; i++)
+        {
+            GameObject 格 = Object.Instantiate(佩戴prefab, 佩戴);
+            格.transform.Find("满").gameObject.SetActive(i < 6);
+            格.transform.Find("空位").gameObject.SetActive(i == 6);
+            格.transform.Find("锁").gameObject.SetActive(i > 6);
+            if (i >= 6) continue;
+
+            格.transform.Find("满/圆托").GetComponent<Image>().sprite = 取图("04_品质与物品/" + 圆托图[i] + ".png");
+            格.transform.Find("满/等级牌").GetComponent<Image>().sprite = 取图("04_品质与物品/" + 等级牌图[i] + ".png");
+            格.transform.Find("满/品质名").GetComponent<TextMeshProUGUI>().text = 佩戴品质[i];
+            格.transform.Find("满/等级").GetComponent<TextMeshProUGUI>().text = "LV." + 佩戴等级[i];
+            格.transform.Find("满/name").GetComponent<TextMeshProUGUI>().text = 佩戴名[i];
+            格.transform.Find("满/icon").GetComponent<Image>().sprite = 取宝物(宝物图标[i]);
+        }
+
+        // ---------- 宝物背包 18 格
+        GameObject 背包prefab = AssetDatabase.LoadAssetAtPath<GameObject>(宝物背包item路径);
+        Transform 背包 = win.Find("宝物背包/Scroll View/Content");
+        string[] 背包名 = { "混元珠", "聚灵葫芦", "寻珍镜", "镇脉印", "聚灵葫芦", "寻珍镜", "镇脉印", "混元珠", "聚灵葫芦", "寻珍镜", "镇脉印", "混元珠", "聚灵葫芦", "寻珍镜", "镇脉印", "混元珠", "混元珠", "寻珍镜" };
+        string[] 背包品质 = { "永恒", "稀有", "传说", "卓越", "稀有", "传说", "卓越", "永恒", "稀有", "传说", "卓越", "永恒", "稀有", "传说", "卓越", "永恒", "永恒", "传说" };
+        string[] 背包底 = { "0151_宝物品质底_147x147", "0162_宝物品质底_147x147", "0157_宝物品质底_147x147", "0160_宝物品质底_147x147", "0162_宝物品质底_147x147", "0157_宝物品质底_147x147", "0160_宝物品质底_147x147", "0165_宝物品质底_147x147", "0166_宝物品质底_147x147", "0167_宝物品质底_147x147", "0168_宝物品质底_147x147", "0170_宝物品质底_147x147", "0166_宝物品质底_147x147", "0157_宝物品质底_147x147", "0168_宝物品质底_147x147", "0174_宝物品质底_147x147", "0165_宝物品质底_147x147", "0163_宝物品质底_147x147" };
+        string[] 背包角标 = { "0152_品质角标_52x26", "0155_品质角标_52x26", "0158_品质角标_52x26", "0161_品质角标_52x26", "0155_品质角标_52x26", "0158_品质角标_52x26", "0161_品质角标_52x26", "0152_品质角标_52x26", "0155_品质角标_52x26", "0158_品质角标_52x26", "0161_品质角标_52x26", "0152_品质角标_52x26", "0155_品质角标_52x26", "0158_品质角标_52x26", "0161_品质角标_52x26", "0152_品质角标_52x26", "0152_品质角标_52x26", "0158_品质角标_52x26" };
+        int[] 背包数量 = { 66, 12, 9, 5, 1, 3, 66, 12, 9, 5, 1, 3, 66, 12, 9, 5, 1, 3 };
+        int[] 背包图标 = { 6, 2, 4, 8, 2, 4, 8, 6, 2, 4, 8, 6, 2, 4, 8, 6, 6, 4 };
+        for (int i = 0; i < 18; i++)
+        {
+            GameObject 格 = Object.Instantiate(背包prefab, 背包);
+            格.transform.Find("品质底").GetComponent<Image>().sprite = 取图("04_品质与物品/" + 背包底[i] + ".png");
+            格.transform.Find("品质角标").GetComponent<Image>().sprite = 取图("04_品质与物品/" + 背包角标[i] + ".png");
+            格.transform.Find("品质名").GetComponent<TextMeshProUGUI>().text = 背包品质[i];
+            格.transform.Find("name").GetComponent<TextMeshProUGUI>().text = 背包名[i];
+            格.transform.Find("count").GetComponent<TextMeshProUGUI>().text = 背包数量[i].ToString();
+            格.transform.Find("icon").GetComponent<Image>().sprite = 取宝物(背包图标[i]);
+            if (i == 1)
+            {
+                格.transform.Find("选中").gameObject.SetActive(true);
+                格.transform.Find("name").GetComponent<TextMeshProUGUI>().color = 色("#753E12");
+            }
+        }
+
+        // ---------- 全局效果 4 条
+        GameObject 效果prefab = AssetDatabase.LoadAssetAtPath<GameObject>(全局效果item路径);
+        Transform 效果 = win.Find("全局效果/Scroll View/Content");
+        string[] 效果宝名 = { "镇脉印", "聚灵葫芦", "寻珍镜", "混元珠" };
+        string[] 效果描述 = { "全体挖掘速度", "全局灵气收益", "宝箱获得概率", "全局灵矿产出" };
+        string[] 效果数值 = { "+10%", "+16%", "+3%", "+12%" };
+        int[] 效果图 = { 8, 2, 4, 6 };
+        for (int i = 0; i < 4; i++)
+        {
+            GameObject 项 = Object.Instantiate(效果prefab, 效果);
+            项.transform.Find("name").GetComponent<TextMeshProUGUI>().text = 效果宝名[i];
+            项.transform.Find("desc").GetComponent<TextMeshProUGUI>().text = 效果描述[i];
+            项.transform.Find("数值").GetComponent<TextMeshProUGUI>().text = 效果数值[i];
+            项.transform.Find("icon").GetComponent<Image>().sprite = 取宝物(效果图[i]);
+        }
+
+        // ---------- 宝物详情
+        Transform 详情 = win.Find("宝物详情");
+        详情.Find("name").GetComponent<TextMeshProUGUI>().text = "聚灵葫芦";
+        详情.Find("品质").GetComponent<TextMeshProUGUI>().text = "稀有";
+        详情.Find("icon").GetComponent<Image>().sprite = 取宝物(2);
+        详情.Find("效果").GetComponent<TextMeshProUGUI>().text = "全局灵气收益 +8%";
+
+        void 置层(Transform t)
+        {
+            t.gameObject.layer = 5;
+            foreach (Transform c in t) 置层(c);
+        }
+        置层(go.transform);
+
+        GameObject 相机节点 = new GameObject("宝物截图相机", typeof(Camera));
+        Camera 相机 = 相机节点.GetComponent<Camera>();
+        相机.orthographic = true;
+        相机.orthographicSize = 5.4f;
+        相机.cullingMask = 1 << 5;
+        相机.clearFlags = CameraClearFlags.SolidColor;
+        相机.backgroundColor = new Color(0.08f, 0.1f, 0.09f, 1);
+        相机节点.transform.position = new Vector3(0, 0, -10);
+        相机节点.transform.rotation = Quaternion.identity;
+
+        Canvas 画布 = canvas.GetComponent<Canvas>();
+        画布.renderMode = RenderMode.ScreenSpaceCamera;
+        画布.worldCamera = 相机;
+        画布.planeDistance = 20;
+        画布.scaleFactor = 1;
+        CanvasScaler 缩放 = canvas.GetComponent<CanvasScaler>();
+        if (缩放 != null)
+        {
+            缩放.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            缩放.scaleFactor = 1;
+        }
+
+        Canvas.ForceUpdateCanvases();
+        RenderTexture rt = new RenderTexture(1920, 1080, 24);
+        相机.targetTexture = rt;
+        相机.Render();
+        RenderTexture.active = rt;
+        Texture2D tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+        tex.Apply();
+        System.IO.File.WriteAllBytes(输出目录 + "/灵矿场宝物佩戴_拼装对照.png", tex.EncodeToPNG());
+        RenderTexture.active = null;
+        相机.targetTexture = null;
+        Object.DestroyImmediate(rt);
+        Object.DestroyImmediate(tex);
+
+        Object.DestroyImmediate(go);
+        Object.DestroyImmediate(相机节点);
+        return "截图完成";
+    }
+
+    static Image 空图(Transform parent, string name, float x, float y, float w, float h)
+    {
+        RectTransform rt = 节点(parent, name);
+        定位(rt, x, y, w, h);
+        Image img = rt.gameObject.AddComponent<Image>();
+        img.raycastTarget = false;
+        img.preserveAspect = true;
+        return img;
+    }
+
+    static Image 纯色(Transform parent, string name, float x, float y, float w, float h, Color 颜色)
+    {
+        RectTransform rt = 节点(parent, name);
+        定位(rt, x, y, w, h);
+        Image img = rt.gameObject.AddComponent<Image>();
+        img.color = 颜色;
+        img.raycastTarget = false;
+        return img;
+    }
+
+    static Image 图美术(Transform parent, string name, string 完整路径, float x, float y, float w, float h)
+    {
+        RectTransform rt = 节点(parent, name);
+        定位(rt, x, y, w, h);
+        Image img = rt.gameObject.AddComponent<Image>();
+        img.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(完整路径);
+        if (img.sprite == null) Debug.LogError("美术缺失：" + 完整路径);
+        img.raycastTarget = false;
+        img.type = Image.Type.Simple;
+        img.preserveAspect = true;
+        return img;
     }
 
     // ---------------------------------------------------------------- 基础工具

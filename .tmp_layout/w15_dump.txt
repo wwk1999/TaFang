@@ -1,0 +1,190 @@
+矿洞弹窗  [0,0 0x0] act=False
+  Image  [0,0 0x0]  img=矿洞 a=1 act=False
+  mask  [0,0 0x0]  img=UISprite a=0.03921569  BTN act=True
+  弹窗  [-3,-8 1572x983]  img=面板_主窗口_1728x968_九宫格边距64 a=1 act=True
+    标题  [2,412 430x100] act=True
+      bg  [0,0 0x0]  img=标题底_黑墨刷_无字 a=1 act=True
+      Text (TMP)  [-1,-1 -85x-29]  tmp="矿洞" s=52 act=True
+    退出按钮  [-90,-72 60x60]  img=按钮_方按钮底_48x48 a=1  BTN act=True
+      X  [0,0 -14x-14]  img=关闭符号_32x32 a=1 act=True
+    灵魂  [499,419 287x55] act=True
+      bg  [0,0 0x0]  img=小标题底_黑墨刷_无字 a=1 act=True
+      Text (TMP)  [-77,-1 63x48]  tmp="灵魂" s=30 act=True
+      count  [29,-1 148x48]  tmp="99999999" s=30 act=True
+    横线  [5,338 1478x9]  img=分隔线_横向_645x8 a=1 act=True
+    content  [7,-27 1518x760] act=True
+      Scroll View  [0,0 0x0]  img=Background a=0 act=True
+        Viewport  [0,0 -17x0]  img=UIMask a=1 act=True
+          Content  [0,0 10x927] act=True
+            矿工人数上限  [755,-102 1511x203] act=True
+              icon  [-575,-5 337x173]  img=升级图标_矿工人数_768x448 a=1 act=True
+              name  [-278,32 270x50]  tmp="矿工人数上限" s=40 act=True
+              等级  [-282,-27 129x54] act=True
+                bg  [0,-2 129x49]  img=标签底_等级_无字_128x44 a=1 act=True
+                  Text (TMP)  [0,0 0x0]  tmp="等级 11" s=26 act=True
+              竖线  [-131,-1 11x130]  img=分隔线_纵向_8x645 a=1 act=True
+              竖线 (1)  [468,0 11x133]  img=分隔线_纵向_8x645 a=1 act=True
+              当前  [27,4 158x115] act=True
+                标签  [0,32 145x43] act=True
+                  bg  [0,0 0x0]  img=标签底_升级后_无字_148x40 a=1 act=True
+                    Text (TMP)  [0,0 0x0]  tmp="当前" s=30 act=True
+                count  [0,-23 145x50]  tmp="4人" s=45 act=True
+              升级后  [306,4 158x115] act=True
+                标签  [0,32 145x43] act=True
+                  bg  [0,0 0x0]  img=标签底_升级后_无字_148x40 a=1 act=True
+                    Text (TMP)  [0,0 0x0]  tmp="升级后" s=30 act=True
+                count  [0,-23 145x50]  tmp="44人" s=45 act=True
+              箭头  [169,-4 48x35]  img=箭头 a=1 act=True
+              消耗灵魂  [624,33 200x50]  tmp="灵魂99999" s=35 act=True
+              升级Button  [619,-28 190x70]  img=按钮亮 a=1  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="升级" s=40 act=True
+              横线  [-2,-96 1483x12]  img=分隔线_横向_645x8 a=1 act=True
+            矿工阶数上限  [755,-282 1511x203] act=True
+              icon  [-575,-5 337x173]  img=升级图标_矿工人数_768x448 a=1 act=True
+              name  [-278,32 270x50]  tmp="矿工阶数上限" s=40 act=True
+              等级  [-282,-27 129x54] act=True
+                bg  [0,-2 129x49]  img=标签底_等级_无字_128x44 a=1 act=True
+                  Text (TMP)  [0,0 0x0]  tmp="等级 11" s=26 act=True
+              竖线  [-131,-1 11x130]  img=分隔线_纵向_8x645 a=1 act=True
+              竖线 (1)  [468,0 11x133]  img=分隔线_纵向_8x645 a=1 act=True
+              当前  [27,4 158x115] act=True
+                标签  [0,32 145x43] act=True
+                  bg  [0,0 0x0]  img=标签底_升级后_无字_148x40 a=1 act=True
+                    Text (TMP)  [0,0 0x0]  tmp="当前" s=30 act=True
+                count  [0,-23 145x50]  tmp="4人" s=45 act=True
+              升级后  [306,4 158x115] act=True
+                标签  [0,32 145x43] act=True
+                  bg  [0,0 0x0]  img=标签底_升级后_无字_148x40 a=1 act=True
+                    Text (TMP)  [0,0 0x0]  tmp="升级后" s=30 act=True
+                count  [0,-23 145x50]  tmp="44人" s=45 act=True
+              箭头  [169,-4 48x35]  img=箭头 a=1 act=True
+              消耗灵魂  [624,33 200x50]  tmp="灵魂99999" s=35 act=True
+              升级Button  [619,-28 190x70]  img=按钮亮 a=1  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="升级" s=40 act=True
+              横线  [-2,-96 1483x12]  img=分隔线_横向_645x8 a=1 act=True
+            宝物佩戴上限  [755,-463 1511x203] act=True
+              icon  [-575,-5 337x173]  img=升级图标_矿工人数_768x448 a=1 act=True
+              name  [-278,32 270x50]  tmp="宝物佩戴上限" s=40 act=True
+              等级  [-282,-27 129x54] act=True
+                bg  [0,-2 129x49]  img=标签底_等级_无字_128x44 a=1 act=True
+                  Text (TMP)  [0,0 0x0]  tmp="等级 11" s=26 act=True
+              竖线  [-131,-1 11x130]  img=分隔线_纵向_8x645 a=1 act=True
+              竖线 (1)  [468,0 11x133]  img=分隔线_纵向_8x645 a=1 act=True
+              当前  [27,4 158x115] act=True
+                标签  [0,32 145x43] act=True
+                  bg  [0,0 0x0]  img=标签底_升级后_无字_148x40 a=1 act=True
+                    Text (TMP)  [0,0 0x0]  tmp="当前" s=30 act=True
+                count  [0,-23 145x50]  tmp="4人" s=45 act=True
+              升级后  [306,4 158x115] act=True
+                标签  [0,32 145x43] act=True
+                  bg  [0,0 0x0]  img=标签底_升级后_无字_148x40 a=1 act=True
+                    Text (TMP)  [0,0 0x0]  tmp="升级后" s=30 act=True
+                count  [0,-23 145x50]  tmp="44人" s=45 act=True
+              箭头  [169,-4 48x35]  img=箭头 a=1 act=True
+              消耗灵魂  [624,33 200x50]  tmp="灵魂99999" s=35 act=True
+              升级Button  [619,-28 190x70]  img=按钮亮 a=1  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="升级" s=40 act=True
+              横线  [-2,-96 1483x12]  img=分隔线_横向_645x8 a=1 act=True
+            招募刷新概率  [755,-644 1511x203] act=True
+              icon  [-575,-5 337x173]  img=升级图标_招募品质概率_768x448 a=1 act=True
+              name  [-278,32 270x50]  tmp="招募刷新概率" s=40 act=True
+              等级  [-282,-27 129x54] act=True
+                bg  [0,-2 129x49]  img=标签底_等级_无字_128x44 a=1 act=True
+                  Text (TMP)  [0,0 0x0]  tmp="等级 11" s=26 act=True
+              竖线  [-131,-1 11x130]  img=分隔线_纵向_8x645 a=1 act=True
+              竖线 (1)  [468,0 11x133]  img=分隔线_纵向_8x645 a=1 act=True
+              消耗灵魂  [624,33 200x50]  tmp="灵魂99999" s=35 act=True
+              升级Button  [619,-28 190x70]  img=按钮亮 a=1  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="升级" s=40 act=True
+              横线  [-2,-96 1483x12]  img=分隔线_横向_645x8 a=1 act=True
+              表格  [171,0 559x133]  img=招募概率表_五品质表头_无字_552x132 a=1 act=True
+                当前  [-234,0 70x42]  tmp="当前" s=25 act=True
+                升级后  [-234,-45 91x42]  tmp="升级后" s=25 act=True
+                白  [-141,44 70x42]  tmp="普通" s=25 act=True
+                蓝  [-47,44 70x42]  tmp="稀有" s=25 act=True
+                橙  [46,44 70x42]  tmp="传说" s=25 act=True
+                红  [140,44 70x42]  tmp="神话" s=25 act=True
+                彩  [232,44 70x42]  tmp="永恒" s=25 act=True
+                白 (1)  [-141,0 70x42]  tmp="76%" s=25 act=True
+                蓝 (1)  [-47,0 70x42]  tmp="稀有" s=25 act=True
+                橙 (1)  [46,0 70x42]  tmp="传说" s=25 act=True
+                红 (1)  [140,0 70x42]  tmp="神话" s=25 act=True
+                彩 (1)  [232,0 70x42]  tmp="永恒" s=25 act=True
+                白 (2)  [-141,-45 70x42]  tmp="普通" s=25 act=True
+                蓝 (2)  [-47,-45 70x42]  tmp="稀有" s=25 act=True
+                橙 (2)  [46,-45 70x42]  tmp="传说" s=25 act=True
+                红 (2)  [140,-45 70x42]  tmp="神话" s=25 act=True
+                彩 (2)  [232,-45 70x42]  tmp="永恒" s=25 act=True
+            宝箱品质概率  [755,-825 1511x203] act=True
+              icon  [-575,-5 337x173]  img=升级图标_宝箱品质概率_768x448 a=1 act=True
+              name  [-278,32 270x50]  tmp="宝箱品质概率" s=40 act=True
+              等级  [-282,-27 129x54] act=True
+                bg  [0,-2 129x49]  img=标签底_等级_无字_128x44 a=1 act=True
+                  Text (TMP)  [0,0 0x0]  tmp="等级 11" s=26 act=True
+              竖线  [-131,-1 11x130]  img=分隔线_纵向_8x645 a=1 act=True
+              竖线 (1)  [468,0 11x133]  img=分隔线_纵向_8x645 a=1 act=True
+              消耗灵魂  [624,33 200x50]  tmp="灵魂99999" s=35 act=True
+              升级Button  [619,-28 190x70]  img=按钮亮 a=1  BTN act=True
+                Text (TMP)  [0,0 0x0]  tmp="升级" s=40 act=True
+              横线  [-2,-96 1483x12]  img=分隔线_横向_645x8 a=1 act=True
+              表格  [171,0 559x133]  img=宝箱概率表_无字_552x132 a=1 act=True
+                当前  [-204,0 70x42]  tmp="当前" s=25 act=True
+                升级后  [-198,-45 91x42]  tmp="升级后" s=25 act=True
+                普通  [-64,44 70x42]  tmp="普通" s=25 act=True
+                卓越  [76,44 70x42]  tmp="卓越" s=25 act=True
+                至尊  [211,44 70x42]  tmp="至尊" s=25 act=True
+                蓝 (1)  [-66,0 70x42]  tmp="稀有" s=25 act=True
+                红 (1)  [75,0 70x42]  tmp="神话" s=25 act=True
+                彩 (1)  [211,0 70x42]  tmp="永恒" s=25 act=True
+                蓝 (2)  [-68,-45 70x42]  tmp="稀有" s=25 act=True
+                红 (2)  [75,-45 70x42]  tmp="神话" s=25 act=True
+                彩 (2)  [210,-45 70x42]  tmp="永恒" s=25 act=True
+        Scrollbar Vertical  [0,0 20x-17]  img=Background a=0 act=True
+          Sliding Area  [0,0 -20x-20] act=True
+            Handle  [0,0 20x20]  img=名册滚动条_滑块_16x252 a=1 act=True
+    横线  [-309,-433 174x9]  img=分隔线_横向_645x8 a=1 act=True
+    横线 (2)  [1,-397 1485x9]  img=分隔线_横向_645x8 a=1 act=True
+    横线 (1)  [297,-433 174x9]  img=分隔线_横向_645x8 a=1 act=True
+    tip  [-9,-432 380x50]  tmp="升级提升开采效率" s=43 act=True
+=== FIELDS ===
+comp=矿洞弹窗
+TextMeshProUGUI 矿工人数上限等级 = Text (TMP)  (bg/Text (TMP))
+TextMeshProUGUI 矿工人数上限当前 = count  (当前/count)
+TextMeshProUGUI 矿工人数上限升级后 = count  (升级后/count)
+TextMeshProUGUI 矿工人数上限灵魂 = 消耗灵魂  (矿工人数上限/消耗灵魂)
+Button 矿工人数上限升级Button = 升级Button  (矿工人数上限/升级Button)
+TextMeshProUGUI 矿工阶数上限等级 = Text (TMP)  (bg/Text (TMP))
+TextMeshProUGUI 矿工阶数上限当前 = count  (当前/count)
+TextMeshProUGUI 矿工阶数上限升级后 = count  (升级后/count)
+TextMeshProUGUI 矿工阶数上限灵魂 = 消耗灵魂  (矿工阶数上限/消耗灵魂)
+Button 矿工阶数上限升级Button = 升级Button  (矿工阶数上限/升级Button)
+TextMeshProUGUI 宝物佩戴上限等级 = Text (TMP)  (bg/Text (TMP))
+TextMeshProUGUI 宝物佩戴上限当前 = count  (当前/count)
+TextMeshProUGUI 宝物佩戴上限升级后 = count  (升级后/count)
+TextMeshProUGUI 宝物佩戴上限灵魂 = 消耗灵魂  (宝物佩戴上限/消耗灵魂)
+Button 宝物佩戴上限升级Button = 升级Button  (宝物佩戴上限/升级Button)
+TextMeshProUGUI 招募刷新概率等级 = Text (TMP)  (bg/Text (TMP))
+TextMeshProUGUI 招募刷新概率当前普通概率 = 白 (1)  (表格/白 (1))
+TextMeshProUGUI 招募刷新概率当前稀有概率 = 蓝 (1)  (表格/蓝 (1))
+TextMeshProUGUI 招募刷新概率当前罕见概率 = 橙 (1)  (表格/橙 (1))
+TextMeshProUGUI 招募刷新概率当前神话概率 = 红 (1)  (表格/红 (1))
+TextMeshProUGUI 招募刷新概率当前永恒概率 = 彩 (1)  (表格/彩 (1))
+TextMeshProUGUI 招募刷新概率升级后普通概率 = 白 (2)  (表格/白 (2))
+TextMeshProUGUI 招募刷新概率升级后稀有概率 = 蓝 (2)  (表格/蓝 (2))
+TextMeshProUGUI 招募刷新概率升级后罕见概率 = 橙 (2)  (表格/橙 (2))
+TextMeshProUGUI 招募刷新概率升级后神话概率 = 红 (2)  (表格/红 (2))
+TextMeshProUGUI 招募刷新概率升级后永恒概率 = 彩 (2)  (表格/彩 (2))
+TextMeshProUGUI 招募刷新概率灵魂 = 消耗灵魂  (招募刷新概率/消耗灵魂)
+Button 招募刷新概率升级Button = 升级Button  (招募刷新概率/升级Button)
+TextMeshProUGUI 宝箱品质概率等级 = Text (TMP)  (bg/Text (TMP))
+TextMeshProUGUI 宝箱品质概率当前普通概率 = 蓝 (1)  (表格/蓝 (1))
+TextMeshProUGUI 宝箱品质概率当前卓越概率 = 红 (1)  (表格/红 (1))
+TextMeshProUGUI 宝箱品质概率当前至尊概率 = 彩 (1)  (表格/彩 (1))
+TextMeshProUGUI 宝箱品质概率升级后普通概率 = 蓝 (2)  (表格/蓝 (2))
+TextMeshProUGUI 宝箱品质概率升级后卓越概率 = 红 (2)  (表格/红 (2))
+TextMeshProUGUI 宝箱品质概率升级后至尊概率 = 彩 (2)  (表格/彩 (2))
+TextMeshProUGUI 宝箱品质概率灵魂 = 消耗灵魂  (宝箱品质概率/消耗灵魂)
+Button 宝箱品质概率升级Button = 升级Button  (宝箱品质概率/升级Button)
+Button ExitButton = 退出按钮  (弹窗/退出按钮)
+Button maskButton = mask  (矿洞弹窗/mask)
+TextMeshProUGUI 灵魂 = count  (灵魂/count)

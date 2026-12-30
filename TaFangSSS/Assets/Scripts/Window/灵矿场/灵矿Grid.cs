@@ -8,6 +8,8 @@ public class 灵矿Grid : MonoBehaviour
 {
     public Button bg;
     public Image icon;
+    public Image 品质图框;
+    public Image 名称条;
     public TextMeshProUGUI 阶数;
     public TextMeshProUGUI count;
     public TextMeshProUGUI name;
@@ -19,6 +21,8 @@ public class 灵矿Grid : MonoBehaviour
     public void SetItem()
     {
         bg.image.sprite = ResourcesConfig.Get灵植背包格子(品质);
+        if (品质图框 != null) 品质图框.sprite = ResourcesConfig.Get灵矿场物品品质图框(品质);
+        if (名称条 != null) 名称条.sprite = ResourcesConfig.Get灵矿场物品名称条(品质);
         icon.sprite = ResourcesConfig.Get灵矿Sprite(阶数值, 品质);
         阶数.text = 多语言Config.Get多语言阶数(阶数值);
         阶数.colorGradientPreset = ResourcesConfig.Get品质TMP(品质);

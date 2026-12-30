@@ -13,6 +13,10 @@ public class 宝物背包item : MonoBehaviour
    public Image icon;
    public TextMeshProUGUI count;
    public GameObject 选中;
+   // 新美术：品质底/品质角标/品质名
+   public Image 品质底;
+   public Image 品质角标;
+   public TextMeshProUGUI 品质名;
    [NonSerialized] public 宝物Type 宝物Type;
    [NonSerialized] public QualityType QualityType;
 
@@ -20,6 +24,9 @@ public class 宝物背包item : MonoBehaviour
    {
       选中.gameObject.SetActive(false);
       bg.image.sprite = ResourcesConfig.Get灵植背包格子(QualityType);
+      if (品质底 != null) 品质底.sprite = ResourcesConfig.Get灵矿场宝物品质底(QualityType);
+      if (品质角标 != null) 品质角标.sprite = ResourcesConfig.Get灵矿场宝物品质角标(QualityType);
+      if (品质名 != null) 品质名.text = 灵矿场Config.Get多语言品质显示名(QualityType);
       name.text = 灵矿场Config.多语言宝物名[宝物Type];
       icon.sprite = ResourcesConfig.Get宝物Sprite(宝物Type);
       count.text = PlayerData.S.Get宝物数量(宝物Type, QualityType).ToString();

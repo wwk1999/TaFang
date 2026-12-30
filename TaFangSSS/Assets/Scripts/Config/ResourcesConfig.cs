@@ -68,6 +68,26 @@ public class ResourcesConfig : MonoBehaviour
 	public static Sprite 灵矿场物品名称条橙;
 	public static Sprite 灵矿场物品名称条红;
 	public static Sprite 灵矿场物品名称条彩;
+	public static Sprite 灵矿场宝物品质底白;
+	public static Sprite 灵矿场宝物品质底蓝;
+	public static Sprite 灵矿场宝物品质底橙;
+	public static Sprite 灵矿场宝物品质底红;
+	public static Sprite 灵矿场宝物品质底彩;
+	public static Sprite 灵矿场宝物品质角标白;
+	public static Sprite 灵矿场宝物品质角标蓝;
+	public static Sprite 灵矿场宝物品质角标橙;
+	public static Sprite 灵矿场宝物品质角标红;
+	public static Sprite 灵矿场宝物品质角标彩;
+	public static Sprite 灵矿场宝物佩戴圆托白;
+	public static Sprite 灵矿场宝物佩戴圆托蓝;
+	public static Sprite 灵矿场宝物佩戴圆托橙;
+	public static Sprite 灵矿场宝物佩戴圆托红;
+	public static Sprite 灵矿场宝物佩戴圆托彩;
+	public static Sprite 灵矿场宝物等级牌白;
+	public static Sprite 灵矿场宝物等级牌蓝;
+	public static Sprite 灵矿场宝物等级牌橙;
+	public static Sprite 灵矿场宝物等级牌红;
+	public static Sprite 灵矿场宝物等级牌彩;
 	public static Sprite[] 矿工装备稿子;
 	public static Sprite[] 矿工装备衣服;
 	public static Sprite[] 矿工装备护手;
@@ -9458,6 +9478,58 @@ public static Sprite 缚霞流光绫藏品;
 		return 灵矿场物品名称条白;
 	}
 
+	public static Sprite Get灵矿场宝物品质底(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场宝物品质底白;
+			case QualityType.地品: return 灵矿场宝物品质底蓝;
+			case QualityType.宇品: return 灵矿场宝物品质底橙;
+			case QualityType.洪品: return 灵矿场宝物品质底红;
+			case QualityType.荒品: return 灵矿场宝物品质底彩;
+		}
+		return 灵矿场宝物品质底白;
+	}
+
+	public static Sprite Get灵矿场宝物品质角标(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场宝物品质角标白;
+			case QualityType.地品: return 灵矿场宝物品质角标蓝;
+			case QualityType.宇品: return 灵矿场宝物品质角标橙;
+			case QualityType.洪品: return 灵矿场宝物品质角标红;
+			case QualityType.荒品: return 灵矿场宝物品质角标彩;
+		}
+		return 灵矿场宝物品质角标白;
+	}
+
+	public static Sprite Get灵矿场宝物佩戴圆托(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场宝物佩戴圆托白;
+			case QualityType.地品: return 灵矿场宝物佩戴圆托蓝;
+			case QualityType.宇品: return 灵矿场宝物佩戴圆托橙;
+			case QualityType.洪品: return 灵矿场宝物佩戴圆托红;
+			case QualityType.荒品: return 灵矿场宝物佩戴圆托彩;
+		}
+		return 灵矿场宝物佩戴圆托白;
+	}
+
+	public static Sprite Get灵矿场宝物等级牌(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场宝物等级牌白;
+			case QualityType.地品: return 灵矿场宝物等级牌蓝;
+			case QualityType.宇品: return 灵矿场宝物等级牌橙;
+			case QualityType.洪品: return 灵矿场宝物等级牌红;
+			case QualityType.荒品: return 灵矿场宝物等级牌彩;
+		}
+		return 灵矿场宝物等级牌白;
+	}
+
 	private static Sprite[] 灵矿Sprites;
 	private static Sprite[] 宝箱Sprites;
 	private static Sprite[] 宝物Sprites;
@@ -9708,6 +9780,26 @@ public static Sprite 缚霞流光绫藏品;
 		灵矿场物品名称条橙=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条橙");
 		灵矿场物品名称条红=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条红");
 		灵矿场物品名称条彩=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条彩");
+		灵矿场宝物品质底白=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0162_宝物品质底_147x147");
+		灵矿场宝物品质底蓝=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0162_宝物品质底_147x147");
+		灵矿场宝物品质底橙=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0160_宝物品质底_147x147");
+		灵矿场宝物品质底红=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0157_宝物品质底_147x147");
+		灵矿场宝物品质底彩=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0151_宝物品质底_147x147");
+		灵矿场宝物品质角标白=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0155_品质角标_52x26");
+		灵矿场宝物品质角标蓝=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0155_品质角标_52x26");
+		灵矿场宝物品质角标橙=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0161_品质角标_52x26");
+		灵矿场宝物品质角标红=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0158_品质角标_52x26");
+		灵矿场宝物品质角标彩=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0152_品质角标_52x26");
+		灵矿场宝物佩戴圆托白=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0137_佩戴圆托_138x138");
+		灵矿场宝物佩戴圆托蓝=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0137_佩戴圆托_138x138");
+		灵矿场宝物佩戴圆托橙=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0135_佩戴圆托_138x138");
+		灵矿场宝物佩戴圆托红=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0139_佩戴圆托_138x138");
+		灵矿场宝物佩戴圆托彩=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0141_佩戴圆托_138x138");
+		灵矿场宝物等级牌白=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0138_等级牌_119x29");
+		灵矿场宝物等级牌蓝=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0138_等级牌_119x29");
+		灵矿场宝物等级牌橙=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0136_等级牌_119x29");
+		灵矿场宝物等级牌红=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0140_等级牌_119x29");
+		灵矿场宝物等级牌彩=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0142_等级牌_119x29");
 
 		锻造石=Get道具2Sprite(14);
 		职业经验=Get道具Sprite(12);

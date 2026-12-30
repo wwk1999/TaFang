@@ -8,6 +8,8 @@ public class 宝箱Grid : MonoBehaviour
 {
     public Button bg;
     public Image icon;
+    public Image 品质图框;
+    public Image 名称条;
     public TextMeshProUGUI count;
     public TextMeshProUGUI name;
     public GameObject 选中;
@@ -19,6 +21,8 @@ public class 宝箱Grid : MonoBehaviour
     {
         QualityType 背景品质 = Get背景品质(品质);
         bg.image.sprite = ResourcesConfig.Get灵植背包格子(背景品质);
+        if (品质图框 != null) 品质图框.sprite = ResourcesConfig.Get灵矿场物品品质图框(背景品质);
+        if (名称条 != null) 名称条.sprite = ResourcesConfig.Get灵矿场物品名称条(背景品质);
         icon.sprite = ResourcesConfig.Get宝箱Sprite(品质);
         count.text = PlayerData.S.格式化数字(数量);
         name.text = 灵矿场Config.Get多语言宝箱品质(品质) + 多语言Config.Get多语言(380);

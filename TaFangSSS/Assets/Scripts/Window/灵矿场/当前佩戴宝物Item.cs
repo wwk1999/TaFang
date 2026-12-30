@@ -16,6 +16,12 @@ public class 当前佩戴宝物Item : MonoBehaviour
    public GameObject 锁;
    public Button 强化button;
    public TextMeshProUGUI 强化count;
+   // 新美术：已佩戴/可佩戴/未开启 三态分组，圆托与等级牌按品质换图
+   public GameObject 满;
+   public GameObject 空位;
+   public Image 圆托;
+   public Image 等级牌;
+   public TextMeshProUGUI 品质名;
 
    [NonSerialized] public int index;
    [NonSerialized] public Dictionary<int, 宝物> 宝物数据;
@@ -29,33 +35,29 @@ public class 当前佩戴宝物Item : MonoBehaviour
       if (index > 灵矿场Config.宝物佩戴上限配置[PlayerData.S.矿洞宝物佩戴上限].个数)
       {
          锁.gameObject.SetActive(true);
-         强化button.gameObject.SetActive(false);
-         nameobj.gameObject.SetActive(false);
-         icon.gameObject.SetActive(false);
-         等级.gameObject.SetActive(false);
-         bg.image.sprite = ResourcesConfig.灵植背包格子空;
+         满.SetActive(false);
+         空位.SetActive(false);
       }
       else
       {
-         强化count.text = 灵矿场Config.Get宝物格子升级碎片(PlayerData.S.宝物佩戴格子等级[index]).ToString();
          锁.gameObject.SetActive(false);
-         强化button.gameObject.SetActive(true);
-         等级.gameObject.SetActive(true);
+         强化count.text = 灵矿场Config.Get宝物格子升级碎片(PlayerData.S.宝物佩戴格子等级[index]).ToString();
          等级.text="LV."+PlayerData.S.宝物佩戴格子等级[index];
-         if (当前宝物 == null)
+
+         bool 有宝物 = 当前宝物 != null;
+         满.SetActive(有宝物);
+         空位.SetActive(!有宝物);
+         nameobj.gameObject.SetActive(有宝物);
+         icon.gameObject.SetActive(有宝物);
+
+         if (有宝物)
          {
-            nameobj.gameObject.SetActive(false);
-            icon.gameObject.SetActive(false);
-            bg.image.sprite = ResourcesConfig.灵植背包格子空;
-         }
-         else
-         {
-            nameobj.gameObject.SetActive(true);
-            icon.gameObject.SetActive(true);
             宝物Type 宝物Type = 当前宝物.宝物Type;
             QualityType qualityType = 当前宝物.QualityType;
             name.text = 灵矿场Config.多语言宝物名[宝物Type];
-            bg.image.sprite=ResourcesConfig.Get灵植背包格子(qualityType);
+            品质名.text = 灵矿场Config.Get多语言品质显示名(qualityType);
+            圆托.sprite = ResourcesConfig.Get灵矿场宝物佩戴圆托(qualityType);
+            等级牌.sprite = ResourcesConfig.Get灵矿场宝物等级牌(qualityType);
             icon.sprite = ResourcesConfig.Get宝物Sprite(宝物Type);
          }
       }
