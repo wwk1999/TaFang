@@ -52,5 +52,50 @@ public class 符文融合信息弹窗 : MonoBehaviour
         {
             数值2.text = 符文.融合count.ToString("F1")+"%";
         }
+        适配高度();
     }
+
+    // 弹窗高度随两段符文描述的行数变化
+    private void 适配高度()
+    {
+        float 顶部 = 排布文本(效果1, 148f) + 2f;
+        摆行(数值1, 顶部);
+        摆行(无暇1, 顶部);
+        顶部 += 22f + 10f;
+
+        顶部 = 排布文本(效果2, 顶部) + 2f;
+        摆行(数值2, 顶部);
+        摆行(无暇2, 顶部);
+        顶部 += 22f;
+
+        ((RectTransform)transform).sizeDelta = new Vector2(弹窗宽, 顶部 + 底部留白);
+    }
+
+    // 数值与无暇标记同一行，只改变纵向位置
+    private void 摆行(TextMeshProUGUI 文本, float 顶部)
+    {
+        var rect = (RectTransform)文本.transform;
+        rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -顶部);
+    }
+
+    // 按实际行数排布多行文字，返回其底部偏移
+    private float 排布文本(TextMeshProUGUI 文本, float 顶部)
+    {
+        文本.ForceMeshUpdate();
+        float 高 = Mathf.Max(20f, Mathf.Ceil(文本.preferredHeight) + 2f);
+        var rect = (RectTransform)文本.transform;
+        rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -顶部);
+        rect.sizeDelta = new Vector2(文本宽, 高);
+        return 顶部 + 高;
+    }
+
+    // 保证弹窗完整显示在父级（Canvas）范围内，避免贴边超出界面
+    private void LateUpdate()
+    {
+        TipBoundsClamp.Clamp((RectTransform)transform);
+    }
+
+    private const float 弹窗宽 = 461f;
+    private const float 文本宽 = 296f;
+    private const float 底部留白 = 17f;
 }

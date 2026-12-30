@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class 果位信息弹窗 : MonoBehaviour
 {
@@ -23,5 +24,27 @@ public class 果位信息弹窗 : MonoBehaviour
             果位效果.大道效果item = item;
             果位效果.SetItem();
         }
+        适配高度();
     }
+
+    // 弹窗高度随果位效果条数变化
+    private void 适配高度()
+    {
+        var contentRect = (RectTransform)content.transform;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(contentRect);
+        float 内容高 = Mathf.Max(60f, LayoutUtility.GetPreferredHeight(contentRect));
+        contentRect.sizeDelta = new Vector2(文本宽, 内容高);
+        ((RectTransform)transform).sizeDelta = new Vector2(弹窗宽, 顶部 + 内容高 + 底部留白);
+    }
+
+    // 保证弹窗完整显示在父级（Canvas）范围内，避免贴边超出界面
+    private void LateUpdate()
+    {
+        TipBoundsClamp.Clamp((RectTransform)transform);
+    }
+
+    private const float 弹窗宽 = 461f;
+    private const float 文本宽 = 413f;
+    private const float 顶部 = 70f;
+    private const float 底部留白 = 17f;
 }

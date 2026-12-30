@@ -42,6 +42,37 @@ public class 灵矿信息弹窗 : MonoBehaviour
         }
         info.text = 灵矿场Config.Get多语言灵矿介绍(阶数);
         灵石.text = 多语言Config.Get多语言(179)+PlayerData.S.格式化数字(灵矿场Config.Get灵矿价格(阶数, 品质Type));
+        适配高度();
     }
-    
+
+    // 弹窗高度随介绍文字行数变化
+    private void 适配高度()
+    {
+        float 顶部 = 排布文本(info, 148f) + 10f;
+        var 灵石Rect = (RectTransform)灵石.transform;
+        灵石Rect.anchoredPosition = new Vector2(灵石Rect.anchoredPosition.x, -顶部);
+        顶部 += 24f;
+        ((RectTransform)transform).sizeDelta = new Vector2(弹窗宽, 顶部 + 底部留白);
+    }
+
+    // 按实际行数排布多行文字，返回其底部偏移
+    private float 排布文本(TextMeshProUGUI 文本, float 顶部)
+    {
+        文本.ForceMeshUpdate();
+        float 高 = Mathf.Max(20f, Mathf.Ceil(文本.preferredHeight) + 2f);
+        var rect = (RectTransform)文本.transform;
+        rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -顶部);
+        rect.sizeDelta = new Vector2(文本宽, 高);
+        return 顶部 + 高;
+    }
+
+    // 保证弹窗完整显示在父级（Canvas）范围内，避免贴边超出界面
+    private void LateUpdate()
+    {
+        TipBoundsClamp.Clamp((RectTransform)transform);
+    }
+
+    private const float 弹窗宽 = 461f;
+    private const float 文本宽 = 296f;
+    private const float 底部留白 = 17f;
 }
