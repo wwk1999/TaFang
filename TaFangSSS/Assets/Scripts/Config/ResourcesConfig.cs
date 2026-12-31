@@ -101,6 +101,8 @@ public class ResourcesConfig : MonoBehaviour
 	public static Sprite 灵矿场分解复选行暗;
 	public static Sprite 灵矿场分解勾选框亮;
 	public static Sprite 灵矿场分解勾选框暗;
+	public static Sprite 灵矿场洗炼锁定底;
+	public static Sprite 灵矿场洗炼未锁定底;
 	public static Sprite 灵矿场开关亮;
 	public static Sprite 灵矿场开关暗;
 	public static Sprite 灵矿场阶位亮;
@@ -9760,6 +9762,8 @@ public static Sprite 缚霞流光绫藏品;
 		灵矿场分解复选行暗=Resources.Load<Sprite>("Sprite/灵矿场新/03_按钮与状态/0051_复选行_196x54");
 		灵矿场分解勾选框亮=Resources.Load<Sprite>("Sprite/灵矿场新/03_按钮与状态/0055_勾选方框_27x27");
 		灵矿场分解勾选框暗=Resources.Load<Sprite>("Sprite/灵矿场新/03_按钮与状态/0052_勾选方框_27x27");
+		灵矿场洗炼锁定底=Resources.Load<Sprite>("Sprite/灵矿场新/03_按钮与状态/0109_已锁定底_131x48");
+		灵矿场洗炼未锁定底=Resources.Load<Sprite>("Sprite/灵矿场新/03_按钮与状态/0111_未锁定底_131x48");
 		灵矿场开关亮=Resources.Load<Sprite>("Sprite/灵矿场/开关亮");
 		灵矿场开关暗=Resources.Load<Sprite>("Sprite/灵矿场/开关暗");
 		灵矿场阶位亮=Resources.Load<Sprite>("Sprite/灵矿场/阶位亮");

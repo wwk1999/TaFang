@@ -360,7 +360,7 @@ public static class 紫霄宫传道拼装
         传道底图.sprite = 取图("八品/黄品", "按钮_常态");
         传道按钮.transition = Selectable.Transition.SpriteSwap;
         var 传道字 = 文字("传道字", 传道按钮.transform, 0, 0, 224, 50, 30, 数值金, TextAlignmentOptions.Center);
-        挂多语言(传道字, 889);
+        挂多语言(传道字, 923);
 
         var 边 = 图("边", root.transform, "八品/黄品", "传道边", 0, 0, 294, 306);
 
@@ -432,10 +432,10 @@ public static class 紫霄宫传道拼装
 
             // 题字 + 朱印
             var 标题 = 文字("紫霄宫", 面板, 533, 17, 243, 83, 62, 数值金, TextAlignmentOptions.Center);
-            挂多语言(标题, 885);
+            挂多语言(标题, 919);
             图("朱印底", 面板, "控件", "朱印底", 777, 32, 32, 52);
             var 印文 = 文字("印文", 面板, 777, 32, 32, 52, 18, 数值金, TextAlignmentOptions.Center);
-            挂多语言(印文, 893);
+            挂多语言(印文, 927);
             图("题头侧饰", 面板, "控件", "题头侧饰", 321, 52, 703, 12);
 
             // 关闭：美术未出新切图，按 layout external 复用八景守阵的圆底 + 叉号
@@ -445,16 +445,16 @@ public static class 紫霄宫传道拼装
 
             // 题头右侧：剩余次数 | 每道年获得 1 次 ⓘ
             var 次数标签 = 文字("剩余传道次数", 面板, 402, 94, 170, 36, 26, 标签金, TextAlignmentOptions.MidlineRight);
-            挂多语言(次数标签, 886);
+            挂多语言(次数标签, 920);
             var 次数 = 文字("剩余次数", 面板, 578, 92, 104, 40, 30, 数值金, TextAlignmentOptions.MidlineLeft);
             次数.text = "0";
             图("分隔细线", 面板, "控件", "分隔细线", 680, 100, 2, 24);
             var 每道年 = 文字("每道年获得", 面板, 699, 95, 138, 35, 25, 标签金, TextAlignmentOptions.MidlineRight);
-            挂多语言(每道年, 887);
+            挂多语言(每道年, 921);
             var 恢复数 = 文字("每年恢复", 面板, 832, 93, 28, 38, 25, 数值金, TextAlignmentOptions.Center);
             恢复数.text = "1";
             var 次 = 文字("次", 面板, 855, 95, 34, 35, 25, 标签金, TextAlignmentOptions.MidlineLeft);
-            挂多语言(次, 888);
+            挂多语言(次, 922);
 
             var 规则 = 按钮("规则提示", 面板, 901, 92, 40, 40);
             图("规则图标", 规则.transform, "控件", "规则提示", 5, 5, 30, 30);
@@ -476,16 +476,16 @@ public static class 紫霄宫传道拼装
 
             var 传道所有 = 勾选项("传道所有", 面板, 66, 817, 174, 44, 4, 6);
             var 传道所有字 = 文字("传道所有字", 传道所有.transform, 43, 2, 131, 41, 29.7f, 墨绿, TextAlignmentOptions.MidlineLeft);
-            挂多语言(传道所有字, 890);
+            挂多语言(传道所有字, 924);
 
             图("分隔细线_竖", 面板, "控件", "分隔细线_竖", 266, 825, 2, 28);
 
             var 消耗次数 = 勾选项("消耗传道次数", 面板, 300, 817, 235, 44, 4, 6);
             var 消耗次数字 = 文字("消耗传道次数字", 消耗次数.transform, 43, 2, 193, 41, 29.7f, 墨绿, TextAlignmentOptions.MidlineLeft);
-            挂多语言(消耗次数字, 891);
+            挂多语言(消耗次数字, 925);
 
             var 功德说明 = 文字("不消耗次数说明", 面板, 908, 821, 308, 36, 26, 说明墨绿, TextAlignmentOptions.MidlineLeft);
-            挂多语言(功德说明, 892);
+            挂多语言(功德说明, 926);
             var 倍率 = 文字("功德倍率", 面板, 1201, 818, 78, 42, 30, 倍率金, TextAlignmentOptions.Center);
             倍率.text = "×3";
 

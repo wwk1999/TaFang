@@ -3198,6 +3198,542 @@ public static class 灵矿场主页拼装
         return "截图完成";
     }
 
+    // ---------------------------------------------------------------- 装备信息（窗口20）
+
+    const string 装备信息预制体路径 = "Assets/Resources/Prefabs/Window/灵矿场/装备信息弹窗.prefab";
+
+    [MenuItem("工具/灵矿场装备信息拼装")]
+    public static void 菜单执行装备信息()
+    {
+        Debug.Log(执行装备信息());
+    }
+
+    /// <summary>装备信息（窗口20）：重建 装备信息弹窗 预制体为右侧竖面板，沿用悬停跟随鼠标的弹出方式。</summary>
+    public static string 执行装备信息()
+    {
+        字体 = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(字体路径);
+        提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
+        StringBuilder log = new StringBuilder();
+        if (字体 == null) log.AppendLine("字体缺失");
+        if (提亮材质 == null) log.AppendLine("提亮材质缺失");
+
+        导入改动 = 0;
+        规范切图导入(log);
+        规范共享导入(log);
+        if (导入改动 > 0)
+        {
+            log.AppendLine("切图刚重新导入，为避免引用丢失，请再执行一次");
+            return log.ToString();
+        }
+
+        GameObject root = PrefabUtility.LoadPrefabContents(装备信息预制体路径);
+        if (root == null)
+        {
+            log.AppendLine("缺预制体：装备信息弹窗");
+            return log.ToString();
+        }
+
+        try
+        {
+            重建装备信息弹窗(root, log);
+            PrefabUtility.SaveAsPrefabAsset(root, 装备信息预制体路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        log.AppendLine("完成");
+        return log.ToString();
+    }
+
+    /// <summary>单条属性行：名称/数值/无暇/进度底+填充/区间下限与上限，挂 装备属性Item。</summary>
+    static 装备属性Item 属性行(Transform parent, string 名称, float x, float y,
+        string 名称示例, string 数值示例, string 左示例, string 右示例, string 填充图, float 填充宽)
+    {
+        RectTransform 行 = 节点(parent, 名称);
+        定位(行, x, y, 523, 79);
+
+        装备属性Item item = 行.gameObject.AddComponent<装备属性Item>();
+        item.name = 文(行, "name", 名称示例, 0, 0, 92, 28, 23, 色("#233F3B"));
+        item.name.alignment = TextAlignmentOptions.Left;
+        item.count = 文(行, "count", 数值示例, 468, 0, 55, 29, 25, 色("#1D544C"));
+        item.无暇 = 文(行, "无暇", "无暇", 344, 0, 80, 29, 20, 色("#233F3B"));
+        item.无暇.gameObject.SetActive(false);
+
+        图(行, "进度底", "06_进度组件/0014_进度底_523x10.png", 0, 36, 523, 10);
+        Image 进度填充 = 图(行, "进度条", "06_进度组件/" + 填充图, 2, 31, 填充宽, 20);
+        填充(进度填充, 0.51f);
+        item.进度条 = 进度填充;
+        item.左值 = 文(行, "左值", 左示例, 0, 52, 30, 21, 18, 色("#233F3B"));
+        item.右值 = 文(行, "右值", 右示例, 493, 52, 30, 21, 18, 色("#233F3B"));
+        return item;
+    }
+
+    static void 重建装备信息弹窗(GameObject root, StringBuilder log)
+    {
+        RectTransform 根 = root.GetComponent<RectTransform>();
+        根.anchorMin = new Vector2(0.5f, 0.5f);
+        根.anchorMax = new Vector2(0.5f, 0.5f);
+        根.pivot = new Vector2(0.5f, 0.5f);
+        根.sizeDelta = new Vector2(755, 885);
+        根.anchoredPosition = Vector2.zero;
+        清空(root.transform);
+
+        // ---------- 面板骨架（坐标已换算为相对面板左上角）
+        图(root.transform, "弹窗底框", "01_固定底图/0033_弹窗底框_755x885.png", 0, 0, 755, 885);
+        图(root.transform, "弹窗页眉", "01_固定底图/0034_弹窗页眉_603x82.png", 76, 64, 603, 82);
+        图(root.transform, "页眉分隔线", "02_独立花饰与分隔线/0036_横向分隔线_603x2.png", 76, 144, 603, 2);
+        图(root.transform, "标题两侧花饰", "02_独立花饰与分隔线/0037_标题两侧花饰_321x11.png", 217, 99, 321, 11);
+        文(root.transform, "标题", "装备信息", 309, 87, 137, 34, 33, 色("#FFDE9D"), 888);
+        // 悬停弹窗内不能有可接收射线的按钮，否则指针进入面板会立刻触发退出而闪烁
+        图(root.transform, "关闭按钮", "03_按钮与状态/0107_关闭按钮_20x20.png", 624, 95, 20, 20);
+
+        // ---------- 物品概览
+        图(root.transform, "面板", "05_面板与条目/0029_面板_521x130.png", 117, 166, 521, 130);
+        Image 品质底 = 空图(root.transform, "bg", 214, 177, 116, 116);
+        品质底.gameObject.SetActive(false);
+        Image 图标 = 空图(root.transform, "icon", 214, 177, 116, 116);
+        TextMeshProUGUI 名称 = 文(root.transform, "name", "太虚定乾坤盘", 352, 197, 186, 31, 30, 色("#233F3B"));
+        名称.alignment = TextAlignmentOptions.Left;
+        TextMeshProUGUI 副标题 = 文(root.transform, "类型count", "九阶 · 罗盘 · 荒品", 352, 236, 172, 28, 23, 色("#233F3B"));
+        副标题.alignment = TextAlignmentOptions.Left;
+
+        // 旧脚本仍会写入的字段，保留隐藏节点避免空引用
+        TextMeshProUGUI 阶数 = 文(root.transform, "阶数", "九阶", 214, 177, 40, 20, 18, 色("#FFEBAE"));
+        阶数.gameObject.SetActive(false);
+        TextMeshProUGUI 介绍 = 文(root.transform, "info", "", 214, 300, 420, 40, 20, 色("#233F3B"));
+        介绍.gameObject.SetActive(false);
+        TextMeshProUGUI 粉尘 = 文(root.transform, "粉尘", "", 116, 690, 200, 24, 20, 色("#233F3B"));
+        粉尘.gameObject.SetActive(false);
+
+        // ---------- 四条属性（顺序与设计稿一致）
+        装备属性Item[] 属性 = new 装备属性Item[4];
+        属性[0] = 属性行(root.transform, "挖掘速度", 116, 308, "挖掘速度", "+150", "100", "200", "0015_进度填充_267x20.png", 523);
+        属性[1] = 属性行(root.transform, "挖矿时间", 116, 403, "挖矿时间", "−3%", "1%", "5%", "0016_进度填充_267x21.png", 523);
+        属性[2] = 属性行(root.transform, "成长速度", 116, 497, "成长速度", "+6", "2", "10", "0017_进度填充_267x20.png", 523);
+        属性[3] = 属性行(root.transform, "固定收益", 116, 592, "固定收益", "+8", "4", "20", "0018_进度填充_137x21.png", 523);
+
+        // ---------- 底部
+        图(root.transform, "底部分隔线", "02_独立花饰与分隔线/0038_横向分隔线_603x1.png", 76, 700, 603, 1);
+        图(root.transform, "前往洗炼按钮", "03_按钮与状态/0108_操作按钮_214x74.png", 271, 717, 214, 74);
+        文(root.transform, "前往洗炼", "前往洗炼", 323, 737, 109, 27, 26, 色("#FFEDC6"), 889);
+        // ---------- 接线
+        装备信息弹窗 组件 = root.GetComponent<装备信息弹窗>();
+        if (组件 == null)
+        {
+            log.AppendLine("缺组件：装备信息弹窗");
+            return;
+        }
+
+        SerializedObject so = new SerializedObject(组件);
+        so.FindProperty("bg").objectReferenceValue = 品质底;
+        so.FindProperty("icon").objectReferenceValue = 图标;
+        so.FindProperty("阶数").objectReferenceValue = 阶数;
+        so.FindProperty("name").objectReferenceValue = 名称;
+        so.FindProperty("类型count").objectReferenceValue = 副标题;
+        so.FindProperty("info").objectReferenceValue = 介绍;
+        SerializedProperty 属性列表 = so.FindProperty("属性");
+        属性列表.arraySize = 4;
+        for (int i = 0; i < 4; i++) 属性列表.GetArrayElementAtIndex(i).objectReferenceValue = 属性[i];
+        so.FindProperty("粉尘").objectReferenceValue = 粉尘;
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        log.AppendLine("装备信息：bg/icon/阶数/name/类型count/info/属性x4/粉尘 已接线；关闭与前往洗炼为视觉按钮");
+    }
+
+    [MenuItem("工具/灵矿场装备信息截图")]
+    public static void 菜单截图装备信息()
+    {
+        Debug.Log(截图装备信息("D:/TFSSS"));
+    }
+
+    /// <summary>装备信息对照截图：矿工管理页作背景，浮窗按设计稿位置（面板左上 1145,108）摆放。</summary>
+    public static string 截图装备信息(string 输出目录)
+    {
+        GameObject 主预制体 = AssetDatabase.LoadAssetAtPath<GameObject>(预制体路径);
+        GameObject 主实例 = Object.Instantiate(主预制体);
+        Transform canvas = 主实例.transform.GetChild(0);
+        foreach (Transform c in canvas) c.gameObject.SetActive(false);
+        Transform 管理 = canvas.Find("矿工管理弹窗");
+        if (管理 != null) 管理.gameObject.SetActive(true);
+
+        GameObject 弹窗预制体 = AssetDatabase.LoadAssetAtPath<GameObject>(装备信息预制体路径);
+        GameObject 弹窗 = Object.Instantiate(弹窗预制体, canvas);
+        RectTransform 弹窗rt = 弹窗.GetComponent<RectTransform>();
+        弹窗rt.anchorMin = new Vector2(0.5f, 0.5f);
+        弹窗rt.anchorMax = new Vector2(0.5f, 0.5f);
+        弹窗rt.pivot = new Vector2(0.5f, 0.5f);
+        // 面板尺寸 755x885，左上角落在 (1145,108)
+        弹窗rt.localPosition = new Vector2(1145f + 755f / 2f - 960f, -(108f + 885f / 2f - 540f));
+        弹窗.transform.SetAsLastSibling();
+
+        Sprite[] 罗盘 = Resources.LoadAll<Sprite>("Sprite/灵矿场/矿工装备/罗盘");
+        弹窗.transform.Find("icon").GetComponent<Image>().sprite = 罗盘.Length > 8 ? 罗盘[8] : null;
+        // 与设计稿一致：固定收益这条只占 26%
+        弹窗.transform.Find("固定收益/进度条").GetComponent<Image>().fillAmount = 0.26f;
+
+        void 置层(Transform t)
+        {
+            t.gameObject.layer = 5;
+            foreach (Transform c in t) 置层(c);
+        }
+        置层(主实例.transform);
+
+        GameObject 相机节点 = new GameObject("装备信息截图相机", typeof(Camera));
+        Camera 相机 = 相机节点.GetComponent<Camera>();
+        相机.orthographic = true;
+        相机.orthographicSize = 5.4f;
+        相机.cullingMask = 1 << 5;
+        相机.clearFlags = CameraClearFlags.SolidColor;
+        相机.backgroundColor = new Color(0.08f, 0.1f, 0.09f, 1);
+        相机节点.transform.position = new Vector3(0, 0, -10);
+        相机节点.transform.rotation = Quaternion.identity;
+
+        Canvas 画布 = canvas.GetComponent<Canvas>();
+        画布.renderMode = RenderMode.ScreenSpaceCamera;
+        画布.worldCamera = 相机;
+        画布.planeDistance = 20;
+        画布.scaleFactor = 1;
+        CanvasScaler 缩放 = canvas.GetComponent<CanvasScaler>();
+        if (缩放 != null)
+        {
+            缩放.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            缩放.scaleFactor = 1;
+        }
+
+        Canvas.ForceUpdateCanvases();
+        RenderTexture rt = new RenderTexture(1920, 1080, 24);
+        相机.targetTexture = rt;
+        相机.Render();
+        RenderTexture.active = rt;
+        Texture2D tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+        tex.Apply();
+        System.IO.File.WriteAllBytes(输出目录 + "/灵矿场装备信息_拼装对照.png", tex.EncodeToPNG());
+        RenderTexture.active = null;
+        相机.targetTexture = null;
+        Object.DestroyImmediate(rt);
+        Object.DestroyImmediate(tex);
+
+        Object.DestroyImmediate(主实例);
+        Object.DestroyImmediate(相机节点);
+        return "截图完成";
+    }
+
+    // ---------------------------------------------------------------- 装备洗炼（窗口21）
+
+    [MenuItem("工具/灵矿场装备洗炼拼装")]
+    public static void 菜单执行装备洗炼()
+    {
+        Debug.Log(执行装备洗炼());
+    }
+
+    /// <summary>装备洗炼（窗口21）：重建 canvas 下的 矿工装备洗练弹窗 浮层并接线原脚本字段。</summary>
+    public static string 执行装备洗炼()
+    {
+        字体 = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(字体路径);
+        提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
+        StringBuilder log = new StringBuilder();
+        if (字体 == null) log.AppendLine("字体缺失");
+        if (提亮材质 == null) log.AppendLine("提亮材质缺失");
+
+        导入改动 = 0;
+        规范切图导入(log);
+        规范共享导入(log);
+        if (导入改动 > 0)
+        {
+            log.AppendLine("切图刚重新导入，为避免引用丢失，请再执行一次");
+            return log.ToString();
+        }
+
+        GameObject root = PrefabUtility.LoadPrefabContents(预制体路径);
+        try
+        {
+            Transform canvas = root.transform.GetChild(0);
+            重建装备洗炼弹窗(canvas, log);
+            PrefabUtility.SaveAsPrefabAsset(root, 预制体路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        log.AppendLine("完成");
+        return log.ToString();
+    }
+
+    /// <summary>洗炼弹窗的锁按钮：底图 + 已锁定图标(仅锁住时显示) + 文字。</summary>
+    static Button 洗炼锁(Transform parent, string name, float x, float y, bool 锁住)
+    {
+        Button 锁 = 按钮(parent, name, x, y, 132, 49, null);
+        Image 底 = 锁.GetComponent<Image>();
+        底.sprite = 载图(锁住 ? "03_按钮与状态/0109_已锁定底_131x48.png" : "03_按钮与状态/0111_未锁定底_131x48.png");
+        底.color = Color.white;
+        底.type = Image.Type.Simple;
+
+        Image 图标 = 图(锁.transform, "已锁定图标", "03_按钮与状态/0110_已锁定图标_19x23.png", 23, 13, 19, 23);
+        图标.gameObject.SetActive(锁住);
+
+        TextMeshProUGUI 文本 = 文(锁.transform, "文字", 锁住 ? "已锁定" : "◇未锁定",
+            锁住 ? 53 : 27, 锁住 ? 12 : 13, 78, 24, 20, 色(锁住 ? "#F8E5B5" : "#233F3B"));
+        文本.alignment = TextAlignmentOptions.Left;
+        return 锁;
+    }
+
+    static void 重建装备洗炼弹窗(Transform canvas, StringBuilder log)
+    {
+        Transform win = canvas.Find("矿工装备洗练弹窗");
+        if (win == null)
+        {
+            log.AppendLine("缺节点：矿工装备洗练弹窗");
+            return;
+        }
+
+        RectTransform 根 = win as RectTransform;
+        if (根 == null) { 根 = win.gameObject.AddComponent<RectTransform>(); win = 根; }
+        根.anchorMin = Vector2.zero;
+        根.anchorMax = Vector2.one;
+        根.pivot = new Vector2(0.5f, 0.5f);
+        根.offsetMin = Vector2.zero;
+        根.offsetMax = Vector2.zero;
+        清空(win);
+
+        // ---------- 遮罩
+        Image 遮罩图 = 图(win, "mask", "01_固定底图/0014_背景遮罩_1920x1080.png", 0, 0, 1920, 1080);
+        Button 遮罩 = 加按钮(遮罩图);
+
+        // ---------- 弹窗骨架
+        图(win, "弹窗底框", "01_固定底图/0035_弹窗底框_893x927.png", 514, 87, 893, 927);
+        图(win, "弹窗页眉", "01_固定底图/0036_弹窗页眉_741x82.png", 590, 151, 741, 82);
+        图(win, "页眉分隔线", "02_独立花饰与分隔线/0039_横向分隔线_741x2.png", 590, 231, 741, 2);
+        图(win, "标题两侧花饰", "02_独立花饰与分隔线/0040_标题两侧花饰_322x11.png", 799, 186, 322, 11);
+        文(win, "标题", "装备洗炼", 892, 174, 136, 34, 33, 色("#FFDE9D"), 890);
+        Button 关闭 = 按钮(win, "关闭Button", 1262, 169, 47, 46, null);
+        图(关闭.transform, "关闭按钮", "03_按钮与状态/0050_关闭按钮_20x20.png", 13, 13, 20, 20);
+
+        // ---------- 物品概览
+        图(win, "面板", "05_面板与条目/0030_面板_659x130.png", 631, 253, 659, 130);
+        Image 品质底 = 空图(win, "bg", 797, 264, 116, 116);
+        品质底.gameObject.SetActive(false);
+        Image 图标 = 空图(win, "icon", 797, 264, 116, 116);
+        TextMeshProUGUI 名称 = 文(win, "name", "太虚定乾坤盘", 934, 284, 187, 31, 30, 色("#233F3B"));
+        名称.alignment = TextAlignmentOptions.Left;
+        TextMeshProUGUI 副标题 = 文(win, "类型count", "九阶 · 罗盘 · 荒品", 934, 323, 172, 28, 23, 色("#233F3B"));
+        副标题.alignment = TextAlignmentOptions.Left;
+
+        TextMeshProUGUI 阶数 = 文(win, "阶数", "九阶", 797, 264, 40, 20, 18, 色("#FFEBAE"));
+        阶数.gameObject.SetActive(false);
+        TextMeshProUGUI 介绍 = 文(win, "info", "", 797, 380, 300, 20, 18, 色("#233F3B"));
+        介绍.gameObject.SetActive(false);
+
+        // ---------- 四条属性 + 锁（视觉顺序：挖掘速度/挖矿时间/成长速度/固定收益）
+        string[] 行名 = { "挖掘速度", "挖矿时间", "成长速度", "固定收益" };
+        float[] 行y = { 395, 490, 584, 679 };
+        string[] 数值示例 = { "+150", "−3%", "+6", "+8" };
+        string[] 左示例 = { "100", "1%", "2", "4" };
+        string[] 右示例 = { "200", "5%", "10", "20" };
+        string[] 填充图 = { "0020_进度填充_257x20.png", "0021_进度填充_257x21.png", "0022_进度填充_257x20.png", "0023_进度填充_132x21.png" };
+        bool[] 锁定示例 = { true, false, false, false };
+
+        装备属性Item[] 属性 = new 装备属性Item[4];
+        Button[] 锁按钮 = new Button[4];
+        for (int i = 0; i < 4; i++)
+        {
+            锁按钮[i] = 洗炼锁(win, "锁_" + 行名[i], 629, 行y[i] + 10, 锁定示例[i]);
+
+            RectTransform 行 = 节点(win, 行名[i]);
+            定位(行, 785, 行y[i], 505, 79);
+            装备属性Item item = 行.gameObject.AddComponent<装备属性Item>();
+            item.name = 文(行, "name", 行名[i], 0, 0, 93, 28, 23, 色("#233F3B"));
+            item.name.alignment = TextAlignmentOptions.Left;
+            item.count = 文(行, "count", 数值示例[i], 450, 0, 56, 29, 25, 色("#1D544C"));
+            item.无暇 = 文(行, "无暇", "无暇", 300, 0, 80, 29, 20, 色("#233F3B"));
+            item.无暇.gameObject.SetActive(false);
+            图(行, "进度底", "06_进度组件/0019_进度底_505x10.png", 1, 36, 505, 10);
+            Image 进度填充 = 图(行, "进度条", "06_进度组件/" + 填充图[i], 3, 31, 505, 20);
+            填充(进度填充, 0.51f);
+            item.进度条 = 进度填充;
+            item.左值 = 文(行, "左值", 左示例[i], 0, 52, 31, 21, 18, 色("#233F3B"));
+            item.右值 = 文(行, "右值", 右示例[i], 475, 52, 31, 21, 18, 色("#233F3B"));
+            属性[i] = item;
+        }
+
+        // ---------- 洗炼消耗
+        图(win, "消耗分隔线", "02_独立花饰与分隔线/0041_横向分隔线_661x1.png", 630, 808, 661, 1);
+        文(win, "洗炼消耗", "洗炼消耗", 629, 773, 93, 28, 23, 色("#233F3B"), 893);
+        图(win, "灵石图标", "图标/灵石_19x20.png", 1197, 775, 19, 20);
+        TextMeshProUGUI 需要粉尘 = 文(win, "需要矿工粉尘", "100万", 1225, 770, 66, 29, 25, 色("#1D544C"));
+        需要粉尘.alignment = TextAlignmentOptions.Left;
+        TextMeshProUGUI 当前粉尘 = 文(win, "当前矿工粉尘", "", 629, 740, 200, 24, 20, 色("#233F3B"));
+        当前粉尘.gameObject.SetActive(false);
+
+        // ---------- 底部
+        图(win, "底部分隔线", "02_独立花饰与分隔线/0042_横向分隔线_741x1.png", 590, 829, 741, 1);
+        Button 洗炼 = 按钮(win, "洗炼Button", 853, 846, 214, 74, null);
+        图(洗炼.transform, "底", "03_按钮与状态/0112_操作按钮_214x74.png", 0, 0, 214, 74);
+        文(洗炼.transform, "文字", "洗炼", 80, 20, 54, 27, 26, 色("#FFEDC6"), 877);
+
+        // ---------- 接线
+        矿工装备洗练弹窗 组件 = win.GetComponent<矿工装备洗练弹窗>();
+        if (组件 == null)
+        {
+            log.AppendLine("缺组件：矿工装备洗练弹窗");
+            return;
+        }
+
+        SerializedObject so = new SerializedObject(组件);
+        void 设(string 字段名, Object 值)
+        {
+            SerializedProperty p = so.FindProperty(字段名);
+            if (p == null) log.AppendLine("洗炼缺字段：" + 字段名);
+            else p.objectReferenceValue = 值;
+        }
+
+        设("bg", 品质底);
+        设("icon", 图标);
+        设("阶数", 阶数);
+        设("name", 名称);
+        设("类型count", 副标题);
+        设("info", 介绍);
+        设("当前矿工粉尘", 当前粉尘);
+        设("需要矿工粉尘", 需要粉尘);
+        设("洗练Button", 洗炼);
+        设("maskButton", 遮罩);
+        设("挖掘速度锁", 锁按钮[0]);
+        设("挖宝速度锁", 锁按钮[1]);
+        设("成长速度锁", 锁按钮[2]);
+        设("固定收益锁", 锁按钮[3]);
+
+        SerializedProperty 属性列表 = so.FindProperty("属性");
+        属性列表.arraySize = 4;
+        for (int i = 0; i < 4; i++) 属性列表.GetArrayElementAtIndex(i).objectReferenceValue = 属性[i];
+
+        Transform 无暇弹窗 = 重建洗炼无暇弹窗(canvas, log);
+        设("矿工装备洗练无暇提示弹窗", 无暇弹窗 == null ? null : 无暇弹窗.GetComponent<矿工装备洗练无暇提示弹窗>());
+
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        win.gameObject.SetActive(false);
+        log.AppendLine("装备洗炼：概览/四属性/四锁/消耗/洗炼/mask 已接线；关闭为视觉按钮");
+    }
+
+    /// <summary>无暇提示弹窗：设计稿未包含，沿用极简版式，保证洗炼到无暇属性时的确认流程可用。</summary>
+    static Transform 重建洗炼无暇弹窗(Transform canvas, StringBuilder log)
+    {
+        Transform 旧 = canvas.Find("矿工装备洗练无暇提示弹窗");
+        if (旧 != null) Object.DestroyImmediate(旧.gameObject);
+
+        RectTransform 根 = 节点(canvas, "矿工装备洗练无暇提示弹窗");
+        根.anchorMin = Vector2.zero;
+        根.anchorMax = Vector2.one;
+        根.pivot = new Vector2(0.5f, 0.5f);
+        根.offsetMin = Vector2.zero;
+        根.offsetMax = Vector2.zero;
+
+        Image 遮罩图 = 图(根, "mask", "01_固定底图/0014_背景遮罩_1920x1080.png", 0, 0, 1920, 1080);
+        纯色(根, "面板", 630, 380, 660, 320, new Color(0.05f, 0.11f, 0.09f, 0.98f));
+        图(根, "标题金线", "02_独立花饰与分隔线/0042_横向分隔线_741x1.png", 660, 460, 600, 1);
+        文(根, "标题", "属性已无暇", 760, 410, 400, 40, 30, 色("#FFDE9D"), 928);
+        文(根, "说明", "继续洗炼将覆盖该无暇属性，是否继续？", 700, 490, 520, 34, 22, 色("#E4E3CD"), 929);
+
+        Button 返回 = 按钮(根, "返回Button", 745, 590, 210, 70, null);
+        图(返回.transform, "底", "03_按钮与状态/0123_操作按钮_210x70.png", 0, 0, 210, 70);
+        文(返回.transform, "文字", "取消", 77, 19, 55, 27, 26, 色("#FFEDC6"), 740);
+
+        Button 确认 = 按钮(根, "确认Button", 975, 588, 214, 74, null);
+        图(确认.transform, "底", "03_按钮与状态/0124_操作按钮_214x74.png", 0, 0, 214, 74);
+        文(确认.transform, "文字", "确认", 79, 21, 55, 27, 26, 色("#FFEDC6"), 112);
+
+        矿工装备洗练无暇提示弹窗 组件 = 根.gameObject.AddComponent<矿工装备洗练无暇提示弹窗>();
+        SerializedObject so = new SerializedObject(组件);
+        so.FindProperty("返回Button").objectReferenceValue = 返回;
+        so.FindProperty("确认Button").objectReferenceValue = 确认;
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        根.SetAsLastSibling();
+        根.gameObject.SetActive(false);
+        log.AppendLine("无暇提示弹窗：设计稿无此窗口，已用极简版重建以保留洗炼确认流程");
+        return 根;
+    }
+
+    [MenuItem("工具/灵矿场装备洗炼截图")]
+    public static void 菜单截图装备洗炼()
+    {
+        Debug.Log(截图装备洗炼("D:/TFSSS"));
+    }
+
+    /// <summary>装备洗炼对照截图：矿工背包页作背景，叠加洗炼弹窗。</summary>
+    public static string 截图装备洗炼(string 输出目录)
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(预制体路径);
+        GameObject go = Object.Instantiate(prefab);
+        Transform canvas = go.transform.GetChild(0);
+        foreach (Transform c in canvas) c.gameObject.SetActive(false);
+        Transform 背包 = canvas.Find("矿工背包弹窗");
+        if (背包 != null) 背包.gameObject.SetActive(true);
+
+        Transform 洗炼 = canvas.Find("矿工装备洗练弹窗");
+        if (洗炼 == null) return "缺节点：矿工装备洗练弹窗，请先执行装备洗炼拼装";
+        洗炼.gameObject.SetActive(true);
+        洗炼.SetAsLastSibling();
+
+        Sprite[] 罗盘 = Resources.LoadAll<Sprite>("Sprite/灵矿场/矿工装备/罗盘");
+        洗炼.Find("icon").GetComponent<Image>().sprite = 罗盘.Length > 8 ? 罗盘[8] : null;
+        洗炼.Find("固定收益/进度条").GetComponent<Image>().fillAmount = 0.26f;
+
+        void 置层(Transform t)
+        {
+            t.gameObject.layer = 5;
+            foreach (Transform c in t) 置层(c);
+        }
+        置层(go.transform);
+
+        GameObject 相机节点 = new GameObject("装备洗炼截图相机", typeof(Camera));
+        Camera 相机 = 相机节点.GetComponent<Camera>();
+        相机.orthographic = true;
+        相机.orthographicSize = 5.4f;
+        相机.cullingMask = 1 << 5;
+        相机.clearFlags = CameraClearFlags.SolidColor;
+        相机.backgroundColor = new Color(0.08f, 0.1f, 0.09f, 1);
+        相机节点.transform.position = new Vector3(0, 0, -10);
+        相机节点.transform.rotation = Quaternion.identity;
+
+        Canvas 画布 = canvas.GetComponent<Canvas>();
+        画布.renderMode = RenderMode.ScreenSpaceCamera;
+        画布.worldCamera = 相机;
+        画布.planeDistance = 20;
+        画布.scaleFactor = 1;
+        CanvasScaler 缩放 = canvas.GetComponent<CanvasScaler>();
+        if (缩放 != null)
+        {
+            缩放.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            缩放.scaleFactor = 1;
+        }
+
+        Canvas.ForceUpdateCanvases();
+        RenderTexture rt = new RenderTexture(1920, 1080, 24);
+        相机.targetTexture = rt;
+        相机.Render();
+        RenderTexture.active = rt;
+        Texture2D tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+        tex.Apply();
+        System.IO.File.WriteAllBytes(输出目录 + "/灵矿场装备洗炼_拼装对照.png", tex.EncodeToPNG());
+        RenderTexture.active = null;
+        相机.targetTexture = null;
+        Object.DestroyImmediate(rt);
+        Object.DestroyImmediate(tex);
+
+        Object.DestroyImmediate(go);
+        Object.DestroyImmediate(相机节点);
+        return "截图完成";
+    }
+
     // ---------------------------------------------------------------- 宝物 item
 
     static void 重建当前佩戴宝物item(StringBuilder log)

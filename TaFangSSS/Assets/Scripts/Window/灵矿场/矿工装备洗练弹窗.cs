@@ -180,20 +180,43 @@ public class 矿工装备洗练弹窗 : MonoBehaviour
             return;
         }
 
-        挖掘速度锁.image.sprite = 矿工装备.挖掘速度洗练锁 ? ResourcesConfig.灵矿场锁:ResourcesConfig.灵矿场解锁;
-        固定收益锁.image.sprite = 矿工装备.固定收益洗练锁 ? ResourcesConfig.灵矿场锁:ResourcesConfig.灵矿场解锁;
-        成长速度锁.image.sprite = 矿工装备.成长速度洗练锁 ? ResourcesConfig.灵矿场锁:ResourcesConfig.灵矿场解锁;
-        挖宝速度锁.image.sprite = 矿工装备.挖宝时间洗练锁 ? ResourcesConfig.灵矿场锁:ResourcesConfig.灵矿场解锁;
+        设置锁(挖掘速度锁, 矿工装备.挖掘速度洗练锁);
+        设置锁(固定收益锁, 矿工装备.固定收益洗练锁);
+        设置锁(成长速度锁, 矿工装备.成长速度洗练锁);
+        设置锁(挖宝速度锁, 矿工装备.挖宝时间洗练锁);
 
-        需要矿工粉尘.text = PlayerData.S.格式化数字(灵矿场Config.Get装备洗练粉尘(矿工装备.阶数, 矿工装备.QualityType)*Math.Pow(2,Get锁个数(矿工装备)));
-        当前矿工粉尘.text = PlayerData.S.格式化数字(PlayerData.S.矿工粉尘);
-        阶数.text = 多语言Config.Get多语言阶数(矿工装备.阶数);
-        bg.sprite = ResourcesConfig.Get灵植背包格子(矿工装备.QualityType);
-        icon.sprite = ResourcesConfig.Get矿工装备Sprite(矿工装备.矿工装备Type, 矿工装备.阶数);
-        name.text = 灵矿场Config.Get多语言装备名称(矿工装备.矿工装备Type, 矿工装备.阶数);
-        类型count.text = 当前装备item.Get多语言矿工装备Type(矿工装备.矿工装备Type);
-        info.text = 灵矿场Config.Get多语言装备介绍(矿工装备.矿工装备Type, 矿工装备.阶数);
+        if (需要矿工粉尘 != null)
+            需要矿工粉尘.text = PlayerData.S.格式化数字(灵矿场Config.Get装备洗练粉尘(矿工装备.阶数, 矿工装备.QualityType)*Math.Pow(2,Get锁个数(矿工装备)));
+        if (当前矿工粉尘 != null)
+            当前矿工粉尘.text = PlayerData.S.格式化数字(PlayerData.S.矿工粉尘);
+
+        string 类型名 = 当前装备item.Get多语言矿工装备Type(矿工装备.矿工装备Type);
+        string 阶数名 = 多语言Config.Get多语言阶数(矿工装备.阶数);
+        string 品质名 = 多语言Config.Get多语言品质(矿工装备.QualityType);
+
+        if (阶数 != null) 阶数.text = 阶数名;
+        if (bg != null) bg.sprite = ResourcesConfig.Get灵植背包格子(矿工装备.QualityType);
+        if (icon != null) icon.sprite = ResourcesConfig.Get矿工装备Sprite(矿工装备.矿工装备Type, 矿工装备.阶数);
+        if (name != null) name.text = 灵矿场Config.Get多语言装备名称(矿工装备.矿工装备Type, 矿工装备.阶数);
+        // 新美术把阶数/类型/品质合并成一行副标题
+        if (类型count != null) 类型count.text = 阶数名 + " · " + 类型名 + " · " + 品质名;
+        if (info != null) info.text = 灵矿场Config.Get多语言装备介绍(矿工装备.矿工装备Type, 矿工装备.阶数);
         Set属性();
+    }
+
+    /// <summary>锁按钮三态美术：底图亮暗、已锁定图标显隐、文字在「已锁定 / ◇未锁定」之间切换</summary>
+    private void 设置锁(Button btn, bool 锁住)
+    {
+        if (btn == null) return;
+        btn.image.sprite = 锁住 ? ResourcesConfig.灵矿场洗炼锁定底 : ResourcesConfig.灵矿场洗炼未锁定底;
+        var 图标 = btn.transform.Find("已锁定图标");
+        if (图标 != null) 图标.gameObject.SetActive(锁住);
+        var 文本 = btn.transform.Find("文字");
+        if (文本 != null)
+        {
+            var t = 文本.GetComponent<TextMeshProUGUI>();
+            if (t != null) t.text = 锁住 ? 多语言Config.Get多语言(891) : "◇" + 多语言Config.Get多语言(892);
+        }
     }
 
     private int Get锁个数(矿工装备 装备)
@@ -208,14 +231,31 @@ public class 矿工装备洗练弹窗 : MonoBehaviour
     private void Set属性()
     {
         四维属性 四维 = 矿工装备.基础四维 ?? new 四维属性();
+        float[] 基础 = Get属性基础值();
         float[] 上限 = Get属性上限();
 
         if (属性 == null || 属性.Length < 4) return;
 
-        属性[0].SetItem(多语言Config.Get多语言(194), 四维.挖掘速度, 矿工装备.挖掘速度无暇, 上限[0],矿工装备.QualityType);
-        属性[1].SetItem(多语言Config.Get多语言(195), 四维.固定收益, 矿工装备.固定收益无暇, 上限[1],矿工装备.QualityType);
-        属性[2].SetItem(多语言Config.Get多语言(197), 四维.挖宝时间, 矿工装备.挖宝时间无暇, 上限[2],矿工装备.QualityType);
-        属性[3].SetItem(多语言Config.Get多语言(196), 四维.成长速度, 矿工装备.成长速度无暇, 上限[3],矿工装备.QualityType);
+        // 数组按新美术的视觉顺序：挖掘速度 / 挖矿时间 / 成长速度 / 固定收益
+        属性[0].SetItem(多语言Config.Get多语言(194), 四维.挖掘速度, 矿工装备.挖掘速度无暇, 基础[0], 上限[0], 矿工装备.QualityType);
+        属性[1].SetItem(多语言Config.Get多语言(197), 四维.挖宝时间, 矿工装备.挖宝时间无暇, 基础[2], 上限[2], 矿工装备.QualityType);
+        属性[2].SetItem(多语言Config.Get多语言(196), 四维.成长速度, 矿工装备.成长速度无暇, 基础[3], 上限[3], 矿工装备.QualityType);
+        属性[3].SetItem(多语言Config.Get多语言(195), 四维.固定收益, 矿工装备.固定收益无暇, 基础[1], 上限[1], 矿工装备.QualityType);
+    }
+
+    // 同阶同品质、未触发无暇时的属性下限
+    private float[] Get属性基础值()
+    {
+        int 阶数 = Mathf.Clamp(矿工装备.阶数, 1, 10);
+        四维属性 配置 = 灵矿场Config.装备四维属性[阶数];
+
+        return new float[]
+        {
+            配置.挖掘速度,
+            配置.固定收益,
+            配置.挖宝时间,
+            配置.成长速度,
+        };
     }
 
     // 同阶同品质、未触发无暇时的属性上限，用于进度条比例
