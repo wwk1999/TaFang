@@ -7,11 +7,29 @@ public class 装备对比信息弹窗 : MonoBehaviour
 {
    [NonSerialized] public 矿工装备 选中矿工装备;
    [NonSerialized] public 矿工 当前矿工;
+   /// <summary>当前装备格专用：只显示「穿戴中」一栏，隐藏「选中装备」栏</summary>
+   [NonSerialized] public bool 仅穿戴栏;
    public 装备信息弹窗 选中装备;
    public 装备信息弹窗 穿戴装备1111;
 
    public void SetItem()
    {
+      if (仅穿戴栏)
+      {
+         选中装备.gameObject.SetActive(false);
+         穿戴装备1111.gameObject.SetActive(true);
+         穿戴装备1111.矿工装备 = 选中矿工装备;
+         穿戴装备1111.对比装备 = null;
+         穿戴装备1111.所属矿工 = null;
+         穿戴装备1111.SetItem();
+
+         // 右栏隐藏后把弹窗宽度收成一栏，避免鼠标旁边留一片空白
+         RectTransform 根 = (RectTransform)transform;
+         float 栏宽 = ((RectTransform)穿戴装备1111.transform).sizeDelta.x;
+         根.sizeDelta = new Vector2(栏宽, 根.sizeDelta.y);
+         return;
+      }
+
       if (当前矿工 == null)
       {
          穿戴装备1111.gameObject.SetActive(false);

@@ -88,7 +88,18 @@ public abstract class GridImageBase : MonoBehaviour, IPointerClickHandler, IPoin
                 targetCanvas.worldCamera,
                 out worldPoint))
         {
-            rectTransform.position = 限制在画布内(canvasRect, rectTransform, worldPoint);
+            // 轴心按鼠标所在半屏切换：鼠标在左半屏弹窗向右展开、在右半屏向左展开，
+            // 下半屏向上展开、上半屏向下展开，保证弹窗既不挡指针也不出界面
+            const float 间隙 = 8f;
+            Rect 区域 = canvasRect.rect;
+            Vector3 局部 = canvasRect.InverseTransformPoint(worldPoint);
+            Vector2 轴心 = new Vector2(
+                局部.x < 区域.center.x ? 0f : 1f,
+                局部.y < 区域.center.y ? 0f : 1f);
+            rectTransform.pivot = 轴心;
+            局部.x += 轴心.x > 0f ? -间隙 : 间隙;
+            局部.y += 轴心.y > 0f ? -间隙 : 间隙;
+            rectTransform.position = 限制在画布内(canvasRect, rectTransform, canvasRect.TransformPoint(局部));
         }
         else
         {
