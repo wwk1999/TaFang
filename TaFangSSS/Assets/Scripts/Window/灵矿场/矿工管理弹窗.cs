@@ -351,7 +351,20 @@ public class 矿工管理弹窗 : MonoBehaviour
         }
 
         页数.text = 当前页数 + " / " + 总页数;
+        刷新翻页按钮(左翻页, 当前页数 <= 1);
+        刷新翻页按钮(右翻页, 当前页数 >= 总页数);
         刷新筛选按钮();
+    }
+
+    // 第一页时左翻页灰掉，最后一页时右翻页灰掉
+    private static void 刷新翻页按钮(Button 按钮, bool 禁用)
+    {
+        if (按钮 == null) return;
+        按钮.interactable = !禁用;
+        Transform 蒙层 = 按钮.transform.Find("禁用");
+        if (蒙层 != null) 蒙层.gameObject.SetActive(禁用);
+        UI提亮 提亮 = 按钮.GetComponent<UI提亮>();
+        if (提亮 != null) 提亮.enabled = !禁用;
     }
 
     private void Set筛选(矿工装备Type type)
