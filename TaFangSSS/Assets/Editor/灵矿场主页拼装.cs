@@ -3297,21 +3297,21 @@ public static class 灵矿场主页拼装
         string 名称示例, string 数值示例, string 左示例, string 右示例, string 填充图, float 填充宽)
     {
         RectTransform 行 = 节点(parent, 名称);
-        定位(行, x, y, 523, 79);
+        定位(行, x, y, 418, 63);
 
         装备属性Item item = 行.gameObject.AddComponent<装备属性Item>();
-        item.name = 文(行, "name", 名称示例, 0, 0, 92, 28, 23, 色("#233F3B"));
+        item.name = 文(行, "name", 名称示例, 0, 0, 74, 22, 18, 色("#233F3B"));
         item.name.alignment = TextAlignmentOptions.Left;
-        item.count = 文(行, "count", 数值示例, 468, 0, 55, 29, 25, 色("#1D544C"));
-        item.无暇 = 文(行, "无暇", "无暇", 344, 0, 80, 29, 20, 色("#233F3B"));
+        item.count = 文(行, "count", 数值示例, 374, 0, 44, 23, 20, 色("#1D544C"));
+        item.无暇 = 文(行, "无暇", "无暇", 275, 0, 64, 23, 16, 色("#233F3B"));
         item.无暇.gameObject.SetActive(false);
 
-        图(行, "进度底", "06_进度组件/0014_进度底_523x10.png", 0, 36, 523, 10);
-        Image 进度填充 = 图(行, "进度条", "06_进度组件/" + 填充图, 2, 31, 填充宽, 20);
+        图(行, "进度底", "06_进度组件/0014_进度底_523x10.png", 0, 29, 418, 8);
+        Image 进度填充 = 图(行, "进度条", "06_进度组件/" + 填充图, 2, 25, 填充宽 * 0.8f, 16);
         填充(进度填充, 0.51f);
         item.进度条 = 进度填充;
-        item.左值 = 文(行, "左值", 左示例, 0, 52, 30, 21, 18, 色("#233F3B"));
-        item.右值 = 文(行, "右值", 右示例, 493, 52, 30, 21, 18, 色("#233F3B"));
+        item.左值 = 文(行, "左值", 左示例, 0, 42, 24, 17, 14, 色("#233F3B"));
+        item.右值 = 文(行, "右值", 右示例, 394, 42, 24, 17, 14, 色("#233F3B"));
         return item;
     }
 
@@ -3321,48 +3321,48 @@ public static class 灵矿场主页拼装
         根.anchorMin = new Vector2(0.5f, 0.5f);
         根.anchorMax = new Vector2(0.5f, 0.5f);
         根.pivot = new Vector2(0.5f, 0.5f);
-        根.sizeDelta = new Vector2(755, 885);
+        根.sizeDelta = new Vector2(604, 708);
         根.anchoredPosition = Vector2.zero;
         清空(root.transform);
 
-        // ---------- 面板骨架（坐标已换算为相对面板左上角）
-        图(root.transform, "弹窗底框", "01_固定底图/0033_弹窗底框_755x885.png", 0, 0, 755, 885);
-        图(root.transform, "弹窗页眉", "01_固定底图/0034_弹窗页眉_603x82.png", 76, 64, 603, 82);
-        图(root.transform, "页眉分隔线", "02_独立花饰与分隔线/0036_横向分隔线_603x2.png", 76, 144, 603, 2);
-        图(root.transform, "标题两侧花饰", "02_独立花饰与分隔线/0037_标题两侧花饰_321x11.png", 217, 99, 321, 11);
-        文(root.transform, "标题", "装备信息", 309, 87, 137, 34, 33, 色("#FFDE9D"), 888);
+        // ---------- 面板骨架（坐标已换算为相对面板左上角，整体 0.8 缩放）
+        图(root.transform, "弹窗底框", "01_固定底图/0033_弹窗底框_755x885.png", 0, 0, 604, 708);
+        图(root.transform, "弹窗页眉", "01_固定底图/0034_弹窗页眉_603x82.png", 61, 51, 482, 66);
+        图(root.transform, "页眉分隔线", "02_独立花饰与分隔线/0036_横向分隔线_603x2.png", 61, 115, 482, 2);
+        图(root.transform, "标题两侧花饰", "02_独立花饰与分隔线/0037_标题两侧花饰_321x11.png", 174, 79, 257, 9);
+        文(root.transform, "标题", "装备信息", 247, 70, 110, 27, 26, 色("#FFDE9D"), 888);
         // 悬停弹窗内不能有可接收射线的按钮，否则指针进入面板会立刻触发退出而闪烁
-        图(root.transform, "关闭按钮", "03_按钮与状态/0107_关闭按钮_20x20.png", 624, 95, 20, 20);
+        图(root.transform, "关闭按钮", "03_按钮与状态/0107_关闭按钮_20x20.png", 499, 76, 16, 16);
 
         // ---------- 物品概览
-        图(root.transform, "面板", "05_面板与条目/0029_面板_521x130.png", 117, 166, 521, 130);
-        Image 品质底 = 空图(root.transform, "bg", 214, 177, 116, 116);
+        图(root.transform, "面板", "05_面板与条目/0029_面板_521x130.png", 94, 133, 417, 104);
+        Image 品质底 = 空图(root.transform, "bg", 171, 142, 93, 93);
         品质底.gameObject.SetActive(false);
-        Image 图标 = 空图(root.transform, "icon", 214, 177, 116, 116);
-        TextMeshProUGUI 名称 = 文(root.transform, "name", "太虚定乾坤盘", 352, 197, 186, 31, 30, 色("#233F3B"));
+        Image 图标 = 空图(root.transform, "icon", 171, 142, 93, 93);
+        TextMeshProUGUI 名称 = 文(root.transform, "name", "太虚定乾坤盘", 282, 158, 149, 25, 24, 色("#233F3B"));
         名称.alignment = TextAlignmentOptions.Left;
-        TextMeshProUGUI 副标题 = 文(root.transform, "类型count", "九阶 · 罗盘 · 荒品", 352, 236, 172, 28, 23, 色("#233F3B"));
+        TextMeshProUGUI 副标题 = 文(root.transform, "类型count", "九阶 · 罗盘 · 荒品", 282, 189, 138, 22, 18, 色("#233F3B"));
         副标题.alignment = TextAlignmentOptions.Left;
 
         // 旧脚本仍会写入的字段，保留隐藏节点避免空引用
-        TextMeshProUGUI 阶数 = 文(root.transform, "阶数", "九阶", 214, 177, 40, 20, 18, 色("#FFEBAE"));
+        TextMeshProUGUI 阶数 = 文(root.transform, "阶数", "九阶", 171, 142, 32, 16, 14, 色("#FFEBAE"));
         阶数.gameObject.SetActive(false);
-        TextMeshProUGUI 介绍 = 文(root.transform, "info", "", 214, 300, 420, 40, 20, 色("#233F3B"));
+        TextMeshProUGUI 介绍 = 文(root.transform, "info", "", 171, 240, 336, 32, 16, 色("#233F3B"));
         介绍.gameObject.SetActive(false);
-        TextMeshProUGUI 粉尘 = 文(root.transform, "粉尘", "", 116, 690, 200, 24, 20, 色("#233F3B"));
+        TextMeshProUGUI 粉尘 = 文(root.transform, "粉尘", "", 93, 552, 160, 19, 16, 色("#233F3B"));
         粉尘.gameObject.SetActive(false);
 
         // ---------- 四条属性（顺序与设计稿一致）
         装备属性Item[] 属性 = new 装备属性Item[4];
-        属性[0] = 属性行(root.transform, "挖掘速度", 116, 308, "挖掘速度", "+150", "100", "200", "0015_进度填充_267x20.png", 523);
-        属性[1] = 属性行(root.transform, "挖矿时间", 116, 403, "挖矿时间", "−3%", "1%", "5%", "0016_进度填充_267x21.png", 523);
-        属性[2] = 属性行(root.transform, "成长速度", 116, 497, "成长速度", "+6", "2", "10", "0017_进度填充_267x20.png", 523);
-        属性[3] = 属性行(root.transform, "固定收益", 116, 592, "固定收益", "+8", "4", "20", "0018_进度填充_137x21.png", 523);
+        属性[0] = 属性行(root.transform, "挖掘速度", 93, 246, "挖掘速度", "+150", "100", "200", "0015_进度填充_267x20.png", 523);
+        属性[1] = 属性行(root.transform, "挖矿时间", 93, 322, "挖矿时间", "−3%", "1%", "5%", "0016_进度填充_267x21.png", 523);
+        属性[2] = 属性行(root.transform, "成长速度", 93, 398, "成长速度", "+6", "2", "10", "0017_进度填充_267x20.png", 523);
+        属性[3] = 属性行(root.transform, "固定收益", 93, 474, "固定收益", "+8", "4", "20", "0018_进度填充_137x21.png", 523);
 
         // ---------- 底部
-        图(root.transform, "底部分隔线", "02_独立花饰与分隔线/0038_横向分隔线_603x1.png", 76, 700, 603, 1);
-        图(root.transform, "前往洗炼按钮", "03_按钮与状态/0108_操作按钮_214x74.png", 271, 717, 214, 74);
-        文(root.transform, "前往洗炼", "前往洗炼", 323, 737, 109, 27, 26, 色("#FFEDC6"), 889);
+        图(root.transform, "底部分隔线", "02_独立花饰与分隔线/0038_横向分隔线_603x1.png", 61, 560, 482, 1);
+        图(root.transform, "前往洗炼按钮", "03_按钮与状态/0108_操作按钮_214x74.png", 217, 574, 171, 59);
+        文(root.transform, "前往洗炼", "前往洗炼", 258, 590, 87, 22, 21, 色("#FFEDC6"), 889);
         // ---------- 接线
         装备信息弹窗 组件 = root.GetComponent<装备信息弹窗>();
         if (组件 == null)
@@ -3409,8 +3409,8 @@ public static class 灵矿场主页拼装
         弹窗rt.anchorMin = new Vector2(0.5f, 0.5f);
         弹窗rt.anchorMax = new Vector2(0.5f, 0.5f);
         弹窗rt.pivot = new Vector2(0.5f, 0.5f);
-        // 面板尺寸 755x885，左上角落在 (1145,108)
-        弹窗rt.localPosition = new Vector2(1145f + 755f / 2f - 960f, -(108f + 885f / 2f - 540f));
+        // 面板尺寸 604x708，左上角落在 (1145,108)
+        弹窗rt.localPosition = new Vector2(1145f + 604f / 2f - 960f, -(108f + 708f / 2f - 540f));
         弹窗.transform.SetAsLastSibling();
 
         Sprite[] 罗盘 = Resources.LoadAll<Sprite>("Sprite/灵矿场/矿工装备/罗盘");
