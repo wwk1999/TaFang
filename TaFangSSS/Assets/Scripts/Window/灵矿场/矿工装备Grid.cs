@@ -14,6 +14,8 @@ public class 矿工装备Grid : MonoBehaviour
     public TextMeshProUGUI name;
     public GameObject 选中;
     public GameObject 锁;
+    public GameObject 矿工名;
+    public TextMeshProUGUI 矿工name;
 
     [NonSerialized] public 矿工装备 矿工装备;
 
@@ -29,6 +31,11 @@ public class 矿工装备Grid : MonoBehaviour
         name.text = 灵矿场Config.Get多语言装备名称(矿工装备.矿工装备Type, 矿工装备.阶数);
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(矿工装备.QualityType);
         选中.SetActive(false);
+        矿工名.SetActive(矿工装备.矿工!=null);
+        if (矿工装备.矿工 != null)
+        {
+            矿工name.text = 矿工装备.矿工.name;
+        }
     }
 
     private void Start()

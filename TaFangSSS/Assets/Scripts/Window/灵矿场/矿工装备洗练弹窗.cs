@@ -208,14 +208,19 @@ public class 矿工装备洗练弹窗 : MonoBehaviour
     private void 设置锁(Button btn, bool 锁住)
     {
         if (btn == null) return;
-        btn.image.sprite = 锁住 ? ResourcesConfig.灵矿场洗炼锁定底 : ResourcesConfig.灵矿场洗炼未锁定底;
-        var 图标 = btn.transform.Find("已锁定图标");
-        if (图标 != null) 图标.gameObject.SetActive(锁住);
-        var 文本 = btn.transform.Find("文字");
-        if (文本 != null)
+        var 锁图标 = btn.transform.Find("已锁定图标");
+        if (锁图标 != null) 锁图标.gameObject.SetActive(锁住);
+        var 锁文本 = btn.transform.Find("文字");
+        if (锁文本 != null)
         {
-            var t = 文本.GetComponent<TextMeshProUGUI>();
-            if (t != null) t.text = 锁住 ? 多语言Config.Get多语言(891) : "◇" + 多语言Config.Get多语言(892);
+            锁文本.GetComponent<TextMeshProUGUI>().text = 多语言Config.Get多语言(891);
+            锁文本.gameObject.SetActive(锁住);
+        }
+        var 未锁文本 = btn.transform.Find("未锁定");
+        if (未锁文本 != null)
+        {
+            未锁文本.GetComponent<TextMeshProUGUI>().text = "◇" + 多语言Config.Get多语言(892);
+            未锁文本.gameObject.SetActive(!锁住);
         }
     }
 

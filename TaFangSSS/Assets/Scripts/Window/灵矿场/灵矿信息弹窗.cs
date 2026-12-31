@@ -12,6 +12,7 @@ public class 灵矿信息弹窗 : MonoBehaviour
     public TextMeshProUGUI 品质;
     public TextMeshProUGUI info;
     public TextMeshProUGUI 灵石;
+    public TextMeshProUGUI 提示;
 
     [NonSerialized] public int 阶数;
     [NonSerialized] public QualityType 品质Type;
@@ -42,6 +43,7 @@ public class 灵矿信息弹窗 : MonoBehaviour
         }
         info.text = 灵矿场Config.Get多语言灵矿介绍(阶数);
         灵石.text = 多语言Config.Get多语言(179)+PlayerData.S.格式化数字(灵矿场Config.Get灵矿价格(阶数, 品质Type));
+        提示.text = 多语言Config.Get多语言(938);
         适配高度();
     }
 
@@ -52,6 +54,7 @@ public class 灵矿信息弹窗 : MonoBehaviour
         var 灵石Rect = (RectTransform)灵石.transform;
         灵石Rect.anchoredPosition = new Vector2(灵石Rect.anchoredPosition.x, -顶部);
         顶部 += 24f;
+        顶部 = 排布文本(提示, 顶部 + 提示间距);
         ((RectTransform)transform).sizeDelta = new Vector2(弹窗宽, 顶部 + 底部留白);
     }
 
@@ -75,4 +78,5 @@ public class 灵矿信息弹窗 : MonoBehaviour
     private const float 弹窗宽 = 461f;
     private const float 文本宽 = 296f;
     private const float 底部留白 = 17f;
+    private const float 提示间距 = 6f;
 }

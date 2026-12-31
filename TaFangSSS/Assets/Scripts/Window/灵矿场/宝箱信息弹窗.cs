@@ -11,6 +11,7 @@ public class 宝箱信息弹窗 : MonoBehaviour
     public TextMeshProUGUI name;
     public TextMeshProUGUI 品质;
     public TextMeshProUGUI info;
+    public TextMeshProUGUI 提示;
 
     [NonSerialized] public 宝箱品质 宝箱品质;
 
@@ -34,13 +35,15 @@ public class 宝箱信息弹窗 : MonoBehaviour
         name.text = 灵矿场Config.Get多语言宝箱品质(宝箱品质) + 多语言Config.Get多语言(157);
         品质.text = 灵矿场Config.Get多语言宝箱品质(宝箱品质);
         info.text = 灵矿场Config.多语言宝箱介绍[宝箱品质];
+        提示.text = 多语言Config.Get多语言(937);
         适配高度();
     }
 
     // 弹窗高度随介绍文字行数变化
     private void 适配高度()
     {
-        float 顶部 = 排布文本(info, 148f);
+        float 顶部 = 排布文本(info, 148f) + 提示间距;
+        顶部 = 排布文本(提示, 顶部);
         ((RectTransform)transform).sizeDelta = new Vector2(弹窗宽, 顶部 + 底部留白);
     }
 
@@ -64,4 +67,5 @@ public class 宝箱信息弹窗 : MonoBehaviour
     private const float 弹窗宽 = 461f;
     private const float 文本宽 = 296f;
     private const float 底部留白 = 17f;
+    private const float 提示间距 = 6f;
 }

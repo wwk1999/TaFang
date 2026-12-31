@@ -79,8 +79,15 @@ public class 矿工背包弹窗 : MonoBehaviour
     };
 
     private const int 每页数量 = 18;
+    private const float 下拉条目高度 = 48f;
+    private const float 下拉上下留白 = 11f;
+    private const int 下拉最多显示条数 = 6;
 
     private 背包类型 当前类型 = 背包类型.灵矿;
+    private 按钮状态层 灵矿页签状态;
+    private 按钮状态层 装备页签状态;
+    private 按钮状态层 宝箱页签状态;
+    private 按钮状态层 宝物页签状态;
     private int 阶数筛选;
     private QualityType 品质筛选 = QualityType.None;
     private int 宝箱品质筛选 = -1; // -1=所有，其余对应宝箱品质枚举值
@@ -89,6 +96,47 @@ public class 矿工背包弹窗 : MonoBehaviour
     private 背包条目 当前选中;
     private readonly List<背包条目> 条目列表 = new List<背包条目>();
     private readonly List<GameObject> 格子列表 = new List<GameObject>();
+
+    private void Awake()
+    {
+        // 页签常态不挂底图，只有选中才换成美术对应的页签图；悬停与按下走通用交互叠加层
+        灵矿页签状态 = 初始化页签(灵矿Button, ResourcesConfig.灵矿场页签灵矿);
+        装备页签状态 = 初始化页签(装备Button, ResourcesConfig.灵矿场页签装备);
+        宝箱页签状态 = 初始化页签(宝箱Button, ResourcesConfig.灵矿场页签宝箱);
+        宝物页签状态 = 初始化页签(宝物Button, ResourcesConfig.灵矿场页签宝物);
+    }
+
+    private static 按钮状态层 初始化页签(Button 按钮, Sprite 选中图)
+    {
+        if (按钮 == null) return null;
+
+        按钮状态层 状态 = 按钮.GetComponent<按钮状态层>();
+        if (状态 == null) 状态 = 按钮.gameObject.AddComponent<按钮状态层>();
+        状态.底图 = 按钮.image;
+        状态.选中图 = 选中图;
+        状态.悬停层 = 创建交互层(按钮.transform, ResourcesConfig.灵矿场悬停);
+        状态.按下层 = 创建交互层(按钮.transform, ResourcesConfig.灵矿场按下);
+        return 状态;
+    }
+
+    private static Image 创建交互层(Transform 父节点, Sprite 图)
+    {
+        var 层节点 = new GameObject("交互层", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        var 层矩形 = (RectTransform)层节点.transform;
+        层矩形.SetParent(父节点, false);
+        层矩形.SetAsFirstSibling();
+        层矩形.anchorMin = Vector2.zero;
+        层矩形.anchorMax = Vector2.one;
+        层矩形.offsetMin = Vector2.zero;
+        层矩形.offsetMax = Vector2.zero;
+
+        var 层 = 层节点.GetComponent<Image>();
+        层.sprite = 图;
+        层.type = Image.Type.Sliced;
+        层.raycastTarget = false;
+        层.enabled = false;
+        return 层;
+    }
 
     private void OnEnable()
     {
@@ -258,6 +306,36 @@ public class 矿工背包弹窗 : MonoBehaviour
                 创建品质Item(品质prefab, 品质Type, Get多语言品质显示名(品质Type));
             }
         }
+
+        适配下拉高度(阶数下拉区域);
+        适配下拉高度(品质下拉区域);
+        适配下拉高度(排序下拉区域);
+    }
+
+    /// <summary>下拉框随实际条目数伸缩，超过上限时定高并由 Scroll View 滚动。</summary>
+    private void 适配下拉高度(GameObject 下拉区域)
+    {
+        if (下拉区域 == null) return;
+
+        Transform content = 下拉区域.transform.Find("Scroll View/Content");
+        int 条目数 = 0;
+        if (content != null)
+        {
+            // 重建时旧条目先失活再 Destroy，按激活态统计才是本次的有效条目数
+            foreach (Transform 条目 in content)
+            {
+                if (条目.gameObject.activeSelf) 条目数++;
+            }
+        }
+
+        int 显示条数 = Mathf.Clamp(条目数, 1, 下拉最多显示条数);
+        var 面板 = (RectTransform)下拉区域.transform;
+        面板.sizeDelta = new Vector2(面板.sizeDelta.x, 下拉上下留白 * 2f + 显示条数 * 下拉条目高度);
+
+        if (content == null) return;
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)content);
+        var 滚动 = 下拉区域.GetComponentInChildren<ScrollRect>(true);
+        if (滚动 != null) 滚动.verticalNormalizedPosition = 1f;
     }
 
     private void 创建品质Item(GameObject prefab, QualityType 品质Type, string 显示名)
@@ -288,6 +366,7 @@ public class 矿工背包弹窗 : MonoBehaviour
         品质下拉区域.SetActive(false);
         排序下拉区域.SetActive(false);
         下拉区域.SetActive(true);
+        适配下拉高度(下拉区域);
     }
 
     private void 关闭下拉()
@@ -329,10 +408,10 @@ public class 矿工背包弹窗 : MonoBehaviour
         装备分解Button.gameObject.SetActive(当前类型 == 背包类型.装备);
         装备洗练Button.gameObject.SetActive(当前类型 == 背包类型.装备);
         // 三个分解按钮共用同一个槽位，宝物分解必须一起受控，否则宝箱/灵矿页会露出宝物分解按钮
-        灵矿Button.image.sprite = 当前类型 == 背包类型.灵矿 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
-        装备Button.image.sprite = 当前类型 == 背包类型.装备 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
-        宝箱Button.image.sprite = 当前类型 == 背包类型.宝箱 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
-        宝物Button.image.sprite = 当前类型 == 背包类型.宝物 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
+        灵矿页签状态.已选中 = 当前类型 == 背包类型.灵矿;
+        装备页签状态.已选中 = 当前类型 == 背包类型.装备;
+        宝箱页签状态.已选中 = 当前类型 == 背包类型.宝箱;
+        宝物页签状态.已选中 = 当前类型 == 背包类型.宝物;
     }
 
     private void 刷新筛选文字()

@@ -10,13 +10,17 @@ public class 矿工装备洗练无暇提示弹窗 : MonoBehaviour
 {
    public Button 返回Button;
    public Button 确认Button;
-
+   public Button maskButton;
    [NonSerialized] public 矿工装备 矿工装备;
    private void Start()
    {
       返回Button.onClick.AddListener(() =>
       {
          gameObject.SetActive(false);
+      });
+      maskButton.onClick.AddListener(() =>
+      {
+          gameObject.SetActive(false);
       });
       确认Button.onClick.AddListener(() =>
       {

@@ -93,8 +93,12 @@ public class ResourcesConfig : MonoBehaviour
 	public static Sprite[] 矿工装备护手;
 	public static Sprite[] 矿工装备罗盘;
 
-	public static Sprite 灵矿场按钮亮;
-	public static Sprite 灵矿场按钮暗;
+	public static Sprite 灵矿场页签灵矿;
+	public static Sprite 灵矿场页签装备;
+	public static Sprite 灵矿场页签宝箱;
+	public static Sprite 灵矿场页签宝物;
+	public static Sprite 灵矿场悬停;
+	public static Sprite 灵矿场按下;
 	public static Sprite 灵矿场勾选框亮;
 	public static Sprite 灵矿场勾选框暗;
 	public static Sprite 灵矿场分解复选行亮;
@@ -9754,8 +9758,12 @@ public static Sprite 缚霞流光绫藏品;
 		矿工头像SpriteCache = Load矿工Sprites("矿工头像");
 		矿工立绘SpriteCache = Load矿工Sprites("矿工立绘");
 
-		灵矿场按钮亮=Resources.Load<Sprite>("Sprite/灵矿场/按钮亮");
-		灵矿场按钮暗=Resources.Load<Sprite>("Sprite/灵矿场/按钮暗");
+		灵矿场页签灵矿=Resources.Load<Sprite>("Sprite/灵矿场新/03_按钮与状态/0102_页签_143x71");
+		灵矿场页签装备=Resources.Load<Sprite>("Sprite/灵矿场新/03_按钮与状态/0094_页签_143x71");
+		灵矿场页签宝箱=Resources.Load<Sprite>("Sprite/灵矿场新/03_按钮与状态/0105_页签_143x71");
+		灵矿场页签宝物=Resources.Load<Sprite>("Sprite/灵矿场新/03_按钮与状态/0106_页签_143x71");
+		灵矿场悬停=Resources.Load<Sprite>("Sprite/灵矿场新/08_通用交互/悬停");
+		灵矿场按下=Resources.Load<Sprite>("Sprite/灵矿场新/08_通用交互/按下");
 		灵矿场勾选框亮=Resources.Load<Sprite>("Sprite/灵矿场/勾选框亮");
 		灵矿场勾选框暗=Resources.Load<Sprite>("Sprite/灵矿场/勾选框暗");
 		灵矿场分解复选行亮=Resources.Load<Sprite>("Sprite/灵矿场新/03_按钮与状态/0064_复选行_196x54");

@@ -13,6 +13,7 @@ public class 宝物信息弹窗 : MonoBehaviour
     public TextMeshProUGUI info;
     public TextMeshProUGUI 效果标签;
     public TextMeshProUGUI 效果;
+    public TextMeshProUGUI 提示;
 
     [NonSerialized] public 宝物 宝物;
 
@@ -30,6 +31,7 @@ public class 宝物信息弹窗 : MonoBehaviour
         品质.text = 灵矿场Config.Get多语言品质显示名(宝物.QualityType);
         info.text = 灵矿场Config.多语言宝物描述[宝物.宝物Type];
         效果.text = 灵矿场Config.Get多语言宝物效果(宝物.宝物Type, 宝物.QualityType);
+        提示.text = 多语言Config.Get多语言(938);
         适配高度();
     }
 
@@ -41,6 +43,7 @@ public class 宝物信息弹窗 : MonoBehaviour
         标签Rect.anchoredPosition = new Vector2(标签Rect.anchoredPosition.x, -顶部);
         顶部 += 22f;
         顶部 = 排布文本(效果, 顶部);
+        顶部 = 排布文本(提示, 顶部 + 提示间距);
         ((RectTransform)transform).sizeDelta = new Vector2(弹窗宽, 顶部 + 底部留白);
     }
 
@@ -64,4 +67,5 @@ public class 宝物信息弹窗 : MonoBehaviour
     private const float 弹窗宽 = 461f;
     private const float 文本宽 = 296f;
     private const float 底部留白 = 17f;
+    private const float 提示间距 = 6f;
 }
