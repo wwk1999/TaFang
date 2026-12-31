@@ -45,30 +45,10 @@ public class 藏品仓库item : MonoBehaviour
     {
         return size.ToString().Replace("C", "").Replace("x", "X");
     }
-    
-    private void 自动查找引用()
-    {
-        if (icon == null) icon = 找<Transform>("icon");
-        if (name == null) name = 找<TextMeshProUGUI>("name");
-        if (灵气 == null) 灵气 = 找<TextMeshProUGUI>("灵气");
-        if (效果text == null) 效果text = 找<TextMeshProUGUI>("效果text");
-        if (效果Count == null) 效果Count = 找<TextMeshProUGUI>("效果Count");
-        if (轮廓text == null) 轮廓text = 找<TextMeshProUGUI>("轮廓text");
-        if (轮廓Count == null) 轮廓Count = 找<TextMeshProUGUI>("轮廓Count");
-        if (bg == null) bg = 找<Image>("bg");
-        if (Count == null) Count = 找<TextMeshProUGUI>("Count");
-    }
-
-    private T 找<T>(string childName) where T : Component
-    {
-        Transform t = transform.Find("bg/" + childName);
-        if (t == null) t = transform.Find(childName);
-        return t != null ? t.GetComponent<T>() : null;
-    }
 
     public void SetItem(藏品Type type)
     {
-        自动查找引用();
+       
         藏品Type = type;
 
         // 切换语言后展示文本需要重建

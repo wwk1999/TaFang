@@ -1,0 +1,80 @@
+using Config;
+using UnityEngine;
+
+/// <summary>
+/// 关卡弹窗新美术（青绿 V03）的物品格与控件切图。
+/// 只给主线关卡/洞天秘境等关卡弹窗用，不改动 ResourcesConfig 里的旧格子图集。
+/// </summary>
+public static class 关卡新图
+{
+    const string 根 = "Sprite/关卡新/";
+
+    /// <summary>八品方格底（含品质边），索引按 黄玄地天宇宙洪荒。</summary>
+    public static Sprite 方格底(QualityType 品质) => 取("八品/" + 品质名(品质) + "/方格底");
+
+    /// <summary>空槽：浅色格子 + 中间加号。</summary>
+    public static Sprite 空槽82 => 取("控件/空槽_82x82");
+
+    public static Sprite 方格名称底79x30 => 取("控件/方格名称底_79x30");
+
+    public static Sprite 方格名称底91x34 => 取("控件/方格名称底_91x34");
+
+    /// <summary>空槽 90×90（洞天秘境/通天塔的丹药、派遣格）。</summary>
+    public static Sprite 空槽90 => 取("控件/空槽_90x90");
+
+    /// <summary>列表行三态：常态（深绿）/选中（金底）/禁用（灰）。</summary>
+    public static Sprite 列表常态 => 取("控件/列表_常态_336x84");
+    public static Sprite 列表选中 => 取("控件/列表_选中_336x84");
+    public static Sprite 列表禁用 => 取("控件/列表_禁用_336x84");
+
+    /// <summary>洞天秘境第 index 个境界（从 1 起）的圆景：秘境一~七、金仙境。</summary>
+    public static Sprite 秘境圆景(int 境界序号) => 取("圆景/" + 圆景文件(境界序号));
+
+    /// <summary>通天塔第 层 层的圆景（1~6 层）。</summary>
+    public static Sprite 通天塔圆景(int 层) => 取("圆景/" + 通天塔文件(层));
+
+    static readonly string[] 秘境文件 =
+    {
+        "15_秘境一", "16_秘境二", "17_秘境三", "18_金仙境", "19_秘境五", "20_秘境六", "21_秘境七",
+    };
+
+    static readonly string[] 通天塔文件表 =
+    {
+        "22_第一层", "23_第二层", "24_第三层", "25_第四层", "26_第五层", "27_第六层",
+    };
+
+    static string 圆景文件(int 境界序号)
+    {
+        int i = Mathf.Clamp(境界序号 - 1, 0, 秘境文件.Length - 1);
+        return 秘境文件[i];
+    }
+
+    static string 通天塔文件(int 层)
+    {
+        int i = Mathf.Clamp(层 - 1, 0, 通天塔文件表.Length - 1);
+        return 通天塔文件表[i];
+    }
+
+    static Sprite 取(string 名)
+    {
+        var s = Resources.Load<Sprite>(根 + 名);
+        if (s == null) Debug.LogWarning("缺少切图：" + 根 + 名);
+        return s;
+    }
+
+    static string 品质名(QualityType 品质)
+    {
+        switch (品质)
+        {
+            case QualityType.黄品: return "黄品";
+            case QualityType.玄品: return "玄品";
+            case QualityType.地品: return "地品";
+            case QualityType.天品: return "天品";
+            case QualityType.宇品: return "宇品";
+            case QualityType.宙品: return "宙品";
+            case QualityType.洪品: return "洪品";
+            case QualityType.荒品: return "荒品";
+            default: return "黄品";
+        }
+    }
+}

@@ -77,12 +77,12 @@ public class 赌坊界面 : MonoBehaviour
 
     // 底格每行高度：仓库外框高度 = 行数 × 该值，与藏品背包的每格像素+间距对齐
     private const float 每行高度 = 87f;
-    // 赌坊列表按美术 W1/W5 两页模型：每页 7 行，相邻页重叠 2 行（下一页从第 6 行开始）
+    // 赌坊列表为可自由滚动的竖向列表，可视 7 行；上一页/下一页按 5 行步进
     // 行距 = 99 + 12 = 111，翻页位移 = 翻页步长(5) × 111
     private const int 每页行数 = 7;
     private const int 翻页步长 = 5;
     private const float 列表行距 = 111f;
-    private int 列表页码值;
+    private const float 翻页步长像素 = 翻页步长 * 列表行距;
 
     private 赌坊Type 待切换赌坊 = 赌坊Type.None;
     private readonly Dictionary<QualityType, List<藏品Type>> 品质候选缓存 = new Dictionary<QualityType, List<藏品Type>>();
@@ -185,10 +185,14 @@ public class 赌坊界面 : MonoBehaviour
         if (下一页按钮 != null) 下一页按钮.onClick.AddListener(() => 赌坊列表翻页(1));
         if (赌坊列表滚动 != null)
         {
-            // 美术稿只有上一页/下一页两页翻页（W1↔W5），不允许自由拖拽/惯性滚动，避免页码与位置不同步
-            赌坊列表滚动.vertical = false;
+            // 左侧赌坊列表可自由滚动：拖动/滚轮浏览，页码与翻页箭头随滚动位置刷新
+            赌坊列表滚动.vertical = true;
             赌坊列表滚动.horizontal = false;
             赌坊列表滚动.movementType = ScrollRect.MovementType.Clamped;
+            赌坊列表滚动.inertia = true;
+            赌坊列表滚动.scrollSensitivity = 40f;
+            赌坊列表滚动.onValueChanged.RemoveListener(赌坊列表滚动变更);
+            赌坊列表滚动.onValueChanged.AddListener(赌坊列表滚动变更);
         }
         if (下一轮按钮 != null) 下一轮按钮.onClick.AddListener(下一轮);
         if (买下按钮 != null) 买下按钮.onClick.AddListener(买下);
@@ -202,6 +206,7 @@ public class 赌坊界面 : MonoBehaviour
     {
         ObserverModuleManager.S.UnRegisterEvent("赌坊Item点击", 赌坊Item点击);
         ObserverModuleManager.S.UnRegisterEvent("赌坊道具使用", 道具使用事件);
+        if (赌坊列表滚动 != null) 赌坊列表滚动.onValueChanged.RemoveListener(赌坊列表滚动变更);
 
         // 池化节点不由背包统一销毁，界面销毁时自行清理
         for (int i = 0; i < 藏品使用中.Count; i++)
@@ -258,7 +263,8 @@ public class 赌坊界面 : MonoBehaviour
         yield return null;
         if (!gameObject.activeInHierarchy) yield break;
         刷新布局();
-        赌坊列表应用页码();
+        // 重建后按新的 Content 高度重新钳制，保持用户原来的滚动位置
+        赌坊列表滚动到(当前滚动偏移);
     }
 
     private void 刷新布局()
@@ -369,52 +375,79 @@ public class 赌坊界面 : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    /// <summary>赌坊列表分页：美术 W1[1-7] / W5[6-12] 两页模型，页间重叠 2 行，由按钮翻页。</summary>
+    /// <summary>赌坊列表为可滚动列表：上一页/下一页按 5 行步进，其余位置由拖动/滚轮自由控制。</summary>
     private void 赌坊列表翻页(int 方向)
     {
-        列表页码值 = Mathf.Clamp(列表页码值 + 方向, 0, 赌坊列表最大页码());
-        赌坊列表应用页码();
+        int 页 = Mathf.RoundToInt(当前滚动偏移 / 翻页步长像素);
+        页 = Mathf.Clamp(页 + 方向, 0, 赌坊列表最大页码());
+        赌坊列表滚动到(页 * 翻页步长像素);
+    }
+
+    /// <summary>列表滚动位置（Content 顶部对齐视口顶部时为 0，向下滚动为正）。</summary>
+    private float 当前滚动偏移
+    {
+        get
+        {
+            if (赌坊列表Content == null) return 0f;
+            return ((RectTransform)赌坊列表Content.transform).anchoredPosition.y;
+        }
+    }
+
+    /// <summary>Content 高度超出视口的部分，即列表可滚动的最大偏移。</summary>
+    private float 最大滚动偏移()
+    {
+        if (赌坊列表Content == null || 赌坊列表滚动 == null) return 0f;
+        float 视口高 = 赌坊列表滚动.viewport != null ? 赌坊列表滚动.viewport.rect.height : 0f;
+        float 内容高 = ((RectTransform)赌坊列表Content.transform).rect.height;
+        return Mathf.Max(0f, 内容高 - 视口高);
     }
 
     private int 赌坊列表最大页码()
     {
-        if (赌坊列表Content == null) return 0;
-        int 总行 = 赌坊列表Content.transform.childCount;
-        if (总行 <= 每页行数) return 0;
-        return Mathf.CeilToInt((总行 - 每页行数) / (float)翻页步长);
+        float 最大 = 最大滚动偏移();
+        if (最大 <= 0f) return 0;
+        return Mathf.CeilToInt(最大 / 翻页步长像素);
     }
 
-    private void 赌坊列表应用页码()
+    /// <summary>滚动到指定偏移（钳制在可滚动范围内）；Content pivot 与 anchor 均为左上。</summary>
+    private void 赌坊列表滚动到(float 偏移)
     {
-        // 直接移动 Content：Content 的 pivot 与 anchor 均为左上，anchoredPosition.y 正向向上。
-        // 第 0 页 y=0（第 1-7 行），第 1 页 y=+5×111=+555（第 6-12 行，恰好到列表底部）。
-        // 不使用 ScrollRect.normalizedPosition：ContentSizeFitter 重建时序会让归一化赋值失效。
-        if (赌坊列表Content != null)
-        {
-            RectTransform 内容 = (RectTransform)赌坊列表Content.transform;
-            float 目标 = 列表页码值 * 翻页步长 * 列表行距;
-            Vector2 位置 = 内容.anchoredPosition;
-            内容.anchoredPosition = new Vector2(位置.x, 目标);
-        }
+        if (赌坊列表Content == null) return;
+        if (赌坊列表滚动 != null) 赌坊列表滚动.StopMovement();
+        RectTransform 内容 = (RectTransform)赌坊列表Content.transform;
+        float 目标 = Mathf.Clamp(偏移, 0f, 最大滚动偏移());
+        内容.anchoredPosition = new Vector2(内容.anchoredPosition.x, 目标);
+        刷新页码文本();
+        刷新翻页按钮状态();
+    }
 
+    private void 赌坊列表滚动变更(Vector2 归一化位置)
+    {
         刷新页码文本();
         刷新翻页按钮状态();
     }
 
     private void 刷新页码文本()
     {
-        if (列表页码 == null) return;
-        int 总 = 赌坊列表Content != null ? 赌坊列表Content.transform.childCount : 0;
-        int 起 = Mathf.Min(列表页码值 * 翻页步长, Mathf.Max(0, 总 - 1)) + 1;
-        int 止 = Mathf.Min(列表页码值 * 翻页步长 + 每页行数, 总);
-        列表页码.text = $"{起} – {止} / {总}";
+        if (列表页码 == null || 赌坊列表Content == null) return;
+        // 换赌坊时旧item延后销毁且已被隐藏，按激活item统计，避免页码短暂出现双倍总数
+        Transform 内容根 = 赌坊列表Content.transform;
+        int 总 = 0;
+        for (int i = 0; i < 内容根.childCount; i++)
+        {
+            if (内容根.GetChild(i).gameObject.activeSelf) 总++;
+        }
+        if (总 <= 0) return;
+        int 首行 = Mathf.Clamp(Mathf.RoundToInt(当前滚动偏移 / 列表行距), 0, 总 - 1);
+        列表页码.text = $"{首行 + 1} – {Mathf.Min(首行 + 每页行数, 总)} / {总}";
     }
 
     private void 刷新翻页按钮状态()
     {
-        int 最大页码 = 赌坊列表最大页码();
-        设置翻页按钮(上一页按钮, 列表页码值 > 0);
-        设置翻页按钮(下一页按钮, 列表页码值 < 最大页码);
+        float 偏移 = 当前滚动偏移;
+        float 最大 = 最大滚动偏移();
+        设置翻页按钮(上一页按钮, 偏移 > 1f);
+        设置翻页按钮(下一页按钮, 偏移 < 最大 - 1f);
     }
 
     /// <summary>美术 locked 按钮不接受输入；箭头在「符号_常态」（深青绿）与「符号_禁用」（淡灰）两套校对图标间切换。</summary>
@@ -492,31 +525,41 @@ public class 赌坊界面 : MonoBehaviour
             item.SetItem();
         }
 
-        // 打开/更换赌坊后定位到包含当前选中坊的页，避免选中金框落在不可见页
-        列表页码值 = 取当前坊页码();
-        赌坊列表应用页码();
+        // 换赌坊只重建条目，保留用户原来的滚动位置；只有选中坊完全不在可视区时才滚动过去
+        float 原偏移 = 当前滚动偏移;
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)赌坊列表Content.transform);
+        赌坊列表滚动到(原偏移);
+        保证选中赌坊可见();
     }
 
-    /// <summary>第 p 页覆盖索引 [p*步长, p*步长+6]，求首个包含当前选中坊的页并钳制在总页数内。</summary>
-    private int 取当前坊页码()
+    /// <summary>选中坊完整落在视口外时才最小幅度滚动，让它进入可视区；已可见则不动。</summary>
+    private void 保证选中赌坊可见()
     {
-        if (赌坊列表Content == null) return 0;
-        int 最大页码 = 赌坊列表最大页码();
-        if (最大页码 <= 0) return 0;
+        if (赌坊列表Content == null || 赌坊列表滚动 == null) return;
 
         赌坊Type 当前 = PlayerData.S.赌坊存档.当前赌坊Type;
         Transform 内容根 = 赌坊列表Content.transform;
+        int 选中行 = -1;
         for (int i = 0; i < 内容根.childCount; i++)
         {
+            if (!内容根.GetChild(i).gameObject.activeSelf) continue;
             赌坊item item = 内容根.GetChild(i).GetComponent<赌坊item>();
             if (item != null && item.赌坊Type == 当前)
             {
-                int 页 = Mathf.CeilToInt(Mathf.Max(0, i - (每页行数 - 1)) / (float)翻页步长);
-                return Mathf.Clamp(页, 0, 最大页码);
+                选中行 = i;
+                break;
             }
         }
 
-        return 0;
+        if (选中行 < 0) return;
+
+        float 行顶 = 选中行 * 列表行距;
+        float 行底 = 行顶 + 列表行距;
+        float 视口高 = 赌坊列表滚动.viewport != null ? 赌坊列表滚动.viewport.rect.height : 0f;
+        float 顶 = 当前滚动偏移;
+
+        if (行顶 < 顶) 赌坊列表滚动到(行顶);
+        else if (行底 > 顶 + 视口高) 赌坊列表滚动到(行底 - 视口高);
     }
 
     private void 刷新底格()

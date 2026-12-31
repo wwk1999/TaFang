@@ -28,6 +28,7 @@ public class 洞天秘境窗口 : MonoBehaviour
     public TextMeshProUGUI 难度;
     public Button 挑战按钮;
     public Toggle 重复挑战;
+    public Image 地景;
     
     private void Start()
     {
@@ -123,6 +124,7 @@ public class 洞天秘境窗口 : MonoBehaviour
     public void ShowInfo()
     {
         境界要求.text=JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界];
+        if (地景 != null) 地景.sprite = 关卡新图.秘境圆景((int)PlayerData.S.当前轮回境界);
         难度.text = PropConfig.QualityNameDic[LevelConfig.当前洞天QualityType];
         难度.colorGradientPreset = ResourcesConfig.Get品质TMP(LevelConfig.当前洞天QualityType);
         关卡名.text = JingJieConfig.JingJieNameDic[PlayerData.S.当前轮回境界] + "境";

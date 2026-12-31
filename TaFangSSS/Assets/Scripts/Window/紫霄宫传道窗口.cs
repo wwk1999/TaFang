@@ -25,7 +25,7 @@ public class 紫霄宫传道窗口 : MonoBehaviour
     public void 刷新传道界面(object[] obj)
     {
         消耗传道次数Toggle.isOn = PlayerData.S.消耗传道次数;
-        传道次数.text = PlayerData.S.剩余传道次数.ToString();
+        传道次数.text = PlayerData.S.剩余传道次数.ToString("N0");
     }
     private void Start()
     {
@@ -64,7 +64,7 @@ public class 紫霄宫传道窗口 : MonoBehaviour
 
     public void Show()
     {
-        传道次数.text = PlayerData.S.剩余传道次数.ToString();
+        传道次数.text = PlayerData.S.剩余传道次数.ToString("N0");
         foreach (Transform item in Content.transform)
         {
             Destroy(item.gameObject);

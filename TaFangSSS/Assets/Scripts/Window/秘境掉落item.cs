@@ -12,6 +12,6 @@ public class 秘境掉落item : MonoBehaviour
 
    public void SetItem()
    {
-      bg.sprite=ResourcesConfig.Get道具背景框SpriteByQuality(Quality);
+      bg.sprite=关卡新图.方格底(Quality);
    }
 }

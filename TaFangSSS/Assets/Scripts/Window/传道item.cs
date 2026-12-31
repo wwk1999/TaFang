@@ -11,7 +11,7 @@ public class 传道item : MonoBehaviour
 {
     public Image bg;
     public Image 题饰;
-    public Image 品阶图;
+    public TextMeshProUGUI 品阶字;
     public Image 环;
     public Image icon;
     public Image 边;
@@ -26,13 +26,13 @@ public class 传道item : MonoBehaviour
     public Sprite[] 卡预选;
     public Sprite[] 卡按下;
     public Sprite 卡禁用;
-    public Sprite[] 阶字;
     [NonSerialized]public QualityType qualityType;
     // 单次传道的次数上限：防止功德极大时一次传几亿次（循环卡死、功法数量int溢出）
     private const long 单次传道上限 = 10000;
 
     private void Start()
     {
+        ObserverModuleManager.S.RegisterEvent("切换语言", 刷新语言);
         传道Button.onClick.AddListener(() =>
             {
                 if (PlayerData.S.消耗传道次数)
@@ -139,28 +139,24 @@ public class 传道item : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
         }
     }
+    private void OnDestroy()
+    {
+        ObserverModuleManager.S.UnRegisterEvent("切换语言", 刷新语言);
+    }
+
+    /// <summary>品阶名是运行时拼进去的，切语言时要跟着换。</summary>
+    private void 刷新语言(object[] obj)
+    {
+        品阶字.text = 多语言Config.Get多语言品质(qualityType);
+    }
+
     public void SetItem()
     {
         // 黄品=1 … 荒品=8，统一换算成切图索引 0~7
         int 品序 = Mathf.Clamp((int)qualityType - 1, 0, 7);
-        Color32 品质色 = qualityType switch
-        {
-            QualityType.黄品 => new Color32(107, 103, 92, 255),
-            QualityType.玄品 => new Color32(85, 122, 61, 255),
-            QualityType.地品 => new Color32(75, 113, 145, 255),
-            QualityType.天品 => new Color32(128, 96, 143, 255),
-            QualityType.宇品 => new Color32(177, 131, 50, 255),
-            QualityType.宙品 => new Color32(166, 83, 126, 255),
-            QualityType.洪品 => new Color32(169, 79, 61, 255),
-            QualityType.荒品 => new Color32(62, 131, 125, 255),
-            _ => new Color32(107, 103, 92, 255),
-        };
-        品阶图.color = 品质色;
-        题饰.color = 品质色;
-        边.color = 品质色;
+        品阶字.text = 多语言Config.Get多语言品质(qualityType);
         bg.sprite = 卡底[品序];
         题饰.sprite = 卡饰[品序];
-        品阶图.sprite = 阶字[品序];
         环.sprite = 卡环[品序];
         边.sprite = 卡边[品序];
         icon.sprite = ResourcesConfig.Get传道icon(qualityType);
@@ -173,11 +169,11 @@ public class 传道item : MonoBehaviour
         };
         if (PlayerData.S.消耗传道次数)
         {
-            功德count.text=功法Config.Get传道消耗(qualityType).ToString(); 
+            功德count.text=功法Config.Get传道消耗(qualityType).ToString("N0"); 
         }
         else
         {
-            功德count.text=(功法Config.Get传道消耗(qualityType)*3).ToString(); 
+            功德count.text=(功法Config.Get传道消耗(qualityType)*3).ToString("N0"); 
         }
     }
 }

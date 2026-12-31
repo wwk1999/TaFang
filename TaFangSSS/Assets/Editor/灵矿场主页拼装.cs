@@ -2643,7 +2643,7 @@ public static class 灵矿场主页拼装
         return log.ToString();
     }
 
-    static void 重建宝物页(Transform canvas, StringBuilder log)
+    static void 重建宝物页(Transform canvas, StringBuilder log, bool 含分解弹窗 = false)
     {
         Transform win = canvas.Find("宝物弹窗");
         if (win == null)
@@ -2844,6 +2844,8 @@ public static class 灵矿场主页拼装
         图(佩戴.transform, "底", "03_按钮与状态/0120_操作按钮_179x82.png", 0, 0, 179, 82);
         文(佩戴.transform, "文字", "佩戴", 62, 28, 55, 27, 26, 色("#F1DDB1"), 404);
 
+        if (含分解弹窗) 重建宝物分解弹窗(win, log);
+
         图(win, "界面外框", "02_独立花饰与分隔线/0011_界面外框_1902x1062.png", 9, 9, 1902, 1062);
 
         // ---------- 接线
@@ -2889,6 +2891,89 @@ public static class 灵矿场主页拼装
         设("宝物方案改名弹窗", 改名弹窗节点 == null ? null : 改名弹窗节点.GetComponent<宝物方案改名弹窗>());
 
         so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // ---------------------------------------------------------------- 宝物分解（窗口24 浮层）
+
+    [MenuItem("工具/灵矿场宝物分解拼装")]
+    public static void 菜单执行宝物分解()
+    {
+        Debug.Log(执行宝物分解());
+    }
+
+    /// <summary>宝物分解（窗口24）：宝物佩戴整页 + 前置的分解确认浮层（默认隐藏，仅美术）。</summary>
+    public static string 执行宝物分解()
+    {
+        字体 = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(字体路径);
+        提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
+        StringBuilder log = new StringBuilder();
+        if (字体 == null) log.AppendLine("字体缺失");
+        if (提亮材质 == null) log.AppendLine("提亮材质缺失");
+
+        导入改动 = 0;
+        规范切图导入(log);
+        规范共享导入(log);
+        if (导入改动 > 0)
+        {
+            log.AppendLine("切图刚重新导入，为避免引用丢失，请再执行一次");
+            return log.ToString();
+        }
+
+        重建当前佩戴宝物item(log);
+        重建宝物背包item(log);
+        重建全局效果item(log);
+
+        GameObject root = PrefabUtility.LoadPrefabContents(预制体路径);
+        try
+        {
+            Transform canvas = root.transform.GetChild(0);
+            重建宝物页(canvas, log, true);
+            PrefabUtility.SaveAsPrefabAsset(root, 预制体路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        log.AppendLine("完成");
+        return log.ToString();
+    }
+
+    /// <summary>分解确认浮层：叠在宝物弹窗内、「界面外框」之下，默认隐藏。</summary>
+    static void 重建宝物分解弹窗(Transform win, StringBuilder log)
+    {
+        Transform 浮层 = 容器(win, "宝物分解弹窗");
+        图(浮层, "背景遮罩", "01_固定底图/0014_背景遮罩_1920x1080.png", 0, 0, 1920, 1080);
+        图(浮层, "弹窗底框", "01_固定底图/0038_弹窗底框_837x693.png", 542, 204, 837, 693);
+        图(浮层, "弹窗页眉", "01_固定底图/0039_弹窗页眉_685x82.png", 618, 268, 685, 82);
+        图(浮层, "页眉分隔线", "02_独立花饰与分隔线/0054_横向分隔线_685x2.png", 618, 348, 685, 2);
+        图(浮层, "标题两侧花饰", "02_独立花饰与分隔线/0055_标题两侧花饰_322x11.png", 799, 303, 322, 11);
+        文(浮层, "标题", "宝物分解", 892, 291, 136, 34, 33, 色("#FFDE9D"), 881);
+        Button 关闭 = 按钮(浮层, "关闭Button", 1248, 299, 20, 20, null);
+        图(关闭.transform, "关闭按钮", "03_按钮与状态/0050_关闭按钮_20x20.png", 0, 0, 20, 20);
+
+        Image 图标 = 空图(浮层, "icon", 919, 398, 79, 120);
+        图标.preserveAspect = true;
+        TextMeshProUGUI 宝物名 = 文(浮层, "name", "聚灵葫芦", 898, 552, 124, 31, 30, 色("#233F3B"));
+
+        文(浮层, "分解后将获得", "分解后将获得", 811, 607, 144, 28, 23, 色("#233F3B"), 882);
+        图美术(浮层, "碎片图标", 碎片图标路径, 939, 606, 38, 26);
+        TextMeshProUGUI 碎片数 = 文(浮层, "碎片数量", "20", 985, 601, 27, 28, 23, 色("#233F3B"));
+        文(浮层, "碎片单位", "宝物碎片", 1011, 607, 98, 28, 23, 色("#233F3B"), 405);
+        文(浮层, "分解后无法恢复", "分解后无法恢复", 892, 654, 136, 23, 19, 色("#963F30"), 883);
+
+        图(浮层, "底部金线", "02_独立花饰与分隔线/0056_横向分隔线_685x1.png", 618, 712, 685, 1);
+        Button 取消 = 按钮(浮层, "取消Button", 739, 730, 210, 70, null);
+        图(取消.transform, "底", "03_按钮与状态/0123_操作按钮_210x70.png", 0, 0, 210, 70);
+        文(取消.transform, "文字", "取消", 77, 19, 55, 27, 26, 色("#FFEDC6"), 740);
+        Button 确认 = 按钮(浮层, "确认分解Button", 970, 728, 214, 74, null);
+        图(确认.transform, "底", "03_按钮与状态/0124_操作按钮_214x74.png", 0, 0, 214, 74);
+        文(确认.transform, "文字", "确认分解", 52, 21, 109, 27, 26, 色("#FFEDC6"), 884);
+
+        浮层.gameObject.SetActive(false);
+        log.AppendLine("分解浮层：icon/name/碎片数量 为美术占位，运行时由脚本填充");
     }
 
     // ---------------------------------------------------------------- 宝物 item
@@ -3109,6 +3194,22 @@ public static class 灵矿场主页拼装
     /// <summary>宝物佩戴页对照截图（默认态：已佩戴6格/可佩戴1格/未开启3格 + 背包与详情）。</summary>
     public static string 截图宝物(string 输出目录)
     {
+        return 截图宝物(输出目录, false);
+    }
+
+    [MenuItem("工具/灵矿场宝物分解截图")]
+    public static void 菜单截图宝物分解()
+    {
+        Debug.Log(截图宝物分解("D:/TFSSS"));
+    }
+
+    public static string 截图宝物分解(string 输出目录)
+    {
+        return 截图宝物(输出目录, true);
+    }
+
+    static string 截图宝物(string 输出目录, bool 含分解弹窗)
+    {
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(预制体路径);
         GameObject go = Object.Instantiate(prefab);
         Transform canvas = go.transform.GetChild(0);
@@ -3202,6 +3303,19 @@ public static class 灵矿场主页拼装
         详情.Find("icon").GetComponent<Image>().sprite = 取宝物(2);
         详情.Find("效果").GetComponent<TextMeshProUGUI>().text = "全局灵气收益 +8%";
 
+        // ---------- 分解确认浮层（窗口24）
+        if (含分解弹窗)
+        {
+            Transform 浮层 = win.Find("宝物分解弹窗");
+            if (浮层 == null) return "缺节点：宝物分解弹窗，请先执行宝物分解拼装";
+            浮层.gameObject.SetActive(true);
+            浮层.SetAsLastSibling();
+            win.Find("界面外框").SetAsLastSibling();
+            浮层.Find("icon").GetComponent<Image>().sprite = 取宝物(2);
+            浮层.Find("name").GetComponent<TextMeshProUGUI>().text = "聚灵葫芦";
+            浮层.Find("碎片数量").GetComponent<TextMeshProUGUI>().text = "20";
+        }
+
         void 置层(Transform t)
         {
             t.gameObject.layer = 5;
@@ -3239,7 +3353,7 @@ public static class 灵矿场主页拼装
         Texture2D tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
         tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
         tex.Apply();
-        System.IO.File.WriteAllBytes(输出目录 + "/灵矿场宝物佩戴_拼装对照.png", tex.EncodeToPNG());
+        System.IO.File.WriteAllBytes(输出目录 + (含分解弹窗 ? "/灵矿场宝物分解_拼装对照.png" : "/灵矿场宝物佩戴_拼装对照.png"), tex.EncodeToPNG());
         RenderTexture.active = null;
         相机.targetTexture = null;
         Object.DestroyImmediate(rt);

@@ -1458,7 +1458,7 @@ public partial class 赌坊Config
             if (Mathf.Abs(v) > 0.0001f)
             {
                 string 名称 = 藏品效果名多语言原文.TryGetValue(f.Name, out var key) ? 取多语言(key) : f.Name;
-                return $"{名称}+{v}%";
+                return $"{名称}+{PlayerData.S.格式化数字(v)}%";
             }
         }
         return 取多语言(藏品效果_无);

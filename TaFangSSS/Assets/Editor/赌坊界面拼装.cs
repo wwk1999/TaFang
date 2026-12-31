@@ -360,6 +360,17 @@ public static class 赌坊界面拼装
             Object.DestroyImmediate(t.GetChild(i).gameObject);
     }
 
+    /// <summary>滚动视口统一用 RectMask2D 矩形裁剪。
+    /// Mask 走模板缓冲，会给子级图形生成带 Stencil 的材质副本，UI提亮 写在基础材质上的 _Brightness 不会同步到副本，
+    /// 结果就是列表/商店里的 item 悬停看不到提亮；RectMask2D 走 CanvasRenderer 的裁剪矩形，不复制材质。</summary>
+    static void 视口遮罩(Transform 视口)
+    {
+        if (视口 == null) return;
+        var 旧遮罩 = 视口.GetComponent<Mask>();
+        if (旧遮罩 != null) Object.DestroyImmediate(旧遮罩);
+        if (视口.GetComponent<RectMask2D>() == null) 视口.gameObject.AddComponent<RectMask2D>();
+    }
+
     /// <summary>把节点改成左上锚点并在指定父节点下按屏幕坐标摆位。</summary>
     static RectTransform 屏幕(Transform 父, Transform 节点, float x, float y, float w, float h)
     {
@@ -858,6 +869,7 @@ public static class 赌坊界面拼装
                         拉伸((RectTransform)视口, 0, 0, 0, 0);
                         var 视口图 = 视口.GetComponent<Image>();
                         if (视口图 != null) 视口图.raycastTarget = false;
+                        视口遮罩(视口);
                     }
 
                     Transform 内容 = scroll.Find("Viewport/Content");
@@ -879,12 +891,13 @@ public static class 赌坊界面拼装
                     var sr = scroll.GetComponent<ScrollRect>();
                     if (sr != null)
                     {
-                        // 美术 W1/W5 为上一页/下一页按钮翻页（两页重叠 2 行），禁用自由拖拽与惯性；
-                        // Content 位置由 赌坊界面.赌坊列表应用页码() 按页直接驱动，避免页码与可视行不同步
-                        sr.vertical = false;
+                        // 左侧赌坊列表为可自由滚动的竖向列表：拖动/滚轮浏览，
+                        // 上一页/下一页按钮按 5 行步进，页码与箭头由 赌坊界面 跟随滚动位置刷新
+                        sr.vertical = true;
                         sr.horizontal = false;
                         sr.movementType = ScrollRect.MovementType.Clamped;
-                        sr.inertia = false;
+                        sr.inertia = true;
+                        sr.scrollSensitivity = 40f;
                         脚本.赌坊列表滚动 = sr;
                     }
                 }
@@ -941,6 +954,7 @@ public static class 赌坊界面拼装
                         拉伸((RectTransform)sv);
                         Transform vp = sv.Find("Viewport");
                         if (vp != null) 拉伸((RectTransform)vp);
+                        视口遮罩(vp);
                         Transform c = sv.Find("Viewport/Content");
                         if (c != null)
                         {
@@ -1111,6 +1125,7 @@ public static class 赌坊界面拼装
                         }
                         Transform vp = 仓滚动.Find("Viewport");
                         if (vp != null) 拉伸((RectTransform)vp);
+                        视口遮罩(vp);
                         Transform 仓内容 = 仓滚动.Find("Viewport/Content");
                         if (仓内容 != null)
                         {

@@ -23,6 +23,7 @@ public class 通天塔窗口 : MonoBehaviour
    public Toggle 重复寻宝;
    public Button 概率Button;
    public Button ExitButton;
+   public Image 地景;
    public 通天塔英雄派遣弹窗 通天塔英雄派遣弹窗;
    public 通天塔当前收获弹窗 通天塔当前收获弹窗;
    public 通天塔概率弹窗 通天塔概率弹窗;
@@ -168,6 +169,7 @@ public class 通天塔窗口 : MonoBehaviour
       int 层数=(int)obj[0];
       HeroWindowController.S.当前通天塔层数 = 层数;
       关卡名.text = "第" + get数字(层数) + "层";
+      if (地景 != null) 地景.sprite = 关卡新图.通天塔圆景(层数);
       foreach (Transform item in 掉落GameObject.transform)
       {
          Destroy(item.gameObject);

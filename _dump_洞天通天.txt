@@ -1,0 +1,44 @@
+===== 洞天秘境窗口 =====
+洞天秘境窗口 {Transform} {洞天秘境窗口} (inactive)
+  Canvas [(1920, 1080) @(0, 0) a=(0, 0)/(0, 0)] {RectTransform} {Canvas} {CanvasScaler} {GraphicRaycaster}
+    mask [(0, 0) @(0, 0) a=(0, 0)/(1, 1)] {RectTransform} {CanvasRenderer} {Image InputFieldBackground} {Button}
+    bg [(-513.8, -333.1) @(28, -34) a=(0, 0)/(1, 1)] {RectTransform} {CanvasRenderer} {Image 关卡信息背景框}
+    洞天掉宝概率弹窗 [(0, 0) @(0, 0) a=(0, 0)/(1, 1)] {RectTransform} {Animator} {洞天掉宝概率弹窗} (inactive)
+  FIELD 神通配置Button -> 神通配置
+  FIELD 丹药content -> content
+  FIELD exitButton -> icon
+  FIELD maskButton -> mask
+  FIELD 掉落概率Button -> 掉落概率
+  FIELD 掉落概率弹窗 -> 洞天掉宝概率弹窗
+  FIELD 关卡列表 -> Content
+  FIELD 关卡名 -> Text (TMP)
+  FIELD 敌人列表 -> Content
+  FIELD 掉落列表 -> Content
+  FIELD 境界要求 -> count
+  FIELD left -> 左箭头
+  FIELD right -> 右箭头
+  FIELD 难度 -> Text (TMP)
+  FIELD 挑战按钮 -> 挑战按钮
+  FIELD 重复挑战 -> 重复挑战复选框
+===== 通天塔窗口 =====
+通天塔窗口 {Transform} {通天塔窗口} (inactive)
+  Canvas [(1920, 1080) @(0, 0) a=(0, 0)/(0, 0)] {RectTransform} {Canvas} {CanvasScaler} {GraphicRaycaster}
+    mask [(0, 0) @(0, 0) a=(0, 0)/(1, 1)] {RectTransform} {CanvasRenderer} {Image InputFieldBackground} {Button}
+    bg [(-513.8, -379.9) @(28, -10.6) a=(0, 0)/(1, 1)] {RectTransform} {CanvasRenderer} {Image 关卡信息背景框}
+  FIELD 关卡列表GameObj -> Content
+  FIELD 关卡名 -> Text (TMP)
+  FIELD 掉落GameObject -> Content
+  FIELD 英雄派遣GameObject -> Content
+  FIELD 掉落数量 -> count
+  FIELD 年数 -> count
+  FIELD 品质 -> count
+  FIELD 星级 -> count
+  FIELD 当前收获Button -> 当前收获按钮
+  FIELD 寻宝按钮 -> 寻宝按钮
+  FIELD 寻宝按钮Text -> Text (TMP)
+  FIELD 重复寻宝 -> 重复寻宝复选框
+  FIELD 概率Button -> 概率按钮
+  FIELD ExitButton -> icon
+  FIELD 通天塔英雄派遣弹窗 -> 通天塔英雄派遣弹窗
+  FIELD 通天塔当前收获弹窗 -> 通天塔当前收获弹窗
+  FIELD 通天塔概率弹窗 -> 通天塔概率弹窗

@@ -18,6 +18,6 @@ public class DiaoLuoItem : MonoBehaviour
     {
         name.text=PropConfig.Get多语言PropName(propType);
         image.sprite=ResourcesConfig.GetPropSprite(propType);
-        bg.sprite = ResourcesConfig.Get道具背景框Sprite(propType);
+        bg.sprite = 关卡新图.方格底(PropConfig.GetProp品质(propType));
     }
 }
