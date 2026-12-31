@@ -36,11 +36,11 @@ public class 矿工装备分解弹窗 : MonoBehaviour
 
     public void Show矿工装备自动分解()
     {
-        矿工装备自动分解白.image.sprite = PlayerData.S.矿工装备自动分解白 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
-        矿工装备自动分解蓝.image.sprite = PlayerData.S.矿工装备自动分解蓝 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
-        矿工装备自动分解橙.image.sprite = PlayerData.S.矿工装备自动分解橙 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
-        矿工装备自动分解红.image.sprite = PlayerData.S.矿工装备自动分解红 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
-        矿工装备自动分解彩.image.sprite = PlayerData.S.矿工装备自动分解彩 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
+        设置Button勾选(矿工装备自动分解白, PlayerData.S.矿工装备自动分解白);
+        设置Button勾选(矿工装备自动分解蓝, PlayerData.S.矿工装备自动分解蓝);
+        设置Button勾选(矿工装备自动分解橙, PlayerData.S.矿工装备自动分解橙);
+        设置Button勾选(矿工装备自动分解红, PlayerData.S.矿工装备自动分解红);
+        设置Button勾选(矿工装备自动分解彩, PlayerData.S.矿工装备自动分解彩);
     }
 
     private void OnEnable()
@@ -119,10 +119,15 @@ public class 矿工装备分解弹窗 : MonoBehaviour
                 i < PlayerData.S.装备分解阶数筛选.Length && PlayerData.S.装备分解阶数筛选[i]);
     }
 
-    /// <summary>设置按钮勾选状态，直接改 Button.image.sprite</summary>
+    /// <summary>设置复选行勾选状态：底图亮暗 + 勾选方框亮暗 + 对勾显隐</summary>
     private void 设置Button勾选(Button btn, bool 勾选)
     {
-        btn.image.sprite = 勾选 ? ResourcesConfig.灵矿场勾选框亮 : ResourcesConfig.灵矿场勾选框暗;
+        btn.image.sprite = 勾选 ? ResourcesConfig.灵矿场分解复选行亮 : ResourcesConfig.灵矿场分解复选行暗;
+        var 方框 = btn.transform.Find("勾选方框");
+        if (方框 != null)
+            方框.GetComponent<Image>().sprite = 勾选 ? ResourcesConfig.灵矿场分解勾选框亮 : ResourcesConfig.灵矿场分解勾选框暗;
+        var 对勾 = btn.transform.Find("勾选标识");
+        if (对勾 != null) 对勾.gameObject.SetActive(勾选);
     }
 
     private bool 读品质勾选(int 索引)

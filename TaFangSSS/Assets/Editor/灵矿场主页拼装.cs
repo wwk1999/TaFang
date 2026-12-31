@@ -2976,6 +2976,228 @@ public static class 灵矿场主页拼装
         log.AppendLine("分解浮层：icon/name/碎片数量 为美术占位，运行时由脚本填充");
     }
 
+    // ---------------------------------------------------------------- 装备分解（窗口14）
+
+    [MenuItem("工具/灵矿场装备分解拼装")]
+    public static void 菜单执行装备分解()
+    {
+        Debug.Log(执行装备分解());
+    }
+
+    /// <summary>装备分解（窗口14）：重建 canvas 下的 矿工装备分解弹窗 浮层，并接线原脚本字段。</summary>
+    public static string 执行装备分解()
+    {
+        字体 = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(字体路径);
+        提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
+        StringBuilder log = new StringBuilder();
+        if (字体 == null) log.AppendLine("字体缺失");
+        if (提亮材质 == null) log.AppendLine("提亮材质缺失");
+
+        导入改动 = 0;
+        规范切图导入(log);
+        规范共享导入(log);
+        if (导入改动 > 0)
+        {
+            log.AppendLine("切图刚重新导入，为避免引用丢失，请再执行一次");
+            return log.ToString();
+        }
+
+        GameObject root = PrefabUtility.LoadPrefabContents(预制体路径);
+        try
+        {
+            Transform canvas = root.transform.GetChild(0);
+            重建装备分解弹窗(canvas, log);
+            PrefabUtility.SaveAsPrefabAsset(root, 预制体路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        log.AppendLine("完成");
+        return log.ToString();
+    }
+
+    /// <summary>复选行：整行 Button（底图亮暗），子节点 勾选方框/勾选标识/文字，文字由脚本运行时填充。</summary>
+    static Button 复选行(Transform parent, string name, string 文本, float x, float y, float w, bool 勾选)
+    {
+        Button 行 = 按钮(parent, name, x, y, w, 54, null);
+        Image 底 = 行.GetComponent<Image>();
+        底.sprite = 载图(勾选 ? "03_按钮与状态/0064_复选行_196x54.png" : "03_按钮与状态/0051_复选行_196x54.png");
+        底.color = Color.white;
+        底.type = Image.Type.Simple;
+        图(行.transform, "勾选方框", 勾选 ? "03_按钮与状态/0055_勾选方框_27x27.png" : "03_按钮与状态/0052_勾选方框_27x27.png", 14, 13, 27, 27);
+        Image 对勾 = 图(行.transform, "勾选标识", "03_按钮与状态/0056_勾选标识_19x15.png", 18, 18, 19, 15);
+        对勾.gameObject.SetActive(勾选);
+        TextMeshProUGUI t = 文(行.transform, "文字", 文本, 55, 12, 47, 28, 23, 色("#233F3B"));
+        t.alignment = TextAlignmentOptions.Left;
+        return 行;
+    }
+
+    static void 重建装备分解弹窗(Transform canvas, StringBuilder log)
+    {
+        Transform win = canvas.Find("矿工装备分解弹窗");
+        if (win == null)
+        {
+            log.AppendLine("缺节点：矿工装备分解弹窗");
+            return;
+        }
+
+        RectTransform 根 = win as RectTransform;
+        if (根 == null) { 根 = win.gameObject.AddComponent<RectTransform>(); win = 根; }
+        根.anchorMin = Vector2.zero;
+        根.anchorMax = Vector2.one;
+        根.pivot = new Vector2(0.5f, 0.5f);
+        根.offsetMin = Vector2.zero;
+        根.offsetMax = Vector2.zero;
+        清空(win);
+
+        // ---------- 遮罩（点击关闭）
+        Image 遮罩图 = 图(win, "mask", "01_固定底图/0014_背景遮罩_1920x1080.png", 0, 0, 1920, 1080);
+        Button 遮罩 = 加按钮(遮罩图);
+
+        // ---------- 弹窗骨架
+        图(win, "弹窗底框", "01_固定底图/0021_弹窗底框_1430x736.png", 245, 183, 1430, 736);
+        图(win, "弹窗页眉", "01_固定底图/0022_弹窗页眉_1278x82.png", 321, 247, 1278, 82);
+        图(win, "页眉分隔线", "02_独立花饰与分隔线/0019_横向分隔线_1278x2.png", 321, 327, 1278, 2);
+        图(win, "标题两侧花饰", "02_独立花饰与分隔线/0028_标题两侧花饰_322x11.png", 799, 281, 322, 11);
+        文(win, "标题", "装备分解", 892, 270, 136, 33, 33, 色("#FFDE9D"), 885);
+        Button 关闭 = 按钮(win, "关闭Button", 1531, 264, 46, 47, null);
+        图(关闭.transform, "关闭按钮", "03_按钮与状态/0050_关闭按钮_20x20.png", 13, 14, 20, 20);
+
+        float[] 列x = { 521, 732, 942, 1153, 1363 };
+        float[] 列宽 = { 196, 195, 196, 195, 196 };
+        string[] 品质名 = { "普通", "稀有", "罕见", "神话", "永恒" };
+        string[] 阶数名 = { "一阶", "二阶", "三阶", "四阶", "五阶", "六阶", "七阶", "八阶", "九阶", "十阶" };
+
+        // ---------- 装备品质（前4选中，永恒不选）
+        图(win, "品质分隔线", "02_独立花饰与分隔线/0021_横向分隔线_1198x1.png", 361, 447, 1198, 1);
+        文(win, "装备品质", "装备品质", 361, 386, 108, 27, 26, 色("#79512A"), 886);
+        Button[] 品质按钮 = new Button[5];
+        for (int i = 0; i < 5; i++)
+            品质按钮[i] = 复选行(win, "品质_" + 品质名[i], 品质名[i], 列x[i], 371, 列宽[i], i < 4);
+
+        // ---------- 装备阶数（一~九选中，十不选）
+        图(win, "阶数分隔线", "02_独立花饰与分隔线/0021_横向分隔线_1198x1.png", 361, 615, 1198, 1);
+        文(win, "装备阶数", "装备阶数", 361, 519, 108, 27, 26, 色("#79512A"), 887);
+        Button[] 阶数按钮 = new Button[10];
+        for (int i = 0; i < 10; i++)
+        {
+            int 列 = i % 5;
+            float y = i < 5 ? 470 : 539;
+            阶数按钮[i] = 复选行(win, "阶数_" + 阶数名[i], 阶数名[i], 列x[列], y, 列宽[列], i < 9);
+        }
+
+        // ---------- 自动分解（全部不选）
+        文(win, "自动分解", "自动分解", 361, 653, 108, 27, 26, 色("#79512A"), 796);
+        Button[] 自动按钮 = new Button[5];
+        for (int i = 0; i < 5; i++)
+            自动按钮[i] = 复选行(win, "自动_" + 品质名[i], 品质名[i], 列x[i], 638, 列宽[i], false);
+
+        // ---------- 底部操作
+        图(win, "底部分隔线", "02_独立花饰与分隔线/0022_横向分隔线_1278x1.png", 321, 734, 1278, 1);
+        Button 取消 = 按钮(win, "取消Button", 739, 752, 210, 70, null);
+        图(取消.transform, "底", "03_按钮与状态/0081_操作按钮_210x70.png", 0, 0, 210, 70);
+        文(取消.transform, "文字", "取消", 77, 19, 55, 26, 26, 色("#FFEDC6"), 740);
+        Button 确认 = 按钮(win, "确认分解Button", 970, 750, 214, 74, null);
+        图(确认.transform, "底", "03_按钮与状态/0082_操作按钮_214x74.png", 0, 0, 214, 74);
+        文(确认.transform, "文字", "确认分解", 52, 21, 109, 26, 26, 色("#FFEDC6"), 884);
+
+        // ---------- 接线
+        矿工装备分解弹窗 组件 = win.GetComponent<矿工装备分解弹窗>();
+        if (组件 == null)
+        {
+            log.AppendLine("缺组件：矿工装备分解弹窗");
+            return;
+        }
+
+        SerializedObject so = new SerializedObject(组件);
+        SerializedProperty 品质 = so.FindProperty("品质Button");
+        SerializedProperty 阶数 = so.FindProperty("阶数Button");
+        品质.arraySize = 5;
+        阶数.arraySize = 10;
+        for (int i = 0; i < 5; i++) 品质.GetArrayElementAtIndex(i).objectReferenceValue = 品质按钮[i];
+        for (int i = 0; i < 10; i++) 阶数.GetArrayElementAtIndex(i).objectReferenceValue = 阶数按钮[i];
+        so.FindProperty("分解Button").objectReferenceValue = 确认;
+        so.FindProperty("maskButton").objectReferenceValue = 遮罩;
+        string[] 自动字段 = { "矿工装备自动分解白", "矿工装备自动分解蓝", "矿工装备自动分解橙", "矿工装备自动分解红", "矿工装备自动分解彩" };
+        for (int i = 0; i < 5; i++) so.FindProperty(自动字段[i]).objectReferenceValue = 自动按钮[i];
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        win.gameObject.SetActive(false);
+        log.AppendLine("装备分解：品质5/阶数10/自动分解5/确认分解/mask 已接线；取消与关闭按钮为视觉（原脚本无字段）");
+    }
+
+    [MenuItem("工具/灵矿场装备分解截图")]
+    public static void 菜单截图装备分解()
+    {
+        Debug.Log(截图装备分解("D:/TFSSS"));
+    }
+
+    /// <summary>装备分解对照截图：矿工管理页骨架 + 分解浮层（勾选态与设计稿一致）。</summary>
+    public static string 截图装备分解(string 输出目录)
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(预制体路径);
+        GameObject go = Object.Instantiate(prefab);
+        Transform canvas = go.transform.GetChild(0);
+        foreach (Transform c in canvas) c.gameObject.SetActive(false);
+        Transform 管理 = canvas.Find("矿工管理弹窗");
+        if (管理 != null) 管理.gameObject.SetActive(true);
+        Transform 分解 = canvas.Find("矿工装备分解弹窗");
+        if (分解 == null) return "缺节点：矿工装备分解弹窗，请先执行装备分解拼装";
+        分解.gameObject.SetActive(true);
+        分解.SetAsLastSibling();
+
+        void 置层(Transform t)
+        {
+            t.gameObject.layer = 5;
+            foreach (Transform c in t) 置层(c);
+        }
+        置层(go.transform);
+
+        GameObject 相机节点 = new GameObject("装备分解截图相机", typeof(Camera));
+        Camera 相机 = 相机节点.GetComponent<Camera>();
+        相机.orthographic = true;
+        相机.orthographicSize = 5.4f;
+        相机.cullingMask = 1 << 5;
+        相机.clearFlags = CameraClearFlags.SolidColor;
+        相机.backgroundColor = new Color(0.08f, 0.1f, 0.09f, 1);
+        相机节点.transform.position = new Vector3(0, 0, -10);
+        相机节点.transform.rotation = Quaternion.identity;
+
+        Canvas 画布 = canvas.GetComponent<Canvas>();
+        画布.renderMode = RenderMode.ScreenSpaceCamera;
+        画布.worldCamera = 相机;
+        画布.planeDistance = 20;
+        画布.scaleFactor = 1;
+        CanvasScaler 缩放 = canvas.GetComponent<CanvasScaler>();
+        if (缩放 != null)
+        {
+            缩放.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            缩放.scaleFactor = 1;
+        }
+
+        Canvas.ForceUpdateCanvases();
+        RenderTexture rt = new RenderTexture(1920, 1080, 24);
+        相机.targetTexture = rt;
+        相机.Render();
+        RenderTexture.active = rt;
+        Texture2D tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+        tex.Apply();
+        System.IO.File.WriteAllBytes(输出目录 + "/灵矿场装备分解_拼装对照.png", tex.EncodeToPNG());
+        RenderTexture.active = null;
+        相机.targetTexture = null;
+        Object.DestroyImmediate(rt);
+        Object.DestroyImmediate(tex);
+
+        Object.DestroyImmediate(go);
+        Object.DestroyImmediate(相机节点);
+        return "截图完成";
+    }
+
     // ---------------------------------------------------------------- 宝物 item
 
     static void 重建当前佩戴宝物item(StringBuilder log)
