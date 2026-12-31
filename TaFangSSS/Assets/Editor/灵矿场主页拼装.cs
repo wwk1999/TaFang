@@ -3747,6 +3747,480 @@ public static class 灵矿场主页拼装
         return "截图完成";
     }
 
+    // ---------------------------------------------------------------- 装备对比（悬浮窗）
+
+    const string 装备对比预制体路径 = "Assets/Resources/Prefabs/Window/灵矿场/装备对比信息弹窗.prefab";
+
+    [MenuItem("工具/灵矿场装备对比拼装")]
+    public static void 菜单执行装备对比()
+    {
+        Debug.Log(执行装备对比());
+    }
+
+    /// <summary>装备对比（悬浮窗）：左右两栏装备信息，左＝穿戴中，右＝选中装备。</summary>
+    public static string 执行装备对比()
+    {
+        字体 = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(字体路径);
+        提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
+        StringBuilder log = new StringBuilder();
+        if (字体 == null) log.AppendLine("字体缺失");
+        if (提亮材质 == null) log.AppendLine("提亮材质缺失");
+
+        导入改动 = 0;
+        规范切图导入(log);
+        规范共享导入(log);
+        if (导入改动 > 0)
+        {
+            log.AppendLine("切图刚重新导入，为避免引用丢失，请再执行一次");
+            return log.ToString();
+        }
+
+        GameObject root = PrefabUtility.LoadPrefabContents(装备对比预制体路径);
+        if (root == null)
+        {
+            log.AppendLine("缺预制体：装备对比信息弹窗");
+            return log.ToString();
+        }
+
+        try
+        {
+            重建装备对比弹窗(root, log);
+            PrefabUtility.SaveAsPrefabAsset(root, 装备对比预制体路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        log.AppendLine("完成");
+        return log.ToString();
+    }
+
+    /// <summary>对比栏属性行：名称 / 无暇 / 差值标记 / 数值 / 进度条 + 百分比。</summary>
+    static 装备属性Item 对比属性行(Transform 栏, string 名, float y, string 值, float 比例)
+    {
+        RectTransform 行 = 节点(栏, 名);
+        定位(行, 42, y, 341, 58);
+
+        装备属性Item item = 行.gameObject.AddComponent<装备属性Item>();
+        item.name = 文(行, "name", 名, 0, 0, 126, 26, 18, 色("#2E4A3F"));
+        item.name.alignment = TextAlignmentOptions.Left;
+
+        item.无暇 = 文(行, "无暇", "无暇", 80, 2, 46, 21, 15, 色("#3F7A4E"));
+        item.无暇.alignment = TextAlignmentOptions.Left;
+        item.无暇.gameObject.SetActive(false);
+
+        item.差值底 = 纯色(行, "差值底", 128, 2, 61, 22, new Color(0.86f, 0.91f, 0.83f, 0.95f));
+        item.差值底.gameObject.SetActive(false);
+        item.差值 = 文(行, "差值", "↑399", 128, 2, 61, 22, 15, 色("#3D7A4E"));
+        item.差值.gameObject.SetActive(false);
+
+        item.count = 文(行, "count", 值, 218, 0, 123, 26, 22, 色("#1D544C"));
+        item.count.alignment = TextAlignmentOptions.Right;
+
+        图(行, "进度底", "06_进度组件/0019_进度底_505x10.png", 0, 29, 298, 8);
+        Image 填充条 = 图(行, "进度条", "06_进度组件/0020_进度填充_257x20.png", 0, 27, 298, 11);
+        填充(填充条, 比例);
+        item.进度条 = 填充条;
+
+        item.进度百分比 = 文(行, "进度百分比", "", 301, 26, 40, 19, 15, 色("#6E7A6B"));
+        item.进度百分比.alignment = TextAlignmentOptions.Right;
+
+        // 旧脚本仍会写入的字段，保留透明节点避免空引用
+        item.左值 = 文(行, "左值", "", 0, 0, 2, 2, 8, new Color(1, 1, 1, 0));
+        item.右值 = 文(行, "右值", "", 0, 0, 2, 2, 8, new Color(1, 1, 1, 0));
+        return item;
+    }
+
+    static void 重建对比栏(Transform 栏, string 标题文本, int 标题Key, bool 右栏, StringBuilder log)
+    {
+        清空(栏);
+        const float 宽 = 424, 高 = 610;
+        Color 深绿 = 色("#1E4A40");
+        Color 金 = 色("#C9A868");
+
+        // ---------- 纸面
+        纯色(栏, "纸面", 0, 0, 宽, 高, new Color(0.949f, 0.925f, 0.855f, 0.95f));
+
+        // ---------- 标题条（左深绿 / 右棕）
+        纯色(栏, "标题条", 0, 0, 宽, 55, 右栏 ? 色("#8E5A28") : 深绿);
+        纯色(栏, "标题条高光", 0, 0, 宽, 28, new Color(1, 1, 1, 0.05f));
+        图(栏, "标题花饰", "02_独立花饰与分隔线/0020_标题两侧花饰_322x11.png", 110, 24, 203, 6);
+        文(栏, "标题", 标题文本, 0, 11, 宽, 34, 23, 色("#FFE3A6"), 标题Key);
+        纯色(栏, "标题下金线", 0, 53, 宽, 2, 金);
+        if (右栏) 图(栏, "关闭", "03_按钮与状态/0026_关闭按钮_20x20.png", 388, 18, 19, 19);
+
+        // ---------- 物品卡
+        Image 品质底 = 图(栏, "bg", "04_品质与物品/0001_品质图框_119x119.png", 30, 85, 102, 102);
+        Image 图标 = 空图(栏, "icon", 38, 93, 86, 86);
+        纯色(栏, "阶数底", 89, 166, 43, 20, new Color(0.13f, 0.16f, 0.13f, 0.92f));
+        TextMeshProUGUI 阶数 = 文(栏, "阶数", "五阶", 89, 166, 43, 20, 15, 色("#F4DCA6"));
+        TextMeshProUGUI 名称 = 文(栏, "name", "太虚道袍", 152, 104, 254, 35, 26, 色("#2C4A3E"));
+        名称.alignment = TextAlignmentOptions.Left;
+        TextMeshProUGUI 副标题 = 文(栏, "类型count", "衣服  |  全脉矿工", 154, 147, 254, 23, 17, 色("#6E7A6B"));
+        副标题.alignment = TextAlignmentOptions.Left;
+
+        TextMeshProUGUI 介绍 = 文(栏, "info", "以太虚之气织成的道袍。\n穿戴后可提升矿工的开采效率。", 42, 194, 341, 77, 17, 色("#5A6553"));
+        介绍.alignment = TextAlignmentOptions.TopLeft;
+        介绍.enableWordWrapping = true;
+
+        // ---------- 四条属性（视觉顺序按美术稿：挖掘速度 / 固定收益 / 成长速度 / 挖宝速度）
+        string[] 名 = { "挖掘速度", "固定收益", "成长速度", "挖宝速度" };
+        string[] 示例值 = { "9600", "8250", "7150", "8200" };
+        float[] 示例比例 = { 0.96f, 0.82f, 0.71f, 0.82f };
+        int[] 属性序号 = { 0, 3, 2, 1 };   // 属性数组顺序：挖掘速度 / 挖矿时间 / 成长速度 / 固定收益
+        装备属性Item[] 属性 = new 装备属性Item[4];
+        for (int i = 0; i < 4; i++)
+        {
+            属性[属性序号[i]] = 对比属性行(栏, 名[i], 279 + i * 58, 示例值[i], 示例比例[i]);
+        }
+
+        // ---------- 分解所得
+        图(栏, "底部分隔线", "02_独立花饰与分隔线/0019_横向分隔线_1278x2.png", 42, 508, 341, 2);
+        TextMeshProUGUI 分解标签 = 文(栏, "分解所得", "分解所得", 42, 514, 125, 22, 17, 色("#5A6553"), 935);
+        分解标签.alignment = TextAlignmentOptions.Left;
+        TextMeshProUGUI 粉尘 = 文(栏, "粉尘", "<color=#A9762F>455</color> 粉尘", 218, 512, 165, 26, 18, 色("#5A6553"));
+        粉尘.alignment = TextAlignmentOptions.Right;
+
+        // ---------- 底部操作条
+        纯色(栏, "底栏金线", 0, 553, 宽, 2, 金);
+        纯色(栏, "底栏", 0, 554, 宽, 54, 深绿);
+        TextMeshProUGUI 底栏左 = 文(栏, "底栏左", 右栏 ? "左键佩戴" : "当前穿戴", 26, 569, 160, 27, 18, 色("#FFE3A6"), 右栏 ? 934 : 933);
+        底栏左.alignment = TextAlignmentOptions.Left;
+        if (右栏)
+        {
+            TextMeshProUGUI 底栏右 = 文(栏, "底栏右", "Shift + 左键分解", 224, 569, 174, 27, 17, 色("#FFE3A6"), 936);
+            底栏右.alignment = TextAlignmentOptions.Right;
+        }
+
+        // ---------- 外描边
+        纯色(栏, "外框·上", 0, 0, 宽, 2, 色("#3E5A4A"));
+        纯色(栏, "外框·下", 0, 高 - 2, 宽, 2, 色("#3E5A4A"));
+        纯色(栏, "外框·左", 0, 0, 2, 高, 色("#3E5A4A"));
+        纯色(栏, "外框·右", 宽 - 2, 0, 2, 高, 色("#3E5A4A"));
+
+        装备信息弹窗 组件 = 栏.GetComponent<装备信息弹窗>();
+        if (组件 == null)
+        {
+            log.AppendLine("对比栏缺组件：" + 栏.name);
+            return;
+        }
+
+        SerializedObject so = new SerializedObject(组件);
+        void 设(string 字段名, Object 值)
+        {
+            SerializedProperty p = so.FindProperty(字段名);
+            if (p == null) log.AppendLine("对比缺字段：" + 字段名);
+            else p.objectReferenceValue = 值;
+        }
+
+        设("bg", 品质底);
+        设("icon", 图标);
+        设("阶数", 阶数);
+        设("name", 名称);
+        设("类型count", 副标题);
+        设("info", 介绍);
+        设("粉尘", 粉尘);
+        SerializedProperty 列表 = so.FindProperty("属性");
+        列表.arraySize = 4;
+        for (int i = 0; i < 4; i++) 列表.GetArrayElementAtIndex(i).objectReferenceValue = 属性[i];
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    static void 重建装备对比弹窗(GameObject root, StringBuilder log)
+    {
+        RectTransform 根 = root.GetComponent<RectTransform>();
+        根.anchorMin = new Vector2(0.5f, 0.5f);
+        根.anchorMax = new Vector2(0.5f, 0.5f);
+        根.pivot = new Vector2(0.5f, 0.5f);
+        根.sizeDelta = new Vector2(864, 610);
+        根.anchoredPosition = Vector2.zero;
+
+        Transform 左 = root.transform.Find("穿戴装备");
+        Transform 右 = root.transform.Find("选中装备");
+        if (左 == null || 右 == null)
+        {
+            log.AppendLine("缺节点：穿戴装备 / 选中装备");
+            return;
+        }
+
+        List<GameObject> 多余 = new List<GameObject>();
+        foreach (Transform c in root.transform) if (c != 左 && c != 右) 多余.Add(c.gameObject);
+        foreach (GameObject o in 多余) Object.DestroyImmediate(o);
+
+        定位固定((RectTransform)左, 0, 0, 424, 610);
+        定位固定((RectTransform)右, 440, 0, 424, 610);
+        重建对比栏(左, "穿戴中", 930, false, log);
+        重建对比栏(右, "选中装备", 931, true, log);
+
+        log.AppendLine("装备对比：左右两栏重建并接线（左=穿戴中，右=选中装备）");
+    }
+
+    [MenuItem("工具/灵矿场装备对比截图")]
+    public static void 菜单截图装备对比()
+    {
+        Debug.Log(截图装备对比("D:/TFSSS"));
+    }
+
+    /// <summary>装备对比对照截图：矿工管理页作背景，对比浮窗按设计位置摆放。</summary>
+    public static string 截图装备对比(string 输出目录)
+    {
+        GameObject 主预制体 = AssetDatabase.LoadAssetAtPath<GameObject>(预制体路径);
+        GameObject 主实例 = Object.Instantiate(主预制体);
+        Transform canvas = 主实例.transform.GetChild(0);
+        foreach (Transform c in canvas) c.gameObject.SetActive(false);
+        Transform 管理 = canvas.Find("矿工管理弹窗");
+        if (管理 != null) 管理.gameObject.SetActive(true);
+
+        GameObject 弹窗预制体 = AssetDatabase.LoadAssetAtPath<GameObject>(装备对比预制体路径);
+        if (弹窗预制体 == null) return "缺预制体：装备对比信息弹窗";
+        GameObject 弹窗 = Object.Instantiate(弹窗预制体, canvas);
+        RectTransform rt = 弹窗.GetComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0.5f, 0.5f);
+        rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.localPosition = Vector2.zero;
+        弹窗.transform.SetAsLastSibling();
+
+        // 模拟一组对比数据：左＝穿戴中五阶「太虚道袍」，右＝选中六阶「紫霄灵甲」
+        Sprite[] 衣服图 = Resources.LoadAll<Sprite>("Sprite/灵矿场/矿工装备/衣服");
+        void 填栏(Transform 栏, string 装备名, string 阶数名, string 介绍, int 图标阶数,
+            string[] 值, float[] 比例, int[] 百分比, bool[] 无暇, string[] 差, int[] 方向)
+        {
+            栏.Find("icon").GetComponent<Image>().sprite =
+                图标阶数 > 0 && 图标阶数 <= 衣服图.Length ? 衣服图[图标阶数 - 1] : null;
+            栏.Find("阶数").GetComponent<TextMeshProUGUI>().text = 阶数名;
+            栏.Find("name").GetComponent<TextMeshProUGUI>().text = 装备名;
+            栏.Find("类型count").GetComponent<TextMeshProUGUI>().text = "衣服  |  全脉矿工";
+            栏.Find("info").GetComponent<TextMeshProUGUI>().text = 介绍;
+            栏.Find("粉尘").GetComponent<TextMeshProUGUI>().text = "<color=#A9762F>455</color> 粉尘";
+
+            string[] 名 = { "挖掘速度", "固定收益", "成长速度", "挖宝速度" };
+            for (int i = 0; i < 名.Length; i++)
+            {
+                装备属性Item item = 栏.Find(名[i]).GetComponent<装备属性Item>();
+                item.count.text = 值[i];
+                item.进度条.fillAmount = 比例[i];
+                item.进度百分比.text = 百分比[i] + "%";
+                item.无暇.gameObject.SetActive(无暇[i]);
+                item.无暇.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType.荒品);
+                if (差[i] == null) item.隐藏差值();
+                else item.Set差值显示(差[i], 方向[i]);
+            }
+        }
+
+        填栏(弹窗.transform.Find("穿戴装备"), "太虚道袍", "五阶",
+            "以太虚之气织成的道袍。\n穿戴后可提升矿工的开采效率。", 5,
+            new[] { "9600", "8250", "7150", "8200" }, new[] { 0.96f, 0.82f, 0.71f, 0.82f },
+            new[] { 96, 82, 71, 82 }, new[] { true, false, false, false },
+            new string[] { null, null, null, null }, new[] { 0, 0, 0, 0 });
+        填栏(弹窗.transform.Find("选中装备"), "紫霄灵甲", "六阶",
+            "甲上雷纹可护住心脉。\n穿戴后可提升矿工的挖宝速度。", 6,
+            new[] { "9999", "7900", "7150", "9520" }, new[] { 0.99f, 0.79f, 0.71f, 0.95f },
+            new[] { 99, 79, 71, 95 }, new[] { false, false, false, true },
+            new[] { "↑399", "↓350", "持平", "↑1320" }, new[] { 1, -1, 0, 1 });
+
+        void 置层(Transform t)
+        {
+            t.gameObject.layer = 5;
+            foreach (Transform c in t) 置层(c);
+        }
+        置层(主实例.transform);
+
+        GameObject 相机节点 = new GameObject("装备对比截图相机", typeof(Camera));
+        Camera 相机 = 相机节点.GetComponent<Camera>();
+        相机.orthographic = true;
+        相机.orthographicSize = 5.4f;
+        相机.cullingMask = 1 << 5;
+        相机.clearFlags = CameraClearFlags.SolidColor;
+        相机.backgroundColor = new Color(0.08f, 0.1f, 0.09f, 1);
+        相机节点.transform.position = new Vector3(0, 0, -10);
+        相机节点.transform.rotation = Quaternion.identity;
+
+        Canvas 画布 = canvas.GetComponent<Canvas>();
+        画布.renderMode = RenderMode.ScreenSpaceCamera;
+        画布.worldCamera = 相机;
+        画布.planeDistance = 20;
+        画布.scaleFactor = 1;
+        CanvasScaler 缩放 = canvas.GetComponent<CanvasScaler>();
+        if (缩放 != null)
+        {
+            缩放.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            缩放.scaleFactor = 1;
+        }
+
+        Canvas.ForceUpdateCanvases();
+        RenderTexture rt2 = new RenderTexture(1920, 1080, 24);
+        相机.targetTexture = rt2;
+        相机.Render();
+        RenderTexture.active = rt2;
+        Texture2D tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+        tex.Apply();
+        System.IO.File.WriteAllBytes(输出目录 + "/灵矿场装备对比_拼装对照.png", tex.EncodeToPNG());
+        RenderTexture.active = null;
+        相机.targetTexture = null;
+        Object.DestroyImmediate(rt2);
+        Object.DestroyImmediate(tex);
+
+        Object.DestroyImmediate(主实例);
+        Object.DestroyImmediate(相机节点);
+        return "截图完成";
+    }
+
+    // ---------------------------------------------------------------- 矿工管理item 星级
+
+    [MenuItem("工具/灵矿场矿工管理item星级")]
+    public static void 菜单矿工管理星级()
+    {
+        Debug.Log(执行矿工管理星级());
+    }
+
+    /// <summary>把 矿工管理item 的星级行从条目外（y=-118 超出 129 高）移进条目内并置于最上层。</summary>
+    public static string 执行矿工管理星级()
+    {
+        StringBuilder log = new StringBuilder();
+        GameObject root = PrefabUtility.LoadPrefabContents(矿工管理item路径);
+        try
+        {
+            Transform bg = root.transform.Find("bg");
+            Transform 星 = bg != null ? bg.Find("星级") : null;
+            if (星 == null)
+            {
+                log.AppendLine("缺节点：bg/星级");
+                return log.ToString();
+            }
+
+            RectTransform rt = (RectTransform)星;
+            rt.anchorMin = new Vector2(0, 1);
+            rt.anchorMax = new Vector2(0, 1);
+            rt.pivot = new Vector2(0f, 1f);
+            rt.anchoredPosition = new Vector2(0, -100);
+            rt.sizeDelta = new Vector2(309, 28);
+            星.gameObject.SetActive(true);
+            星.SetAsLastSibling();
+
+            log.AppendLine("星级：位置 (0,-100) 尺寸 309x28，已激活并移入条目最上层");
+            PrefabUtility.SaveAsPrefabAsset(root, 矿工管理item路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        log.AppendLine("完成");
+        return log.ToString();
+    }
+
+    [MenuItem("工具/灵矿场矿工管理item星级截图")]
+    public static void 菜单截图矿工管理星级()
+    {
+        Debug.Log(截图矿工管理星级("D:/TFSSS"));
+    }
+
+    /// <summary>星级对照截图：竖排 3 个矿工管理item，填入不同数量星级。</summary>
+    public static string 截图矿工管理星级(string 输出目录)
+    {
+        GameObject 主预制体 = AssetDatabase.LoadAssetAtPath<GameObject>(预制体路径);
+        GameObject 主实例 = Object.Instantiate(主预制体);
+        Transform canvas = 主实例.transform.GetChild(0);
+        foreach (Transform c in canvas) c.gameObject.SetActive(false);
+        Transform 管理 = canvas.Find("矿工管理弹窗");
+        if (管理 != null) 管理.gameObject.SetActive(true);
+
+        GameObject item预制体 = AssetDatabase.LoadAssetAtPath<GameObject>(矿工管理item路径);
+        GameObject 星预制体 = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Prefabs/Window/技能树/功法星级item.prefab");
+        string[] 名字 = { "太白金星", "多宝矿工", "守脉矿工" };
+
+        for (int i = 0; i < 3; i++)
+        {
+            GameObject 项 = Object.Instantiate(item预制体, canvas);
+            RectTransform rt = 项.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.localPosition = new Vector2(-520, 240 - i * 150);
+
+            Transform bg = 项.transform.Find("bg");
+            var 名 = bg.Find("name").GetComponent<TextMeshProUGUI>();
+            名.text = 名字[i];
+            bg.Find("等级").GetComponent<TextMeshProUGUI>().text = "LV." + (108 - i);
+            bg.Find("阶数").GetComponent<TextMeshProUGUI>().text = "九阶";
+            bg.Find("选中").gameObject.SetActive(false);
+
+            Transform 星 = bg.Find("星级");
+            星.gameObject.SetActive(true);
+            for (int k = 0; k < 星.childCount; k++) Object.DestroyImmediate(星.GetChild(k).gameObject);
+            int 数量 = 3 + i * 3;
+            for (int k = 0; k < 数量; k++)
+            {
+                GameObject s = Object.Instantiate(星预制体, 星);
+                ((RectTransform)s.transform).sizeDelta = new Vector2(20, 20);
+                var si = s.GetComponent<功法星级item>();
+                if (si != null)
+                {
+                    si.功法星级Type = k < 1 ? 功法星级Type.钻石 : (k < 3 ? 功法星级Type.太阳 : 功法星级Type.星星);
+                    si.SetItem();
+                    // 编辑模式 ResourcesConfig 静态字段未初始化，这里直接从资源补图
+                    if (si.image != null && si.image.sprite == null)
+                        si.image.sprite = Resources.Load<Sprite>("Sprite/星级icon/" + (k < 1 ? "钻石" : (k < 3 ? "太阳" : "星星")));
+                }
+            }
+            项.transform.SetAsLastSibling();
+        }
+
+        void 置层(Transform t)
+        {
+            t.gameObject.layer = 5;
+            foreach (Transform c in t) 置层(c);
+        }
+        置层(主实例.transform);
+
+        GameObject 相机节点 = new GameObject("星级截图相机", typeof(Camera));
+        Camera 相机 = 相机节点.GetComponent<Camera>();
+        相机.orthographic = true;
+        相机.orthographicSize = 5.4f;
+        相机.cullingMask = 1 << 5;
+        相机.clearFlags = CameraClearFlags.SolidColor;
+        相机.backgroundColor = new Color(0.08f, 0.1f, 0.09f, 1);
+        相机节点.transform.position = new Vector3(0, 0, -10);
+        相机节点.transform.rotation = Quaternion.identity;
+
+        Canvas 画布 = canvas.GetComponent<Canvas>();
+        画布.renderMode = RenderMode.ScreenSpaceCamera;
+        画布.worldCamera = 相机;
+        画布.planeDistance = 20;
+        画布.scaleFactor = 1;
+        CanvasScaler 缩放 = canvas.GetComponent<CanvasScaler>();
+        if (缩放 != null)
+        {
+            缩放.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            缩放.scaleFactor = 1;
+        }
+
+        Canvas.ForceUpdateCanvases();
+        RenderTexture rt2 = new RenderTexture(1920, 1080, 24);
+        相机.targetTexture = rt2;
+        相机.Render();
+        RenderTexture.active = rt2;
+        Texture2D tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+        tex.Apply();
+        System.IO.File.WriteAllBytes(输出目录 + "/灵矿场矿工管理item星级.png", tex.EncodeToPNG());
+        RenderTexture.active = null;
+        相机.targetTexture = null;
+        Object.DestroyImmediate(rt2);
+        Object.DestroyImmediate(tex);
+
+        Object.DestroyImmediate(主实例);
+        Object.DestroyImmediate(相机节点);
+        return "截图完成";
+    }
+
     // ---------------------------------------------------------------- 宝物 item
 
     static void 重建当前佩戴宝物item(StringBuilder log)
@@ -4219,6 +4693,15 @@ public static class 灵矿场主页拼装
         rt.anchorMax = new Vector2(0, 1);
         rt.pivot = new Vector2(0, 1);
         return rt;
+    }
+
+    static void 定位固定(RectTransform rt, float x, float y, float w, float h)
+    {
+        rt.anchorMin = new Vector2(0, 1);
+        rt.anchorMax = new Vector2(0, 1);
+        rt.pivot = new Vector2(0, 1);
+        rt.anchoredPosition = new Vector2(x, -y);
+        rt.sizeDelta = new Vector2(w, h);
     }
 
     static void 定位(RectTransform rt, float x, float y, float w, float h)

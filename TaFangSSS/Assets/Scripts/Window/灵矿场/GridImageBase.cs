@@ -88,12 +88,31 @@ public abstract class GridImageBase : MonoBehaviour, IPointerClickHandler, IPoin
                 targetCanvas.worldCamera,
                 out localPoint))
         {
-            rectTransform.localPosition = localPoint;
+            rectTransform.localPosition = 限制在画布内(canvasRect, rectTransform, localPoint);
         }
         else
         {
             rectTransform.position = mousePosition + popupOffset;
         }
+    }
+
+    // 弹窗不允许超出界面边界：按轴心把弹窗矩形夹进画布内（留 10px 边距）
+    private static Vector2 限制在画布内(RectTransform 画布, RectTransform 弹窗, Vector2 位置)
+    {
+        const float 边距 = 10f;
+        Rect 区域 = 画布.rect;
+        Vector2 尺寸 = 弹窗.rect.size;
+        Vector2 轴心 = 弹窗.pivot;
+        Vector2 锚点 = new Vector2(
+            区域.xMin + 区域.width * 弹窗.anchorMin.x,
+            区域.yMin + 区域.height * 弹窗.anchorMin.y);
+        float 最小X = 区域.xMin + 边距 + 尺寸.x * 轴心.x - 锚点.x;
+        float 最大X = 区域.xMax - 边距 - 尺寸.x * (1f - 轴心.x) - 锚点.x;
+        float 最小Y = 区域.yMin + 边距 + 尺寸.y * 轴心.y - 锚点.y;
+        float 最大Y = 区域.yMax - 边距 - 尺寸.y * (1f - 轴心.y) - 锚点.y;
+        if (最大X < 最小X) 最大X = 最小X = 区域.center.x - 锚点.x;
+        if (最大Y < 最小Y) 最大Y = 最小Y = 区域.center.y - 锚点.y;
+        return new Vector2(Mathf.Clamp(位置.x, 最小X, 最大X), Mathf.Clamp(位置.y, 最小Y, 最大Y));
     }
 
     private void OnDisable()

@@ -17,40 +17,48 @@ public class 装备对比信息弹窗 : MonoBehaviour
          穿戴装备1111.gameObject.SetActive(false);
          选中装备.gameObject.SetActive(true);
          选中装备.矿工装备 = 选中矿工装备;
+         选中装备.对比装备 = null;
+         选中装备.所属矿工 = null;
          选中装备.SetItem();
+         return;
+      }
+
+      矿工装备 穿戴装备 = null;
+      switch (选中矿工装备.矿工装备Type)
+      {
+         case 矿工装备Type.护手:
+            穿戴装备 = 当前矿工.护手;
+            break;
+         case 矿工装备Type.稿子:
+            穿戴装备 = 当前矿工.稿子;
+            break;
+         case 矿工装备Type.衣服:
+            穿戴装备 = 当前矿工.衣服;
+            break;
+         case 矿工装备Type.罗盘:
+            穿戴装备 = 当前矿工.罗盘;
+            break;
+      }
+
+      选中装备.gameObject.SetActive(true);
+      选中装备.矿工装备 = 选中矿工装备;
+      选中装备.对比装备 = 穿戴装备;
+      选中装备.所属矿工 = 当前矿工;
+
+      if (穿戴装备 != null)
+      {
+         穿戴装备1111.gameObject.SetActive(true);
+         穿戴装备1111.矿工装备 = 穿戴装备;
+         穿戴装备1111.对比装备 = null;
+         穿戴装备1111.所属矿工 = 当前矿工;
+         穿戴装备1111.SetItem();
       }
       else
       {
-         选中装备.gameObject.SetActive(true);
-         选中装备.矿工装备 = 选中矿工装备;
-         选中装备.SetItem();
-         矿工装备Type type = 选中矿工装备.矿工装备Type;
-         矿工装备 穿戴装备 = null;
-         switch (type)
-         {
-            case 矿工装备Type.护手:
-               穿戴装备 = 当前矿工.护手;
-               break;
-            case 矿工装备Type.稿子:
-               穿戴装备 = 当前矿工.稿子;
-               break;
-            case 矿工装备Type.衣服:
-               穿戴装备 = 当前矿工.衣服;
-               break;
-            case 矿工装备Type.罗盘:
-               穿戴装备 = 当前矿工.罗盘;
-               break;
-         }
-         if (穿戴装备 != null)
-         {
-            穿戴装备1111.gameObject.SetActive(true);
-            穿戴装备1111.矿工装备 = 穿戴装备;
-            穿戴装备1111.SetItem();
-         }
-         else
-         {
-            穿戴装备1111.gameObject.SetActive(false);
-         }
+         穿戴装备1111.gameObject.SetActive(false);
       }
+
+      // 选中装备最后刷新，才能拿到穿戴装备的数值算差值
+      选中装备.SetItem();
    }
 }
