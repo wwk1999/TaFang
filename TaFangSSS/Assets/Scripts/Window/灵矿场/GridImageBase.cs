@@ -80,15 +80,15 @@ public abstract class GridImageBase : MonoBehaviour, IPointerClickHandler, IPoin
         RectTransform rectTransform = currentPopup.GetComponent<RectTransform>();
         if (rectTransform == null) return;
 
-        Vector2 localPoint;
         RectTransform canvasRect = targetCanvas.GetComponent<RectTransform>();
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+        Vector3 worldPoint;
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(
                 canvasRect,
                 mousePosition + popupOffset,
                 targetCanvas.worldCamera,
-                out localPoint))
+                out worldPoint))
         {
-            rectTransform.localPosition = 限制在画布内(canvasRect, rectTransform, localPoint);
+            rectTransform.position = 限制在画布内(canvasRect, rectTransform, worldPoint);
         }
         else
         {
@@ -96,23 +96,24 @@ public abstract class GridImageBase : MonoBehaviour, IPointerClickHandler, IPoin
         }
     }
 
-    // 弹窗不允许超出界面边界：按轴心把弹窗矩形夹进画布内（留 10px 边距）
-    private static Vector2 限制在画布内(RectTransform 画布, RectTransform 弹窗, Vector2 位置)
+    // 弹窗轴心跟随鼠标，且整体不超出界面边界；全部用世界坐标换算，不受锚点设置影响
+    private static Vector3 限制在画布内(RectTransform 画布, RectTransform 弹窗, Vector3 世界点)
     {
         const float 边距 = 10f;
         Rect 区域 = 画布.rect;
         Vector2 尺寸 = 弹窗.rect.size;
         Vector2 轴心 = 弹窗.pivot;
-        Vector2 锚点 = new Vector2(
-            区域.xMin + 区域.width * 弹窗.anchorMin.x,
-            区域.yMin + 区域.height * 弹窗.anchorMin.y);
-        float 最小X = 区域.xMin + 边距 + 尺寸.x * 轴心.x - 锚点.x;
-        float 最大X = 区域.xMax - 边距 - 尺寸.x * (1f - 轴心.x) - 锚点.x;
-        float 最小Y = 区域.yMin + 边距 + 尺寸.y * 轴心.y - 锚点.y;
-        float 最大Y = 区域.yMax - 边距 - 尺寸.y * (1f - 轴心.y) - 锚点.y;
-        if (最大X < 最小X) 最大X = 最小X = 区域.center.x - 锚点.x;
-        if (最大Y < 最小Y) 最大Y = 最小Y = 区域.center.y - 锚点.y;
-        return new Vector2(Mathf.Clamp(位置.x, 最小X, 最大X), Mathf.Clamp(位置.y, 最小Y, 最大Y));
+        Vector3 局部 = 画布.InverseTransformPoint(世界点);
+        float 最小X = 区域.xMin + 边距 + 尺寸.x * 轴心.x;
+        float 最大X = 区域.xMax - 边距 - 尺寸.x * (1f - 轴心.x);
+        float 最小Y = 区域.yMin + 边距 + 尺寸.y * 轴心.y;
+        float 最大Y = 区域.yMax - 边距 - 尺寸.y * (1f - 轴心.y);
+        if (最大X < 最小X) 最小X = 最大X = 区域.center.x;
+        if (最大Y < 最小Y) 最小Y = 最大Y = 区域.center.y;
+
+        局部.x = Mathf.Clamp(局部.x, 最小X, 最大X);
+        局部.y = Mathf.Clamp(局部.y, 最小Y, 最大Y);
+        return 画布.TransformPoint(局部);
     }
 
     private void OnDisable()

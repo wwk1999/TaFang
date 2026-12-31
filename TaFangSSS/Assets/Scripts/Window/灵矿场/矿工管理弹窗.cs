@@ -364,11 +364,25 @@ public class 矿工管理弹窗 : MonoBehaviour
 
     private void 刷新筛选按钮()
     {
-        全部Button.image.sprite = 当前类型 == 矿工装备Type.None ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
-        罗盘Button.image.sprite = 当前类型 == 矿工装备Type.罗盘 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
-        稿子Button.image.sprite = 当前类型 == 矿工装备Type.稿子 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
-        衣服Button.image.sprite = 当前类型 == 矿工装备Type.衣服 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
-        护手Button.image.sprite = 当前类型 == 矿工装备Type.护手 ? ResourcesConfig.灵矿场按钮亮 : ResourcesConfig.灵矿场按钮暗;
+        刷新筛选按钮(全部Button, 当前类型 == 矿工装备Type.None);
+        刷新筛选按钮(罗盘Button, 当前类型 == 矿工装备Type.罗盘);
+        刷新筛选按钮(稿子Button, 当前类型 == 矿工装备Type.稿子);
+        刷新筛选按钮(衣服Button, 当前类型 == 矿工装备Type.衣服);
+        刷新筛选按钮(护手Button, 当前类型 == 矿工装备Type.护手);
+    }
+
+    // 新美术：只有选中的页签有底板，文字选中金棕、未选中墨绿
+    private static void 刷新筛选按钮(Button 按钮, bool 选中)
+    {
+        if (按钮 == null) return;
+        Transform 底板 = 按钮.transform.Find("页签底");
+        if (底板 != null) 底板.gameObject.SetActive(选中);
+        Transform 文字 = 按钮.transform.Find("文字");
+        if (文字 != null)
+        {
+            TextMeshProUGUI 文本 = 文字.GetComponent<TextMeshProUGUI>();
+            if (文本 != null) 文本.color = 选中 ? new Color(0.514f, 0.314f, 0.125f) : new Color(0.137f, 0.247f, 0.231f);
+        }
     }
 
     public void 矿工管理Item点击(object[] obj)

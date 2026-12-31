@@ -1002,6 +1002,13 @@ public static class 灵矿场主页拼装
                 提亮.提亮材质 = 提亮材质;
             }
 
+            // 悬停词条说明浮窗，跟随鼠标
+            if (底.GetComponent<矿工招募词条itemImage>() == null)
+            {
+                矿工招募词条itemImage 悬浮 = 底.gameObject.AddComponent<矿工招募词条itemImage>();
+                悬浮.item = root.GetComponent<矿工招募词条item>();
+            }
+
             Transform 名 = 底.transform.Find("name");
             if (名 == null)
             {
@@ -1333,8 +1340,24 @@ public static class 灵矿场主页拼装
         for (int i = 0; i < 5; i++)
         {
             筛选按钮[i] = 按钮(背包, 筛选名[i], 筛选x[i], 602, 115, 55, null);
-            筛选按钮[i].image.sprite = i == 0 ? 载图("03_按钮与状态/0072_页签_115x60.png") : 载共享("按钮暗");
+            // 美术只给了「选中」页签底板，未选中的页签只有文字
+            Image 页签底 = 图(筛选按钮[i].transform, "页签底", "03_按钮与状态/0072_页签_115x60.png", 0, -1, 115, 60);
+            页签底.gameObject.SetActive(i == 0);
+            // 鼠标悬停的预选层：常态全透明，指针移入显示 08_通用交互/预选
+            筛选按钮[i].image.sprite = 载图("08_通用交互/预选.png");
             筛选按钮[i].image.color = Color.white;
+            筛选按钮[i].image.canvasRenderer.SetAlpha(0f);
+            筛选按钮[i].transition = Selectable.Transition.ColorTint;
+            筛选按钮[i].colors = new ColorBlock
+            {
+                normalColor = new Color(1, 1, 1, 0),
+                highlightedColor = new Color(1, 1, 1, 1),
+                pressedColor = new Color(1, 1, 1, 0.8f),
+                selectedColor = new Color(1, 1, 1, 0),
+                disabledColor = new Color(1, 1, 1, 0),
+                colorMultiplier = 1,
+                fadeDuration = 0.08f
+            };
             文(筛选按钮[i].transform, "文字", 筛选名[i], 0, 13, 115, 25, 25, 色(i == 0 ? "#835020" : "#233F3B"), 筛选Key[i]);
         }
 
@@ -1540,6 +1563,13 @@ public static class 灵矿场主页拼装
             设("阶数", 阶数);
             设("name", 名);
             so.ApplyModifiedPropertiesWithoutUndo();
+
+            // 悬停显示装备信息浮窗，跟随鼠标
+            if (框.GetComponent<当前装备itemImage>() == null)
+            {
+                当前装备itemImage 悬浮 = 框.gameObject.AddComponent<当前装备itemImage>();
+                悬浮.item = 组件;
+            }
 
             PrefabUtility.SaveAsPrefabAsset(root, 当前装备item路径);
         }
