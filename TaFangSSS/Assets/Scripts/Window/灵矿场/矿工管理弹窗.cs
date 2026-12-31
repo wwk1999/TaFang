@@ -25,7 +25,6 @@ public class 矿工管理弹窗 : MonoBehaviour
     public TextMeshProUGUI 最大经验;
     public Image 经验进度条;
     public Button exitButton;
-    public Button maskButton;
     public GameObject 矿工列表;
     public GameObject 当前装备;
     public Image 矿工立绘;
@@ -98,7 +97,6 @@ public class 矿工管理弹窗 : MonoBehaviour
             矿工装备分解弹窗.gameObject.SetActive(true);
         });
         exitButton.onClick.AddListener(() => gameObject.SetActive(false));
-        maskButton.onClick.AddListener(() => gameObject.SetActive(false));
         全部Button.onClick.AddListener(() => Set筛选(矿工装备Type.None));
         罗盘Button.onClick.AddListener(() => Set筛选(矿工装备Type.罗盘));
         稿子Button.onClick.AddListener(() => Set筛选(矿工装备Type.稿子));

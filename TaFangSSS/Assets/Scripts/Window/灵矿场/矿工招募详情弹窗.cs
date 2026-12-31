@@ -8,6 +8,9 @@ using UnityEngine.UI;
 
 public class 矿工招募详情弹窗 : MonoBehaviour
 {
+    public Button 保存设置;
+    public Button 重置Button;
+
     public Button 普通品质;
     public Button 稀有品质;
     public Button 罕见品质;
@@ -87,6 +90,34 @@ public class 矿工招募详情弹窗 : MonoBehaviour
         maskButton.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
+        });
+        保存设置.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+        重置Button.onClick.AddListener(() =>
+        {
+            PlayerData.S.自动招募白 = false;
+            PlayerData.S.自动招募蓝 = false;
+            PlayerData.S.自动招募橙 = false;
+            PlayerData.S.自动招募红 = false;
+            PlayerData.S.自动招募彩 = false;
+
+            PlayerData.S.自动招募挖掘速度 = 0;
+            PlayerData.S.自动招募挖宝速度 = 0;
+            PlayerData.S.自动招募成长速度 = 0;
+            PlayerData.S.自动招募固定收益 = 0;
+           
+            PlayerData.S.自动招募矿工词条.Clear();
+            PlayerData.S.自动招募疾行 = false;
+            PlayerData.S.自动招募多宝 = false;
+            PlayerData.S.自动招募守脉 = false;
+            PlayerData.S.自动招募秀灵 = false;
+            PlayerData.S.自动招募全脉 = false;
+            Show词条();
+            Show品质();
+            Show数值();
+            Set矿工类型();
         });
         if (关闭Button != null)
         {

@@ -10,7 +10,6 @@ using UnityEngine.UI;
 public class 矿工招募弹窗 : MonoBehaviour
 {
     public Button exitButton;
-    public Button maskButton;
     public TextMeshProUGUI 灵魂;
     public GameObject 阶数列表;
     public GameObject 招募列表;
@@ -128,10 +127,7 @@ public class 矿工招募弹窗 : MonoBehaviour
         {
             gameObject.SetActive(false);
         });
-        maskButton.onClick.AddListener(() =>
-        {
-            gameObject.SetActive(false);
-        });
+       
         刷新.onClick.AddListener(() =>
         {
             刷新招募();

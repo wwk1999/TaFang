@@ -94,7 +94,36 @@ public class 藏品百科item : MonoBehaviour
         {
             target.gameObject.SetActive(true);
             Image img = target.GetComponent<Image>();
-            if (img != null) img.sprite = ResourcesConfig.Get藏品Sprite(type);
+            if (img != null)
+            {
+                img.sprite = ResourcesConfig.Get藏品Sprite(type);
+                适配图标(img, (RectTransform)icon);
+            }
         }
+    }
+
+    /// <summary>按 sprite 的宽高比等比缩放到 icon 范围内并居中。
+    /// icon 子节点原本都是同一个 102×108 的方框，而不同尺寸的藏品图宽高比差异很大（1×3、2×4 等），
+    /// 直接铺满会被拉伸变形，这里按宽高比取最大内接尺寸；非 1:1 的图内接后偏小，再放大 1.5 倍。</summary>
+    private static void 适配图标(Image img, RectTransform 范围)
+    {
+        if (img == null || 范围 == null) return;
+
+        Sprite sprite = img.sprite;
+        if (sprite == null) return;
+
+        Rect 图 = sprite.rect;
+        if (图.width <= 0f || 图.height <= 0f) return;
+
+        Vector2 区域 = 范围.rect.size;
+        float 缩放 = Mathf.Min(区域.x / 图.width, 区域.y / 图.height);
+        // 非 1:1 的图等比内接后长边刚好占满、短边很窄，视觉上过小，按 1.5 倍放大
+        if (Mathf.Abs(图.width - 图.height) > 0.5f) 缩放 *= 1.5f;
+        Vector2 尺寸 = new Vector2(图.width * 缩放, 图.height * 缩放);
+
+        RectTransform rt = img.rectTransform;
+        rt.sizeDelta = 尺寸;
+        // 子节点是左上锚点/左上枢轴、相对 icon 原点摆放，这里让适配后的图居中于 icon 范围
+        rt.anchoredPosition = new Vector2((区域.x - 尺寸.x) * 0.5f, -(区域.y - 尺寸.y) * 0.5f);
     }
 }

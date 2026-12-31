@@ -54,7 +54,14 @@ public class 土地item交互 : MonoBehaviour, IPointerEnterHandler, IPointerExi
     {
         if (土地 == null || 状态框 == null) return;
 
-        土地 数据 = PlayerData.S.灵植土地列表[土地.index];
+        // Instantiate 返回前就会触发 OnEnable，此时土地.index 尚未由界面赋值（默认 0），
+        // 而灵植土地列表的键从 1 开始、不存在 0。未绑定数据前先收起状态框，
+        // index 赋值后 土地item.SetItem() 末尾会再次调用本刷新。
+        if (!PlayerData.S.灵植土地列表.TryGetValue(土地.index, out 土地 数据))
+        {
+            显示(null);
+            return;
+        }
         if (数据.土地Type == 土地Type.未解锁)
         {
             显示(null);

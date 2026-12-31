@@ -31,16 +31,7 @@ public class 赌坊界面 : MonoBehaviour
     public Button 返回button;
     public GameObject 确认更换赌坊提示弹窗;
 
-    [Header("退出赌坊确认弹窗（美术窗口9）")]
-    public GameObject 退出确认弹窗;
-    public Button 退出返回button;
-    public Button 退出确认button;
-    public Button 退出maskbutton;
-
-    [Header("赌坊详情弹窗（美术窗口8）")]
-    public Button 详情知道了按钮;
-    public Button 详情mask按钮;
-
+  
     [Header("页眉仓库按钮文本（藏品仓库 / 返回开仓）")]
     public TextMeshProUGUI 仓库页签字;
 
@@ -146,21 +137,17 @@ public class 赌坊界面 : MonoBehaviour
         {
             详情界面.SetActive(true);
         });
-        if (详情知道了按钮 != null)
-            详情知道了按钮.onClick.AddListener(() => 详情界面.SetActive(false));
-        if (详情mask按钮 != null)
-            详情mask按钮.onClick.AddListener(() => 详情界面.SetActive(false));
-
+      
         藏品仓库.onClick.AddListener(切换仓库窗口);
         var 仓库面板 = 藏品仓库Obj != null ? 藏品仓库Obj.GetComponent<藏品仓库>() : null;
         if (仓库面板 != null && 仓库面板.exitButton != null) 仓库面板.exitButton.onClick.AddListener(刷新页签);
         if (退出按钮 != null)
         {
-            退出按钮.onClick.AddListener(打开退出确认);
+            退出按钮.onClick.AddListener(() =>
+            {
+                gameObject.SetActive(false);
+            });
         }
-        if (退出返回button != null) 退出返回button.onClick.AddListener(关闭退出确认);
-        if (退出确认button != null) 退出确认button.onClick.AddListener(确认退出赌坊);
-        if (退出maskbutton != null) 退出maskbutton.onClick.AddListener(关闭退出确认);
 
         更换赌坊maskbutton.onClick.AddListener(() =>
         {
@@ -239,11 +226,7 @@ public class 赌坊界面 : MonoBehaviour
         if (!Input.GetKeyDown(KeyCode.Escape)) return;
 
         // Esc 等价于弹窗的取消键：先关最上层弹窗，最后才打开 W9 退出确认
-        if (退出确认弹窗 != null && 退出确认弹窗.activeSelf)
-        {
-            关闭退出确认();
-            return;
-        }
+       
         if (确认更换赌坊提示弹窗 != null && 确认更换赌坊提示弹窗.activeSelf)
         {
             隐藏确认弹窗();
@@ -254,8 +237,6 @@ public class 赌坊界面 : MonoBehaviour
             详情界面.SetActive(false);
             return;
         }
-
-        打开退出确认();
     }
 
     private IEnumerator 延迟刷新布局()
@@ -354,28 +335,6 @@ public class 赌坊界面 : MonoBehaviour
         }
         刷新页签();
     }
-
-    /// <summary>打开 W9 退出赌坊确认窗（页眉 X 与 Esc 均走此入口，对应美术 w01_close → 窗口9）。</summary>
-    private void 打开退出确认()
-    {
-        if (退出确认弹窗 != null) 退出确认弹窗.SetActive(true);
-    }
-
-    private void 关闭退出确认()
-    {
-        if (退出确认弹窗 != null) 退出确认弹窗.SetActive(false);
-    }
-
-    /// <summary>W9「退出」（w09_leave）：关闭所有弹窗并真正关闭赌坊界面，回到进入前的界面。</summary>
-    private void 确认退出赌坊()
-    {
-        关闭退出确认();
-        隐藏确认弹窗();
-        if (详情界面 != null) 详情界面.SetActive(false);
-        gameObject.SetActive(false);
-    }
-
-    /// <summary>赌坊列表为可滚动列表：上一页/下一页按 5 行步进，其余位置由拖动/滚轮自由控制。</summary>
     private void 赌坊列表翻页(int 方向)
     {
         int 页 = Mathf.RoundToInt(当前滚动偏移 / 翻页步长像素);

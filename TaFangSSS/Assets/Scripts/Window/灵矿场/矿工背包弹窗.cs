@@ -9,7 +9,6 @@ using UnityEngine.UI;
 public class 矿工背包弹窗 : MonoBehaviour
 {
     public Button exitButton;
-    public Button maskButton;
     public Image icon;
     public TextMeshProUGUI name;
     public TextMeshProUGUI 标签;
@@ -162,7 +161,6 @@ public class 矿工背包弹窗 : MonoBehaviour
 
         分解Button.onClick.AddListener(分解当前选中);
         exitButton.onClick.AddListener(() => gameObject.SetActive(false));
-        maskButton.onClick.AddListener(() => gameObject.SetActive(false));
         ObserverModuleManager.S.RegisterEvent("刷新矿工背包",刷新矿工背包);
         ObserverModuleManager.S.RegisterEvent("矿工背包品质筛选", 矿工背包品质筛选);
         ObserverModuleManager.S.RegisterEvent("矿工背包宝箱品质筛选", 矿工背包宝箱品质筛选);

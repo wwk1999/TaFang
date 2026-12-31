@@ -2025,8 +2025,6 @@ public static class 赌坊界面拼装
             var 主脚本 = root.GetComponentInChildren<赌坊界面>(true);
             if (主脚本 != null)
             {
-                主脚本.详情知道了按钮 = 知道了;
-                主脚本.详情mask按钮 = maskBtn;
                 UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(主脚本);
             }
 
@@ -2182,10 +2180,6 @@ public static class 赌坊界面拼装
             var 脚本 = root.GetComponentInChildren<赌坊界面>(true);
             if (脚本 != null)
             {
-                脚本.退出确认弹窗 = 面板.gameObject;
-                脚本.退出返回button = 返回按钮;
-                脚本.退出确认button = 退出按钮;
-                脚本.退出maskbutton = maskBtn;
                 UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(脚本);
             }
 

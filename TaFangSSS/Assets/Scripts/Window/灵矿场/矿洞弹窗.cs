@@ -55,7 +55,6 @@ public class 矿洞弹窗 : MonoBehaviour
     public Button 宝箱品质概率升级Button;
     
     public Button ExitButton;
-    public Button maskButton;
     public TextMeshProUGUI 灵魂;
 
     public Button 开采页签;
@@ -77,7 +76,6 @@ public class 矿洞弹窗 : MonoBehaviour
         招募刷新概率升级Button.onClick.AddListener(升级招募刷新概率);
         宝箱品质概率升级Button.onClick.AddListener(升级宝箱品质概率);
         ExitButton.onClick.AddListener(关闭);
-        maskButton.onClick.AddListener(关闭);
         接顶部导航();
     }
 

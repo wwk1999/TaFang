@@ -32,7 +32,6 @@ public class 宝物弹窗 : MonoBehaviour
 
     public Button 详情Button;
     public Button exitbutton;
-    public Button maskButton;
     public GameObject 当前佩戴obj;
     public GameObject 宝物背包obj;
     public GameObject 全局效果obj;
@@ -331,10 +330,7 @@ public class 宝物弹窗 : MonoBehaviour
         {
             gameObject.SetActive(false);
         });
-        maskButton.onClick.AddListener(() =>
-        {
-            gameObject.SetActive(false);
-        });
+      
         分解Button.onClick.AddListener(() =>
         {
             if (当前选择宝物Type == 宝物Type.None || QualityType1 == QualityType.None) return;
