@@ -25,6 +25,12 @@ public class 矿工背包弹窗 : MonoBehaviour
     public Button 宝箱Button;
     public Button 宝物Button;
 
+    public Button 开采页签;
+    public Button 招募页签;
+    public Button 矿工页签;
+    public Button 矿洞页签;
+    public Button 宝物页签;
+
     public GameObject 背包;
     public Button 左箭头;
     public Button 右箭头;
@@ -172,6 +178,29 @@ public class 矿工背包弹窗 : MonoBehaviour
 
         Init筛选();
         刷新界面();
+        接顶部导航();
+    }
+
+    /// <summary>顶部导航：与其它页面一致，切页时先关掉背包页再打开目标界面。</summary>
+    private void 接顶部导航()
+    {
+        灵矿场界面 主界面 = GetComponentInParent<灵矿场界面>();
+
+        void 绑(Button 页签, GameObject 目标界面)
+        {
+            if (页签 == null) return;
+            页签.onClick.AddListener(() =>
+            {
+                gameObject.SetActive(false);
+                if (目标界面 != null) 目标界面.SetActive(true);
+            });
+        }
+
+        绑(开采页签, null);
+        绑(招募页签, 主界面 != null ? 主界面.招募界面 : null);
+        绑(矿工页签, 主界面 != null ? 主界面.矿工界面 : null);
+        绑(矿洞页签, 主界面 != null ? 主界面.矿洞界面 : null);
+        绑(宝物页签, 主界面 != null ? 主界面.宝物界面 : null);
     }
 
     private void OnDestroy()

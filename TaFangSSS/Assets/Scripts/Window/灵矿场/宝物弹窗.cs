@@ -44,6 +44,12 @@ public class 宝物弹窗 : MonoBehaviour
     public TextMeshProUGUI 宝物碎片;
     public Button 佩戴Button;
 
+    public Button 开采页签;
+    public Button 招募页签;
+    public Button 矿工页签;
+    public Button 矿洞页签;
+    public Button 背包页签;
+
     private 宝物Type 当前选择宝物Type;
     private QualityType QualityType1;
     private void OnEnable()
@@ -403,6 +409,30 @@ public class 宝物弹窗 : MonoBehaviour
             }
             ObserverModuleManager.S.SendEvent("SendUIToast","宝物佩戴已满");
         });
+
+        接顶部导航();
+    }
+
+    /// <summary>顶部导航：与矿工管理页一致，切页时先关掉宝物页再打开目标界面。</summary>
+    private void 接顶部导航()
+    {
+        灵矿场界面 主界面 = GetComponentInParent<灵矿场界面>();
+
+        void 绑(Button 页签, GameObject 目标界面)
+        {
+            if (页签 == null) return;
+            页签.onClick.AddListener(() =>
+            {
+                gameObject.SetActive(false);
+                if (目标界面 != null) 目标界面.SetActive(true);
+            });
+        }
+
+        绑(开采页签, null);
+        绑(招募页签, 主界面 != null ? 主界面.招募界面 : null);
+        绑(矿工页签, 主界面 != null ? 主界面.矿工界面 : null);
+        绑(矿洞页签, 主界面 != null ? 主界面.矿洞界面 : null);
+        绑(背包页签, 主界面 != null ? 主界面.背包界面 : null);
     }
 
     private void OnDestroy()
