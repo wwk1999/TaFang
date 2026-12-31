@@ -170,6 +170,14 @@ public class 宝物弹窗 : MonoBehaviour
         var 宝物列表 = 获取当前方案宝物();
         if (宝物列表 == null) return;
         var 总属性 = 灵矿场Config.Get宝物属性(宝物列表);
+        // 同类宝物佩戴多件时效果叠加，词条数量按该类佩戴件数显示
+        var 件数表 = new Dictionary<宝物Type, int>();
+        foreach (var 已佩戴 in 宝物列表.Values)
+        {
+            if (已佩戴 == null) continue;
+            件数表.TryGetValue(已佩戴.宝物Type, out int 已记);
+            件数表[已佩戴.宝物Type] = 已记 + 1;
+        }
         int 类型数 = Enum.GetValues(typeof(宝物Type)).Length;
         for (int i = 1; i < 类型数; i++)
         {
@@ -181,6 +189,8 @@ public class 宝物弹窗 : MonoBehaviour
                 .GetComponent<全局效果item>();
             item.宝物Type = 宝物类型;
             item.属性 = 总属性;
+            件数表.TryGetValue(宝物类型, out int 件数);
+            item.件数 = 件数;
             item.SetItem();
         }
     }
