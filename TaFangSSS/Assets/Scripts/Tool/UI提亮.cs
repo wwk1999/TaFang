@@ -45,6 +45,9 @@ public class UI提亮 : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        // 不可交互的按钮（灰掉）不做提亮
+        Selectable 控件 = GetComponent<Selectable>();
+        if (控件 != null && !控件.interactable) return;
         已悬停 = true;
         设置亮度(悬停亮度);
     }
