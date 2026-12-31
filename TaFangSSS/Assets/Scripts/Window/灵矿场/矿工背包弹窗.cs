@@ -100,42 +100,10 @@ public class 矿工背包弹窗 : MonoBehaviour
     private void Awake()
     {
         // 页签常态不挂底图，只有选中才换成美术对应的页签图；悬停与按下走通用交互叠加层
-        灵矿页签状态 = 初始化页签(灵矿Button, ResourcesConfig.灵矿场页签灵矿);
-        装备页签状态 = 初始化页签(装备Button, ResourcesConfig.灵矿场页签装备);
-        宝箱页签状态 = 初始化页签(宝箱Button, ResourcesConfig.灵矿场页签宝箱);
-        宝物页签状态 = 初始化页签(宝物Button, ResourcesConfig.灵矿场页签宝物);
-    }
-
-    private static 按钮状态层 初始化页签(Button 按钮, Sprite 选中图)
-    {
-        if (按钮 == null) return null;
-
-        按钮状态层 状态 = 按钮.GetComponent<按钮状态层>();
-        if (状态 == null) 状态 = 按钮.gameObject.AddComponent<按钮状态层>();
-        状态.底图 = 按钮.image;
-        状态.选中图 = 选中图;
-        状态.悬停层 = 创建交互层(按钮.transform, ResourcesConfig.灵矿场悬停);
-        状态.按下层 = 创建交互层(按钮.transform, ResourcesConfig.灵矿场按下);
-        return 状态;
-    }
-
-    private static Image 创建交互层(Transform 父节点, Sprite 图)
-    {
-        var 层节点 = new GameObject("交互层", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        var 层矩形 = (RectTransform)层节点.transform;
-        层矩形.SetParent(父节点, false);
-        层矩形.SetAsFirstSibling();
-        层矩形.anchorMin = Vector2.zero;
-        层矩形.anchorMax = Vector2.one;
-        层矩形.offsetMin = Vector2.zero;
-        层矩形.offsetMax = Vector2.zero;
-
-        var 层 = 层节点.GetComponent<Image>();
-        层.sprite = 图;
-        层.type = Image.Type.Sliced;
-        层.raycastTarget = false;
-        层.enabled = false;
-        return 层;
+        灵矿页签状态 = 按钮状态层.初始化(灵矿Button, ResourcesConfig.灵矿场页签灵矿, ResourcesConfig.灵矿场悬停, ResourcesConfig.灵矿场按下);
+        装备页签状态 = 按钮状态层.初始化(装备Button, ResourcesConfig.灵矿场页签装备, ResourcesConfig.灵矿场悬停, ResourcesConfig.灵矿场按下);
+        宝箱页签状态 = 按钮状态层.初始化(宝箱Button, ResourcesConfig.灵矿场页签宝箱, ResourcesConfig.灵矿场悬停, ResourcesConfig.灵矿场按下);
+        宝物页签状态 = 按钮状态层.初始化(宝物Button, ResourcesConfig.灵矿场页签宝物, ResourcesConfig.灵矿场悬停, ResourcesConfig.灵矿场按下);
     }
 
     private void OnEnable()

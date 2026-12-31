@@ -16,6 +16,41 @@ public class 按钮状态层 : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     private bool 选中;
 
+    /// <summary>给按钮挂上四态层：选中图由外部传入（null 表示选中态另有底板），悬停/按下用叠加层。</summary>
+    public static 按钮状态层 初始化(Button 按钮, Sprite 选中图, Sprite 悬停图, Sprite 按下图)
+    {
+        if (按钮 == null) return null;
+
+        按钮状态层 状态 = 按钮.GetComponent<按钮状态层>();
+        if (状态 == null) 状态 = 按钮.gameObject.AddComponent<按钮状态层>();
+        状态.底图 = 按钮.image;
+        状态.选中图 = 选中图;
+        状态.悬停层 = 创建叠加层(按钮.transform, 悬停图);
+        状态.按下层 = 创建叠加层(按钮.transform, 按下图);
+        return 状态;
+    }
+
+    private static Image 创建叠加层(Transform 父节点, Sprite 图)
+    {
+        if (图 == null) return null;
+
+        var 层节点 = new GameObject("交互层", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        var 层矩形 = (RectTransform)层节点.transform;
+        层矩形.SetParent(父节点, false);
+        层矩形.SetAsFirstSibling();
+        层矩形.anchorMin = Vector2.zero;
+        层矩形.anchorMax = Vector2.one;
+        层矩形.offsetMin = Vector2.zero;
+        层矩形.offsetMax = Vector2.zero;
+
+        var 层 = 层节点.GetComponent<Image>();
+        层.sprite = 图;
+        层.type = Image.Type.Sliced;
+        层.raycastTarget = false;
+        层.enabled = false;
+        return 层;
+    }
+
     public bool 已选中
     {
         get => 选中;

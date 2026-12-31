@@ -52,9 +52,35 @@ public class 宝物弹窗 : MonoBehaviour
 
     private 宝物Type 当前选择宝物Type;
     private QualityType QualityType1;
+    private RectTransform 方案页签底;
+    private 按钮状态层[] 方案页签状态;
+
+    private void Awake()
+    {
+        // 方案页签常态无底，选中底板由美术的 方案页签底 跟随当前方案；悬停与按下走通用交互叠加层
+        方案页签底 = (RectTransform)transform.Find("方案页签底");
+        方案页签状态 = new[]
+        {
+            按钮状态层.初始化(方案一Button, null, ResourcesConfig.灵矿场悬停, ResourcesConfig.灵矿场按下),
+            按钮状态层.初始化(方案二Button, null, ResourcesConfig.灵矿场悬停, ResourcesConfig.灵矿场按下),
+            按钮状态层.初始化(方案三Button, null, ResourcesConfig.灵矿场悬停, ResourcesConfig.灵矿场按下),
+            按钮状态层.初始化(方案四Button, null, ResourcesConfig.灵矿场悬停, ResourcesConfig.灵矿场按下),
+        };
+    }
+
+    // 选中底板对齐当前方案页签：美术底板 105x85 比页签 105x82 上下各多 3px
+    private void 刷新方案页签底()
+    {
+        if (方案页签底 == null) return;
+
+        var 页签 = (RectTransform)方案页签状态[Mathf.Clamp(PlayerData.S.当前宝物方案, 1, 4) - 1].transform;
+        方案页签底.anchoredPosition = new Vector2(页签.anchoredPosition.x, 页签.anchoredPosition.y - 3f);
+    }
+
     private void OnEnable()
     {
         Show宝物方案名();
+        刷新方案页签底();
         当前选择宝物Type = 宝物Type.None;
         QualityType1= QualityType.None;
         宝物碎片.text = PlayerData.S.格式化数字(PlayerData.S.宝物碎片);
@@ -227,6 +253,7 @@ public class 宝物弹窗 : MonoBehaviour
         卸下当前方案的所有宝物();
         PlayerData.S.当前宝物方案 = 目标方案;
         佩戴当前方案的宝物();
+        刷新方案页签底();
     }
 
     public void 佩戴当前方案的宝物()
