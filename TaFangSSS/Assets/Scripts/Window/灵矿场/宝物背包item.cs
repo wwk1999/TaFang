@@ -19,6 +19,7 @@ public class 宝物背包item : MonoBehaviour
    public TextMeshProUGUI 品质名;
    [NonSerialized] public 宝物Type 宝物Type;
    [NonSerialized] public QualityType QualityType;
+   private Image 选中图;
 
    public void SetItem()
    {
@@ -26,6 +27,8 @@ public class 宝物背包item : MonoBehaviour
       bg.image.sprite = ResourcesConfig.Get灵植背包格子(QualityType);
       if (品质底 != null) 品质底.sprite = ResourcesConfig.Get灵矿场宝物品质底(QualityType);
       if (品质角标 != null) 品质角标.sprite = ResourcesConfig.Get灵矿场宝物品质角标(QualityType);
+      if (选中图 == null) 选中图 = 选中.GetComponent<Image>();
+      if (选中图 != null) 选中图.sprite = ResourcesConfig.Get灵矿场宝物品质底选中(QualityType);
       if (品质名 != null) 品质名.text = 灵矿场Config.Get多语言品质显示名(QualityType);
       name.text = 灵矿场Config.多语言宝物名[宝物Type];
       icon.sprite = ResourcesConfig.Get宝物Sprite(宝物Type);

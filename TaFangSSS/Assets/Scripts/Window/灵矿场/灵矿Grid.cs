@@ -27,7 +27,7 @@ public class 灵矿Grid : MonoBehaviour
         阶数.text = 多语言Config.Get多语言阶数(阶数值);
         阶数.colorGradientPreset = ResourcesConfig.Get品质TMP(品质);
         count.text = PlayerData.S.格式化数字(PlayerData.S.Get灵矿数量(阶数值, 品质));
-        name.text = PropConfig.多语言QualityNameDic[品质] + 多语言Config.Get多语言(378);
+        name.text = 灵矿场Config.Get多语言品质显示名(品质) + 多语言Config.Get多语言(378);
         name.colorGradientPreset = ResourcesConfig.Get品质TMP(品质);
         选中.SetActive(false);
     }

@@ -180,6 +180,16 @@ public static class 英雄详情界面拼装
         return AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Sprite/RenWu/平台/" + 英雄名 + ".png");
     }
 
+    /// <summary>取 V06 英雄列表八品框：品质序号 1=黄品 … 8=荒品，状态目录为 01_常态/02_预选/03_选中</summary>
+    static Sprite 取英雄行框(int 品质序号, string 状态目录)
+    {
+        string[] 品质名 = { "", "黄品_白", "玄品_绿", "地品_蓝", "天品_紫", "宇品_橙", "宙品_粉", "洪品_红", "荒品_彩" };
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(
+            贴图目录 + "英雄详情_V06_英雄列表八品框/" + 状态目录 + "/0" + 品质序号 + "_" + 品质名[品质序号] + ".png");
+        if (sprite == null) Debug.LogError("英雄列表行框缺少切图：" + 状态目录 + " 品质" + 品质序号);
+        return sprite;
+    }
+
     // ---------------- 基础节点 ----------------
 
     static RectTransform 节点(string 名, Transform 父, float x, float y, float w, float h)
@@ -314,7 +324,7 @@ public static class 英雄详情界面拼装
         GameObject root = new GameObject("英雄详情列表Item", typeof(RectTransform));
         放置((RectTransform)root.transform, 0, 0, 415, 102);
 
-        RectTransform bgRect = 图("bg", root.transform, "英雄行_洪品", 0, 0, 415, 102, true);
+        RectTransform bgRect = 贴图("bg", root.transform, 取英雄行框(1, "01_常态"), 0, 0, 415, 102, true);
         Button bg = 完成按钮(bgRect.GetComponent<Image>());
 
         Image image = 贴图("image", root.transform, 取平台("元始"), 8, 6, 99, 91).GetComponent<Image>();
@@ -344,10 +354,6 @@ public static class 英雄详情界面拼装
         item.元素 = 元素;
         item.境界 = 境界;
         item.上阵中 = 上阵中.gameObject;
-        item.洪品行 = 取图("英雄行_洪品");
-        item.荒品行 = 取图("英雄行_荒品");
-        item.黄品行 = 取图("英雄行_黄品");
-        item.选中图 = 取图("英雄行_洪品_选中");
 
         保存(root, 预制体目录 + "英雄详情列表Item.prefab", "英雄详情列表Item");
     }

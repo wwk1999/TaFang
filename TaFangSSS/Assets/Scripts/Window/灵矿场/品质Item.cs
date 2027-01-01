@@ -20,7 +20,7 @@ public class 品质Item : MonoBehaviour
             text.text = 显示名;
             return;
         }
-        text.text = QualityType == QualityType.None ? 多语言Config.Get多语言(426) : PropConfig.多语言QualityNameDic[QualityType];
+        text.text = QualityType == QualityType.None ? 多语言Config.Get多语言(426) : 灵矿场Config.Get多语言品质显示名(QualityType);
     }
 
     private void Start()

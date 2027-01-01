@@ -24,8 +24,6 @@ public class 矿工装备分解弹窗 : MonoBehaviour
         QualityType.黄品, QualityType.地品, QualityType.宇品, QualityType.洪品, QualityType.荒品
     };
 
-    private static readonly string[] 品质显示名 = { "普通", "稀有", "罕见", "神话", "永恒" };
-
     private static readonly string[] 阶数显示名 =
     {
         "一阶", "二阶", "三阶", "四阶", "五阶", "六阶", "七阶", "八阶", "九阶", "十阶"
@@ -100,7 +98,7 @@ public class 矿工装备分解弹窗 : MonoBehaviour
         for (int i = 0; i < 品质Button.Length; i++)
         {
             var text = 品质Button[i].GetComponentInChildren<TextMeshProUGUI>();
-            if (text != null) text.text = 品质显示名[i];
+            if (text != null) text.text = 灵矿场Config.Get多语言品质显示名(品质映射[i]);
         }
         for (int i = 0; i < 阶数Button.Length; i++)
         {

@@ -192,7 +192,7 @@ public class 矿工装备洗练弹窗 : MonoBehaviour
 
         string 类型名 = 当前装备item.Get多语言矿工装备Type(矿工装备.矿工装备Type);
         string 阶数名 = 多语言Config.Get多语言阶数(矿工装备.阶数);
-        string 品质名 = 多语言Config.Get多语言品质(矿工装备.QualityType);
+        string 品质名 = 灵矿场Config.Get多语言品质显示名(矿工装备.QualityType);
 
         if (阶数 != null) 阶数.text = 阶数名;
         if (bg != null) bg.sprite = ResourcesConfig.Get灵植背包格子(矿工装备.QualityType);

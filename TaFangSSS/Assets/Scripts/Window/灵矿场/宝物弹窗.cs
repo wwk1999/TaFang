@@ -37,6 +37,8 @@ public class 宝物弹窗 : MonoBehaviour
     public GameObject 全局效果obj;
     public Image bg;
     public Image icon;
+    public Image 详情圆托;
+    public Image 品级签;
     public TextMeshProUGUI name;
     public TextMeshProUGUI 品质;
     public TextMeshProUGUI 效果;
@@ -207,6 +209,8 @@ public class 宝物弹窗 : MonoBehaviour
         icon.sprite = ResourcesConfig.Get宝物Sprite(宝物Type1);
         name.text = 灵矿场Config.多语言宝物名[宝物Type1];
         品质.text = 灵矿场Config.Get多语言品质显示名(QualityType1);
+        if (详情圆托 != null) 详情圆托.sprite = ResourcesConfig.Get灵矿场宝物详情圆托(QualityType1);
+        if (品级签 != null) 品级签.sprite = ResourcesConfig.Get灵矿场宝物详情品级签(QualityType1);
         效果.text = 灵矿场Config.Get多语言宝物效果(宝物Type1, QualityType1);
     }
 

@@ -15,10 +15,6 @@ public class 英雄详情列表Item : MonoBehaviour
     public TextMeshProUGUI 职业;
     public TextMeshProUGUI 元素;
     public TextMeshProUGUI 境界;
-    public Sprite 洪品行;
-    public Sprite 荒品行;
-    public Sprite 黄品行;
-    public Sprite 选中图;
 
     [NonSerialized] public HeroType HeroType;
     [NonSerialized] public bool 选中;
@@ -68,29 +64,12 @@ public class 英雄详情列表Item : MonoBehaviour
         }
     }
 
-    /// <summary>只刷新底框：当前选中的英雄用选中态，其余按品级选行框</summary>
+    /// <summary>只刷新底框：当前选中的英雄用选中态，其余用常态，均按品级（八品）取图</summary>
     public void 刷新选中状态()
     {
-        if (选中 && 选中图 != null)
-        {
-            bg.image.sprite = 选中图;
-            return;
-        }
-        switch (HeroConfig.HeroQualityDic[HeroType])
-        {
-            case QualityType.荒品:
-            case QualityType.宙品:
-            case QualityType.洪品:
-                bg.image.sprite = 洪品行;
-                break;
-            case QualityType.地品:
-            case QualityType.天品:
-            case QualityType.宇品:
-                bg.image.sprite = 荒品行;
-                break;
-            default:
-                bg.image.sprite = 黄品行;
-                break;
-        }
+        QualityType 品质 = HeroConfig.HeroQualityDic[HeroType];
+        bg.image.sprite = 选中
+            ? ResourcesConfig.Get英雄列表行框选中(品质)
+            : ResourcesConfig.Get英雄列表行框常态(品质);
     }
 }

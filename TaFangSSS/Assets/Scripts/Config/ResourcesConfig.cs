@@ -88,6 +88,26 @@ public class ResourcesConfig : MonoBehaviour
 	public static Sprite 灵矿场宝物等级牌橙;
 	public static Sprite 灵矿场宝物等级牌红;
 	public static Sprite 灵矿场宝物等级牌彩;
+	public static Sprite 灵矿场宝物品质底选中白;
+	public static Sprite 灵矿场宝物品质底选中蓝;
+	public static Sprite 灵矿场宝物品质底选中橙;
+	public static Sprite 灵矿场宝物品质底选中红;
+	public static Sprite 灵矿场宝物品质底选中彩;
+	public static Sprite 灵矿场宝物详情圆托白;
+	public static Sprite 灵矿场宝物详情圆托蓝;
+	public static Sprite 灵矿场宝物详情圆托橙;
+	public static Sprite 灵矿场宝物详情圆托红;
+	public static Sprite 灵矿场宝物详情圆托彩;
+	public static Sprite 灵矿场宝物详情品级签白;
+	public static Sprite 灵矿场宝物详情品级签蓝;
+	public static Sprite 灵矿场宝物详情品级签橙;
+	public static Sprite 灵矿场宝物详情品级签红;
+	public static Sprite 灵矿场宝物详情品级签彩;
+
+	// 英雄详情 V06 英雄列表八品框：下标为 QualityType（1=黄品 … 8=荒品）
+	public static Sprite[] 英雄列表行框常态 = new Sprite[9];
+	public static Sprite[] 英雄列表行框选中 = new Sprite[9];
+
 	public static Sprite[] 矿工装备稿子;
 	public static Sprite[] 矿工装备衣服;
 	public static Sprite[] 矿工装备护手;
@@ -7500,14 +7520,37 @@ public static Sprite 缚霞流光绫藏品;
 		});
 	}
 
-	private static Dictionary<HeroType, Sprite> 英雄编队卡框缓存;
 
-	public static Sprite Get英雄编队卡框(HeroType type)
+	public static Sprite Get英雄编队卡框(QualityType type)
 	{
-		if (英雄编队卡框缓存 == null) 英雄编队卡框缓存 = new Dictionary<HeroType, Sprite>();
-		if (英雄编队卡框缓存.TryGetValue(type, out var sp)) return sp;
-		sp = Resources.Load<Sprite>("Sprite/英雄编队新/卡框/" + type);
-		英雄编队卡框缓存[type] = sp;
+		Sprite sp=null;
+		switch (type)
+		{
+			case QualityType.黄品:
+				sp = Resources.Load<Sprite>("Sprite/英雄编队新/卡框/白");
+				break;
+			case QualityType.玄品:
+				sp = Resources.Load<Sprite>("Sprite/英雄编队新/卡框/绿");
+				break;
+			case QualityType.地品:
+				sp = Resources.Load<Sprite>("Sprite/英雄编队新/卡框/蓝");
+				break;
+			case QualityType.天品:
+				sp = Resources.Load<Sprite>("Sprite/英雄编队新/卡框/紫");
+				break;
+			case QualityType.宇品:
+				sp = Resources.Load<Sprite>("Sprite/英雄编队新/卡框/橙");
+				break;
+			case QualityType.宙品:
+				sp = Resources.Load<Sprite>("Sprite/英雄编队新/卡框/粉");
+				break;
+			case QualityType.洪品:
+				sp = Resources.Load<Sprite>("Sprite/英雄编队新/卡框/红");
+				break;
+			case QualityType.荒品:
+				sp = Resources.Load<Sprite>("Sprite/英雄编队新/卡框/彩");
+				break;
+		}
 		return sp;
 	}
 
@@ -9540,6 +9583,59 @@ public static Sprite 缚霞流光绫藏品;
 		return 灵矿场宝物等级牌白;
 	}
 
+	public static Sprite Get灵矿场宝物品质底选中(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场宝物品质底选中白;
+			case QualityType.地品: return 灵矿场宝物品质底选中蓝;
+			case QualityType.宇品: return 灵矿场宝物品质底选中橙;
+			case QualityType.洪品: return 灵矿场宝物品质底选中红;
+			case QualityType.荒品: return 灵矿场宝物品质底选中彩;
+		}
+		return 灵矿场宝物品质底选中白;
+	}
+
+	public static Sprite Get灵矿场宝物详情圆托(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场宝物详情圆托白;
+			case QualityType.地品: return 灵矿场宝物详情圆托蓝;
+			case QualityType.宇品: return 灵矿场宝物详情圆托橙;
+			case QualityType.洪品: return 灵矿场宝物详情圆托红;
+			case QualityType.荒品: return 灵矿场宝物详情圆托彩;
+		}
+		return 灵矿场宝物详情圆托白;
+	}
+
+	public static Sprite Get灵矿场宝物详情品级签(QualityType quality)
+	{
+		switch (quality)
+		{
+			case QualityType.黄品: return 灵矿场宝物详情品级签白;
+			case QualityType.地品: return 灵矿场宝物详情品级签蓝;
+			case QualityType.宇品: return 灵矿场宝物详情品级签橙;
+			case QualityType.洪品: return 灵矿场宝物详情品级签红;
+			case QualityType.荒品: return 灵矿场宝物详情品级签彩;
+		}
+		return 灵矿场宝物详情品级签白;
+	}
+
+	public static Sprite Get英雄列表行框常态(QualityType quality)
+	{
+		int index = (int)quality;
+		if (index > 0 && index < 英雄列表行框常态.Length && 英雄列表行框常态[index] != null) return 英雄列表行框常态[index];
+		return 英雄列表行框常态[1];
+	}
+
+	public static Sprite Get英雄列表行框选中(QualityType quality)
+	{
+		int index = (int)quality;
+		if (index > 0 && index < 英雄列表行框选中.Length && 英雄列表行框选中[index] != null) return 英雄列表行框选中[index];
+		return 英雄列表行框选中[1];
+	}
+
 	private static Sprite[] 灵矿Sprites;
 	private static Sprite[] 宝箱Sprites;
 	private static Sprite[] 宝物Sprites;
@@ -9800,26 +9896,48 @@ public static Sprite 缚霞流光绫藏品;
 		灵矿场物品名称条橙=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条橙");
 		灵矿场物品名称条红=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条红");
 		灵矿场物品名称条彩=Resources.Load<Sprite>("Sprite/灵矿场/物品名称条彩");
-		灵矿场宝物品质底白=Resources.Load<Sprite>("Sprite/灵矿场新/宝物品质底/白");
-		灵矿场宝物品质底蓝=Resources.Load<Sprite>("Sprite/灵矿场新/宝物品质底/蓝");
-		灵矿场宝物品质底橙=Resources.Load<Sprite>("Sprite/灵矿场新/宝物品质底/橙");
-		灵矿场宝物品质底红=Resources.Load<Sprite>("Sprite/灵矿场新/宝物品质底/红");
-		灵矿场宝物品质底彩=Resources.Load<Sprite>("Sprite/灵矿场新/宝物品质底/彩");
-		灵矿场宝物品质角标白=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0155_品质角标_52x26");
-		灵矿场宝物品质角标蓝=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0155_品质角标_52x26");
-		灵矿场宝物品质角标橙=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0161_品质角标_52x26");
-		灵矿场宝物品质角标红=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0158_品质角标_52x26");
-		灵矿场宝物品质角标彩=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0152_品质角标_52x26");
-		灵矿场宝物佩戴圆托白=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0137_佩戴圆托_138x138");
-		灵矿场宝物佩戴圆托蓝=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0137_佩戴圆托_138x138");
-		灵矿场宝物佩戴圆托橙=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0135_佩戴圆托_138x138");
-		灵矿场宝物佩戴圆托红=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0139_佩戴圆托_138x138");
-		灵矿场宝物佩戴圆托彩=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0141_佩戴圆托_138x138");
-		灵矿场宝物等级牌白=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0138_等级牌_119x29");
-		灵矿场宝物等级牌蓝=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0138_等级牌_119x29");
-		灵矿场宝物等级牌橙=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0136_等级牌_119x29");
-		灵矿场宝物等级牌红=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0140_等级牌_119x29");
-		灵矿场宝物等级牌彩=Resources.Load<Sprite>("Sprite/灵矿场新/04_品质与物品/0142_等级牌_119x29");
+		灵矿场宝物品质底白=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/02_宝物品质底/01_白_宝物品质底_147x147");
+		灵矿场宝物品质底蓝=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/02_宝物品质底/02_蓝_宝物品质底_147x147");
+		灵矿场宝物品质底橙=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/02_宝物品质底/03_橙_宝物品质底_147x147");
+		灵矿场宝物品质底红=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/02_宝物品质底/04_红_宝物品质底_147x147");
+		灵矿场宝物品质底彩=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/02_宝物品质底/05_彩_宝物品质底_147x147");
+		灵矿场宝物品质角标白=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/06_品质角标/01_白_品质角标_52x26");
+		灵矿场宝物品质角标蓝=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/06_品质角标/02_蓝_品质角标_52x26");
+		灵矿场宝物品质角标橙=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/06_品质角标/03_橙_品质角标_52x26");
+		灵矿场宝物品质角标红=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/06_品质角标/04_红_品质角标_52x26");
+		灵矿场宝物品质角标彩=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/06_品质角标/05_彩_品质角标_52x26");
+		灵矿场宝物佩戴圆托白=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/01_佩戴圆托/01_白_佩戴圆托_138x138");
+		灵矿场宝物佩戴圆托蓝=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/01_佩戴圆托/02_蓝_佩戴圆托_138x138");
+		灵矿场宝物佩戴圆托橙=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/01_佩戴圆托/03_橙_佩戴圆托_138x138");
+		灵矿场宝物佩戴圆托红=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/01_佩戴圆托/04_红_佩戴圆托_138x138");
+		灵矿场宝物佩戴圆托彩=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/01_佩戴圆托/05_彩_佩戴圆托_138x138");
+		灵矿场宝物等级牌白=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/05_等级牌/01_白_等级牌_119x29");
+		灵矿场宝物等级牌蓝=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/05_等级牌/02_蓝_等级牌_119x29");
+		灵矿场宝物等级牌橙=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/05_等级牌/03_橙_等级牌_119x29");
+		灵矿场宝物等级牌红=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/05_等级牌/04_红_等级牌_119x29");
+		灵矿场宝物等级牌彩=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/05_等级牌/05_彩_等级牌_119x29");
+		灵矿场宝物品质底选中白=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/04_宝物品质底选中/01_白_宝物品质底选中_161x161");
+		灵矿场宝物品质底选中蓝=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/04_宝物品质底选中/02_蓝_宝物品质底选中_161x161");
+		灵矿场宝物品质底选中橙=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/04_宝物品质底选中/03_橙_宝物品质底选中_161x161");
+		灵矿场宝物品质底选中红=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/04_宝物品质底选中/04_红_宝物品质底选中_161x161");
+		灵矿场宝物品质底选中彩=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/04_宝物品质底选中/05_彩_宝物品质底选中_161x161");
+		灵矿场宝物详情圆托白=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/03_详情圆托/01_白_详情圆托_168x168");
+		灵矿场宝物详情圆托蓝=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/03_详情圆托/02_蓝_详情圆托_168x168");
+		灵矿场宝物详情圆托橙=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/03_详情圆托/03_橙_详情圆托_168x168");
+		灵矿场宝物详情圆托红=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/03_详情圆托/04_红_详情圆托_168x168");
+		灵矿场宝物详情圆托彩=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/03_详情圆托/05_彩_详情圆托_168x168");
+		灵矿场宝物详情品级签白=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/07_详情品级签/01_白_详情品级签_62x30");
+		灵矿场宝物详情品级签蓝=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/07_详情品级签/02_蓝_详情品级签_62x30");
+		灵矿场宝物详情品级签橙=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/07_详情品级签/03_橙_详情品级签_62x30");
+		灵矿场宝物详情品级签红=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/07_详情品级签/04_红_详情品级签_62x30");
+		灵矿场宝物详情品级签彩=Resources.Load<Sprite>("Sprite/灵矿场新/品质背景框/07_详情品级签/05_彩_详情品级签_62x30");
+		string[] 英雄列表品质名 = { "", "黄品_白", "玄品_绿", "地品_蓝", "天品_紫", "宇品_橙", "宙品_粉", "洪品_红", "荒品_彩" };
+		for (int i = 1; i < 英雄列表品质名.Length; i++)
+		{
+			string 英雄列表行框名 = "0" + i + "_" + 英雄列表品质名[i];
+			英雄列表行框常态[i] = Resources.Load<Sprite>("Sprite/英雄详情新/英雄详情_V06_英雄列表八品框/01_常态/" + 英雄列表行框名);
+			英雄列表行框选中[i] = Resources.Load<Sprite>("Sprite/英雄详情新/英雄详情_V06_英雄列表八品框/03_选中/" + 英雄列表行框名);
+		}
 
 		锻造石=Get道具2Sprite(14);
 		职业经验=Get道具Sprite(12);

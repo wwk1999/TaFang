@@ -133,7 +133,16 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
       image.color = 已解锁 ? Color.white : 未解锁icon色;
       Name.text=HeroConfig.多语言HeroNameDic[heroType];
       Level.text=$"Lv.{PlayerData.S.HeroDataDic[heroType].境界} · {HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[heroType].zhiYeType)}";
-     
+     QualityType qualityType=HeroConfig.HeroQualityDic[heroType];
+     if (qualityType == QualityType.黄品)
+     {
+        name. 40564C
+           Level
+     }
+     else
+     {
+        FFF2D6
+     }
       bool 可合成 = level == 0 && exp >= HeroConfig.Get升星材料(HeroConfig.HeroQualityDic[heroType], PlayerData.S.HeroDataDic[heroType].Level-1).元神;
       合成Obj.gameObject.SetActive(可合成);
 
@@ -160,7 +169,7 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
          }
       }
 
-      bg.image.sprite = ResourcesConfig.Get英雄编队卡框(heroType);
+      bg.image.sprite = ResourcesConfig.Get英雄编队卡框(HeroConfig.HeroQualityDic[heroType]);
       职业icon.sprite = ResourcesConfig.Get职业icon(HeroConfig.HeroZhiYeDic[heroType].zhiYeType);
       职业icon.gameObject.SetActive(false);
    }
