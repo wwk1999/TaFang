@@ -669,7 +669,7 @@ public class 矿工背包弹窗 : MonoBehaviour
         PlayerData.S.PropListDic[PropType.灵石] += (float)总灵石;
         ObserverModuleManager.S.SendEvent("刷新矿工背包");
         ObserverModuleManager.S.SendEvent("SendUIToast",
-            $"分解灵矿 x{PlayerData.S.格式化数字(总灵矿数)}，获得灵石 {PlayerData.S.格式化数字(总灵石)}");
+            $"分解成功，获得灵石 {PlayerData.S.格式化数字(总灵石)}");
     }
 
     private void 矿工背包品质筛选(object[] obj)
