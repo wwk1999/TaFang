@@ -169,7 +169,6 @@ public class 通天塔窗口 : MonoBehaviour
       int 层数=(int)obj[0];
       HeroWindowController.S.当前通天塔层数 = 层数;
       关卡名.text = "第" + get数字(层数) + "层";
-      if (地景 != null) 地景.sprite = 关卡新图.通天塔圆景(层数);
       foreach (Transform item in 掉落GameObject.transform)
       {
          Destroy(item.gameObject);

@@ -13,8 +13,10 @@ using UnityEngine.UI;
 public static class 主线关卡拼装
 {
     const string 美术根 = "Assets/Art/美术终版/关卡弹窗_青绿V03_程序交接/新增UI/";
+    const string 关卡图集源 = "Assets/Art/美术终版/关卡弹窗_青绿V03_程序交接/关卡圆景/关卡.png";
     const string 外部按钮根 = "Assets/Art/美术终版/关卡/八景守阵_镇兽柱脚版/图片素材/03_UI/Button/";
     const string 贴图目录 = "Assets/Resources/Sprite/关卡新/";
+    const string 关卡图集目标 = 贴图目录 + "圆景/关卡.png";
     const string 字体路径 = "Assets/Art/Font/ttf/演示魁本楷书 SDF.asset";
     const string 提亮材质路径 = "Assets/Shaders/UIBrightness.mat";
     const string 主界面路径 = "Assets/Resources/Prefabs/Window/MainWindow.prefab";
@@ -152,6 +154,14 @@ public static class 主线关卡拼装
             }
         }
 
+        // 关卡圆景图集（关卡_0~关卡_15）：傲来国…九幽血海，多切图必须保留 Multiple
+        确保目录(贴图目录 + "圆景");
+        if (AssetDatabase.LoadAssetAtPath<Texture2D>(关卡图集目标) == null)
+        {
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(关卡图集源) == null) Debug.LogError("缺少关卡圆景图集：" + 关卡图集源);
+            else AssetDatabase.CopyAsset(关卡图集源, 关卡图集目标);
+        }
+
         AssetDatabase.Refresh();
         设置导入();
     }
@@ -162,6 +172,18 @@ public static class 主线关卡拼装
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             if (!(AssetImporter.GetAtPath(path) is TextureImporter ti)) continue;
+            if (path == 关卡图集目标)
+            {
+                bool 脏集 = false;
+                if (ti.textureType != TextureImporterType.Sprite) { ti.textureType = TextureImporterType.Sprite; 脏集 = true; }
+                if (ti.spriteImportMode != SpriteImportMode.Multiple) { ti.spriteImportMode = SpriteImportMode.Multiple; 脏集 = true; }
+                if (!ti.alphaIsTransparency) { ti.alphaIsTransparency = true; 脏集 = true; }
+                if (ti.mipmapEnabled) { ti.mipmapEnabled = false; 脏集 = true; }
+                if (ti.maxTextureSize < 2048) { ti.maxTextureSize = 2048; 脏集 = true; }
+                if (ti.textureCompression != TextureImporterCompression.Uncompressed) { ti.textureCompression = TextureImporterCompression.Uncompressed; 脏集 = true; }
+                if (脏集) ti.SaveAndReimport();
+                continue;
+            }
             bool 脏 = false;
             if (ti.textureType != TextureImporterType.Sprite) { ti.textureType = TextureImporterType.Sprite; 脏 = true; }
             if (ti.spriteImportMode != SpriteImportMode.Single) { ti.spriteImportMode = SpriteImportMode.Single; 脏 = true; }

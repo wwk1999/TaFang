@@ -38,11 +38,42 @@ public static class 关卡新图
     /// <summary>通天塔第 层 层的圆景（1~6 层）。</summary>
     public static Sprite 通天塔圆景(int 层) => 取("圆景/" + 通天塔文件(层));
 
-    /// <summary>世界树弹窗中部圆景：暂无分层图，用地图地点图标。</summary>
-    public static Sprite 世界树圆景 => 取("圆景/世界树");
+    /// <summary>世界树弹窗中部圆景：关卡图集第 15 张（世界树）。</summary>
+    public static Sprite 世界树圆景 => 关卡图(14);
 
-    /// <summary>九幽血海弹窗中部圆景：暂无分层图，用地图地点图标。</summary>
-    public static Sprite 九幽血海圆景 => 取("圆景/九幽血海");
+    /// <summary>九幽血海弹窗中部圆景：关卡图集第 16 张（九幽血海）。</summary>
+    public static Sprite 九幽血海圆景 => 关卡图(15);
+
+    /// <summary>主线关卡弹窗圆景：傲来国起按美术「关卡」图集顺序，前四关沿用旧地图图。</summary>
+    public static Sprite 主线关卡圆景(主线关卡Type 类型)
+    {
+        int i = System.Array.IndexOf(主线关卡顺序, 类型);
+        return i < 0 ? null : 关卡图(i);
+    }
+
+    static readonly 主线关卡Type[] 主线关卡顺序 =
+    {
+        主线关卡Type.傲来国, 主线关卡Type.高老庄, 主线关卡Type.女儿国, 主线关卡Type.小雷音寺,
+        主线关卡Type.平顶山, 主线关卡Type.火焰山, 主线关卡Type.芭蕉洞, 主线关卡Type.流沙河,
+        主线关卡Type.狮驼岭, 主线关卡Type.东海龙宫, 主线关卡Type.冥府,
+    };
+
+    const string 关卡图集路径 = "Sprite/关卡新/圆景/关卡";
+
+    static Sprite[] 关卡图集;
+
+    /// <summary>关卡图集 关卡_0~关卡_15：傲来国、高老庄…世界树、九幽血海。</summary>
+    public static Sprite 关卡图(int 序号)
+    {
+        if (关卡图集 == null) 关卡图集 = Resources.LoadAll<Sprite>(关卡图集路径);
+        string 名 = "关卡_" + 序号;
+        foreach (var s in 关卡图集)
+        {
+            if (s != null && s.name == 名) return s;
+        }
+        Debug.LogWarning("缺少关卡图集切图：" + 关卡图集路径 + "/" + 名);
+        return null;
+    }
 
     static readonly string[] 秘境文件 =
     {
