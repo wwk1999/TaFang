@@ -1157,6 +1157,8 @@ public static class 灵矿场主页拼装
         根.offsetMax = Vector2.zero;
         清空(win);
 
+        重建改名弹窗(canvas, "矿工改名弹窗", 942, 943, log);
+
         图(win, "固定底图", "01_固定底图/0001_固定底图_1920x1080.png", 0, 0, 1920, 1080);
         Button 遮罩 = 按钮(win, "mask", 0, 0, 1920, 1080, null);
 
@@ -2887,6 +2889,8 @@ public static class 灵矿场主页拼装
         图(佩戴.transform, "底", "03_按钮与状态/0120_操作按钮_179x82.png", 0, 0, 179, 82);
         文(佩戴.transform, "文字", "佩戴", 62, 28, 55, 27, 26, 色("#F1DDB1"), 404);
 
+        重建改名弹窗(canvas, "宝物方案改名弹窗", 940, 941, log);
+
         if (含分解弹窗) 重建宝物分解弹窗(win, log);
 
         图(win, "界面外框", "02_独立花饰与分隔线/0011_界面外框_1902x1062.png", 9, 9, 1902, 1062);
@@ -3021,6 +3025,274 @@ public static class 灵矿场主页拼装
 
         浮层.gameObject.SetActive(false);
         log.AppendLine("分解浮层：icon/name/碎片数量 为美术占位，运行时由脚本填充");
+    }
+
+    // ---------------------------------------------------------------- 改名弹窗（宝物方案 / 矿工）
+
+    [MenuItem("工具/灵矿场改名弹窗拼装")]
+    public static void 菜单执行改名弹窗()
+    {
+        Debug.Log(执行改名弹窗());
+    }
+
+    /// <summary>重建 宝物方案改名弹窗 / 矿工改名弹窗：底框、页眉、金线与操作按钮沿用 宝物分解弹窗。</summary>
+    public static string 执行改名弹窗()
+    {
+        字体 = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(字体路径);
+        提亮材质 = AssetDatabase.LoadAssetAtPath<Material>(提亮材质路径);
+        StringBuilder log = new StringBuilder();
+        if (字体 == null) log.AppendLine("字体缺失");
+        if (提亮材质 == null) log.AppendLine("提亮材质缺失");
+
+        GameObject root = PrefabUtility.LoadPrefabContents(预制体路径);
+        try
+        {
+            Transform canvas = root.transform.GetChild(0);
+            重建改名弹窗(canvas, "宝物方案改名弹窗", 940, 941, log);
+            重建改名弹窗(canvas, "矿工改名弹窗", 942, 943, log);
+            PrefabUtility.SaveAsPrefabAsset(root, 预制体路径);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        log.AppendLine("完成");
+        return log.ToString();
+    }
+
+    /// <summary>改名弹窗：837x693 弹窗底框 + 页眉花饰 + 中间输入框 + 金线下一对操作按钮。</summary>
+    static Transform 重建改名弹窗(Transform canvas, string 节点名, int 标题Key, int 提示Key, StringBuilder log)
+    {
+        Transform 旧 = canvas.Find(节点名);
+        GameObject 输入框 = null;
+        if (旧 != null)
+        {
+            // 旧输入框的 Text Area / 占位 / 光标结构可直接复用，不必重拼 TMP_InputField
+            TMP_InputField 旧组件 = 旧.GetComponentInChildren<TMP_InputField>(true);
+            if (旧组件 != null) 输入框 = Object.Instantiate(旧组件.gameObject);
+            Object.DestroyImmediate(旧.gameObject);
+        }
+
+        RectTransform 根 = 节点(canvas, 节点名);
+        根.anchorMin = Vector2.zero;
+        根.anchorMax = Vector2.one;
+        根.pivot = new Vector2(0.5f, 0.5f);
+        根.offsetMin = Vector2.zero;
+        根.offsetMax = Vector2.zero;
+
+        纯色(根, "背景遮罩", 0, 0, 1920, 1080, new Color(0f, 0f, 0f, 0.55f));
+        Button 遮罩 = 按钮(根, "mask", 0, 0, 1920, 1080, null);
+
+        Image 底框 = 图(根, "弹窗底框", "01_固定底图/0038_弹窗底框_837x693.png", 542, 204, 837, 693);
+        底框.raycastTarget = true; // 吃掉弹窗内的点击，避免落到遮罩上把弹窗关掉
+        图(根, "弹窗页眉", "01_固定底图/0039_弹窗页眉_685x82.png", 618, 268, 685, 82);
+        图(根, "页眉分隔线", "02_独立花饰与分隔线/0054_横向分隔线_685x2.png", 618, 348, 685, 2);
+        图(根, "标题两侧花饰", "02_独立花饰与分隔线/0055_标题两侧花饰_322x11.png", 799, 303, 322, 11);
+        文(根, "标题", 多语言Config.多语言配置[标题Key].简体中文, 852, 293, 216, 34, 30, 色("#FFDE9D"), 标题Key);
+
+        TextMeshProUGUI 标签 = 文(根, "名称标签", "名称", 700, 458, 120, 30, 23, 色("#6B5B3E"), 87);
+        标签.alignment = TextAlignmentOptions.Left;
+        图(根, "输入框底", "05_面板与条目/0014_属性下限框_512x107.png", 700, 500, 520, 96);
+        图(根, "输入笔图标", "03_按钮与状态/0114_重命名方案图标_20x20.png", 748, 538, 20, 20);
+
+        TMP_InputField 输入 = null;
+        if (输入框 != null)
+        {
+            RectTransform 输入rt = (RectTransform)输入框.transform;
+            输入rt.SetParent(根, false);
+            // 旧输入框是居中锚点，必须重置成左上锚点，否则整块输入区会跑到画布外
+            输入rt.anchorMin = new Vector2(0, 1);
+            输入rt.anchorMax = new Vector2(0, 1);
+            输入rt.pivot = new Vector2(0, 1);
+            输入rt.localScale = Vector3.one;
+            定位(输入rt, 736, 518, 448, 60);
+            输入框.name = "input";
+
+            Image 输入底 = 输入框.GetComponent<Image>();
+            if (输入底 != null)
+            {
+                输入底.sprite = null;
+                输入底.color = new Color(1, 1, 1, 0);
+            }
+
+            Transform 文本区 = 输入框.transform.Find("Text Area");
+            if (文本区 != null)
+            {
+                RectTransform 区rt = (RectTransform)文本区;
+                区rt.anchorMin = Vector2.zero;
+                区rt.anchorMax = Vector2.one;
+                区rt.pivot = new Vector2(0.5f, 0.5f);
+                区rt.offsetMin = new Vector2(44, 4);
+                区rt.offsetMax = new Vector2(-14, -4);
+
+                // 占位/正文原来是 0 尺寸矩形，撑满 Text Area 才能显示
+                foreach (string 子 in new[] { "Placeholder", "Text" })
+                {
+                    Transform 子节点 = 文本区.Find(子);
+                    if (子节点 == null) continue;
+                    RectTransform 子rt = (RectTransform)子节点;
+                    子rt.anchorMin = Vector2.zero;
+                    子rt.anchorMax = Vector2.one;
+                    子rt.pivot = new Vector2(0.5f, 0.5f);
+                    子rt.offsetMin = Vector2.zero;
+                    子rt.offsetMax = Vector2.zero;
+                }
+            }
+
+            输入 = 输入框.GetComponent<TMP_InputField>();
+            if (输入 != null)
+            {
+                输入.text = "";
+                输入.customCaretColor = true;
+                输入.caretColor = 色("#233F3B");
+                输入.caretWidth = 2;
+                输入.selectionColor = new Color(0.35f, 0.62f, 0.55f, 0.35f);
+
+                if (输入.textComponent != null)
+                {
+                    TMP_Text 正文 = 输入.textComponent;
+                    正文.font = 字体;
+                    正文.fontSize = 27;
+                    if (字体 != null) 正文.fontSharedMaterial = 字体.material;
+                    正文.color = 色("#233F3B");
+                    正文.alignment = TextAlignmentOptions.MidlineLeft;
+                    正文.margin = Vector4.zero;
+                    正文.enableAutoSizing = false;
+                }
+
+                // 克隆下来的旧占位文字不参与重绘，这里按项目规范重建一个 TMP 占位
+                Transform 旧占位 = 文本区 == null ? null : 文本区.Find("Placeholder");
+                if (旧占位 != null) Object.DestroyImmediate(旧占位.gameObject);
+                Transform 占位父 = 文本区 != null ? 文本区 : 输入框.transform;
+                TextMeshProUGUI 占位 = 文(占位父, "Placeholder",
+                    多语言Config.多语言配置[提示Key].简体中文, 0, 0, 0, 0, 23, 色("#8A8265"), 提示Key);
+                RectTransform 占位rt = (RectTransform)占位.transform;
+                占位rt.anchorMin = Vector2.zero;
+                占位rt.anchorMax = Vector2.one;
+                占位rt.pivot = new Vector2(0.5f, 0.5f);
+                占位rt.offsetMin = Vector2.zero;
+                占位rt.offsetMax = Vector2.zero;
+                占位.alignment = TextAlignmentOptions.MidlineLeft;
+                占位.transform.SetAsFirstSibling();
+                输入.placeholder = 占位;
+            }
+        }
+        else
+        {
+            log.AppendLine("改名弹窗：" + 节点名 + " 未找到旧输入框，input 字段留空");
+        }
+
+        图(根, "底部金线", "02_独立花饰与分隔线/0056_横向分隔线_685x1.png", 618, 712, 685, 1);
+        Button 取消 = 按钮(根, "取消Button", 739, 730, 210, 70, null);
+        图(取消.transform, "底", "03_按钮与状态/0123_操作按钮_210x70.png", 0, 0, 210, 70);
+        文(取消.transform, "文字", "取消", 77, 19, 55, 27, 26, 色("#FFEDC6"), 740);
+        Button 确认 = 按钮(根, "确认Button", 970, 728, 214, 74, null);
+        图(确认.transform, "底", "03_按钮与状态/0124_操作按钮_214x74.png", 0, 0, 214, 74);
+        文(确认.transform, "文字", "确认", 79, 21, 55, 27, 26, 色("#FFEDC6"), 112);
+
+        Transform 宝物节点 = canvas.Find("宝物弹窗");
+        宝物弹窗 宝物 = 宝物节点 == null ? null : 宝物节点.GetComponent<宝物弹窗>();
+        Transform 管理节点 = canvas.Find("矿工管理弹窗");
+        矿工管理弹窗 管理 = 管理节点 == null ? null : 管理节点.GetComponent<矿工管理弹窗>();
+
+        if (节点名 == "宝物方案改名弹窗")
+        {
+            宝物方案改名弹窗 组件 = 根.gameObject.AddComponent<宝物方案改名弹窗>();
+            组件.确认Button = 确认;
+            组件.取消Button = 取消;
+            组件.maskButton = 遮罩;
+            组件.input = 输入;
+            if (宝物 != null) 宝物.宝物方案改名弹窗 = 组件;
+        }
+        else
+        {
+            矿工改名弹窗 组件 = 根.gameObject.AddComponent<矿工改名弹窗>();
+            组件.确认Button = 确认;
+            组件.取消Button = 取消;
+            组件.maskButton = 遮罩;
+            组件.input = 输入;
+            if (管理 != null) 管理.矿工改名弹窗 = 组件;
+        }
+
+        根.SetAsLastSibling();
+        根.gameObject.SetActive(false);
+        log.AppendLine("改名弹窗：" + 节点名 + " 已按宝物分解弹窗美术重建");
+        return 根;
+    }
+
+    [MenuItem("工具/灵矿场改名弹窗截图")]
+    public static void 菜单截图改名弹窗()
+    {
+        Debug.Log(截图改名弹窗("D:/TFSSS", "宝物方案改名弹窗", "宝物弹窗"));
+        Debug.Log(截图改名弹窗("D:/TFSSS", "矿工改名弹窗", "矿工管理弹窗"));
+    }
+
+    /// <summary>改名弹窗对照截图：底层页面作背景，叠加改名弹窗。</summary>
+    public static string 截图改名弹窗(string 输出目录, string 弹窗名, string 背景页名)
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(预制体路径);
+        GameObject go = Object.Instantiate(prefab);
+        Transform canvas = go.transform.GetChild(0);
+        foreach (Transform c in canvas) c.gameObject.SetActive(false);
+        Transform 背景 = canvas.Find(背景页名);
+        if (背景 != null) 背景.gameObject.SetActive(true);
+
+        Transform 弹窗 = canvas.Find(弹窗名);
+        if (弹窗 == null) return "缺节点：" + 弹窗名;
+        弹窗.gameObject.SetActive(true);
+        弹窗.SetAsLastSibling();
+
+        void 置层(Transform t)
+        {
+            t.gameObject.layer = 5;
+            foreach (Transform c in t) 置层(c);
+        }
+        置层(go.transform);
+
+        GameObject 相机节点 = new GameObject("改名弹窗截图相机", typeof(Camera));
+        Camera 相机 = 相机节点.GetComponent<Camera>();
+        相机.orthographic = true;
+        相机.orthographicSize = 5.4f;
+        相机.cullingMask = 1 << 5;
+        相机.clearFlags = CameraClearFlags.SolidColor;
+        相机.backgroundColor = new Color(0.08f, 0.1f, 0.09f, 1);
+        相机节点.transform.position = new Vector3(0, 0, -10);
+        相机节点.transform.rotation = Quaternion.identity;
+
+        Canvas 画布 = canvas.GetComponent<Canvas>();
+        画布.renderMode = RenderMode.ScreenSpaceCamera;
+        画布.worldCamera = 相机;
+        画布.planeDistance = 20;
+        画布.scaleFactor = 1;
+        CanvasScaler 缩放 = canvas.GetComponent<CanvasScaler>();
+        if (缩放 != null)
+        {
+            缩放.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            缩放.scaleFactor = 1;
+        }
+
+        // 编辑态截图不会自动跑 TMP 的延迟重建，这里强制刷一遍字形
+        foreach (TMP_Text 文本 in go.GetComponentsInChildren<TMP_Text>(true)) 文本.ForceMeshUpdate();
+        Canvas.ForceUpdateCanvases();
+        RenderTexture rt = new RenderTexture(1920, 1080, 24);
+        相机.targetTexture = rt;
+        相机.Render();
+        RenderTexture.active = rt;
+        Texture2D tex = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+        tex.Apply();
+        System.IO.File.WriteAllBytes(输出目录 + "/灵矿场" + 弹窗名 + "_拼装对照.png", tex.EncodeToPNG());
+        RenderTexture.active = null;
+        相机.targetTexture = null;
+        Object.DestroyImmediate(rt);
+        Object.DestroyImmediate(tex);
+
+        Object.DestroyImmediate(go);
+        Object.DestroyImmediate(相机节点);
+        return "截图完成";
     }
 
     // ---------------------------------------------------------------- 装备分解（窗口14）

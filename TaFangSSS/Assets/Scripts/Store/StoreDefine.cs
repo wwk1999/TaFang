@@ -3365,6 +3365,7 @@ public Dictionary<仙石Type, bool> 坊市自动购买仙石配置 = new Diction
             runtime.青石 = 青石;
             runtime.一键种植 = 一键种植;
             runtime.一键施肥 = 一键施肥;
+            runtime.自动种植灵植 = 自动种植灵植;
             runtime.自动种植催生肥品质 = 自动种植催生肥品质;
             runtime.自动种植增产肥品质 = 自动种植增产肥品质;
             runtime.自动种植延时肥品质 = 自动种植延时肥品质;
