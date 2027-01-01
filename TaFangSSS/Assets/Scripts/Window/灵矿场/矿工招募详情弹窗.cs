@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 public class 矿工招募详情弹窗 : MonoBehaviour
 {
+
     public Button 保存设置;
     public Button 重置Button;
 
@@ -87,6 +88,7 @@ public class 矿工招募详情弹窗 : MonoBehaviour
 
     private void Start()
     {
+       
         maskButton.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);

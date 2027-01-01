@@ -33,6 +33,9 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
    [NonSerialized] public bool 已解锁;
 
    static readonly Color 未解锁icon色 = new Color(0.25f, 0.25f, 0.25f, 1f);
+   // 黄品卡底偏亮，字用深墨绿；其余品质卡底偏暗，字用浅米金
+   static readonly Color32 黄品字色 = new Color32(0x40, 0x56, 0x4C, 0xFF);
+   static readonly Color32 常规字色 = new Color32(0xFF, 0xF2, 0xD6, 0xFF);
 
    public void OnPointerDown(PointerEventData eventData)
    {
@@ -134,15 +137,9 @@ public class KaPaiItem : MonoBehaviour,IPointerDownHandler
       Name.text=HeroConfig.多语言HeroNameDic[heroType];
       Level.text=$"Lv.{PlayerData.S.HeroDataDic[heroType].境界} · {HeroConfig.Get多语言职业(HeroConfig.HeroZhiYeDic[heroType].zhiYeType)}";
      QualityType qualityType=HeroConfig.HeroQualityDic[heroType];
-     if (qualityType == QualityType.黄品)
-     {
-        name. 40564C
-           Level
-     }
-     else
-     {
-        FFF2D6
-     }
+     Color32 字色 = qualityType == QualityType.黄品 ? 黄品字色 : 常规字色;
+     Name.color = 字色;
+     Level.color = 字色;
       bool 可合成 = level == 0 && exp >= HeroConfig.Get升星材料(HeroConfig.HeroQualityDic[heroType], PlayerData.S.HeroDataDic[heroType].Level-1).元神;
       合成Obj.gameObject.SetActive(可合成);
 

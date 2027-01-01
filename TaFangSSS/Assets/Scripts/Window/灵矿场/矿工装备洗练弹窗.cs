@@ -21,6 +21,7 @@ public class 矿工装备洗练弹窗 : MonoBehaviour
     public TextMeshProUGUI 需要矿工粉尘;
     public Button 洗练Button;
     public Button maskButton;
+    public Button 关闭Button;
 
     public Button 挖掘速度锁;
     public Button 固定收益锁;
@@ -71,6 +72,10 @@ public class 矿工装备洗练弹窗 : MonoBehaviour
             SetItem();
         });
         maskButton.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+        关闭Button.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
         });

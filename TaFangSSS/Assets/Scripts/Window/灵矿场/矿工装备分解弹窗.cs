@@ -12,6 +12,8 @@ public class 矿工装备分解弹窗 : MonoBehaviour
     public Button[] 阶数Button = new Button[10];
     public Button 分解Button;
     public Button maskButton;
+    public Button 关闭Button;
+
     public Button 矿工装备自动分解白;
     public Button 矿工装备自动分解蓝;
     public Button 矿工装备自动分解橙;
@@ -88,6 +90,10 @@ public class 矿工装备分解弹窗 : MonoBehaviour
         });
         分解Button.onClick.AddListener(执行分解);
         maskButton.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+        关闭Button.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
         });
