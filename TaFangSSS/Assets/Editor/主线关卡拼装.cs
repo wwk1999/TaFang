@@ -283,6 +283,45 @@ public static class 主线关卡拼装
 
     #region 公用 item
 
+    /// <summary>横向滚动视图：透明热区 + RectMask2D 视口 + 自适应宽度的排版组 Content。</summary>
+    static ScrollRect 横向滚动(Transform 父, string 名, float x, float y, float w, float h, float 间距, out RectTransform content)
+    {
+        var 根 = 节点(名, 父, x, y, w, h);
+        var 热区 = 根.gameObject.AddComponent<Image>();
+        热区.color = new Color(0, 0, 0, 0);
+        热区.raycastTarget = true;
+
+        var 视口 = 节点("Viewport", 根, 0, 0, w, h);
+        视口.anchorMin = Vector2.zero;
+        视口.anchorMax = Vector2.one;
+        视口.pivot = new Vector2(0, 1);
+        视口.offsetMin = Vector2.zero;
+        视口.offsetMax = Vector2.zero;
+        视口.gameObject.AddComponent<RectMask2D>();
+
+        content = 节点("Content", 视口, 0, 0, w, h);
+        content.anchorMin = new Vector2(0, 0);
+        content.anchorMax = new Vector2(0, 1);
+        content.pivot = new Vector2(0, 1);
+        content.anchoredPosition = Vector2.zero;
+        content.sizeDelta = new Vector2(0, 0);
+        横排(content, 间距);
+        var 适配 = content.gameObject.AddComponent<ContentSizeFitter>();
+        适配.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+        适配.verticalFit = ContentSizeFitter.FitMode.Unconstrained;
+
+        var 滚动 = 根.gameObject.AddComponent<ScrollRect>();
+        滚动.content = content;
+        滚动.viewport = 视口;
+        滚动.horizontal = true;
+        滚动.vertical = false;
+        滚动.movementType = ScrollRect.MovementType.Clamped;
+        滚动.inertia = true;
+        滚动.decelerationRate = 0.135f;
+        滚动.scrollSensitivity = 52.5f;
+        return 滚动;
+    }
+
     /// <summary>横向排列：子节点按自身尺寸摆放（item 预制体尺寸已定），只控制间距与对齐。</summary>
     static HorizontalLayoutGroup 横排(Transform 父, float 间距)
     {
@@ -514,8 +553,8 @@ public static class 主线关卡拼装
             var 配置提示 = 文字("提示", 面板, 855, 498, 495, 38, 22.8f, 介绍墨绿, TextAlignmentOptions.MidlineRight);
             挂多语言(配置提示, Key配置提示);
 
-            var 掉落Content = 节点("掉落content", 面板, 574, 557, 775, 89);
-            横排(掉落Content, 9);
+            // 掉落列表：横向滚动视图，掉落件数超出可视宽度时可拖动/滚轮查看
+            横向滚动(面板, "掉落列表", 574, 557, 775, 89, 9, out var 掉落Content);
 
             // 底栏：挑战 / 神通配置 / 丹药槽
             var 挑战按钮 = 按钮("挑战按钮", 面板, 575, 678, 197, 62);

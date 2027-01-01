@@ -8,6 +8,7 @@ using UnityEngine.UI;
 public class 世界树关卡item : MonoBehaviour
 {
     public GameObject 寻宝中;
+    public Image 圆景;
 
      public TextMeshProUGUI 关卡名;
     public Image 当前icon;
@@ -46,23 +47,32 @@ public class 世界树关卡item : MonoBehaviour
     }
     public void SetItem()
     {
-        寻宝中.gameObject.SetActive(PlayerData.S.世界树寻宝Dic[层数].寻宝);
+        bool 寻宝 = PlayerData.S.世界树寻宝Dic[层数].寻宝;
+        寻宝中.gameObject.SetActive(寻宝);
+        if (圆景 != null)
+        {
+            // 圆景在圆形遮罩里，寻宝中时整块遮罩挪到行右侧给状态签让位
+            var 遮罩 = (RectTransform)圆景.transform.parent;
+            遮罩.anchoredPosition = new Vector2((寻宝 ? 255f : 12f) * 0.75f, 遮罩.anchoredPosition.y);
+        }
         bool suo = PlayerData.S.历史最高境界 < 世界树Config.世界树关卡Dic[层数].jingJieType;
         if (suo)
         {
             关卡名.gameObject.SetActive(false);
-            bg.image.sprite = ResourcesConfig.凌霄宝殿按钮暗;
+            bg.image.sprite = 关卡新图.列表禁用;
             当前icon.gameObject.SetActive(false);
             锁.gameObject.SetActive(true);
             suoText.text = JingJieConfig.JingJieNameDic[世界树Config.世界树关卡Dic[层数].jingJieType]+"解锁";
+            suoText.gameObject.SetActive(true);
         }
         else
         {
             关卡名.gameObject.SetActive(true);
             关卡名.text = "第"+get数字(层数)+"层";
-            bg.image.sprite = ResourcesConfig.凌霄宝殿按钮;
+            bg.image.sprite = 关卡新图.列表常态;
             当前icon.gameObject.SetActive(false);
             锁.gameObject.SetActive(false);
+            suoText.gameObject.SetActive(false);
         }
     }
 
@@ -75,6 +85,12 @@ public class 世界树关卡item : MonoBehaviour
     {
         bg.onClick.AddListener(() =>
         {
+            if (PlayerData.S.历史最高境界 < 世界树Config.世界树关卡Dic[层数].jingJieType)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast",
+                    JingJieConfig.JingJieNameDic[世界树Config.世界树关卡Dic[层数].jingJieType] + "解锁");
+                return;
+            }
             HeroWindowController.S.当前世界树层数=层数;
             ObserverModuleManager.S.SendEvent("世界树按钮点击",层数);
             PlayerData.S.清除世界树无用派遣英雄();
@@ -87,7 +103,7 @@ public class 世界树关卡item : MonoBehaviour
         if (count == 层数)
         {
             当前icon.gameObject.SetActive(true);
-            bg.image.sprite = ResourcesConfig.凌霄宝殿按钮亮;
+            bg.image.sprite = 关卡新图.列表选中;
         }
         else
         {
@@ -95,11 +111,11 @@ public class 世界树关卡item : MonoBehaviour
             bool suo = PlayerData.S.历史最高境界 < 世界树Config.世界树关卡Dic[层数].jingJieType;
             if (suo)
             {
-                bg.image.sprite = ResourcesConfig.凌霄宝殿按钮暗;
+                bg.image.sprite = 关卡新图.列表禁用;
             }
             else
             {
-                bg.image.sprite = ResourcesConfig.凌霄宝殿按钮;
+                bg.image.sprite = 关卡新图.列表常态;
             }
         }
     }

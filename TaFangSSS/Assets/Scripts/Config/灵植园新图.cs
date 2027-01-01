@@ -39,6 +39,13 @@ public static class 灵植园新图
     public static Sprite 成熟进度 => 取("控件/成熟进度");
     public static Sprite 成熟花标 => 取("控件/成熟花标");
 
+    // 悬停信息弹窗（洪荒三套UI 切图：浮窗底框 + 底栏 + 灵植圆框 + 行底 + 分隔线）
+    public static Sprite 弹窗底框 => 取("信息弹窗/弹窗底框");
+    public static Sprite 弹窗底栏 => 取("信息弹窗/弹窗底栏");
+    public static Sprite 弹窗圆框 => 取("信息弹窗/弹窗圆框");
+    public static Sprite 弹窗行底 => 取("信息弹窗/弹窗行底");
+    public static Sprite 弹窗分隔线 => 取("信息弹窗/弹窗分隔线");
+
     public static Sprite 土地悬停 => 取("土地/07_悬停");
     public static Sprite 土地预选 => 取("土地/11_预选");
     public static Sprite 土地按下 => 取("土地/12_按下");

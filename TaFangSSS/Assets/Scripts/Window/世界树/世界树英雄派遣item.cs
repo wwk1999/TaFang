@@ -46,12 +46,12 @@ public class 世界树英雄派遣item : MonoBehaviour
         mask.SetActive(PlayerData.S.世界树寻宝Dic[HeroWindowController.S.当前世界树层数].寻宝);
         if (HeroType == HeroType.None)
         {
-            bg.image.sprite = ResourcesConfig.加号背景框;
+            bg.image.sprite = 关卡新图.空槽90;
             content.SetActive(false);
         }
         else
         {
-            bg.image.sprite = ResourcesConfig.Get道具背景框SpriteByQuality(HeroConfig.HeroQualityDic[HeroType]);
+            bg.image.sprite = 关卡新图.方格底(HeroConfig.HeroQualityDic[HeroType]);
             content.SetActive(true);
             元素icon.sprite=ResourcesConfig.Get元素Sprite(HeroConfig.HeroZhiYeDic[HeroType].yuanSuType);
             职业icon.sprite = ResourcesConfig.Get职业icon(HeroConfig.HeroZhiYeDic[HeroType].zhiYeType);

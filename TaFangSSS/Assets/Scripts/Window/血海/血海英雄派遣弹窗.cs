@@ -24,6 +24,11 @@ public class 血海英雄派遣弹窗 : MonoBehaviour
         });
         派遣Button.onClick.AddListener(() =>
         {
+            if (PlayerData.S.血海寻宝Dic[HeroWindowController.S.当前血海层数].寻宝)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast","寻宝中无法调整派遣");
+                return;
+            }
             if (HeroWindowController.S.血海当前选择派遣HeroType == HeroType.None)
             {
                 return;

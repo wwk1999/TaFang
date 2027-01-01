@@ -24,6 +24,11 @@ public class 世界树英雄派遣弹窗 : MonoBehaviour
         });
         派遣Button.onClick.AddListener(() =>
         {
+            if (PlayerData.S.世界树寻宝Dic[HeroWindowController.S.当前世界树层数].寻宝)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast","寻宝中无法调整派遣");
+                return;
+            }
             if (HeroWindowController.S.世界树当前选择派遣HeroType == HeroType.None)
             {
                 return;

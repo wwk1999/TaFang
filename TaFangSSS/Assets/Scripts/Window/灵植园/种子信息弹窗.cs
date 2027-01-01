@@ -1,32 +1,35 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.RegularExpressions;
 using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// 种子/收获物信息弹窗：点击种子或收获物时展示基础属性与服用信息
+/// 种子/收获物信息弹窗：展示图标、名称、类型、播种说明与基础属性、服用信息。
+/// 版式与肥料/作物弹窗一致（标签行 + 动态高度）。
 /// </summary>
 public class 种子信息弹窗 : MonoBehaviour
 {
-
     public Image 图标;
     public TextMeshProUGUI 名称;
+    public TextMeshProUGUI 类型;
+    public TextMeshProUGUI 描述;
 
-    public TextMeshProUGUI 生长时间;
-    public TextMeshProUGUI 预计产量;
-    public TextMeshProUGUI 收获青石;
-    public TextMeshProUGUI 收获经验;
-    public TextMeshProUGUI 服用次数;
-    public TextMeshProUGUI 服用效果;
+    public RectTransform 分隔线;
+    public RectTransform 行区;
+    public RectTransform 行模板;
+
+    public TextMeshProUGUI tip1;
+    public TextMeshProUGUI tip2;
 
     [NonSerialized] public 灵植Type 灵植Tyep;
     [NonSerialized] public bool 是否变异;
     [NonSerialized] public bool 是否种子;
 
-   
+    private readonly List<(string 标签, string 数值)> 行数据 = new List<(string, string)>();
 
     /// <summary>
     /// 打开弹窗
@@ -43,9 +46,9 @@ public class 种子信息弹窗 : MonoBehaviour
         SetItem();
     }
 
-    private void 关闭()
+    private void OnEnable()
     {
-        gameObject.SetActive(false);
+        if (灵植Tyep != 灵植Type.None) SetItem();
     }
 
     public void SetItem()
@@ -70,49 +73,32 @@ public class 种子信息弹窗 : MonoBehaviour
         名称.text = (是否变异 ? $"{多语言Config.Get多语言(148)}·" : "") + 灵植园Config.多语言灵植名[灵植Tyep];
         名称.colorGradientPreset = ResourcesConfig.Get品质TMP(品质);
 
-        // 基础属性
-        生长时间.text = 灵植园Config.灵植成熟时间Dic[灵植Tyep].ToString("F0") + 多语言Config.Get多语言(187);
-        预计产量.text = 灵植园Config.灵植产量Dic[灵植Tyep].ToString("F0");
-        收获青石.text = 灵植园Config.灵植收获青石Dic[灵植Tyep].ToString("F0");
-        收获经验.text = 灵植园Config.灵植收获经验Dic[灵植Tyep].ToString("F0");
+        类型.text = 多语言Config.Get多语言(186);
+        描述.text = 多语言Config.Get多语言(946);
 
-        // 服用次数（普通/变异各自独立计数）
+        tip1.text = 多语言Config.Get多语言(948);
+        tip2.text = "";
+
+        行数据.Clear();
+        行数据.Add((多语言Config.Get多语言(182), 灵植园Config.灵植成熟时间Dic[灵植Tyep].ToString("F0") + 多语言Config.Get多语言(187)));
+        行数据.Add((多语言Config.Get多语言(183), 灵植园Config.灵植产量Dic[灵植Tyep].ToString("F0")));
+        行数据.Add((多语言Config.Get多语言(184), 灵植园Config.灵植收获青石Dic[灵植Tyep].ToString("F0")));
+        行数据.Add((多语言Config.Get多语言(185), 灵植园Config.灵植收获经验Dic[灵植Tyep].ToString("F0")));
+
         var 次数Dic = 是否变异 ? PlayerData.S.变异服用次数Dic : PlayerData.S.普通服用次数Dic;
         int 已服用 = 次数Dic != null && 次数Dic.TryGetValue(灵植Tyep, out int c) ? c : 0;
-        服用次数.text = 已服用 + " / " + 灵植园Config.最大服用次数;
+        行数据.Add((多语言Config.Get多语言(144), 已服用 + " / " + 灵植园Config.最大服用次数));
+        行数据.Add((多语言Config.Get多语言(145), 染色数值(获取服用多语言效果文本(灵植Tyep))));
 
-        // 服用效果：取该灵植的所有非零效果，按"名称 +X%"拼接展示
-        服用效果.text = 获取服用多语言效果文本(灵植Tyep);
-        适配高度();
+        信息弹窗排版.排版((RectTransform)transform, 描述, 分隔线, 行区, 行模板, 行数据);
     }
 
-    // 弹窗高度随服用效果的行数变化
-    private void 适配高度()
+    /// <summary>把效果文本里的百分比数值染成蓝色，名称保持标签行数值色。</summary>
+    public static string 染色数值(string 文本)
     {
-        float 顶部 = 排布文本(服用效果, 312f);
-        ((RectTransform)transform).sizeDelta = new Vector2(弹窗宽, 顶部 + 底部留白);
+        if (string.IsNullOrEmpty(文本)) return 文本;
+        return Regex.Replace(文本, @"[+-]?\d+(\.\d+)?%", m => $"<color=#2F5FA8>{m.Value}</color>");
     }
-
-    // 按实际行数排布多行文字，返回其底部偏移
-    private float 排布文本(TextMeshProUGUI 文本, float 顶部)
-    {
-        文本.ForceMeshUpdate();
-        float 高 = Mathf.Max(20f, Mathf.Ceil(文本.preferredHeight) + 2f);
-        var rect = (RectTransform)文本.transform;
-        rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -顶部);
-        rect.sizeDelta = new Vector2(文本宽, 高);
-        return 顶部 + 高;
-    }
-
-    // 保证弹窗完整显示在父级（Canvas）范围内，避免贴边超出界面
-    private void LateUpdate()
-    {
-        TipBoundsClamp.Clamp((RectTransform)transform);
-    }
-
-    private const float 弹窗宽 = 461f;
-    private const float 文本宽 = 296f;
-    private const float 底部留白 = 17f;
 
     private static readonly Dictionary<string, 语言Key> 灵植效果名多语言Dic = new Dictionary<string, 语言Key>()
     {

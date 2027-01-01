@@ -97,20 +97,6 @@ public class 种植itemImage : MonoBehaviour, IPointerEnterHandler, IPointerExit
         RectTransform rectTransform = currentPopup.GetComponent<RectTransform>();
         if (rectTransform == null) return;
 
-        Vector2 localPoint;
-        RectTransform canvasRect = targetCanvas.GetComponent<RectTransform>();
-
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                canvasRect,
-                mousePosition + popupOffset,
-                targetCanvas.worldCamera,
-                out localPoint))
-        {
-            rectTransform.localPosition = localPoint;
-        }
-        else
-        {
-            rectTransform.position = mousePosition + popupOffset;
-        }
+        提示窗跟随.定位(rectTransform, targetCanvas.GetComponent<RectTransform>(), mousePosition, targetCanvas.worldCamera);
     }
 }

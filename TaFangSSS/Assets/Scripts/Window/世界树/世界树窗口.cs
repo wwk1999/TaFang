@@ -22,6 +22,7 @@ public class 世界树窗口 : MonoBehaviour
    public Toggle 重复寻宝;
    public Button 概率Button;
    public Button ExitButton;
+   public Image 地景;
    public 世界树英雄派遣弹窗 世界树英雄派遣弹窗;
    public 世界树当前收获弹窗 世界树当前收获弹窗;
    public 世界树概率弹窗 世界树概率弹窗;
@@ -170,6 +171,7 @@ public class 世界树窗口 : MonoBehaviour
       int 层数=(int)obj[0];
       HeroWindowController.S.当前世界树层数 = 层数;
       关卡名.text = "第" + get数字(层数) + "层";
+      if (地景 != null) 地景.sprite = 关卡新图.世界树圆景;
       foreach (Transform item in 掉落GameObject.transform)
       {
          Destroy(item.gameObject);

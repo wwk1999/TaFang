@@ -142,8 +142,6 @@ public class 洞天秘境窗口 : MonoBehaviour
         {
             var MonsterItem=Instantiate(Resources.Load("Prefabs/Window/MonsterItem"),敌人列表.transform).GetComponent<MonsterItem>();
             MonsterItem.MonsterTypeName = item;
-            RectTransform trans = MonsterItem.gameObject.GetComponent<RectTransform>();
-            trans.sizeDelta = new Vector2(80, 80);
             MonsterItem.SetItem();
         }
         
@@ -151,8 +149,6 @@ public class 洞天秘境窗口 : MonoBehaviour
         灵魂item.PropType = PropType.灵魂;
         灵魂item.QualityType = LevelConfig.当前洞天QualityType;
 
-        RectTransform trans2 = 灵魂item.gameObject.GetComponent<RectTransform>();
-        trans2.sizeDelta = new Vector2(80, 80);
         灵魂item.SetItem();
         var list = 灵物突破Config.灵物基础掉落概率Dic[LevelConfig.当前洞天QualityType];
         for (int i = 0; i < list.Count; i++)

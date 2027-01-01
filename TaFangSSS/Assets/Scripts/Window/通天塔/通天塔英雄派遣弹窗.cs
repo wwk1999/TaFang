@@ -25,6 +25,11 @@ public class 通天塔英雄派遣弹窗 : MonoBehaviour
         });
         派遣Button.onClick.AddListener(() =>
         {
+            if (PlayerData.S.通天塔寻宝Dic[HeroWindowController.S.当前通天塔层数].寻宝)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast","寻宝中无法调整派遣");
+                return;
+            }
             if (HeroWindowController.S.通天塔当前选择派遣HeroType == HeroType.None)
             {
                 return;

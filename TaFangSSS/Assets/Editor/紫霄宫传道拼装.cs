@@ -424,6 +424,7 @@ public static class 紫霄宫传道拼装
             面板rt.anchorMax = new Vector2(0.5f, 0.5f);
             面板rt.pivot = new Vector2(0.5f, 0.5f);
             面板rt.anchoredPosition = Vector2.zero;
+            面板rt.localScale = Vector3.one;
             面板rt.sizeDelta = new Vector2(1344 * 比例, 896 * 比例);
 
             // 窗底 / 题头云纹
@@ -446,7 +447,7 @@ public static class 紫霄宫传道拼装
             // 题头右侧：剩余次数 | 每道年获得 1 次 ⓘ
             var 次数标签 = 文字("剩余传道次数", 面板, 402, 94, 170, 36, 26, 标签金, TextAlignmentOptions.MidlineRight);
             挂多语言(次数标签, 920);
-            var 次数 = 文字("剩余次数", 面板, 578, 92, 104, 40, 30, 数值金, TextAlignmentOptions.MidlineLeft);
+            var 次数 = 文字("剩余次数", 面板, 568, 92, 104, 40, 30, 数值金, TextAlignmentOptions.MidlineLeft);
             次数.text = "0";
             图("分隔细线", 面板, "控件", "分隔细线", 680, 100, 2, 24);
             var 每道年 = 文字("每道年获得", 面板, 699, 95, 138, 35, 25, 标签金, TextAlignmentOptions.MidlineRight);

@@ -22,6 +22,7 @@ public class 血海窗口 : MonoBehaviour
    public Toggle 重复寻宝;
    public Button 概率Button;
    public Button ExitButton;
+   public Image 地景;
    public 血海英雄派遣弹窗 血海英雄派遣弹窗;
    public 血海当前收获弹窗 血海当前收获弹窗;
    public 血海概率弹窗 血海概率弹窗;
@@ -168,6 +169,7 @@ public class 血海窗口 : MonoBehaviour
       int 层数=(int)obj[0];
       HeroWindowController.S.当前血海层数 = 层数;
       关卡名.text = "第" + get数字(层数) + "层";
+      if (地景 != null) 地景.sprite = 关卡新图.九幽血海圆景;
       foreach (Transform item in 掉落GameObject.transform)
       {
          Destroy(item.gameObject);

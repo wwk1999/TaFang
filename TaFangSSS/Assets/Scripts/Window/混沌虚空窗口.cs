@@ -3,13 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using Config;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class 混沌虚空窗口 : MonoBehaviour
 {
+    /// <summary>关卡层数一页 6 列 × 4 行。</summary>
+    const int 每页层数 = 24;
+
     public Button 神通配置Button;
 
     public GameObject 丹药content;
@@ -80,7 +82,7 @@ public class 混沌虚空窗口 : MonoBehaviour
         });
         右箭头.onClick.AddListener(() =>
         {
-            int 最大页数 = Mathf.CeilToInt(PlayerData.S.混沌虚空最大层数 / 30f);
+            int 最大页数 = Mathf.CeilToInt(PlayerData.S.混沌虚空最大层数 / (float)每页层数);
             if (pagenum == 最大页数)
             {
                 return;
@@ -94,8 +96,8 @@ public class 混沌虚空窗口 : MonoBehaviour
 
     public void Show关卡层数(int pageNum)
     {
-        int min=(pageNum - 1) * 30+1;
-        int max = Math.Min(PlayerData.S.混沌虚空最大层数,pageNum*30);
+        int min=(pageNum - 1) * 每页层数+1;
+        int max = Math.Min(PlayerData.S.混沌虚空最大层数,pageNum*每页层数);
         foreach (Transform item in 关卡层数GameObject.transform)
         {
             Destroy(item.gameObject);
@@ -103,8 +105,8 @@ public class 混沌虚空窗口 : MonoBehaviour
 
         for (int i = min; i <= max; i++)
         {
-            var item = Instantiate(Resources.Load("Prefabs/Window/混沌虚空格子item"), 关卡层数GameObject.transform)
-                .GetComponent<混沌虚空格子item>();
+            var 格子=(GameObject)Instantiate(Resources.Load<GameObject>("Prefabs/Window/混沌虚空格子item"), 关卡层数GameObject.transform);
+            var item = 格子.GetComponent<混沌虚空格子item>();
             item.层数 = i;
             item.SetItem();
         }
@@ -114,6 +116,7 @@ public class 混沌虚空窗口 : MonoBehaviour
     {
         int count=(int)obj[0];
         HeroWindowController.S.显示混沌虚空层数 = count;
+        刷新掉落与敌人();
     }
 
     public void 刷新混沌虚空窗口(object[] obj)
@@ -139,7 +142,8 @@ public class 混沌虚空窗口 : MonoBehaviour
 
         foreach (var item in PlayerData.S.战斗选择丹药Dic)
         {
-            var 丹药item=Instantiate(Resources.Load("Prefabs/Window/炼丹界面/战斗丹药tem"),丹药content.transform).GetComponent<战斗丹药tem>();
+            var 丹药格=(GameObject)Instantiate(Resources.Load<GameObject>("Prefabs/Window/炼丹界面/战斗丹药tem"),丹药content.transform);
+            var 丹药item=丹药格.GetComponent<战斗丹药tem>();
             丹药item.index = item.Key;
             丹药item.SetItem();
         }
@@ -157,12 +161,17 @@ public class 混沌虚空窗口 : MonoBehaviour
         Set丹药();
         重复挑战Toggle.isOn = PlayerData.S.重复挑战;
         自动下一关Toggle.isOn = PlayerData.S.是否自动下一关;
-        int 最大页数 = Mathf.CeilToInt(PlayerData.S.混沌虚空最大层数 / 30f);
+        int 最大页数 = Mathf.CeilToInt(PlayerData.S.混沌虚空最大层数 / (float)每页层数);
         Show关卡层数(最大页数);
         PageNumText.text = 最大页数.ToString();
         pagenum = 最大页数;
         HeroWindowController.S.显示混沌虚空层数 = PlayerData.S.混沌虚空最大层数;
         ObserverModuleManager.S.SendEvent("混沌虚空格子点击",HeroWindowController.S.显示混沌虚空层数);
+    }
+
+    /// <summary>按当前选中的层重建敌人与掉落列表。</summary>
+    public void 刷新掉落与敌人()
+    {
         foreach (Transform item in 敌人Content.transform)
         {
             Destroy(item.gameObject);
@@ -174,180 +183,76 @@ public class 混沌虚空窗口 : MonoBehaviour
 
         foreach (var item in LevelConfig.LevelMonsterDic[主线关卡Type.混沌虚空])
         {
-            var MonsterItem=Instantiate(Resources.Load("Prefabs/Window/MonsterItem"),敌人Content.transform).GetComponent<MonsterItem>();
+            var 敌人格=(GameObject)Instantiate(Resources.Load<GameObject>("Prefabs/Window/MonsterItem"),敌人Content.transform);
+            var MonsterItem=敌人格.GetComponent<MonsterItem>();
             MonsterItem.MonsterTypeName = item;
             RectTransform trans = MonsterItem.gameObject.GetComponent<RectTransform>();
-            trans.sizeDelta = new Vector2(70, 70);
+            trans.sizeDelta = new Vector2(63.75f, 63.75f);
             MonsterItem.SetItem();
         }
 
         主线关卡掉落 主线关卡掉落 = LevelConfig.Get主线关卡掉落(主线关卡Type.混沌虚空,HeroWindowController.S.显示混沌虚空层数 );
-      var 灵魂=Instantiate(Resources.Load("Prefabs/Window/DiaoLuoItem"),掉落Content.transform).GetComponent<DiaoLuoItem>();
-      灵魂.propType = PropType.灵魂;
-      灵魂.count = 主线关卡掉落.灵魂;
-      RectTransform trans3 = 灵魂.gameObject.GetComponent<RectTransform>();
-      trans3.sizeDelta = new Vector2(70, 70);
-      灵魂.SetItem();
+        加掉落(PropType.灵魂, 主线关卡掉落.灵魂);
+        if (主线关卡掉落.轮回石数量 > 0)
+        {
+            加掉落(PropType.轮回石, 主线关卡掉落.轮回石数量);
+        }
 
-      if (主线关卡掉落.轮回石数量 > 0)
-      {
-         var DiaoLuoItem=Instantiate(Resources.Load("Prefabs/Window/DiaoLuoItem"),掉落Content.transform).GetComponent<DiaoLuoItem>();
-         DiaoLuoItem.propType = PropType.轮回石;
-         DiaoLuoItem.count = 主线关卡掉落.轮回石数量;
-         RectTransform trans4 = DiaoLuoItem.gameObject.GetComponent<RectTransform>();
-         trans4.sizeDelta = new Vector2(70, 70);
-         DiaoLuoItem.SetItem();
-      }
-      
-         var 法器=Instantiate(Resources.Load("Prefabs/Window/DiaoLuoItem"),掉落Content.transform).GetComponent<DiaoLuoItem>();
-         switch (主线关卡掉落.法器材料阶数)
-         {
-            case 1:
-               法器.propType = PropType.法器1;
-               break;
-            case 2:
-               法器.propType = PropType.法器2;
-               break;
-            case 3:
-               法器.propType = PropType.法器3;
-               break;
-            case 4:
-               法器.propType = PropType.法器4;
-               break;
-            case 5:
-               法器.propType = PropType.法器5;
-               break;
-            case 6:
-               法器.propType = PropType.法器6;
-               break;
-            case 7:
-               法器.propType = PropType.法器7;
-               break;
-            case 8:
-               法器.propType = PropType.法器8;
-               break;
-            case 9:
-               法器.propType = PropType.法器9;
-               break;
-            case 10:
-               法器.propType = PropType.法器10;
-               break;
-            case 11:
-               法器.propType = PropType.法器11;
-               break;
-            case 12:
-               法器.propType = PropType.法器12;
-               break;
-            case 13:
-               法器.propType = PropType.法器13;
-               break;
-            case 14:
-               法器.propType = PropType.法器14;
-               break;
-            case 15:
-               法器.propType = PropType.法器15;
-               break;
-            case 16:
-               法器.propType = PropType.法器16;
-               break;
-         }
-         法器.count = 主线关卡掉落.法器材料数量;
-         RectTransform trans5 = 法器.gameObject.GetComponent<RectTransform>();
-         trans5.sizeDelta = new Vector2(70, 70);
-         法器.SetItem();
-         
-         
-         
-         var 仙石=Instantiate(Resources.Load("Prefabs/Window/DiaoLuoItem"),掉落Content.transform).GetComponent<DiaoLuoItem>();
-         switch (主线关卡掉落.仙石掉落阶数)
-         {
-            case 1:
-               仙石.propType = PropType.仙石1;
-               break;
-            case 2:
-               仙石.propType = PropType.仙石2;
-               break;
-            case 3:
-               仙石.propType = PropType.仙石3;
-               break;
-            case 4:
-               仙石.propType = PropType.仙石4;
-               break;
-            case 5:
-               仙石.propType = PropType.仙石5;
-               break;
-            case 6:
-               仙石.propType = PropType.仙石6;
-               break;
-            case 7:
-               仙石.propType = PropType.仙石7;
-               break;
-            case 8:
-               仙石.propType = PropType.仙石8;
-               break;
-            case 9:
-               仙石.propType = PropType.仙石9;
-               break;
-            case 10:
-               仙石.propType = PropType.仙石10;
-               break;
-            case 11:
-               仙石.propType = PropType.仙石11;
-               break;
-            case 12:
-               仙石.propType = PropType.仙石12;
-               break;
-            case 13:
-               仙石.propType = PropType.仙石13;
-               break;
-            case 14:
-               仙石.propType = PropType.仙石14;
-               break;
-            case 15:
-               仙石.propType = PropType.仙石15;
-               break;
-            case 16:
-               仙石.propType = PropType.仙石16;
-               break;
-         }
-         仙石.count = 主线关卡掉落.仙石掉落数量;
-         RectTransform trans6 = 仙石.gameObject.GetComponent<RectTransform>();
-         trans6.sizeDelta = new Vector2(70, 70);
-         仙石.SetItem();
-         
-         var 洗练石=Instantiate(Resources.Load("Prefabs/Window/DiaoLuoItem"),掉落Content.transform).GetComponent<DiaoLuoItem>();
-         洗练石.propType = PropType.洗练石;
-         洗练石.count = 主线关卡掉落.洗练石;
-         RectTransform trans7 = 洗练石.gameObject.GetComponent<RectTransform>();
-         trans7.sizeDelta = new Vector2(70, 70);
-         洗练石.SetItem();
-         
-         var 高级招募卷=Instantiate(Resources.Load("Prefabs/Window/DiaoLuoItem"),掉落Content.transform).GetComponent<DiaoLuoItem>();
-         高级招募卷.propType = PropType.高级招募卷;
-         高级招募卷.count = 主线关卡掉落.高级招募卷;
-         RectTransform trans8 = 高级招募卷.gameObject.GetComponent<RectTransform>();
-         trans8.sizeDelta = new Vector2(70, 70);
-         高级招募卷.SetItem();
-         
-         var 招募卷=Instantiate(Resources.Load("Prefabs/Window/DiaoLuoItem"),掉落Content.transform).GetComponent<DiaoLuoItem>();
-         招募卷.propType = PropType.招募卷;
-         招募卷.count = 主线关卡掉落.招募卷;
-         RectTransform trans9 = 招募卷.gameObject.GetComponent<RectTransform>();
-         trans9.sizeDelta = new Vector2(70, 70);
-         招募卷.SetItem();
-         
-         var 锻造石=Instantiate(Resources.Load("Prefabs/Window/DiaoLuoItem"),掉落Content.transform).GetComponent<DiaoLuoItem>();
-         锻造石.propType = PropType.锻造石;
-         锻造石.count = 主线关卡掉落.锻造石;
-         RectTransform trans10 = 锻造石.gameObject.GetComponent<RectTransform>();
-         trans10.sizeDelta = new Vector2(70, 70);
-         锻造石.SetItem();
-         
-         var 职业经验=Instantiate(Resources.Load("Prefabs/Window/DiaoLuoItem"),掉落Content.transform).GetComponent<DiaoLuoItem>();
-         职业经验.propType = PropType.职业经验;
-         职业经验.count = 主线关卡掉落.职业经验;
-         RectTransform trans11 = 职业经验.gameObject.GetComponent<RectTransform>();
-         trans11.sizeDelta = new Vector2(70, 70);
-         职业经验.SetItem();
+        switch (主线关卡掉落.法器材料阶数)
+        {
+            case 1: 加掉落(PropType.法器1, 主线关卡掉落.法器材料数量); break;
+            case 2: 加掉落(PropType.法器2, 主线关卡掉落.法器材料数量); break;
+            case 3: 加掉落(PropType.法器3, 主线关卡掉落.法器材料数量); break;
+            case 4: 加掉落(PropType.法器4, 主线关卡掉落.法器材料数量); break;
+            case 5: 加掉落(PropType.法器5, 主线关卡掉落.法器材料数量); break;
+            case 6: 加掉落(PropType.法器6, 主线关卡掉落.法器材料数量); break;
+            case 7: 加掉落(PropType.法器7, 主线关卡掉落.法器材料数量); break;
+            case 8: 加掉落(PropType.法器8, 主线关卡掉落.法器材料数量); break;
+            case 9: 加掉落(PropType.法器9, 主线关卡掉落.法器材料数量); break;
+            case 10: 加掉落(PropType.法器10, 主线关卡掉落.法器材料数量); break;
+            case 11: 加掉落(PropType.法器11, 主线关卡掉落.法器材料数量); break;
+            case 12: 加掉落(PropType.法器12, 主线关卡掉落.法器材料数量); break;
+            case 13: 加掉落(PropType.法器13, 主线关卡掉落.法器材料数量); break;
+            case 14: 加掉落(PropType.法器14, 主线关卡掉落.法器材料数量); break;
+            case 15: 加掉落(PropType.法器15, 主线关卡掉落.法器材料数量); break;
+            case 16: 加掉落(PropType.法器16, 主线关卡掉落.法器材料数量); break;
+        }
+
+        switch (主线关卡掉落.仙石掉落阶数)
+        {
+            case 1: 加掉落(PropType.仙石1, 主线关卡掉落.仙石掉落数量); break;
+            case 2: 加掉落(PropType.仙石2, 主线关卡掉落.仙石掉落数量); break;
+            case 3: 加掉落(PropType.仙石3, 主线关卡掉落.仙石掉落数量); break;
+            case 4: 加掉落(PropType.仙石4, 主线关卡掉落.仙石掉落数量); break;
+            case 5: 加掉落(PropType.仙石5, 主线关卡掉落.仙石掉落数量); break;
+            case 6: 加掉落(PropType.仙石6, 主线关卡掉落.仙石掉落数量); break;
+            case 7: 加掉落(PropType.仙石7, 主线关卡掉落.仙石掉落数量); break;
+            case 8: 加掉落(PropType.仙石8, 主线关卡掉落.仙石掉落数量); break;
+            case 9: 加掉落(PropType.仙石9, 主线关卡掉落.仙石掉落数量); break;
+            case 10: 加掉落(PropType.仙石10, 主线关卡掉落.仙石掉落数量); break;
+            case 11: 加掉落(PropType.仙石11, 主线关卡掉落.仙石掉落数量); break;
+            case 12: 加掉落(PropType.仙石12, 主线关卡掉落.仙石掉落数量); break;
+            case 13: 加掉落(PropType.仙石13, 主线关卡掉落.仙石掉落数量); break;
+            case 14: 加掉落(PropType.仙石14, 主线关卡掉落.仙石掉落数量); break;
+            case 15: 加掉落(PropType.仙石15, 主线关卡掉落.仙石掉落数量); break;
+            case 16: 加掉落(PropType.仙石16, 主线关卡掉落.仙石掉落数量); break;
+        }
+
+        加掉落(PropType.洗练石, 主线关卡掉落.洗练石);
+        加掉落(PropType.高级招募卷, 主线关卡掉落.高级招募卷);
+        加掉落(PropType.招募卷, 主线关卡掉落.招募卷);
+        加掉落(PropType.锻造石, 主线关卡掉落.锻造石);
+        加掉落(PropType.职业经验, 主线关卡掉落.职业经验);
+    }
+
+    void 加掉落(PropType 道具, float 数量)
+    {
+        var 掉落格=(GameObject)Instantiate(Resources.Load<GameObject>("Prefabs/Window/DiaoLuoItem"),掉落Content.transform);
+        var 掉落item=掉落格.GetComponent<DiaoLuoItem>();
+        掉落item.propType = 道具;
+        掉落item.count = 数量;
+        RectTransform trans = 掉落item.gameObject.GetComponent<RectTransform>();
+        trans.sizeDelta = new Vector2(65.25f, 65.25f);
+        掉落item.SetItem();
     }
 }

@@ -26,7 +26,14 @@ public class 秘境掉落Image : MonoBehaviour, IPointerEnterHandler, IPointerEx
     
      private void Start()
     {
-        targetCanvas = GetComponentInParent<Canvas>();
+        取Canvas();
+    }
+
+    /// <summary>目标画布按需取，避免道具是在父级未激活时创建、Start 拿到 null 后续全部空引用。</summary>
+    private Canvas 取Canvas()
+    {
+        if (targetCanvas == null) targetCanvas = GetComponentInParent<Canvas>(true);
+        return targetCanvas;
     }
     
     public void OnPointerEnter(PointerEventData eventData)
@@ -65,8 +72,10 @@ public class 秘境掉落Image : MonoBehaviour, IPointerEnterHandler, IPointerEx
         
         // 加载弹窗预制体
         GameObject popupPrefab = Resources.Load<GameObject>(popupPrefabPath);
+        var 画布 = 取Canvas();
+        if (popupPrefab == null || 画布 == null) return;
         // 在Canvas下创建弹窗
-        currentPopup = Instantiate(popupPrefab, targetCanvas.transform);
+        currentPopup = Instantiate(popupPrefab, 画布.transform);
         道具信息弹窗 弹窗 = currentPopup.GetComponent<道具信息弹窗>();
         switch (HeroWindowController.S.当前显示关卡类型)
         {
@@ -178,12 +187,14 @@ public class 秘境掉落Image : MonoBehaviour, IPointerEnterHandler, IPointerEx
         
         // 将鼠标位置转换为Canvas本地坐标
         Vector2 localPoint;
-        RectTransform canvasRect = targetCanvas.GetComponent<RectTransform>();
+        var 画布 = 取Canvas();
+        if (画布 == null) return;
+        RectTransform canvasRect = 画布.GetComponent<RectTransform>();
         
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
             canvasRect, 
             mousePosition + popupOffset, 
-            targetCanvas.worldCamera, 
+            画布.worldCamera, 
             out localPoint))
         {
             rectTransform.localPosition = localPoint;

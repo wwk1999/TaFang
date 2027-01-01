@@ -107,16 +107,7 @@ public class 灵植商店itemImage : MonoBehaviour,IPointerClickHandler, IPointe
         RectTransform rectTransform = currentPopup.GetComponent<RectTransform>();
         if (rectTransform == null) return;
 
-        RectTransform canvasRect = targetCanvas.GetComponent<RectTransform>();
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                canvasRect, mousePosition, targetCanvas.worldCamera, out Vector2 localPoint))
-        {
-            rectTransform.localPosition = localPoint;
-        }
-        else
-        {
-            rectTransform.position = mousePosition;
-        }
+        提示窗跟随.定位(rectTransform, targetCanvas.GetComponent<RectTransform>(), mousePosition, targetCanvas.worldCamera);
     }
 
     public void OnPointerClick(PointerEventData eventData)

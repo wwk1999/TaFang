@@ -27,11 +27,22 @@ public static class 关卡新图
     public static Sprite 列表选中 => 取("控件/列表_选中_336x84");
     public static Sprite 列表禁用 => 取("控件/列表_禁用_336x84");
 
+    /// <summary>三十三重天的楼层格三态：常态/当前选中/未解锁。</summary>
+    public static Sprite 楼层常态 => 取("控件/楼层格_常态");
+    public static Sprite 楼层选中 => 取("控件/楼层格_选中");
+    public static Sprite 楼层禁用 => 取("控件/楼层格_禁用");
+
     /// <summary>洞天秘境第 index 个境界（从 1 起）的圆景：秘境一~七、金仙境。</summary>
     public static Sprite 秘境圆景(int 境界序号) => 取("圆景/" + 圆景文件(境界序号));
 
     /// <summary>通天塔第 层 层的圆景（1~6 层）。</summary>
     public static Sprite 通天塔圆景(int 层) => 取("圆景/" + 通天塔文件(层));
+
+    /// <summary>世界树弹窗中部圆景：暂无分层图，用地图地点图标。</summary>
+    public static Sprite 世界树圆景 => 取("圆景/世界树");
+
+    /// <summary>九幽血海弹窗中部圆景：暂无分层图，用地图地点图标。</summary>
+    public static Sprite 九幽血海圆景 => 取("圆景/九幽血海");
 
     static readonly string[] 秘境文件 =
     {

@@ -434,12 +434,26 @@ public class 英雄技能树Config
 };
     private static readonly 语言Key 每级文本 = new 语言Key(){ 简体中文="每级", 繁体中文="每級", 英文="Per Level ", 日文="毎レベル", 韩文="레벨당 ", 泰文="ต่อระดับ " };
 
+    // 减少类技能（如道法=技能冷却缩减）：提示写成「技能冷却-5%」，避免看着像加冷却
+    private static readonly 语言Key 技能冷却文本 = new 语言Key(){ 简体中文="技能冷却", 繁体中文="技能冷卻", 英文="Skill CD", 日文="スキルクールダウン", 韩文="스킬 쿨다운", 泰文="คูลดาวน์สกิล" };
+
+    private static bool 是减少类技能(技能Type 技能Type)
+    {
+        return 技能Type == 技能Type.技能冷却缩减;
+    }
+
+    private static string 技能数值符号(技能Type 技能Type)
+    {
+        return 是减少类技能(技能Type) ? "-" : "+";
+    }
+
     public static string Get多语言技能info(HeroType heroType,技能Type 技能Type)
     {
         // 与 Get技能info 一致：取技能infoDic 的长描述对应的多语言文本
         string desc = 技能info多语言原文.TryGetValue(技能Type, out var infoKey)
             ? 取多语言技能(infoKey)
             : (技能infoDic.TryGetValue(技能Type, out var d) ? d : string.Empty);
+        if (是减少类技能(技能Type)) desc = 取多语言技能(技能冷却文本);
         string 每级 = 取多语言技能(每级文本);
 
         // 在该英雄的技能树配置中找到对应技能Type的节点，取其每级加成值count
@@ -478,12 +492,13 @@ public class 英雄技能树Config
             ? ((int)每级数值).ToString()
             : 每级数值.ToString();
 
-        return 每级 + desc + $"<color=#2B7C1C>+{数值}{后缀}</color>";
+        return 每级 + desc + $"<color=#2B7C1C>{技能数值符号(技能Type)}{数值}{后缀}</color>";
     }
 
     public static string Get技能info(HeroType heroType,技能Type 技能Type)
     {
         string desc = 技能infoDic.TryGetValue(技能Type, out var d) ? d : string.Empty;
+        if (是减少类技能(技能Type)) desc = "技能冷却";
 
         // 在该英雄的技能树配置中找到对应技能Type的节点，取其每级加成值count
         float 每级数值 = 0f;
@@ -521,7 +536,7 @@ public class 英雄技能树Config
             ? ((int)每级数值).ToString()
             : 每级数值.ToString();
 
-        return "每级" + desc + $"<color=#2B7C1C>+{数值}{后缀}</color>";
+        return "每级" + desc + $"<color=#2B7C1C>{技能数值符号(技能Type)}{数值}{后缀}</color>";
     }
     //0是带S,1是啥也不带,2是带%
     public static int 技能后缀(技能Type 技能Type)

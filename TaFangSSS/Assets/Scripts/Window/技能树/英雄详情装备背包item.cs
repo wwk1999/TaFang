@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,11 +15,13 @@ public class 英雄详情装备背包item : MonoBehaviour
     public GameObject 头像;
     public Image 英雄icon;
     public Sprite 格位常态;
+    public TextMeshProUGUI name;
     [NonSerialized] public 法器 法器;
     [NonSerialized] public bool 已装备;
 
     public void SetItem()
     {
+        name.text = 多语言Config.Get多语言阶数(法器.阶数) + "·" + 法器Config.多语言法器阶数名Dic[法器.法器Type][法器.阶数-1];
         头像.SetActive(法器.HeroType!=HeroType.None);
         英雄icon.sprite=ResourcesConfig.GetHeroSprite(法器.HeroType);
         已装备icon.SetActive(法器.HeroType!=HeroType.None);

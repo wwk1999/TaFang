@@ -1,22 +1,32 @@
 using System;
+using System.Collections.Generic;
 using Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// 肥料信息弹窗：悬停肥料时展示图标、名称、效果描述与数值
+/// 肥料信息弹窗：悬停肥料时展示图标、名称、类型、效果描述与效果数值。
+/// 版式与作物/种子弹窗一致（标签行 + 动态高度）。
 /// </summary>
 public class 肥料信息弹窗 : MonoBehaviour
 {
     public Image 图标;
     public TextMeshProUGUI 名称;
+    public TextMeshProUGUI 类型;
+    public TextMeshProUGUI 描述;
 
-    public TextMeshProUGUI 效果;
-    public TextMeshProUGUI 数值;
+    public RectTransform 分隔线;
+    public RectTransform 行区;
+    public RectTransform 行模板;
+
+    public TextMeshProUGUI tip1;
+    public TextMeshProUGUI tip2;
 
     [NonSerialized] public 肥料Type 肥料Tyep;
     [NonSerialized] public QualityType QualityType;
+
+    private readonly List<(string 标签, string 数值)> 行数据 = new List<(string, string)>();
 
     public void 打开(肥料Type type, QualityType quality)
     {
@@ -26,48 +36,29 @@ public class 肥料信息弹窗 : MonoBehaviour
         SetItem();
     }
 
+    private void OnEnable()
+    {
+        if (肥料Tyep != 肥料Type.None) SetItem();
+    }
+
     public void SetItem()
     {
         图标.sprite = ResourcesConfig.Get肥料Icon(肥料Tyep, QualityType);
         名称.text = 多语言Config.Get多语言品质(QualityType) + 灵植园Config.多语言肥料名[肥料Tyep];
         名称.colorGradientPreset = ResourcesConfig.Get品质TMP(QualityType);
+        类型.text = 多语言Config.Get多语言(191);
 
         获取多语言效果文本(肥料Tyep, QualityType, out string 效果描述, out string 数值文本);
-        效果.text = 效果描述;
-        数值.text = 数值文本;
-        适配高度();
-    }
+        描述.text = 效果描述;
 
-    // 弹窗高度随效果描述行数变化
-    private void 适配高度()
-    {
-        float 顶部 = 排布文本(效果, 120f) + 6f;
-        var 数值Rect = (RectTransform)数值.transform;
-        数值Rect.anchoredPosition = new Vector2(数值Rect.anchoredPosition.x, -顶部);
-        顶部 += 24f;
-        ((RectTransform)transform).sizeDelta = new Vector2(弹窗宽, 顶部 + 底部留白);
-    }
+        tip1.text = 多语言Config.Get多语言(949);
+        tip2.text = "";
 
-    // 按实际行数排布多行文字，返回其底部偏移
-    private float 排布文本(TextMeshProUGUI 文本, float 顶部)
-    {
-        文本.ForceMeshUpdate();
-        float 高 = Mathf.Max(22f, Mathf.Ceil(文本.preferredHeight) + 2f);
-        var rect = (RectTransform)文本.transform;
-        rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -顶部);
-        rect.sizeDelta = new Vector2(文本宽, 高);
-        return 顶部 + 高;
-    }
+        行数据.Clear();
+        行数据.Add((多语言Config.Get多语言(947), 数值文本));
 
-    // 保证弹窗完整显示在父级（Canvas）范围内，避免贴边超出界面
-    private void LateUpdate()
-    {
-        TipBoundsClamp.Clamp((RectTransform)transform);
+        信息弹窗排版.排版((RectTransform)transform, 描述, 分隔线, 行区, 行模板, 行数据);
     }
-
-    private const float 弹窗宽 = 461f;
-    private const float 文本宽 = 296f;
-    private const float 底部留白 = 17f;
 
     private static string 取多语言(语言Key key)
     {

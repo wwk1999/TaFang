@@ -50,19 +50,19 @@ public class 通天塔关卡item : MonoBehaviour
         寻宝中.gameObject.SetActive(寻宝);
         if (圆景 != null)
         {
-            圆景.sprite = 关卡新图.通天塔圆景(层数);
-            var 圆景rt = (RectTransform)圆景.transform;
-            圆景rt.anchoredPosition = new Vector2((寻宝 ? 255f : 12f) * 0.75f, 圆景rt.anchoredPosition.y);
+            // 圆景在圆形遮罩里，寻宝中时整块遮罩挪到行右侧给状态签让位
+            var 遮罩 = (RectTransform)圆景.transform.parent;
+            遮罩.anchoredPosition = new Vector2((寻宝 ? 255f : 12f) * 0.75f, 遮罩.anchoredPosition.y);
         }
         bool suo = PlayerData.S.历史最高境界 < 通天塔Config.通天塔关卡Dic[层数].jingJieType;
         if (suo)
         {
-            关卡名.gameObject.SetActive(true);
-            关卡名.color = new Color32(168, 170, 153, 255);
+            关卡名.gameObject.SetActive(false);
             bg.image.sprite = 关卡新图.列表禁用;
             当前icon.gameObject.SetActive(false);
             锁.gameObject.SetActive(true);
             suoText.text = JingJieConfig.JingJieNameDic[通天塔Config.通天塔关卡Dic[层数].jingJieType]+"解锁";
+            suoText.gameObject.SetActive(true);
         }
         else
         {
@@ -72,6 +72,7 @@ public class 通天塔关卡item : MonoBehaviour
             bg.image.sprite = 关卡新图.列表常态;
             当前icon.gameObject.SetActive(false);
             锁.gameObject.SetActive(false);
+            suoText.gameObject.SetActive(false);
         }
     }
 
@@ -84,6 +85,12 @@ public class 通天塔关卡item : MonoBehaviour
     {
         bg.onClick.AddListener(() =>
         {
+            if (PlayerData.S.历史最高境界 < 通天塔Config.通天塔关卡Dic[层数].jingJieType)
+            {
+                ObserverModuleManager.S.SendEvent("SendUIToast",
+                    JingJieConfig.JingJieNameDic[通天塔Config.通天塔关卡Dic[层数].jingJieType] + "解锁");
+                return;
+            }
             HeroWindowController.S.当前通天塔层数=层数;
             ObserverModuleManager.S.SendEvent("通天塔按钮点击",层数);
             PlayerData.S.清除通天塔无用派遣英雄();

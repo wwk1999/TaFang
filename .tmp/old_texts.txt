@@ -1,0 +1,355 @@
+﻿=== 血海窗口
+  寻宝按钮/Text (TMP) : 寻宝中(剩余999S...)
+  所需年数/text : 所需年数：
+  所需年数/count : 1道年
+  星级要求/text : 境界要求：
+  星级要求/count : 1道年
+  掉落数量/text : 掉落数量：
+  掉落数量/count : 筑基
+  元素要求/text : 职业要求：
+  元素要求/count : 筑基
+  title (1)/Text (TMP) : 关卡敌人
+  content/name : 元始天尊
+  title (1)/Text (TMP) : 英雄派遣
+  英雄派遣/tip : (鼠标左键选择派遣英雄,右键取消派遣)
+  title/Text (TMP) : 火焰山
+  关卡类型/Text (TMP) : 秘境
+  关卡介绍/Text (TMP) : 撑天连地，万木之源。枝叶繁茂沟通三界，为上古神人往返天地的圣梯，蕴藏着创世初始的磅礴生机。
+  title (1)/Text (TMP) : 关卡介绍
+  当前收获按钮/Text (TMP) : 当前收获
+  重复寻宝复选框/Label : 重复寻宝
+  凌霄宝殿title/Text (TMP) : 世界树
+  title/Text (TMP) : 关卡层数
+  世界树关卡item/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (1)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (2)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (3)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (4)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (5)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  title (1)/Text (TMP) : 当前收获
+  content/name : 元始天尊
+  content/count : 999
+  结束寻宝按钮/Text (TMP) : 结束寻宝
+  title (1)/Text (TMP) : 英雄派遣
+  content/name : 元始天尊
+  标签/Text (TMP) : 派遣中
+  派遣按钮/Text (TMP) : 派遣
+  title/text : 概率详情
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  [img] Canvas/bg sprite=关卡信息背景框
+  [img] content/bg sprite=背包背景框1
+  [img] 世界树秘境掉落item/bg sprite=null
+  [img] 世界树秘境掉落item (1)/bg sprite=null
+  [img] 世界树秘境掉落item (2)/bg sprite=null
+  [img] 世界树秘境掉落item (3)/bg sprite=null
+  [img] 世界树英雄派遣item/bg sprite=null
+  [img] 英雄派遣item (1)/bg sprite=加号背景框
+  [img] 英雄派遣item (2)/bg sprite=加号背景框
+  [img] 英雄派遣item (3)/bg sprite=加号背景框
+  [img] title/bg sprite=横标签
+  [img] 图片/bg sprite=icon背景框_0
+  [img] 关卡类型/bg sprite=关卡类型背景框_0
+  [img] mask/bg sprite=null
+  [img] 凌霄宝殿title/bg sprite=关卡信息标题
+  [img] 退出按钮 (1)/bg sprite=退出按钮背景
+  [img] 列表/bg sprite=背包背景框1变体
+  [img] title/bg sprite=横标签
+  [img] 世界树关卡item/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (1)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (2)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (3)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (4)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (5)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 血海当前收获弹窗/bg sprite=关卡信息背景框
+  [img] title (1)/bg sprite=横标签
+  [img] 退出按钮 (1)/bg sprite=退出按钮背景
+  [img] list/bg sprite=背景框1
+  [img] 世界树当前收获item/bg sprite=null
+  [img] 血海英雄派遣弹窗/bg sprite=关卡信息背景框
+  [img] 退出按钮 (1)/bg sprite=退出按钮背景
+  [img] title (1)/bg sprite=横标签
+  [img] list/bg sprite=背景框1
+  [img] 世界树英雄派遣弹窗item/bg sprite=null
+  [img] 弹窗/bg sprite=关卡信息背景框
+  [img] title/bg sprite=横标签
+  [img] 概率Item/bg sprite=附加属性背景框
+  [img] 概率Item (1)/bg sprite=附加属性背景框
+  [img] 概率Item (2)/bg sprite=附加属性背景框
+  [img] 概率Item (3)/bg sprite=附加属性背景框
+  [img] 概率Item (4)/bg sprite=附加属性背景框
+  [img] 概率Item (5)/bg sprite=附加属性背景框
+=== 世界树窗口
+  title/Text (TMP) : 关卡层数
+  血海关卡item/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (1)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (2)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (3)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (4)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (5)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  寻宝按钮/Text (TMP) : 寻宝中(剩余999S...)
+  所需年数/text : 所需年数：
+  所需年数/count : 1道年
+  星级要求/text : 境界要求：
+  星级要求/count : 1道年
+  掉落数量/text : 掉落数量：
+  掉落数量/count : 筑基
+  元素要求/text : 元素要求：
+  元素要求/count : 筑基
+  title (1)/Text (TMP) : 关卡敌人
+  content/name : 元始天尊
+  title (1)/Text (TMP) : 英雄派遣
+  英雄派遣/tip : (鼠标左键选择派遣英雄,右键取消派遣)
+  title/Text (TMP) : 九幽血海
+  关卡类型/Text (TMP) : 秘境
+  关卡介绍/Text (TMP) : 冥界之底，秽气汇聚。无边无际的污浊海洋，传说为盘古污血所化，蕴藏世间至阴至邪之力，是阿修罗族的诞生之地。
+  title (1)/Text (TMP) : 关卡介绍
+  当前收获按钮/Text (TMP) : 当前收获
+  重复寻宝复选框/Label : 重复寻宝
+  凌霄宝殿title/Text (TMP) : 九幽血海
+  title (1)/Text (TMP) : 英雄派遣
+  content/name : 元始天尊
+  标签/Text (TMP) : 派遣中
+  派遣按钮/Text (TMP) : 派遣
+  title (1)/Text (TMP) : 当前收获
+  content/name : 元始天尊
+  content/count : 999
+  结束寻宝按钮/Text (TMP) : 结束寻宝
+  title/text : 概率详情
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  [img] Canvas/bg sprite=关卡信息背景框
+  [img] content/bg sprite=背包背景框1
+  [img] 列表/bg sprite=背包背景框1变体
+  [img] title/bg sprite=横标签
+  [img] 血海关卡item/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=标题背景框
+  [img] 世界树关卡item/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (1)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (2)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (3)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (4)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (5)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树秘境掉落item/bg sprite=null
+  [img] 世界树秘境掉落item (1)/bg sprite=null
+  [img] 世界树秘境掉落item (2)/bg sprite=null
+  [img] 世界树秘境掉落item (3)/bg sprite=null
+  [img] 世界树英雄派遣item/bg sprite=null
+  [img] 英雄派遣item (1)/bg sprite=加号背景框
+  [img] 英雄派遣item (2)/bg sprite=加号背景框
+  [img] 英雄派遣item (3)/bg sprite=加号背景框
+  [img] title/bg sprite=横标签
+  [img] 图片/bg sprite=icon背景框_0
+  [img] 关卡类型/bg sprite=关卡类型背景框_0
+  [img] mask/bg sprite=null
+  [img] 凌霄宝殿title/bg sprite=关卡信息标题
+  [img] 退出按钮 (1)/bg sprite=退出按钮背景
+  [img] 世界树英雄派遣弹窗/bg sprite=关卡信息背景框
+  [img] 退出按钮 (1)/bg sprite=退出按钮背景
+  [img] title (1)/bg sprite=横标签
+  [img] list/bg sprite=背景框1
+  [img] 世界树英雄派遣弹窗item/bg sprite=null
+  [img] 世界树当前收获弹窗/bg sprite=关卡信息背景框
+  [img] title (1)/bg sprite=横标签
+  [img] 退出按钮 (1)/bg sprite=退出按钮背景
+  [img] list/bg sprite=背景框1
+  [img] 世界树当前收获item/bg sprite=null
+  [img] 弹窗/bg sprite=关卡信息背景框
+  [img] title/bg sprite=横标签
+  [img] 概率Item/bg sprite=附加属性背景框
+  [img] 概率Item (1)/bg sprite=附加属性背景框
+  [img] 概率Item (2)/bg sprite=附加属性背景框
+  [img] 概率Item (3)/bg sprite=附加属性背景框
+  [img] 概率Item (4)/bg sprite=附加属性背景框
+  [img] 概率Item (5)/bg sprite=附加属性背景框
+=== 通天塔窗口
+  title/Text (TMP) : 关卡层数
+  通天塔关卡item/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (1)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (2)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (3)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (4)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  世界树关卡item (5)/关卡名 : 1. 南天门
+  锁/Text (TMP) : 筑基解锁
+  bg/Text (TMP) : 寻宝中
+  寻宝按钮/Text (TMP) : 寻宝中(剩余999S...)
+  所需年数/text : 所需年数：
+  所需年数/count : 1道年
+  星级要求/text : 境界要求：
+  星级要求/count : 1道年
+  掉落数量/text : 掉落数量：
+  掉落数量/count : 筑基
+  元素要求/text : 品质要求：
+  元素要求/count : 筑基
+  title (1)/Text (TMP) : 关卡敌人
+  content/name : 元始天尊
+  title (1)/Text (TMP) : 英雄派遣
+  英雄派遣/tip : (鼠标左键选择派遣英雄,右键取消派遣)
+  title/Text (TMP) : 通天塔
+  关卡类型/Text (TMP) : 秘境
+  关卡介绍/Text (TMP) : 冥界之底，秽气汇聚。无边无际的污浊海洋，传说为盘古污血所化，蕴藏世间至阴至邪之力，是阿修罗族的诞生之地。
+  title (1)/Text (TMP) : 关卡介绍
+  当前收获按钮/Text (TMP) : 当前收获
+  重复寻宝复选框/Label : 重复寻宝
+  凌霄宝殿title/Text (TMP) : 通天塔
+  title (1)/Text (TMP) : 英雄派遣
+  content/name : 元始天尊
+  标签/Text (TMP) : 派遣中
+  派遣按钮/Text (TMP) : 派遣
+  title (1)/Text (TMP) : 当前收获
+  content/name : 元始天尊
+  content/count : 999
+  结束寻宝按钮/Text (TMP) : 结束寻宝
+  title/text : 概率详情
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  icon/Text (TMP) : 黄
+  bg/name : 史诗元神
+  bg/count : 12.9%
+  [img] Canvas/bg sprite=关卡信息背景框
+  [img] content/bg sprite=背包背景框1
+  [img] 列表/bg sprite=背包背景框1变体
+  [img] title/bg sprite=横标签
+  [img] 通天塔关卡item/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=标题背景框
+  [img] 世界树关卡item/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (1)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (2)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (3)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (4)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树关卡item (5)/bg sprite=按钮亮
+  [img] 寻宝中/bg sprite=横标签
+  [img] 世界树秘境掉落item/bg sprite=null
+  [img] 世界树秘境掉落item (1)/bg sprite=null
+  [img] 世界树秘境掉落item (2)/bg sprite=null
+  [img] 世界树秘境掉落item (3)/bg sprite=null
+  [img] 世界树英雄派遣item/bg sprite=null
+  [img] 英雄派遣item (1)/bg sprite=加号背景框
+  [img] 英雄派遣item (2)/bg sprite=加号背景框
+  [img] 英雄派遣item (3)/bg sprite=加号背景框
+  [img] title/bg sprite=横标签
+  [img] 图片/bg sprite=icon背景框_0
+  [img] 关卡类型/bg sprite=关卡类型背景框_0
+  [img] mask/bg sprite=null
+  [img] 凌霄宝殿title/bg sprite=关卡信息标题
+  [img] 退出按钮 (1)/bg sprite=退出按钮背景
+  [img] 通天塔英雄派遣弹窗/bg sprite=关卡信息背景框
+  [img] 退出按钮 (1)/bg sprite=退出按钮背景
+  [img] title (1)/bg sprite=横标签
+  [img] list/bg sprite=背景框1
+  [img] 世界树英雄派遣弹窗item/bg sprite=null
+  [img] 通天塔当前收获弹窗/bg sprite=关卡信息背景框
+  [img] title (1)/bg sprite=横标签
+  [img] 退出按钮 (1)/bg sprite=退出按钮背景
+  [img] list/bg sprite=背景框1
+  [img] 世界树当前收获item/bg sprite=null
+  [img] 弹窗/bg sprite=关卡信息背景框
+  [img] title/bg sprite=横标签
+  [img] 概率Item/bg sprite=附加属性背景框
+  [img] 概率Item (1)/bg sprite=附加属性背景框
+  [img] 概率Item (2)/bg sprite=附加属性背景框
+  [img] 概率Item (3)/bg sprite=附加属性背景框
+  [img] 概率Item (4)/bg sprite=附加属性背景框
+  [img] 概率Item (5)/bg sprite=附加属性背景框
