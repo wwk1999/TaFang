@@ -1,0 +1,82 @@
+      主线关卡窗口
+  Canvas [1920x1080 anch=0,0 piv=0.5,0.5 pos=0,0]
+    mask [1920x1080 anch=0,0 piv=0.5,0.5 pos=0,0] <Img Resources/unity_builtin_extra type=Sliced <Btn>
+    美术终版_主线关卡 [1056x600 anch=0.5,0.5 piv=0.5,0.5 pos=0,0]
+      窗底 [1056x600 anch=0,1 piv=0,1 pos=0,0] <Img Assets/Resources/Sprite/关卡新/窗口/绢底.png type=Simple
+      题头云纹 [1056x129 anch=0,1 piv=0,1 pos=0,0] <Img Assets/Resources/Sprite/关卡新/窗口/云纹.png type=Simple
+      关卡信息 [228x62.3 anch=0,1 piv=0,1 pos=414,-12.8] <TMP 演示魁本楷书 SDF size=46.5 color=FFF3D6 text=关卡信息>
+      题头侧饰 [538.5x9 anch=0,1 piv=0,1 pos=258.8,-39] <Img Assets/Resources/Sprite/关卡新/控件/题头侧饰.png type=Simple
+      关闭按钮 [45x45 anch=0,1 piv=0,1 pos=975,-21] <Img null type=Simple <Btn>
+        关闭底 [40.5x40.5 anch=0,1 piv=0,1 pos=2.3,-2.3] <Img Assets/Resources/Sprite/关卡新/控件/关闭底_常态.png type=Simple
+        关闭叉号 [21x21 anch=0,1 piv=0,1 pos=12,-12] <Img Assets/Resources/Sprite/关卡新/控件/关闭叉号.png type=Simple
+      title [288x36 anch=0,1 piv=0,1 pos=69,-91.5] <TMP 演示魁本楷书 SDF size=27 color=2C4637 text=>
+      地景绢底 [288x288 anch=0,1 piv=0,1 pos=69,-132.8] <Img Assets/Resources/Sprite/关卡新/控件/地景绢底.png type=Simple
+      关卡地景 [288x288 anch=0,1 piv=0,1 pos=69,-132.8] <Img Assets/Resources/Sprite/关卡新/控件/地景裁切.png type=Simple <Mask>
+        Image [288x288 anch=0,1 piv=0,1 pos=0,0] <Img null type=Simple
+      地景金环 [288x288 anch=0,1 piv=0,1 pos=69,-132.8] <Img Assets/Resources/Sprite/关卡新/控件/地景金环.png type=Simple
+      朱印底 [24x39 anch=0,1 piv=0,1 pos=92.3,-348] <Img Assets/Resources/Sprite/关卡新/控件/朱印底.png type=Simple
+      印文 [24x39 anch=0,1 piv=0,1 pos=92.3,-348] <TMP 演示魁本楷书 SDF size=13.5 color=FFF3D6 text=主线>
+      金菱_境界 [12x12 anch=0,1 piv=0,1 pos=83.3,-450] <Img Assets/Resources/Sprite/关卡新/控件/金菱.png type=Simple
+      推荐境界标签 [86.3x27 anch=0,1 piv=0,1 pos=101.3,-442.5] <TMP 演示魁本楷书 SDF size=19.5 color=2C4637 text=推荐境界>
+      境界 [160.5x33 anch=0,1 piv=0,1 pos=195.8,-439.5] <TMP 演示魁本楷书 SDF size=20.25 color=985717 text=>
+      金菱_奖励 [12x12 anch=0,1 piv=0,1 pos=83.3,-486] <Img Assets/Resources/Sprite/关卡新/控件/金菱.png type=Simple
+      通关奖励标签 [83.3x26.3 anch=0,1 piv=0,1 pos=101.3,-479.3] <TMP 演示魁本楷书 SDF size=18.75 color=2C4637 text=通关奖励>
+      通关奖励 [160.5x33 anch=0,1 piv=0,1 pos=192.8,-475.5] <TMP 演示魁本楷书 SDF size=19.5 color=126554 text=>
+      重复挑战 [119.3x27.8 anch=0,1 piv=0,1 pos=78.8,-522.8] <Img null type=Simple <Toggle>
+        勾选框 [24x24 anch=0,1 piv=0,1 pos=0,-1.5] <Img Assets/Resources/Sprite/关卡新/控件/勾选框_常态.png type=Simple
+        勾选笔迹 [24x24 anch=0,1 piv=0,1 pos=0,-1.5] <Img Assets/Resources/Sprite/关卡新/控件/勾选笔迹.png type=Simple
+        重复挑战字 [90x27.8 anch=0,1 piv=0,1 pos=29.3,0] <TMP 演示魁本楷书 SDF size=19.5 color=2C4637 text=重复挑战>
+      纵向分隔 [1.5x461.3 anch=0,1 piv=0,1 pos=387,-87] <Img Assets/Resources/Sprite/关卡新/控件/纵向分隔.png type=Simple
+      金菱_介绍 [12x12 anch=0,1 piv=0,1 pos=422.3,-109.5] <Img Assets/Resources/Sprite/关卡新/控件/金菱.png type=Simple
+      关卡介绍标签 [105x31.5 anch=0,1 piv=0,1 pos=440.3,-99.8] <TMP 演示魁本楷书 SDF size=23.25 color=2C4637 text=关卡介绍>
+      小标题金线_介绍 [456.8x6 anch=0,1 piv=0,1 pos=555.8,-112.5] <Img Assets/Resources/Sprite/关卡新/控件/小标题金线_长.png type=Simple
+      description [595.5x63 anch=0,1 piv=0,1 pos=430.5,-148.5] <TMP 演示魁本楷书 SDF size=19.5 color=163E37 text=>
+      金菱_敌人 [12x12 anch=0,1 piv=0,1 pos=422.3,-234] <Img Assets/Resources/Sprite/关卡新/控件/金菱.png type=Simple
+      关卡敌人标签 [105x31.5 anch=0,1 piv=0,1 pos=440.3,-224.3] <TMP 演示魁本楷书 SDF size=23.25 color=2C4637 text=关卡敌人>
+      小标题金线_敌人 [456.8x6 anch=0,1 piv=0,1 pos=555.8,-237] <Img Assets/Resources/Sprite/关卡新/控件/小标题金线_长.png type=Simple
+      敌人content [253.5x76.5 anch=0,1 piv=0,1 pos=430.5,-273] <HLG>
+      金菱_掉落 [12x12 anch=0,1 piv=0,1 pos=422.3,-381.8] <Img Assets/Resources/Sprite/关卡新/控件/金菱.png type=Simple
+      关卡掉落标签 [105x31.5 anch=0,1 piv=0,1 pos=440.3,-372] <TMP 演示魁本楷书 SDF size=23.25 color=2C4637 text=关卡掉落>
+      小标题金线_掉落 [86.3x6 anch=0,1 piv=0,1 pos=555.8,-384.8] <Img Assets/Resources/Sprite/关卡新/控件/小标题金线_短.png type=Simple
+      提示 [371.3x28.5 anch=0,1 piv=0,1 pos=641.3,-373.5] <TMP 演示魁本楷书 SDF size=17.1 color=163E37 text=别忘了配置神通，否则英雄无法释放神通。>
+      掉落列表 [581.3x66.8 anch=0,1 piv=0,1 pos=430.5,-417.8] <Img null type=Simple <Scroll>
+        Viewport [581.3x66.8 anch=0,0 piv=0,1 pos=0,0] <RectMask>
+          Content [0x66.8 anch=0,0 piv=0,1 pos=0,0] <HLG> <CSF>
+      挑战按钮 [147.8x46.5 anch=0,1 piv=0,1 pos=431.3,-508.5] <Img null type=Simple <Btn>
+        挑战底 [147.8x46.5 anch=0,1 piv=0,1 pos=0,0] <Img Assets/Resources/Sprite/关卡新/控件/主按钮_挑战.png type=Simple
+        挑战字 [147.8x46.5 anch=0,1 piv=0,1 pos=0,0] <TMP 演示魁本楷书 SDF size=23.25 color=FFF3D6 text=挑战>
+      神通配置按钮 [159x46.5 anch=0,1 piv=0,1 pos=592.5,-508.5] <Img null type=Simple <Btn>
+        神通配置底 [159x46.5 anch=0,1 piv=0,1 pos=0,0] <Img Assets/Resources/Sprite/关卡新/控件/次按钮_神通配置.png type=Simple
+        神通配置字 [159x46.5 anch=0,1 piv=0,1 pos=0,0] <TMP 演示魁本楷书 SDF size=23.25 color=FFF3D6 text=神通配置>
+      丹药content [208.5x61.5 anch=0,1 piv=0,1 pos=803.3,-501] <HLG>
+      金边与角花 [1056x600 anch=0,1 piv=0,1 pos=0,0] <Img Assets/Resources/Sprite/关卡新/窗口/边框.png type=Simple
+    新手引导mask [1920x1080 anch=0,0 piv=0.5,0.5 pos=0,0] <Img Resources/unity_builtin_extra type=Sliced <Btn>
+=====丹药选择弹窗=====
+      丹药选择弹窗
+  Canvas [1920x1080 anch=0,0 piv=0.5,0.5 pos=0,0]
+    弹窗 [801.4x411 anch=0.5,0.5 piv=0.5,0.5 pos=113.7,-4.7]
+      mask [1927.8x1083.7 anch=0,0 piv=0.5,0.5 pos=-112.6,7.1] <Img null type=Simple <Btn>
+      bg [801.4x411 anch=0,0 piv=0.5,0.5 pos=0,0] <Img Assets/Art/新界面/主页UI/关卡信息背景框.png type=Simple
+      title (1) [369x59.7 anch=0.5,1 piv=0.5,0.5 pos=-8.2,-42.3]
+        bg [380.8x59.7 anch=0,0 piv=0.5,0.5 pos=-5.9,0] <Img Assets/Art/新界面/储物袋界面/标签背景框.png type=Sliced
+        Text (TMP) [228.8x46.6 anch=0.5,0.5 piv=0.5,0.5 pos=-4.1,0] <TMP 演示魁本楷书 SDF size=40 color=FFFFFF text=选择丹药>
+      退出按钮 (1) [100x100 anch=1,1 piv=0.5,0.5 pos=-47,-46]
+        bg [100x100 anch=0,0 piv=0.5,0.5 pos=0,0] <Img Assets/Art/新界面/英雄详情界面/退出按钮背景.png type=Simple
+        icon [51.1x44.9 anch=0.5,0.5 piv=0.5,0.5 pos=7,4] <Img Assets/Art/新界面/英雄详情界面/退出按钮.png type=Simple <Btn>
+      list [756.7x228.8 anch=0,1 piv=0.5,0.5 pos=3.3,-206]
+        bg [756.7x228.8 anch=0,0 piv=0.5,0.5 pos=0,0] <Img Assets/Art/新界面/储物袋界面/背包背景框.png type=Simple
+          Scroll View [756.7x228.8 anch=0,0 piv=0.5,0.5 pos=0,0] <Img Resources/unity_builtin_extra type=Sliced <Scroll>
+            Viewport [739.7x228.8 anch=0,0 piv=0,1 pos=0,0] <Img Resources/unity_builtin_extra type=Sliced <Mask>
+              Content [737x112 anch=0,1 piv=0,1 pos=0,0] <GLG cell=(100.00, 100.00) sp=(5.00, 6.00)> <CSF>
+                丹药选择Item [100x100 anch=0,1 piv=0.5,0.5 pos=57,-62]
+                  bg [100x100 anch=0,0 piv=0.5,0.5 pos=0,0] <Img null type=Simple <Btn>
+                    content [100x100 anch=0,0 piv=0.5,0.5 pos=0,0]
+                      Image [80x80 anch=0,0 piv=0.5,0.5 pos=0,0] <Img null type=Simple
+                      name [86.6x12.8 anch=0,0 piv=0.5,0.5 pos=0.1,19.4] <TMP 演示魁本楷书 SDF size=20 color=FFFFFF text=元始天尊>
+                      gou [44.6x40.3 anch=0.5,0.5 piv=0.5,0.5 pos=20.8,-20.4] <Img Assets/Art/Sprite/秘境关卡地图/勾.png type=Simple
+                      count [84.4x30 anch=0.5,0.5 piv=0.5,0.5 pos=-1,29.6] <TMP 演示魁本楷书 SDF size=25 color=3EFF00 text=9999>
+            Scrollbar Vertical [20x211.8 anch=1,0 piv=1,1 pos=0,0] <Img Resources/unity_builtin_extra type=Sliced
+              Sliding Area [0x191.8 anch=0,0 piv=0.5,0.5 pos=0,0]
+                Handle [20x211.8 anch=0,0 piv=0.5,0.5 pos=0,0] <Img Resources/unity_builtin_extra type=Sliced
+      确认按钮 [194.1x61.1 anch=0.5,0 piv=0.5,0.5 pos=-11.6,51.4] <Img Assets/Art/新界面/英雄详情界面/红按钮.png type=Simple <Btn>
+        Text (TMP) [194.1x61.1 anch=0,0 piv=0.5,0.5 pos=0,0] <TMP 演示魁本楷书 SDF size=40 color=FFFFFF text=确认>

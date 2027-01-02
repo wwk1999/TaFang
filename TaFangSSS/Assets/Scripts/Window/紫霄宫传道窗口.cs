@@ -9,6 +9,8 @@ using UnityEngine.UI;
 
 public class 紫霄宫传道窗口 : MonoBehaviour
 {
+    public Button maskButton;
+
     public TextMeshProUGUI 传道次数;
     public Button exitButton;
     public GameObject Content;
@@ -30,6 +32,10 @@ public class 紫霄宫传道窗口 : MonoBehaviour
     private void Start()
     {
         ObserverModuleManager.S.RegisterEvent("刷新传道界面",刷新传道界面);
+        maskButton.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
         概率弹窗.gameObject.SetActive(false);
         查看按钮.onClick.AddListener(() =>
         {

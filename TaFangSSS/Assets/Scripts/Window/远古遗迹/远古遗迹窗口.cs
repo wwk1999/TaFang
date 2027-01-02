@@ -9,6 +9,8 @@ using UnityEngine.UI;
 
 public class 远古遗迹窗口 : MonoBehaviour
 {
+    public Button maskButton;
+
     public Button 神通配置Button;
 
     public GameObject 丹药content;
@@ -24,6 +26,13 @@ public class 远古遗迹窗口 : MonoBehaviour
     public GameObject 关卡列表GameObject;
     public Toggle 重复挑战Toggle;
 
+    private void Start()
+    {
+        maskButton.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+    }
     public void Show关卡列表()
     {
         foreach (Transform item in 关卡列表GameObject.transform)

@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public class 血海窗口 : MonoBehaviour
 {
+   public Button mask按钮;
+
      public GameObject 关卡列表GameObj;
    public TextMeshProUGUI 关卡名;
    public GameObject 掉落GameObject;
@@ -58,6 +60,13 @@ public class 血海窗口 : MonoBehaviour
    public void 刷新血海窗口(object[] obj)
    {
       ObserverModuleManager.S.SendEvent("血海按钮点击", HeroWindowController.S.当前血海层数);
+   }
+   private void Start()
+   {
+      mask按钮.onClick.AddListener(() =>
+      {
+         gameObject.SetActive(false);
+      });
    }
 
    private void OnDestroy()
@@ -169,7 +178,6 @@ public class 血海窗口 : MonoBehaviour
       int 层数=(int)obj[0];
       HeroWindowController.S.当前血海层数 = 层数;
       关卡名.text = "第" + get数字(层数) + "层";
-      if (地景 != null) 地景.sprite = 关卡新图.九幽血海圆景;
       foreach (Transform item in 掉落GameObject.transform)
       {
          Destroy(item.gameObject);

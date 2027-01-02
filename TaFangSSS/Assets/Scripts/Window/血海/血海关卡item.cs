@@ -52,7 +52,6 @@ public class 血海关卡item : MonoBehaviour
         if (圆景 != null)
         {
             // 九幽血海所有层共用同一张圆景
-            圆景.sprite = 关卡新图.九幽血海圆景;
             // 圆景在圆形遮罩里，寻宝中时整块遮罩挪到行右侧给状态签让位
             var 遮罩 = (RectTransform)圆景.transform.parent;
             遮罩.anchoredPosition = new Vector2((寻宝 ? 255f : 12f) * 0.75f, 遮罩.anchoredPosition.y);

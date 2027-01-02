@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public class 世界树窗口 : MonoBehaviour
 {
+   public Button mask按钮;
+
      public GameObject 关卡列表GameObj;
    public TextMeshProUGUI 关卡名;
    public GameObject 掉落GameObject;
@@ -82,6 +84,13 @@ public class 世界树窗口 : MonoBehaviour
       {
          PlayerData.S.世界树寻宝Dic[HeroWindowController.S.当前世界树层数].重复 = false;
       }
+   }
+   private void Start()
+   {
+      mask按钮.onClick.AddListener(() =>
+      {
+         gameObject.SetActive(false);
+      });
    }
 
    public void 刷新关卡列表(object[] obj)
@@ -171,7 +180,6 @@ public class 世界树窗口 : MonoBehaviour
       int 层数=(int)obj[0];
       HeroWindowController.S.当前世界树层数 = 层数;
       关卡名.text = "第" + get数字(层数) + "层";
-      if (地景 != null) 地景.sprite = 关卡新图.世界树圆景;
       foreach (Transform item in 掉落GameObject.transform)
       {
          Destroy(item.gameObject);

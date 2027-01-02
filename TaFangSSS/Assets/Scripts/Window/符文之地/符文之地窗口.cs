@@ -10,6 +10,8 @@ using UnityEngine.UI;
 
 public class 符文之地窗口 : MonoBehaviour
 {
+    public Button maskButton;
+
     public Button 神通配置Button;
 
     public GameObject 丹药content;
@@ -41,8 +43,15 @@ public class 符文之地窗口 : MonoBehaviour
             符文之地Item.SetItem();
         }
     }
-    
-    
+
+    private void Start()
+    {
+        maskButton.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+    }
+
     public void Show符文之地窗口(符文之地Type Type)
     {
         // 越界（通关最终关后自增出的无效值）钳到最终关，保持全解锁

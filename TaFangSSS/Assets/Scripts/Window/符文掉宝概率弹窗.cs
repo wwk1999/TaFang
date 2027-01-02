@@ -8,15 +8,18 @@ using UnityEngine.UI;
 
 public class 符文掉宝概率弹窗 : MonoBehaviour
 {
-    public TextMeshProUGUI 体质Count;
-    public TextMeshProUGUI 丹药Count;
-    public TextMeshProUGUI 三十三重天Count;
+    public TextMeshProUGUI 当前掉宝率Count;
+    public Button 关闭Button;
     public GameObject Content;
     public Button maskButton;
 
     private void Start()
     {
         maskButton.onClick.AddListener(() =>
+        {
+            gameObject.SetActive(false);
+        });
+        关闭Button.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
         });
@@ -29,9 +32,8 @@ public class 符文掉宝概率弹窗 : MonoBehaviour
 
     public void Show()
     {
-        体质Count.text = 体质Config.当前体质总属性.掉宝率 + "%";
-        丹药Count.text = 属性config.Get丹药掉宝率() + "%";
-        三十三重天Count.text = PlayerData.S.格式化数字((PlayerData.S.混沌虚空最大层数 -1) * 0.3f) + "%";
+        当前掉宝率Count.text = ((属性config.总掉宝率 - 1f) * 100f).ToString("F1") + "%";
+       
         foreach (Transform child in Content.transform)
         {
             Destroy(child.gameObject);

@@ -9,6 +9,7 @@ using UnityEngine.UI;
 
 public class 通天塔窗口 : MonoBehaviour
 {
+   public Button mask按钮;
    public GameObject 关卡列表GameObj;
    public TextMeshProUGUI 关卡名;
    public GameObject 掉落GameObject;
@@ -59,6 +60,14 @@ public class 通天塔窗口 : MonoBehaviour
    public void 刷新通天塔窗口(object[] obj)
    {
       ObserverModuleManager.S.SendEvent("通天塔按钮点击", HeroWindowController.S.当前通天塔层数);
+   }
+
+   private void Start()
+   {
+      mask按钮.onClick.AddListener(() =>
+      {
+         gameObject.SetActive(false);
+      });
    }
 
    private void OnDestroy()

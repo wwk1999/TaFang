@@ -10,6 +10,8 @@ using UnityEngine.UI;
 
 public class 主线关卡窗口 : MonoBehaviour
 {
+   public Button maskButton;
+
    public Button 神通配置Button;
 
    public GameObject 丹药content;
@@ -33,6 +35,10 @@ public class 主线关卡窗口 : MonoBehaviour
    private void Start()
    {
       ObserverModuleManager.S.RegisterEvent("刷新战斗丹药",刷新战斗丹药);
+      maskButton.onClick.AddListener(() =>
+      {
+         gameObject.SetActive(false);
+      });
       重复挑战Toggle.onValueChanged.AddListener(delegate
       {
          ObserverModuleManager.S.SendEvent("播放音效",音效Type.Toggle);
