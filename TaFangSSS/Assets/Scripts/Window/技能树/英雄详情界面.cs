@@ -627,16 +627,28 @@ public class 英雄详情界面 : MonoBehaviour
     // 下拉列表最多同时显示 5 行（与灵兽坊一致），超出部分靠滚动
     private static void 刷新下拉框高度(GameObject 下拉区域, int 选项数量)
     {
-        const float 选项高度 = 51f;
+        const float 选项高度 = 48f;
         const int 最多显示数量 = 5;
+        const float 宽度 = 151f;
         float 高度 = Mathf.Min(选项数量, 最多显示数量) * 选项高度;
         RectTransform 区域 = (RectTransform)下拉区域.transform;
-        区域.sizeDelta = new Vector2(区域.sizeDelta.x, 高度);
+        区域.sizeDelta = new Vector2(宽度, 高度);
+        RectTransform 内容 = (RectTransform)区域.Find("content");
+        内容.sizeDelta = new Vector2(宽度, 内容.sizeDelta.y);
+        RectTransform 滚动区 = (RectTransform)区域.Find("content/Scroll View");
+        滚动区.sizeDelta = new Vector2(宽度, 高度);
         RectTransform 视口 = (RectTransform)区域.Find("content/Scroll View/Viewport");
-        视口.sizeDelta = new Vector2(视口.sizeDelta.x, 高度);
-        ScrollRect 滚动 = 区域.Find("content/Scroll View").GetComponent<ScrollRect>();
+        视口.sizeDelta = new Vector2(宽度, 高度);
+        ScrollRect 滚动 = 滚动区.GetComponent<ScrollRect>();
         滚动.vertical = 选项数量 > 最多显示数量;
         滚动.content.anchoredPosition = Vector2.zero;
+    }
+
+    /// <summary>筛选下拉条目按新稿尺寸（151×48）铺开，与筛选框按钮对齐。</summary>
+    private static void 设置筛选item尺寸(Component item)
+    {
+        if (item == null) return;
+        ((RectTransform)item.transform).sizeDelta = new Vector2(151, 48);
     }
 
     /// <summary>分类按钮换图后同步文字色：选中为深底配暖白字，常态为浅底配墨绿字。</summary>
@@ -1359,6 +1371,7 @@ public class 英雄详情界面 : MonoBehaviour
             var 性别筛选item = Instantiate(Resources.Load("Prefabs/Window/灵兽坊/灵兽性别筛选Item"), 性别下拉区域Content.transform)
                 .GetComponent<灵兽性别筛选Item>();
             性别筛选item.性别 = (global::性别)i;
+            设置筛选item尺寸(性别筛选item);
             性别筛选item.SetItem();
         }
 
@@ -1367,6 +1380,7 @@ public class 英雄详情界面 : MonoBehaviour
             var 品级筛选item = Instantiate(Resources.Load("Prefabs/Window/灵兽坊/灵兽品质筛选Item"), 品级下拉区域Content.transform)
                 .GetComponent<灵兽品级筛选Item>();
             品级筛选item.QualityType = (QualityType)i;
+            设置筛选item尺寸(品级筛选item);
             品级筛选item.SetItem();
         }
 
@@ -1375,6 +1389,7 @@ public class 英雄详情界面 : MonoBehaviour
             var 血脉筛选item = Instantiate(Resources.Load("Prefabs/Window/灵兽坊/灵兽血脉筛选Item"), 血脉下拉区域Content.transform)
                 .GetComponent<灵兽血脉筛选Item>();
             血脉筛选item.血脉Type = (血脉Type)i;
+            设置筛选item尺寸(血脉筛选item);
             血脉筛选item.SetItem();
         }
 
@@ -1383,6 +1398,7 @@ public class 英雄详情界面 : MonoBehaviour
             var 阶段筛选item = Instantiate(Resources.Load("Prefabs/Window/灵兽坊/灵兽阶段筛选Item"), 阶段下拉区域Content.transform)
                 .GetComponent<灵兽阶段筛选Item>();
             阶段筛选item.阶段Type = (阶段Type)i;
+            设置筛选item尺寸(阶段筛选item);
             阶段筛选item.SetItem();
         }
     }
