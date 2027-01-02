@@ -121,7 +121,7 @@ public class 三十三重天窗口 : MonoBehaviour
 
     public void Show三十三重天窗口(主线关卡Type Type)
     {
-        image.sprite = 关卡新图.三十三重天圆景 ?? ResourcesConfig.Get主线关卡Sprite(Type);
+        image.sprite = ResourcesConfig.Get主线关卡Sprite(Type);
         title.text = LevelConfig.Get多语言主线关卡名(Type);
         description.text = LevelConfig.主线关卡介绍Dic[Type];
         境界.text = JingJieConfig.JingJieNameDic[LevelConfig.主线关卡境界Dic[Type]];

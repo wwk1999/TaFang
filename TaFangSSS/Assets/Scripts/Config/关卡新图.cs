@@ -60,6 +60,31 @@ public static class 关卡新图
         return i < 0 ? null : 关卡图(i);
     }
 
+    /// <summary>东胜神洲前四关与天庭各关的圆景单图：圆景/01_花果山~14_昊天殿。兜率宫美术没出图，返回 null 交旧图兜底。</summary>
+    public static Sprite 单图圆景(主线关卡Type 类型)
+    {
+        string 文件;
+        switch (类型)
+        {
+            case 主线关卡Type.花果山: 文件 = "01_花果山"; break;
+            case 主线关卡Type.水帘洞: 文件 = "02_水帘洞"; break;
+            case 主线关卡Type.蓬莱仙岛: 文件 = "03_蓬莱仙岛"; break;
+            case 主线关卡Type.五行山: 文件 = "04_五行山"; break;
+            case 主线关卡Type.南天门: 文件 = "08_南天门"; break;
+            case 主线关卡Type.瑶池仙境: 文件 = "09_瑶池仙境"; break;
+            case 主线关卡Type.斩妖台: 文件 = "10_斩妖台"; break;
+            case 主线关卡Type.御马监: 文件 = "11_御马监"; break;
+            case 主线关卡Type.蟠桃园: 文件 = "12_蟠桃园"; break;
+            case 主线关卡Type.紫微宫: 文件 = "13_紫微宫"; break;
+            case 主线关卡Type.昊天殿: 文件 = "14_昊天殿"; break;
+            default: return null;
+        }
+        return 取("圆景/" + 文件);
+    }
+
+    /// <summary>关卡弹窗取图顺序：图集（傲来国…) → 圆景单图（花果山/天庭） → 旧地图图兜底。</summary>
+    public static Sprite 主线关卡弹窗圆景(主线关卡Type 类型) => 主线关卡圆景(类型) ?? 单图圆景(类型);
+
     // 图集「关卡_0~关卡_15」的顺序：傲来国、高老庄、女儿国、小雷音寺、平顶山、火焰山、芭蕉洞、流沙河、
     // 狮驼岭、东海龙宫、冥府、符文之地、三十三重天、远古遗迹、世界树、九幽血海
     static readonly 主线关卡Type[] 主线关卡顺序 =

@@ -91,7 +91,7 @@ public class 主线关卡窗口 : MonoBehaviour
       Set丹药();
       重复挑战Toggle.isOn = PlayerData.S.重复挑战;
 
-      image.sprite = 关卡新图.主线关卡圆景(主线关卡Type) ?? ResourcesConfig.Get主线关卡Sprite(主线关卡Type);
+      image.sprite = 关卡新图.主线关卡弹窗圆景(主线关卡Type) ?? ResourcesConfig.Get主线关卡Sprite(主线关卡Type);
       title.text = LevelConfig.Get多语言主线关卡名(主线关卡Type);
       description.text = LevelConfig.主线关卡介绍Dic[主线关卡Type];
       境界.text = JingJieConfig.JingJieNameDic[LevelConfig.主线关卡境界Dic[主线关卡Type]];

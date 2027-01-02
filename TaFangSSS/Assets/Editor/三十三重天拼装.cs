@@ -76,8 +76,9 @@ public static class 三十三重天拼装
         ("01_通用框/朱印底.png", "控件", "朱印底"),
     };
 
-    /// <summary>三十三重天（混沌虚空）圆形地景；美术包未单独出图，取至高天「昊天殿」的圆景。</summary>
-    const string 地景文件 = "14_昊天殿";
+    /// <summary>三十三重天（混沌虚空）圆形地景：取关卡图集「关卡.png」里的 关卡_12，所有天层共用这一张。</summary>
+    const string 关卡图集切图名 = "关卡_12";
+    const string 关卡图集目标 = 贴图目录 + "圆景/关卡.png";
 
     [MenuItem("工具/拼装三十三重天弹窗")]
     public static void 生成()
@@ -128,12 +129,11 @@ public static class 三十三重天拼装
         }
 
         确保目录(贴图目录 + "圆景");
-        string 地景目标 = 贴图目录 + "圆景/" + 地景文件 + ".png";
-        if (AssetDatabase.LoadAssetAtPath<Texture2D>(地景目标) == null)
+        if (AssetDatabase.LoadAssetAtPath<Texture2D>(关卡图集目标) == null)
         {
-            string 地景源 = 圆景根 + 地景文件 + ".png";
-            if (AssetDatabase.LoadAssetAtPath<Texture2D>(地景源) == null) Debug.LogError("缺少圆景切图：" + 地景源);
-            else AssetDatabase.CopyAsset(地景源, 地景目标);
+            string 图集源 = 圆景根 + "关卡.png";
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(图集源) == null) Debug.LogError("缺少关卡圆景图集：" + 图集源);
+            else AssetDatabase.CopyAsset(图集源, 关卡图集目标);
         }
 
         AssetDatabase.Refresh();
@@ -146,6 +146,19 @@ public static class 三十三重天拼装
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
             if (!(AssetImporter.GetAtPath(path) is TextureImporter ti)) continue;
+            // 关卡圆景是 2048 多切图，必须保留 Multiple，改成 Single 会让 关卡_0~15 全部丢失
+            if (path == 关卡图集目标)
+            {
+                bool 脏集 = false;
+                if (ti.textureType != TextureImporterType.Sprite) { ti.textureType = TextureImporterType.Sprite; 脏集 = true; }
+                if (ti.spriteImportMode != SpriteImportMode.Multiple) { ti.spriteImportMode = SpriteImportMode.Multiple; 脏集 = true; }
+                if (!ti.alphaIsTransparency) { ti.alphaIsTransparency = true; 脏集 = true; }
+                if (ti.mipmapEnabled) { ti.mipmapEnabled = false; 脏集 = true; }
+                if (ti.maxTextureSize < 2048) { ti.maxTextureSize = 2048; 脏集 = true; }
+                if (ti.textureCompression != TextureImporterCompression.Uncompressed) { ti.textureCompression = TextureImporterCompression.Uncompressed; 脏集 = true; }
+                if (脏集) ti.SaveAndReimport();
+                continue;
+            }
             bool 脏 = false;
             if (ti.textureType != TextureImporterType.Sprite) { ti.textureType = TextureImporterType.Sprite; 脏 = true; }
             if (ti.spriteImportMode != SpriteImportMode.Single) { ti.spriteImportMode = SpriteImportMode.Single; 脏 = true; }
@@ -163,6 +176,17 @@ public static class 三十三重天拼装
         var s = AssetDatabase.LoadAssetAtPath<Sprite>(贴图目录 + 目录 + "/" + 名 + ".png");
         if (s == null) Debug.LogError("缺少切图：" + 目录 + "/" + 名);
         return s;
+    }
+
+    static Sprite 取图集(string 名)
+    {
+        foreach (var o in AssetDatabase.LoadAllAssetsAtPath(关卡图集目标))
+        {
+            var s = o as Sprite;
+            if (s != null && s.name == 名) return s;
+        }
+        Debug.LogError("缺少图集切图：" + 名);
+        return null;
     }
 
     #endregion
@@ -464,7 +488,7 @@ public static class 三十三重天拼装
             var 地景mask = 地景节点.gameObject.AddComponent<Mask>();
             地景mask.showMaskGraphic = false;
 
-            var 地景图 = 图("Image", 地景节点, "圆景", 地景文件, 0, 0, 245, 245);
+            var 地景图 = 贴图("Image", 地景节点, 取图集(关卡图集切图名), 0, 0, 245, 245);
             地景图.preserveAspect = false;
 
             图("地景金环", 面板, "控件", "地景金环", 753, 244, 245, 245);

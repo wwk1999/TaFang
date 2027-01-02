@@ -88,10 +88,8 @@ public static class 通天塔世界树血海拼装
         ("05_关卡/地景金环.png", "控件", "地景金环"),
     };
 
-    static readonly string[] 圆景文件 =
-    {
-        "22_第一层", "23_第二层", "24_第三层", "25_第四层", "26_第五层", "27_第六层",
-    };
+    /// <summary>通天塔不分层出图，所有层数共用这一张圆景。</summary>
+    const string 通天塔圆景 = "07_通天塔";
 
     [MenuItem("工具/拼装通天塔·世界树·九幽血海弹窗")]
     public static void 生成()
@@ -143,15 +141,6 @@ public static class 通天塔世界树血海拼装
             string 源 = 美术根 + 项.源;
             if (AssetDatabase.LoadAssetAtPath<Texture2D>(源) == null) { Debug.LogError("缺少美术切图：" + 源); continue; }
             确保目录(贴图目录 + 项.目录);
-            AssetDatabase.CopyAsset(源, 目标);
-        }
-
-        foreach (var 名 in 圆景文件)
-        {
-            string 目标 = 贴图目录 + "圆景/" + 名 + ".png";
-            if (AssetDatabase.LoadAssetAtPath<Texture2D>(目标) != null) continue;
-            string 源 = 圆景根 + 名 + ".png";
-            if (AssetDatabase.LoadAssetAtPath<Texture2D>(源) == null) { Debug.LogError("缺少圆景切图：" + 源); continue; }
             AssetDatabase.CopyAsset(源, 目标);
         }
 
@@ -922,7 +911,7 @@ public static class 通天塔世界树血海拼装
     public static string 截图三个弹窗(string 输出目录)
     {
         初始化素材();
-        截图单个("通天塔窗口", "美术终版_通天塔", "通天塔关卡item", null, "26_第五层", Key品质要求, "天品",
+        截图单个("通天塔窗口", "美术终版_通天塔", "通天塔关卡item", 通天塔圆景, 通天塔圆景, Key品质要求, "天品",
             "通天塔_拼装对照", 输出目录);
         截图单个("世界树窗口", "美术终版_世界树", "世界树关卡item", "世界树", "世界树", Key元素要求, "木",
             "世界树_拼装对照", 输出目录);
@@ -984,9 +973,7 @@ public static class 通天塔世界树血海拼装
 
                 var 遮罩 = (RectTransform)item.transform.Find("圆景遮罩");
                 遮罩.anchoredPosition = new Vector2((寻宝中 ? 255f : 12f) * 比例, 遮罩.anchoredPosition.y);
-                遮罩.Find("圆景").GetComponent<Image>().sprite = 列表圆景集 == null
-                    ? 取图("圆景", 通天塔文件(i + 1))
-                    : 取图("圆景", 列表圆景集);
+                遮罩.Find("圆景").GetComponent<Image>().sprite = 取图("圆景", 列表圆景集);
                 遮罩.gameObject.SetActive(!(选中 && 寻宝中));
 
                 var 名 = item.transform.Find("关卡名").GetComponent<TextMeshProUGUI>();
@@ -1087,12 +1074,6 @@ public static class 通天塔世界树血海拼装
             if (相机节点 != null) Object.DestroyImmediate(相机节点);
             Object.DestroyImmediate(go);
         }
-    }
-
-    static string 通天塔文件(int 层)
-    {
-        int i = Mathf.Clamp(层 - 1, 0, 圆景文件.Length - 1);
-        return 圆景文件[i];
     }
 
     static string 中文数字(int n)
