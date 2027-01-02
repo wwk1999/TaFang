@@ -132,6 +132,11 @@ public class 法器洗练panel : MonoBehaviour
             当前粉尘Count.text = PlayerData.S.格式化数字(PlayerData.S.PropListDic[PropType.法器粉尘]);
             洗练前词条.list = HeroWindowController.S.洗练panel当前法器.list;
             洗练后词条.list = HeroWindowController.S.洗练后词条;
+            // 洗练结果逐行与洗练前对比，用于替换/提升/降低行底
+            洗练前词条.对照list = null;
+            洗练后词条.对照list = HeroWindowController.S.洗练后词条 != null && HeroWindowController.S.洗练后词条.Count > 0
+                ? HeroWindowController.S.洗练panel当前法器.list
+                : null;
             洗练后词条.是否带锁 = true;
             洗练前词条.是否带锁 = true;
             洗练前词条.QualityType = HeroWindowController.S.洗练panel当前法器.品质;

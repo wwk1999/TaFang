@@ -14,12 +14,46 @@ public class 法器洗练词条Item : MonoBehaviour
    public Button 锁;
    public GameObject 锁定图标;
    public GameObject 解锁图标;
+   // 行底三态：常态 / 替换 / 提升 / 降低，由与洗练前同序号词条对比得出
+   public Image 行底;
+   public GameObject 提升箭头;
+   public Sprite 常态底Sprite;
+   public Sprite 替换底Sprite;
+   public Sprite 提升底Sprite;
+   public Sprite 降低底Sprite;
    [NonSerialized] public 法器附加属性值 法器附加属性值;
+   [NonSerialized] public 法器附加属性值 对照;
    [NonSerialized] public 仙石Type 仙石Type=仙石Type.None;
    [NonSerialized] public bool 是否有锁=false;
    [NonSerialized] public QualityType QualityType;
    // 仙石词条使用仙石自身品质倍数，法器词条使用法器品质倍率
    [NonSerialized] public bool 是仙石;
+
+   /// <summary>按对照词条刷新行底：属性种类变了算替换，同属性数值变大算提升，变小算降低</summary>
+   private void 刷新行底()
+   {
+      bool 显示箭头 = false;
+      Sprite 底 = 常态底Sprite;
+      if (对照 != null && 法器附加属性值 != null)
+      {
+         if (对照.法器附加属性Type != 法器附加属性值.法器附加属性Type)
+         {
+            底 = 替换底Sprite;
+         }
+         else if (法器附加属性值.count > 对照.count)
+         {
+            底 = 提升底Sprite;
+            显示箭头 = true;
+         }
+         else if (法器附加属性值.count < 对照.count)
+         {
+            底 = 降低底Sprite;
+         }
+      }
+      if (行底 != null && 底 != null) 行底.sprite = 底;
+      if (提升箭头 != null) 提升箭头.SetActive(显示箭头);
+   }
+
    public void SetItem()
    {
        锁.gameObject.SetActive(是否有锁);
@@ -49,6 +83,7 @@ public class 法器洗练词条Item : MonoBehaviour
       }
       text.text = 法器Config.法器附加属性多语言Desc[法器附加属性值.法器附加属性Type];
       数值.text = "+" + (法器附加属性值.count * 倍率).ToString("F1") + "%";
+      刷新行底();
    }
 
    private void Start()
