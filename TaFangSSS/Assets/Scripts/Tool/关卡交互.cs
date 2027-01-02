@@ -11,14 +11,24 @@ public class 关卡交互 : MonoBehaviour, IPointerDownHandler, IPointerEnterHan
     public GameObject 标签常态;
     public GameObject 标签预选;
     public GameObject 标签按下;
+    public GameObject 标签选中;   // 当前所在关卡装饰态，没有该状态的节点留空
 
     private bool _isPressed = false;
     private bool _isHovered = false;
+    private bool _选中;
 
     public bool IsPressed => _isPressed;
 
     private void Start()
     {
+        // 选中态由场景初始激活状态决定，悬停/按下只是临时盖过它
+        _选中 = 标签选中 != null && 标签选中.activeSelf;
+        UpdateVisual();
+    }
+
+    public void 设选中(bool 选中)
+    {
+        _选中 = 选中;
         UpdateVisual();
     }
 
@@ -53,22 +63,14 @@ public class 关卡交互 : MonoBehaviour, IPointerDownHandler, IPointerEnterHan
         if (按下叠层) 按下叠层.SetActive(_isPressed);
         if (选中叠层) 选中叠层.SetActive(_isHovered && !_isPressed);
 
-        if (_isPressed)
-        {
-            标签按下.gameObject.SetActive(true);
-            标签预选.gameObject.SetActive(false);
-            标签常态.gameObject.SetActive(false);
-        }else if (_isHovered)
-        {
-            标签按下.gameObject.SetActive(false);
-            标签预选.gameObject.SetActive(true);
-            标签常态.gameObject.SetActive(false);
-        }
-        else
-        {
-            标签按下.gameObject.SetActive(false);
-            标签预选.gameObject.SetActive(false);
-            标签常态.gameObject.SetActive(true);
-        }
+        Set(标签按下, _isPressed);
+        Set(标签预选, _isHovered && !_isPressed);
+        Set(标签选中, !_isPressed && !_isHovered && _选中);
+        Set(标签常态, !_isPressed && !_isHovered && !_选中);
+    }
+
+    private static void Set(GameObject 节点, bool 激活)
+    {
+        if (节点) 节点.SetActive(激活);
     }
 }

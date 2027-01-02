@@ -1,0 +1,69 @@
+﻿canvas: 2560,1440  origin=top-left alphaMode=straight hitAlpha=0.35
+stateOrder: 常态,预选,选中,按下
+titleText: 東勝神洲  initialSelectedId=huaguoshan
+hitOrder: shuiliandong,huaguoshan,penglai,wuxingshan,zixiaogong,dongtian,tongtianta
+terrain: 纯地景/01_东胜神洲.png rect=0,0,2560,1440 kind=ground
+
+=== title / titleLayers ===
+{"file":"地图组件/01_东胜神洲/标题/東勝神洲.png","rect":[1104,28,288,72]}
+titleLayer: {"file":"地图组件/01_东胜神洲/标题/09_11_左右饰线.png","rect":[898,54,696,19]}
+titleLayer: {"file":"地图组件/共用/题印/洪荒印底.png","rect":[1413,29,44,70]}
+titleLayer: {"file":"地图组件/共用/题印/洪荒印文.png","rect":[1424,41,23,48]}
+
+=== deco ===
+{"file":"地图组件/01_东胜神洲/点景/飞鹤.png","rect":[1512,176,185,96]}
+{"file":"地图组件/01_东胜神洲/点景/洞天左云.png","rect":[314,1124,106,24]}
+{"file":"地图组件/01_东胜神洲/点景/洞天右云.png","rect":[490,1168,138,29]}
+{"file":"地图组件/01_东胜神洲/点景/东海_收起.png","rect":[2300,742,48,119],"show":"closed"}
+{"file":"地图组件/01_东胜神洲/点景/东海_展开.png","rect":[2471,328,48,119],"show":"open"}
+
+=== items ===
+---- id=huaguoshan name=花果山 prefix=一 kind=stage rect=1392,548,840,720 hitPoint=1640,686
+     hit=地图组件/01_东胜神洲/交互/01_花果山/点击遮罩.png
+     fx=null | 地图组件/01_东胜神洲/交互/01_花果山/预选浅金.png | null | 地图组件/01_东胜神洲/交互/01_花果山/按下.png
+     [常态] frame{地图组件/共用/名签/關卡/三字_常态.png rect=1340,630,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=1355,679,42,12 tint=#755E3D} prefix{地图组件/共用/名签/關卡/序號/一.png rect=1359,655,34,14 tint=#6C4827} name{地图组件/01_东胜神洲/地名/花果山.png rect=1354,694,44,136 tint=#19322A} 
+     [预选] frame{地图组件/共用/名签/關卡/三字_预选.png rect=1340,630,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=1355,679,42,12 tint=#AA542D} prefix{地图组件/共用/名签/關卡/序號/一.png rect=1359,655,34,14 tint=#9B3A22} name{地图组件/01_东胜神洲/地名/花果山.png rect=1354,694,44,136 tint=#982F1D} 
+     [选中] frame{地图组件/共用/名签/關卡/三字_选中.png rect=1340,630,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=1355,679,42,12 tint=#F9D79B} prefix{地图组件/共用/名签/關卡/序號/一.png rect=1359,655,34,14 tint=#FFE6B1} name{地图组件/01_东胜神洲/地名/花果山.png rect=1354,694,44,136 tint=#FFF6DF} 
+     [按下] frame{地图组件/共用/名签/關卡/三字_按下.png rect=1340,632,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=1355,681,42,12 tint=#E6AE62} prefix{地图组件/共用/名签/關卡/序號/一.png rect=1359,657,34,14 tint=#F8D99B} name{地图组件/01_东胜神洲/地名/花果山.png rect=1354,696,44,136 tint=#FFE5B7} 
+---- id=shuiliandong name=水簾洞 prefix=二 kind=stage rect=1580,788,550,530 hitPoint=1830,989
+     hit=地图组件/01_东胜神洲/交互/02_水帘洞/点击遮罩.png
+     fx=null | 地图组件/01_东胜神洲/交互/02_水帘洞/预选浅金.png | null | 地图组件/01_东胜神洲/交互/02_水帘洞/按下.png
+     [常态] frame{地图组件/共用/名签/關卡/三字_常态.png rect=2107,913,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=2122,962,42,12 tint=#755E3D} prefix{地图组件/共用/名签/關卡/序號/二.png rect=2127,933,32,24 tint=#6C4827} name{地图组件/01_东胜神洲/地名/水簾洞.png rect=2120,979,46,134 tint=#19322A} 
+     [预选] frame{地图组件/共用/名签/關卡/三字_预选.png rect=2107,913,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=2122,962,42,12 tint=#AA542D} prefix{地图组件/共用/名签/關卡/序號/二.png rect=2127,933,32,24 tint=#9B3A22} name{地图组件/01_东胜神洲/地名/水簾洞.png rect=2120,979,46,134 tint=#982F1D} 
+     [选中] frame{地图组件/共用/名签/關卡/三字_选中.png rect=2107,913,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=2122,962,42,12 tint=#F9D79B} prefix{地图组件/共用/名签/關卡/序號/二.png rect=2127,933,32,24 tint=#FFE6B1} name{地图组件/01_东胜神洲/地名/水簾洞.png rect=2120,979,46,134 tint=#FFF6DF} 
+     [按下] frame{地图组件/共用/名签/關卡/三字_按下.png rect=2107,915,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=2122,964,42,12 tint=#E6AE62} prefix{地图组件/共用/名签/關卡/序號/二.png rect=2127,935,32,24 tint=#F8D99B} name{地图组件/01_东胜神洲/地名/水簾洞.png rect=2120,981,46,134 tint=#FFE5B7} 
+---- id=penglai name=蓬萊仙島 prefix=三 kind=stage rect=1890,145,604,453 hitPoint=2262,290
+     hit=地图组件/01_东胜神洲/交互/03_蓬莱仙岛/点击遮罩.png
+     fx=null | 地图组件/01_东胜神洲/交互/03_蓬莱仙岛/预选浅金.png | null | 地图组件/01_东胜神洲/交互/03_蓬莱仙岛/按下.png
+     [常态] frame{地图组件/共用/名签/關卡/四字_常态.png rect=1822,259,74,281 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=1837,308,42,12 tint=#755E3D} prefix{地图组件/共用/名签/關卡/序號/三.png rect=1841,276,34,30 tint=#6C4827} name{地图组件/01_东胜神洲/地名/蓬萊仙島.png rect=1836,321,44,191 tint=#19322A} 
+     [预选] frame{地图组件/共用/名签/關卡/四字_预选.png rect=1822,259,74,281 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=1837,308,42,12 tint=#AA542D} prefix{地图组件/共用/名签/關卡/序號/三.png rect=1841,276,34,30 tint=#9B3A22} name{地图组件/01_东胜神洲/地名/蓬萊仙島.png rect=1836,321,44,191 tint=#982F1D} 
+     [选中] frame{地图组件/共用/名签/關卡/四字_选中.png rect=1822,259,74,281 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=1837,308,42,12 tint=#F9D79B} prefix{地图组件/共用/名签/關卡/序號/三.png rect=1841,276,34,30 tint=#FFE6B1} name{地图组件/01_东胜神洲/地名/蓬萊仙島.png rect=1836,321,44,191 tint=#FFF6DF} 
+     [按下] frame{地图组件/共用/名签/關卡/四字_按下.png rect=1822,261,74,281 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=1837,310,42,12 tint=#E6AE62} prefix{地图组件/共用/名签/關卡/序號/三.png rect=1841,278,34,30 tint=#F8D99B} name{地图组件/01_东胜神洲/地名/蓬萊仙島.png rect=1836,323,44,191 tint=#FFE5B7} 
+---- id=wuxingshan name=五行山 prefix=四 kind=stage rect=274,442,684,556 hitPoint=604,712
+     hit=地图组件/01_东胜神洲/交互/04_五行山/点击遮罩.png
+     fx=null | 地图组件/01_东胜神洲/交互/04_五行山/预选浅金.png | null | 地图组件/01_东胜神洲/交互/04_五行山/按下.png
+     [常态] frame{地图组件/共用/名签/關卡/三字_常态.png rect=300,593,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=315,642,42,12 tint=#755E3D} prefix{地图组件/共用/名签/關卡/序號/四.png rect=320,612,32,26 tint=#6C4827} name{地图组件/01_东胜神洲/地名/五行山.png rect=315,659,42,134 tint=#19322A} 
+     [预选] frame{地图组件/共用/名签/關卡/三字_预选.png rect=300,593,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=315,642,42,12 tint=#AA542D} prefix{地图组件/共用/名签/關卡/序號/四.png rect=320,612,32,26 tint=#9B3A22} name{地图组件/01_东胜神洲/地名/五行山.png rect=315,659,42,134 tint=#982F1D} 
+     [选中] frame{地图组件/共用/名签/關卡/三字_选中.png rect=300,593,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=315,642,42,12 tint=#F9D79B} prefix{地图组件/共用/名签/關卡/序號/四.png rect=320,612,32,26 tint=#FFE6B1} name{地图组件/01_东胜神洲/地名/五行山.png rect=315,659,42,134 tint=#FFF6DF} 
+     [按下] frame{地图组件/共用/名签/關卡/三字_按下.png rect=300,595,74,233 tint=#ffffff} divider{地图组件/共用/名签/關卡/分隔紋.png rect=315,644,42,12 tint=#E6AE62} prefix{地图组件/共用/名签/關卡/序號/四.png rect=320,614,32,26 tint=#F8D99B} name{地图组件/01_东胜神洲/地名/五行山.png rect=315,661,42,134 tint=#FFE5B7} 
+---- id=zixiaogong name=紫霄宮 prefix=祕境 kind=secret rect=438,210,566,419 hitPoint=726,335
+     hit=地图组件/01_东胜神洲/交互/05_紫霄宫/点击遮罩.png
+     fx=null | 地图组件/01_东胜神洲/交互/05_紫霄宫/预选浅金.png | null | 地图组件/01_东胜神洲/交互/05_紫霄宫/按下.png
+     [常态] frame{地图组件/共用/名签/祕境/三字_常态.png rect=376,214,93,263 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=391,268,62,14 tint=#D3B77F} prefix{地图组件/共用/名签/祕境/祕境.png rect=391,241,62,31 tint=#D3B77F} name{地图组件/01_东胜神洲/地名/紫霄宮.png rect=402,286,40,149 tint=#F7DEB0} 
+     [预选] frame{地图组件/共用/名签/祕境/三字_预选.png rect=374,204,97,275 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=390,261,65,14 tint=#FFE3A3} prefix{地图组件/共用/名签/祕境/祕境.png rect=390,232,65,33 tint=#FFE3A3} name{地图组件/01_东胜神洲/地名/紫霄宮.png rect=401,280,42,155 tint=#FFF3CA} 
+     [选中] frame{地图组件/共用/名签/祕境/三字_选中.png rect=376,214,93,263 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=391,268,62,14 tint=#FCE2AC} prefix{地图组件/共用/名签/祕境/祕境.png rect=391,241,62,31 tint=#FCE2AC} name{地图组件/01_东胜神洲/地名/紫霄宮.png rect=402,286,40,149 tint=#FFF9DF} 
+     [按下] frame{地图组件/共用/名签/祕境/三字_按下.png rect=376,216,93,263 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=391,270,62,14 tint=#EAB776} prefix{地图组件/共用/名签/祕境/祕境.png rect=391,243,62,31 tint=#EAB776} name{地图组件/01_东胜神洲/地名/紫霄宮.png rect=402,288,40,149 tint=#FFE7BC} 
+---- id=dongtian name=洞天福地 prefix=祕境 kind=secret rect=160,898,548,442 hitPoint=468,1160
+     hit=地图组件/01_东胜神洲/交互/06_洞天福地/点击遮罩.png
+     fx=null | 地图组件/01_东胜神洲/交互/06_洞天福地/预选浅金.png | null | 地图组件/01_东胜神洲/交互/06_洞天福地/按下.png
+     [常态] frame{地图组件/共用/名签/祕境/四字_常态.png rect=640,940,93,315 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=655,994,62,14 tint=#D3B77F} prefix{地图组件/共用/名签/祕境/祕境.png rect=655,967,62,31 tint=#D3B77F} name{地图组件/01_东胜神洲/地名/洞天福地.png rect=663,1017,46,193 tint=#F7DEB0} 
+     [预选] frame{地图组件/共用/名签/祕境/四字_预选.png rect=638,929,97,329 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=654,986,65,14 tint=#FFE3A3} prefix{地图组件/共用/名签/祕境/祕境.png rect=654,957,65,33 tint=#FFE3A3} name{地图组件/01_东胜神洲/地名/洞天福地.png rect=662,1010,48,201 tint=#FFF3CA} 
+     [选中] frame{地图组件/共用/名签/祕境/四字_选中.png rect=640,940,93,315 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=655,994,62,14 tint=#FCE2AC} prefix{地图组件/共用/名签/祕境/祕境.png rect=655,967,62,31 tint=#FCE2AC} name{地图组件/01_东胜神洲/地名/洞天福地.png rect=663,1017,46,193 tint=#FFF9DF} 
+     [按下] frame{地图组件/共用/名签/祕境/四字_按下.png rect=640,942,93,315 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=655,996,62,14 tint=#EAB776} prefix{地图组件/共用/名签/祕境/祕境.png rect=655,969,62,31 tint=#EAB776} name{地图组件/01_东胜神洲/地名/洞天福地.png rect=663,1019,46,193 tint=#FFE7BC} 
+---- id=tongtianta name=通天塔 prefix=祕境 kind=secret rect=1067,200,438,474 hitPoint=1286,456
+     hit=地图组件/01_东胜神洲/交互/07_通天塔/点击遮罩.png
+     fx=null | 地图组件/01_东胜神洲/交互/07_通天塔/预选浅金.png | null | 地图组件/01_东胜神洲/交互/07_通天塔/按下.png
+     [常态] frame{地图组件/共用/名签/祕境/三字_常态.png rect=1462,288,93,263 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=1477,342,62,14 tint=#D3B77F} prefix{地图组件/共用/名签/祕境/祕境.png rect=1477,315,62,31 tint=#D3B77F} name{地图组件/01_东胜神洲/地名/通天塔.png rect=1485,362,46,147 tint=#F7DEB0} 
+     [预选] frame{地图组件/共用/名签/祕境/三字_预选.png rect=1460,278,97,275 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=1476,335,65,14 tint=#FFE3A3} prefix{地图组件/共用/名签/祕境/祕境.png rect=1476,306,65,33 tint=#FFE3A3} name{地图组件/01_东胜神洲/地名/通天塔.png rect=1484,356,48,153 tint=#FFF3CA} 
+     [选中] frame{地图组件/共用/名签/祕境/三字_选中.png rect=1462,288,93,263 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=1477,342,62,14 tint=#FCE2AC} prefix{地图组件/共用/名签/祕境/祕境.png rect=1477,315,62,31 tint=#FCE2AC} name{地图组件/01_东胜神洲/地名/通天塔.png rect=1485,362,46,147 tint=#FFF9DF} 
+     [按下] frame{地图组件/共用/名签/祕境/三字_按下.png rect=1462,290,93,263 tint=#ffffff} divider{地图组件/共用/名签/祕境/分隔紋.png rect=1477,344,62,14 tint=#EAB776} prefix{地图组件/共用/名签/祕境/祕境.png rect=1477,317,62,31 tint=#EAB776} name{地图组件/01_东胜神洲/地名/通天塔.png rect=1485,364,46,147 tint=#FFE7BC} 

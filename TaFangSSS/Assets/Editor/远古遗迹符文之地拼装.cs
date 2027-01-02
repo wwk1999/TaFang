@@ -33,6 +33,8 @@ public static class 远古遗迹符文之地拼装
     const int Key符文之地 = 220;
     const int Key遗迹 = 968;
     const int Key符文 = 969;
+    const int Key远古遗迹介绍 = 970;
+    const int Key符文之地介绍 = 971;
     const int Key重复挑战 = 897;
     const int Key关卡介绍 = 898;
     const int Key关卡敌人 = 899;
@@ -512,7 +514,7 @@ public static class 远古遗迹符文之地拼装
             if (画布 == null) { Debug.LogError("找不到 远古遗迹窗口/Canvas"); return; }
 
             var 部件 = 构建界面(画布, "美术终版_远古遗迹", "远古遗迹掉宝概率弹窗",
-                Key远古遗迹, Key遗迹, "洞天绢底", "洞天云纹", "洞天边框", "洞天题头侧饰", 377, 718,
+                Key远古遗迹, Key遗迹, Key远古遗迹介绍, "洞天绢底", "洞天云纹", "洞天边框", "洞天题头侧饰", 377, 718,
                 远古地景图, 12, true);
 
             脚本.神通配置Button = 部件.神通按钮;
@@ -547,7 +549,7 @@ public static class 远古遗迹符文之地拼装
             if (画布 == null) { Debug.LogError("找不到 符文之地窗口/Canvas"); return; }
 
             var 部件 = 构建界面(画布, "美术终版_符文之地", "符文掉宝概率弹窗",
-                Key符文之地, Key符文, "通天绢底", "通天云纹", "通天边框", "通天题头侧饰", 408, 657,
+                Key符文之地, Key符文, Key符文之地介绍, "通天绢底", "通天云纹", "通天边框", "通天题头侧饰", 408, 657,
                 符文地景图, 10, false);
 
             脚本.神通配置Button = 部件.神通按钮;
@@ -572,7 +574,7 @@ public static class 远古遗迹符文之地拼装
     }
 
     /// <summary>按洞天的版式重建一个窗口面板，并把原来的掉宝概率弹窗、介绍文字搬到新面板上。</summary>
-    static 界面部件 构建界面(Transform 画布, string 面板名, string 弹窗名, int 题字Key, int 印文Key,
+    static 界面部件 构建界面(Transform 画布, string 面板名, string 弹窗名, int 题字Key, int 印文Key, int 介绍Key,
         string 绢底, string 云纹, string 边框, string 题头侧饰, float 侧饰x, float 侧饰宽,
         string 地景图路径, int 关卡数, bool 显示提示)
     {
@@ -641,9 +643,10 @@ public static class 远古遗迹符文之地拼装
 
         // 右栏：关卡介绍 / 关卡敌人 / 关卡掉落
         小标题(面板, Key关卡介绍, "关卡介绍标签", 810, 834, 126);
-        部件.介绍 = 文字("description", 面板, 821, 183, 598, 120, 24.6f, 介绍墨绿, TextAlignmentOptions.TopLeft);
+        部件.介绍 = 文字("description", 面板, 821, 183, 598, 132, 24.6f, 介绍墨绿, TextAlignmentOptions.TopLeft);
         部件.介绍.enableWordWrapping = true;
         部件.介绍.overflowMode = TextOverflowModes.Ellipsis;
+        挂多语言(部件.介绍, 介绍Key);
         if (!string.IsNullOrEmpty(介绍文字)) 部件.介绍.text = 介绍文字;
 
         小标题(面板, Key关卡敌人, "关卡敌人标签", 810, 834, 320);

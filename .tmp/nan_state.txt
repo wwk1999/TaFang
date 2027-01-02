@@ -1,0 +1,18 @@
+﻿page comps=3 active=True
+标题 active=True kids=[Image(True),左装饰(True),右装饰(True),标签(True)]
+傲来国 active=True kids=[Button(True),预选叠层(False),按下叠层(False),标签(True)]
+九幽血海 active=True kids=[Button(True),预选叠层(False),按下叠层(False),标签(True)]
+高老庄 active=True kids=[Button(True),预选叠层(False),按下叠层(False),标签(True)]
+小雷音寺 active=True kids=[Button(True),预选叠层(False),按下叠层(False),标签(True)]
+女儿国 active=True kids=[Button(True),预选叠层(False),按下叠层(False),标签(True)]
+点景 active=True kids=[飞鹤(True),南海(True)]
+九幽血海收获弹窗 active=True kids=[bg(True)]
+-- 九幽血海 ap=(1159.50, -657.00) sd=(459.75, 296.25)
+   Button active=True sprite=点击遮罩 col=RGBA(1.000, 1.000, 1.000, 0.000)
+   预选叠层 active=False sprite=预选浅金 col=RGBA(1.000, 1.000, 1.000, 1.000)
+   按下叠层 active=False sprite=按下 col=RGBA(1.000, 1.000, 1.000, 1.000)
+   标签 active=True sprite=- col=-
+      常态 active=True kids=4 sprite=-
+      预选 active=False kids=4 sprite=-
+      选中 active=False kids=4 sprite=-
+      按下 active=False kids=4 sprite=-

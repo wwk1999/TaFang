@@ -1,0 +1,65 @@
+﻿===== 南蟾部洲
+-- [0]  九幽血海收获弹窗 | RectTransform,世界树主页收获弹窗 | ap=(434.00, -98.00) sd=(260.64, 125.48)
+    bg | RectTransform,CanvasRenderer,Image | ap=(-2.28, 0.00) sd=(-4.55, 0.00) sprite=无按钮背景框 rt=True
+      Scroll View | RectTransform,CanvasRenderer,Image,ScrollRect | ap=(0.00, -48.40) sd=(0.00, 88.71) sprite=Background rt=True
+        Viewport | RectTransform,CanvasRenderer,Image,Mask | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=UIMask rt=True
+          Content | RectTransform,GridLayoutGroup,ContentSizeFitter | ap=(0.00, 0.00) sd=(-234.24, 0.00)
+      收获按钮 | RectTransform,CanvasRenderer,Image,Button,按钮交互 | ap=(-0.70, -41.50) sd=(88.92, 24.89) sprite=挑战按钮 rt=True
+        Text (TMP) | RectTransform,CanvasRenderer,TextMeshProUGUI | ap=(0.00, 0.00) sd=(0.00, 0.00)
+-- [1]  标题 | RectTransform,Canvas,CanvasRenderer | ap=(0.00, 492.35) sd=(216.28, 54.58) cv[True,3]
+    Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=南贍部洲 rt=True
+    左装饰 | RectTransform,CanvasRenderer,Image | ap=(-190.95, -0.30) sd=(-106.11, -40.24) sprite=ruleA rt=False
+    右装饰 | RectTransform,CanvasRenderer,Image | ap=(232.30, -0.30) sd=(-106.11, -40.24) sprite=ruleB rt=False
+    标签 | RectTransform | ap=(140.61, 0.00) sd=(32.61, 54.58)
+      bg | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=07_洪荒印底 rt=False
+        Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(-16.00, -16.00) sprite=20_印文 rt=False
+-- [2]  Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=null rt=True
+-- [8]  Title | RectTransform | ap=(-856.00, 369.00) sd=(86.36, 306.07)
+    bg | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=null rt=True
+      Text (TMP) | RectTransform,CanvasRenderer,TextMeshProUGUI | ap=(0.44, 1.09) sd=(-10.49, -86.11)
+===== 西牛贺州
+-- [0]  Title | RectTransform | ap=(-856.00, 369.00) sd=(86.36, 306.07)
+    bg | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=null rt=True
+      Text (TMP) | RectTransform,CanvasRenderer,TextMeshProUGUI | ap=(0.44, 1.09) sd=(-10.49, -86.11)
+-- [1]  Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=null rt=True
+-- [2]  标题 (1) | RectTransform,Canvas,CanvasRenderer | ap=(36.80, 486.54) sd=(479.96, 146.33) cv[True,3]
+    bg | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=标题框_无字_2048x512 rt=True
+    Text (TMP) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool | ap=(-9.40, -2.00) sd=(322.49, 75.17)
+-- [9]  世界树收获弹窗 | RectTransform,血海主页收获弹窗 | ap=(319.00, 19.00) sd=(260.64, 125.48)
+    bg | RectTransform,CanvasRenderer,Image | ap=(-2.28, 0.00) sd=(-4.55, 0.00) sprite=无按钮背景框 rt=True
+      Scroll View | RectTransform,CanvasRenderer,Image,ScrollRect | ap=(0.00, -48.40) sd=(0.00, 88.71) sprite=Background rt=True
+        Viewport | RectTransform,CanvasRenderer,Image,Mask | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=UIMask rt=True
+          Content | RectTransform,GridLayoutGroup,ContentSizeFitter | ap=(0.00, 0.00) sd=(-234.24, 0.00)
+      收获按钮 | RectTransform,CanvasRenderer,Image,Button,按钮交互 | ap=(-0.70, -41.50) sd=(88.92, 24.89) sprite=挑战按钮 rt=True
+        Text (TMP) | RectTransform,CanvasRenderer,TextMeshProUGUI | ap=(0.00, 0.00) sd=(0.00, 0.00)
+-- [11]  标题 | RectTransform,Canvas,CanvasRenderer | ap=(-24.00, 492.00) sd=(228.00, 60.00) cv[True,3]
+    Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=西牛賀洲 rt=True
+    左装饰 | RectTransform,CanvasRenderer,Image | ap=(-190.95, -0.30) sd=(-106.11, -40.24) sprite=ruleA rt=False
+    右装饰 | RectTransform,CanvasRenderer,Image | ap=(232.30, -0.30) sd=(-106.11, -40.24) sprite=ruleB rt=False
+    标签 | RectTransform | ap=(140.61, 0.00) sd=(32.61, 54.58)
+      bg | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=07_洪荒印底 rt=False
+        Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(-16.00, -16.00) sprite=20_印文 rt=False
+===== 北俱芦洲
+-- [0]  Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=null rt=True
+-- [1]  Title | RectTransform | ap=(-856.00, 369.00) sd=(86.36, 306.07)
+    bg | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=null rt=True
+      Text (TMP) | RectTransform,CanvasRenderer,TextMeshProUGUI | ap=(0.44, 1.09) sd=(-10.49, -86.11)
+-- [2]  标题 | RectTransform,Canvas,CanvasRenderer | ap=(-18.90, 492.35) sd=(216.28, 54.58) cv[True,3]
+    Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=北俱蘆洲 rt=True
+    左装饰 | RectTransform,CanvasRenderer,Image | ap=(-190.95, -0.30) sd=(-106.11, -40.24) sprite=ruleA rt=False
+    右装饰 | RectTransform,CanvasRenderer,Image | ap=(232.30, -0.30) sd=(-106.11, -40.24) sprite=ruleB rt=False
+    标签 | RectTransform | ap=(140.61, 0.00) sd=(32.61, 54.58)
+      bg | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=07_洪荒印底 rt=False
+        Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(-16.00, -16.00) sprite=20_印文 rt=False
+===== 天庭
+-- [0]  Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=null rt=True
+-- [1]  Title | RectTransform | ap=(-856.00, 369.00) sd=(86.36, 306.07)
+    bg | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=null rt=True
+      Text (TMP) | RectTransform,CanvasRenderer,TextMeshProUGUI | ap=(0.44, 1.09) sd=(-10.49, -86.11)
+-- [3]  标题 | RectTransform,Canvas,CanvasRenderer | ap=(-11.50, 492.35) sd=(216.28, 54.58) cv[True,3]
+    Image | RectTransform,CanvasRenderer,Image | ap=(-5.58, 0.00) sd=(-83.71, 0.00) sprite=天庭 rt=True
+    左装饰 | RectTransform,CanvasRenderer,Image | ap=(-190.95, -0.30) sd=(-106.11, -40.24) sprite=ruleA rt=False
+    右装饰 | RectTransform,CanvasRenderer,Image | ap=(232.30, -0.30) sd=(-106.11, -40.24) sprite=ruleB rt=False
+    标签 | RectTransform | ap=(88.20, 0.00) sd=(32.61, 54.58)
+      bg | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(0.00, 0.00) sprite=07_洪荒印底 rt=False
+        Image | RectTransform,CanvasRenderer,Image | ap=(0.00, 0.00) sd=(-16.00, -16.00) sprite=20_印文 rt=False
