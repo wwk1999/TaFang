@@ -15,7 +15,7 @@ public class 神通配置item : MonoBehaviour
     public void SetItem()
     {
         if (HeroType == HeroType.None) return;
-        bg.sprite=ResourcesConfig.Get道具背景框SpriteByQuality(HeroConfig.HeroQualityDic[HeroType]);
+        bg.sprite=关卡新图.方格底(HeroConfig.HeroQualityDic[HeroType]);
         icon.sprite=ResourcesConfig.GetHeroSprite(HeroType);
         name.text=HeroConfig.多语言HeroNameDic[HeroType];
     }

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Config;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,10 @@ public class 神通配置弹窗 : MonoBehaviour
     public Button ExitButton;
     public Button maskButton;
     public Toggle 自动释放Toggle;
+
+    /// <summary>左侧预览：当前选中神通的能量与冷却。</summary>
+    public TextMeshProUGUI 预览能量值;
+    public TextMeshProUGUI 预览冷却值;
 
     public void 刷新神通列表()
     {
@@ -62,10 +67,33 @@ public class 神通配置弹窗 : MonoBehaviour
         刷新英雄列表();
         刷新神通列表();
         ObserverModuleManager.S.SendEvent("神通配置item点击",HeroWindowController.S.当前神通配置选择英雄);
+        刷新预览(null);
+    }
+
+    /// <summary>左侧预览区：显示当前选中英雄神通的能量与冷却。</summary>
+    public void 刷新预览(object[] obj)
+    {
+        HeroType hero = HeroWindowController.S.当前神通配置选择英雄;
+        if (HeroConfig.英雄神通配置Dic.TryGetValue(hero, out var 配置))
+        {
+            预览能量值.text = 配置.能量.ToString("F0");
+            预览冷却值.text = 配置.cd.ToString("F1");
+        }
+        else
+        {
+            预览能量值.text = "";
+            预览冷却值.text = "";
+        }
+    }
+
+    private void OnDestroy()
+    {
+        ObserverModuleManager.S.UnRegisterEvent("神通配置item点击", 刷新预览);
     }
 
     private void Start()
     {
+        ObserverModuleManager.S.RegisterEvent("神通配置item点击", 刷新预览);
         自动释放Toggle.onValueChanged.AddListener(delegate
         {
             PlayerData.S.自动释放神通=自动释放Toggle.isOn;

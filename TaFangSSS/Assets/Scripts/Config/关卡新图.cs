@@ -12,6 +12,9 @@ public static class 关卡新图
     /// <summary>八品方格底（含品质边），索引按 黄玄地天宇宙洪荒。</summary>
     public static Sprite 方格底(QualityType 品质) => 取("八品/" + 品质名(品质) + "/方格底");
 
+    /// <summary>八品品质短签（掉宝概率弹窗每行的品质签）。</summary>
+    public static Sprite 品质短签(QualityType 品质) => 取("八品/" + 品质名(品质) + "/品质短签");
+
     /// <summary>空槽：浅色格子 + 中间加号。</summary>
     public static Sprite 空槽82 => 取("控件/空槽_82x82");
 
