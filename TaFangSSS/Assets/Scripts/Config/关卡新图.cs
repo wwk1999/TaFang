@@ -35,8 +35,17 @@ public static class 关卡新图
     /// <summary>洞天秘境第 index 个境界（从 1 起）的圆景：秘境一~七、金仙境。</summary>
     public static Sprite 秘境圆景(int 境界序号) => 取("圆景/" + 圆景文件(境界序号));
 
-    /// <summary>通天塔第 层 层的圆景（1~6 层）。</summary>
-    public static Sprite 通天塔圆景(int 层) => 取("圆景/" + 通天塔文件(层));
+    /// <summary>通天塔圆景：不论多少层都只用这一张（圆景/07_通天塔）。</summary>
+    public static Sprite 通天塔圆景 => 取("圆景/07_通天塔");
+
+    /// <summary>符文之地弹窗圆景：关卡图集第 12 张。</summary>
+    public static Sprite 符文之地圆景 => 关卡图(11);
+
+    /// <summary>三十三重天弹窗圆景：关卡图集第 13 张，所有天层共用。</summary>
+    public static Sprite 三十三重天圆景 => 关卡图(12);
+
+    /// <summary>远古遗迹弹窗圆景：关卡图集第 14 张。</summary>
+    public static Sprite 远古遗迹圆景 => 关卡图(13);
 
     /// <summary>世界树弹窗中部圆景：关卡图集第 15 张（世界树）。</summary>
     public static Sprite 世界树圆景 => 关卡图(14);
@@ -51,6 +60,8 @@ public static class 关卡新图
         return i < 0 ? null : 关卡图(i);
     }
 
+    // 图集「关卡_0~关卡_15」的顺序：傲来国、高老庄、女儿国、小雷音寺、平顶山、火焰山、芭蕉洞、流沙河、
+    // 狮驼岭、东海龙宫、冥府、符文之地、三十三重天、远古遗迹、世界树、九幽血海
     static readonly 主线关卡Type[] 主线关卡顺序 =
     {
         主线关卡Type.傲来国, 主线关卡Type.高老庄, 主线关卡Type.女儿国, 主线关卡Type.小雷音寺,
@@ -80,21 +91,10 @@ public static class 关卡新图
         "15_秘境一", "16_秘境二", "17_秘境三", "18_金仙境", "19_秘境五", "20_秘境六", "21_秘境七",
     };
 
-    static readonly string[] 通天塔文件表 =
-    {
-        "22_第一层", "23_第二层", "24_第三层", "25_第四层", "26_第五层", "27_第六层",
-    };
-
     static string 圆景文件(int 境界序号)
     {
         int i = Mathf.Clamp(境界序号 - 1, 0, 秘境文件.Length - 1);
         return 秘境文件[i];
-    }
-
-    static string 通天塔文件(int 层)
-    {
-        int i = Mathf.Clamp(层 - 1, 0, 通天塔文件表.Length - 1);
-        return 通天塔文件表[i];
     }
 
     static Sprite 取(string 名)
