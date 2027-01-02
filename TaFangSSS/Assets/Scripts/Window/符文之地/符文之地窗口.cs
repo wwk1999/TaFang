@@ -64,8 +64,6 @@ public class 符文之地窗口 : MonoBehaviour
         {
             var MonsterItem=Instantiate(Resources.Load("Prefabs/Window/MonsterItem"),敌人Content.transform).GetComponent<MonsterItem>();
             MonsterItem.MonsterTypeName = item;
-            RectTransform trans = MonsterItem.gameObject.GetComponent<RectTransform>();
-            trans.sizeDelta = new Vector2(80, 80);
             MonsterItem.SetItem();
         }
 
@@ -84,8 +82,6 @@ public class 符文之地窗口 : MonoBehaviour
         {
             var DiaoLuoItem=Instantiate(Resources.Load("Prefabs/Window/符文之地/符文之地掉落Item"),掉落Content.transform).GetComponent<符文之地掉落Item>();
             DiaoLuoItem.PropType = item.PropType;
-            RectTransform trans = DiaoLuoItem.gameObject.GetComponent<RectTransform>();
-            trans.sizeDelta = new Vector2(80, 80);
             DiaoLuoItem.SetItem();
         }
     }

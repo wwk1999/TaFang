@@ -13,6 +13,7 @@ using UnityEngine.UI;
 public static class 三十三重天拼装
 {
     const string 美术根 = "Assets/Art/美术终版/关卡弹窗_青绿V03_程序交接/新增UI/";
+    const string 圆景根 = "Assets/Art/美术终版/关卡弹窗_青绿V03_程序交接/关卡圆景/";
     const string 贴图目录 = "Assets/Resources/Sprite/关卡新/";
     const string 字体路径 = "Assets/Art/Font/ttf/演示魁本楷书 SDF.asset";
     const string 提亮材质路径 = "Assets/Shaders/UIBrightness.mat";
@@ -75,6 +76,9 @@ public static class 三十三重天拼装
         ("01_通用框/朱印底.png", "控件", "朱印底"),
     };
 
+    /// <summary>三十三重天（混沌虚空）圆形地景；美术包未单独出图，取至高天「昊天殿」的圆景。</summary>
+    const string 地景文件 = "14_昊天殿";
+
     [MenuItem("工具/拼装三十三重天弹窗")]
     public static void 生成()
     {
@@ -121,6 +125,15 @@ public static class 三十三重天拼装
                 if (AssetDatabase.LoadAssetAtPath<Texture2D>(源) == null) { Debug.LogError("缺少美术切图：" + 源); continue; }
                 AssetDatabase.CopyAsset(源, 目标);
             }
+        }
+
+        确保目录(贴图目录 + "圆景");
+        string 地景目标 = 贴图目录 + "圆景/" + 地景文件 + ".png";
+        if (AssetDatabase.LoadAssetAtPath<Texture2D>(地景目标) == null)
+        {
+            string 地景源 = 圆景根 + 地景文件 + ".png";
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(地景源) == null) Debug.LogError("缺少圆景切图：" + 地景源);
+            else AssetDatabase.CopyAsset(地景源, 地景目标);
         }
 
         AssetDatabase.Refresh();
@@ -385,14 +398,11 @@ public static class 三十三重天拼装
             var 画布 = 脚本.transform.Find("Canvas");
             if (画布 == null) { Debug.LogError("找不到 三十三重天窗口/Canvas"); return; }
 
-            // 三十三重天沿用旧地景：先把旧图取出来，再删掉整块旧界面
-            Sprite 旧地景 = null;
-            var 旧界面 = 画布.Find("bg");
-            if (旧界面 != null)
+            // 旧界面整块删掉（旧界面里的图片位是空的，地景改用美术包的圆景）
+            foreach (var 旧名 in new[] { "bg", "退出按钮", "退出按钮 (1)" })
             {
-                var 旧图片 = 旧界面.Find("信息区域/图片");
-                if (旧图片 != null) 旧地景 = 旧图片.GetComponent<Image>()?.sprite;
-                Object.DestroyImmediate(旧界面.gameObject);
+                var 旧 = 画布.Find(旧名);
+                if (旧 != null) Object.DestroyImmediate(旧.gameObject);
             }
 
             var 旧面板 = 画布.Find("美术终版_三十三重天");
@@ -454,10 +464,8 @@ public static class 三十三重天拼装
             var 地景mask = 地景节点.gameObject.AddComponent<Mask>();
             地景mask.showMaskGraphic = false;
 
-            var 地景图节点 = 节点("Image", 地景节点, 0, 0, 245, 245);
-            var 地景图 = 地景图节点.gameObject.AddComponent<Image>();
-            地景图.sprite = 旧地景;
-            地景图.raycastTarget = false;
+            var 地景图 = 图("Image", 地景节点, "圆景", 地景文件, 0, 0, 245, 245);
+            地景图.preserveAspect = false;
 
             图("地景金环", 面板, "控件", "地景金环", 753, 244, 245, 245);
 

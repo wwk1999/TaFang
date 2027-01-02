@@ -55,22 +55,16 @@ public class 远古遗迹窗口 : MonoBehaviour
         {
             var MonsterItem=Instantiate(Resources.Load("Prefabs/Window/MonsterItem"),敌人Content.transform).GetComponent<MonsterItem>();
             MonsterItem.MonsterTypeName = item;
-            RectTransform trans = MonsterItem.gameObject.GetComponent<RectTransform>();
-            trans.sizeDelta = new Vector2(80, 80);
             MonsterItem.SetItem();
         }
         var 神物Item=Instantiate(Resources.Load("Prefabs/Window/远古遗迹/遗迹掉落Item"),掉落Content.transform).GetComponent<遗迹掉落Item>();
         神物Item.神物Type = type;
-        RectTransform trans1 = 神物Item.gameObject.GetComponent<RectTransform>();
-        trans1.sizeDelta = new Vector2(80, 80);
         神物Item.SetItem();
         
         foreach (var item in 神物Config.遗迹掉落Dic[type])
         {
             var DiaoLuoItem=Instantiate(Resources.Load("Prefabs/Window/远古遗迹/遗迹掉落Item"),掉落Content.transform).GetComponent<遗迹掉落Item>();
             DiaoLuoItem.PropType = item.PropType;
-            RectTransform trans = DiaoLuoItem.gameObject.GetComponent<RectTransform>();
-            trans.sizeDelta = new Vector2(80, 80);
             DiaoLuoItem.SetItem();
         }
     }

@@ -22,7 +22,7 @@ public class 符文之地关卡item : MonoBehaviour
         if (Type == 符文之地Type)
         {
             当前icon.gameObject.SetActive(true);
-            bg.image.sprite = ResourcesConfig.凌霄宝殿按钮亮;
+            bg.image.sprite = 关卡新图.列表选中;
         }
         else
         {
@@ -30,11 +30,11 @@ public class 符文之地关卡item : MonoBehaviour
             bool suo = PlayerData.S.符文之地最大关卡 < 符文之地Type;
             if (suo)
             {
-                bg.image.sprite = ResourcesConfig.凌霄宝殿按钮暗;
+                bg.image.sprite = 关卡新图.列表禁用;
             }
             else
             {
-                bg.image.sprite = ResourcesConfig.凌霄宝殿按钮;
+                bg.image.sprite = 关卡新图.列表常态;
             }
         }
     }
@@ -60,7 +60,7 @@ public class 符文之地关卡item : MonoBehaviour
         if (suo)
         {
             关卡名.gameObject.SetActive(false);
-            bg.image.sprite = ResourcesConfig.凌霄宝殿按钮暗;
+            bg.image.sprite = 关卡新图.列表禁用;
             当前icon.gameObject.SetActive(false);
             锁.gameObject.SetActive(true);
             suoText.text = (int)(符文之地Type) + ". ???";
@@ -69,7 +69,7 @@ public class 符文之地关卡item : MonoBehaviour
         {
             关卡名.gameObject.SetActive(true);
             关卡名.text = (int)(符文之地Type) + ". "+符文之地Config.符文之地关卡名Dic[符文之地Type];
-            bg.image.sprite = ResourcesConfig.凌霄宝殿按钮;
+            bg.image.sprite = 关卡新图.列表常态;
             当前icon.gameObject.SetActive(false);
             锁.gameObject.SetActive(false);
         }

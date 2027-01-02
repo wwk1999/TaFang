@@ -20,19 +20,20 @@ public class 远古遗迹关卡item : MonoBehaviour
         if (Type == 神物Type)
         {
             当前icon.gameObject.SetActive(true);
-            bg.image.sprite = ResourcesConfig.凌霄宝殿按钮亮;
+            bg.image.sprite = 关卡新图.列表选中;
         }
         else
         {
             当前icon.gameObject.SetActive(false);
             bool suo = PlayerData.S.最大神物关卡 < 神物Type;
-            已获得.SetActive(PlayerData.S.最大神物关卡>神物Type);            if (suo)
+            已获得.SetActive(PlayerData.S.最大神物关卡 > 神物Type);
+            if (suo)
             {
-                bg.image.sprite = ResourcesConfig.凌霄宝殿按钮暗;
+                bg.image.sprite = 关卡新图.列表禁用;
             }
             else
             {
-                bg.image.sprite = ResourcesConfig.凌霄宝殿按钮;
+                bg.image.sprite = 关卡新图.列表常态;
             }
         }
     }
@@ -55,11 +56,11 @@ public class 远古遗迹关卡item : MonoBehaviour
     public void SetItem()
     {
         bool suo = PlayerData.S.最大神物关卡 < 神物Type;
-        已获得.SetActive(PlayerData.S.最大神物关卡>神物Type);
+        已获得.SetActive(PlayerData.S.最大神物关卡 > 神物Type);
         if (suo)
         {
             关卡名.gameObject.SetActive(false);
-            bg.image.sprite = ResourcesConfig.凌霄宝殿按钮暗;
+            bg.image.sprite = 关卡新图.列表禁用;
             当前icon.gameObject.SetActive(false);
             锁.gameObject.SetActive(true);
         }
@@ -67,7 +68,7 @@ public class 远古遗迹关卡item : MonoBehaviour
         {
             关卡名.gameObject.SetActive(true);
             关卡名.text = 神物Config.神物名Dic[神物Type];
-            bg.image.sprite = ResourcesConfig.凌霄宝殿按钮;
+            bg.image.sprite = 关卡新图.列表常态;
             当前icon.gameObject.SetActive(false);
             锁.gameObject.SetActive(false);
         }
