@@ -1,0 +1,45 @@
+供奉panel  [RectTransform] pos=(0,0) size=(0,0) anchor=(0,0)-(1,1) pivot=(0.5,0.5) scale=(1,1,1) active=True
+  青绿山水底  [RectTransform,CanvasRenderer,Image] pos=(15,-82) size=(945,983) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0002_青绿山水底_945x983 type=Simple ray=False color=FFFFFFFF
+  分栏标题线  [RectTransform,CanvasRenderer,Image] pos=(51,-187) size=(874,1) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0003_分栏标题线_874x1 type=Simple ray=False color=FFFFFFFF
+  标题分隔线  [RectTransform,CanvasRenderer,Image] pos=(249,-134) size=(206,1) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0004_标题分隔线_206x1 type=Simple ray=False color=FFFFFFFF
+  菱形纹  [RectTransform,CanvasRenderer,Image] pos=(51,-122) size=(26,26) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0005_菱形纹_26x26 type=Simple ray=False color=FFFFFFFF
+  字_当前供奉  [RectTransform,CanvasRenderer,Image] pos=(99,-119) size=(133,32) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0006_字_当前供奉_133x32 type=Simple ray=False color=FFFFFFFF
+  字_供奉可提升道场各项产出效率  [RectTransform,CanvasRenderer,Image] pos=(351,-1017) size=(273,21) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0075_字_供奉可提升道场各项产出效率_273x21 type=Simple ray=False color=FFFFFFFF
+  菱形纹  [RectTransform,CanvasRenderer,Image] pos=(316,-1018) size=(20,20) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0076_菱形纹_20x20 type=Simple ray=False color=FFFFFFFF
+  菱形纹  [RectTransform,CanvasRenderer,Image] pos=(641,-1018) size=(20,20) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0076_菱形纹_20x20 type=Simple ray=False color=FFFFFFFF
+  宣纸山水底  [RectTransform,CanvasRenderer,Image] pos=(960,-82) size=(945,983) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0077_宣纸山水底_945x983 type=Simple ray=False color=FFFFFFFF
+  分栏标题线  [RectTransform,CanvasRenderer,Image] pos=(996,-187) size=(873,1) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0078_分栏标题线_873x1 type=Simple ray=False color=FFFFFFFF
+  字_接纳申请或让供奉下场后，供奉会进入保留列表。  [RectTransform,CanvasRenderer,Image] pos=(1201,-1017) size=(450,21) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0134_字_接纳申请或让供奉下场后，供奉会进入保留列表。_450x21 type=Simple ray=False color=FFFFFFFF
+  菱形纹  [RectTransform,CanvasRenderer,Image] pos=(1166,-1018) size=(20,20) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0135_菱形纹_20x20 type=Simple ray=False color=FFFFFFFF
+  菱形纹  [RectTransform,CanvasRenderer,Image] pos=(1680,-1018) size=(20,20) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0135_菱形纹_20x20 type=Simple ray=False color=FFFFFFFF
+  当前供奉个数  [RectTransform,CanvasRenderer,TextMeshProUGUI] pos=(832,-113) size=(40,42) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+  当前供奉斜杠  [RectTransform,CanvasRenderer,TextMeshProUGUI] pos=(872,-122) size=(12,31) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+  当前最大供奉个数  [RectTransform,CanvasRenderer,TextMeshProUGUI] pos=(884,-122) size=(41,31) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+  当前供奉列表  [RectTransform] pos=(46,-204) size=(879,788) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+    Scroll View  [RectTransform,CanvasRenderer,Image,ScrollRect] pos=(0,0) size=(0,0) anchor=(0,0)-(1,1) pivot=(0.5,0.5) scale=(1,1,1) active=True sprite=Background type=Sliced ray=True color=FFFFFF00
+      Viewport  [RectTransform,CanvasRenderer,Image,Mask] pos=(0,0) size=(0,0) anchor=(0,0)-(1,1) pivot=(0.5,0.5) scale=(1,1,1) active=True sprite=UIMask type=Sliced ray=True color=FFFFFFFF
+        Content  [RectTransform,VerticalLayoutGroup,ContentSizeFitter] pos=(0,0) size=(0,0) anchor=(0,1)-(1,1) pivot=(0,1) scale=(1,1,1) active=True
+  申请列表Button  [RectTransform,CanvasRenderer,Image,Button,UI提亮] pos=(992,-107) size=(231,59) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=null type=Simple ray=True color=FFFFFF00
+    申请Tab选中底  [RectTransform,CanvasRenderer,Image] pos=(0,0) size=(231,59) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0079_选项按钮底_选中_231x59 type=Simple ray=False color=FFFFFFFF
+    申请Tab常态底  [RectTransform,CanvasRenderer,Image] pos=(4,-2) size=(223,51) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0154_选项按钮底_常态_223x51 type=Simple ray=False color=FFFFFFFF
+    申请Tab文字选中  [RectTransform,CanvasRenderer,Image] pos=(32,-16) size=(99,23) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0080_字_申请列表_99x23 type=Simple ray=False color=FFFFFFFF
+    申请Tab文字常态  [RectTransform,CanvasRenderer,Image] pos=(32,-16) size=(99,23) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0155_字_申请列表_99x23 type=Simple ray=False color=FFFFFFFF
+    当前供奉申请个数  [RectTransform,CanvasRenderer,TextMeshProUGUI] pos=(148,-14) size=(16,27) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+    申请斜杠  [RectTransform,CanvasRenderer,TextMeshProUGUI] pos=(162,-14) size=(10,27) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+    当前最大供奉申请个数  [RectTransform,CanvasRenderer,TextMeshProUGUI] pos=(172,-14) size=(28,27) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+  保留列表Button  [RectTransform,CanvasRenderer,Image,Button,UI提亮] pos=(1229,-107) size=(230,59) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=null type=Simple ray=True color=FFFFFF00
+    保留Tab选中底  [RectTransform,CanvasRenderer,Image] pos=(0,0) size=(230,59) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0157_选项按钮底_选中_230x59 type=Simple ray=False color=FFFFFFFF
+    保留Tab常态底  [RectTransform,CanvasRenderer,Image] pos=(4,-2) size=(222,51) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0082_选项按钮底_常态_222x51 type=Simple ray=False color=FFFFFFFF
+    保留Tab文字选中  [RectTransform,CanvasRenderer,Image] pos=(29,-16) size=(102,23) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0158_字_保留列表_102x23 type=Simple ray=False color=FFFFFFFF
+    保留Tab文字常态  [RectTransform,CanvasRenderer,Image] pos=(29,-16) size=(102,23) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0083_字_保留列表_102x23 type=Simple ray=False color=FFFFFFFF
+    当前供奉保留个数  [RectTransform,CanvasRenderer,TextMeshProUGUI] pos=(148,-14) size=(18,27) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+    保留斜杠  [RectTransform,CanvasRenderer,TextMeshProUGUI] pos=(166,-14) size=(10,27) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+    当前最大供奉保留个数  [RectTransform,CanvasRenderer,TextMeshProUGUI] pos=(176,-14) size=(24,27) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+  招募设置Button  [RectTransform,CanvasRenderer,Image,Button,UI提亮] pos=(1699,-110) size=(170,49) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=null type=Simple ray=True color=FFFFFF00
+    招募设置底  [RectTransform,CanvasRenderer,Image] pos=(0,0) size=(170,49) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0085_按钮底_浅色_170x49 type=Simple ray=False color=FFFFFFFF
+    设置图标  [RectTransform,CanvasRenderer,Image] pos=(23,-14) size=(23,21) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0086_设置图标_23x21 type=Simple ray=False color=FFFFFFFF
+    字_招募设置  [RectTransform,CanvasRenderer,Image] pos=(57,-15) size=(89,20) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True sprite=0087_字_招募设置_89x20 type=Simple ray=False color=FFFFFFFF
+  供奉申请列表  [RectTransform] pos=(991,-204) size=(878,788) anchor=(0,1)-(0,1) pivot=(0,1) scale=(1,1,1) active=True
+    Scroll View  [RectTransform,CanvasRenderer,Image,ScrollRect] pos=(0,0) size=(0,0) anchor=(0,0)-(1,1) pivot=(0.5,0.5) scale=(1,1,1) active=True sprite=Background type=Sliced ray=True color=FFFFFF00
+      Viewport  [RectTransform,CanvasRenderer,Image,Mask] pos=(0,0) size=(0,0) anchor=(0,0)-(1,1) pivot=(0.5,0.5) scale=(1,1,1) active=True sprite=UIMask type=Sliced ray=True color=FFFFFFFF
+        Content  [RectTransform,VerticalLayoutGroup,ContentSizeFitter] pos=(0,0) size=(0,0) anchor=(0,1)-(1,1) pivot=(0,1) scale=(1,1,1) active=True

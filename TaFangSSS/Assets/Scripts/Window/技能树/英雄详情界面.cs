@@ -407,7 +407,7 @@ public class 英雄详情界面 : MonoBehaviour
         升星需要功法Icon.gameObject.SetActive(功法星级%5==0&&功法星级>0);
         升星需要功法Text.gameObject.SetActive(功法星级%5==0&&功法星级>0);
         升星需要功法Icon.sprite = ResourcesConfig.Get功法Sprite(功法Type);
-        升星功法经验count.text = PlayerData.S.格式化数字(功法Config.功法升星经验[功法Config.功法TypeQualityDic[功法Type]]);
+        升星功法经验count.text = PlayerData.S.格式化数字(功法Config.功法升星经验[功法Config.功法TypeQualityDic[功法Type]])+"功法经验";
     }
 
     public void 刷新功法背包()
@@ -639,6 +639,21 @@ public class 英雄详情界面 : MonoBehaviour
         滚动.content.anchoredPosition = Vector2.zero;
     }
 
+    /// <summary>分类按钮换图后同步文字色：选中为深底配暖白字，常态为浅底配墨绿字。</summary>
+    private void 刷新法器分类文字色()
+    {
+        var 按钮们 = new[] { 武器Button, 衣服Button, 鞋子Button, 头盔Button };
+        foreach (var b in 按钮们)
+        {
+            if (b == null) continue;
+            var t = b.transform.Find("text");
+            if (t == null) continue;
+            var text = t.GetComponent<TextMeshProUGUI>();
+            if (text == null) continue;
+            text.color = b.image.sprite == 法器分类选中 ? new Color32(245, 233, 200, 255) : new Color32(32, 59, 54, 255);
+        }
+    }
+
     private void Awake()
     {
         ObserverModuleManager.S.RegisterEvent("右键装备法器",右键装备法器);
@@ -721,6 +736,7 @@ public class 英雄详情界面 : MonoBehaviour
             衣服Button.image.sprite = 法器分类常态;
             鞋子Button.image.sprite = 法器分类常态;
             头盔Button.image.sprite = 法器分类常态;
+            刷新法器分类文字色();
             HeroWindowController.S.英雄详情界面当前选择法器 = null;
             if (当前法器类型 != 法器类型.武器)
             {
@@ -736,6 +752,7 @@ public class 英雄详情界面 : MonoBehaviour
             衣服Button.image.sprite = 法器分类常态;
             鞋子Button.image.sprite = 法器分类选中;
             头盔Button.image.sprite = 法器分类常态;
+            刷新法器分类文字色();
             HeroWindowController.S.英雄详情界面当前选择法器 = null;
             if (当前法器类型 != 法器类型.鞋子)
             {
@@ -751,6 +768,7 @@ public class 英雄详情界面 : MonoBehaviour
             衣服Button.image.sprite = 法器分类常态;
             鞋子Button.image.sprite = 法器分类常态;
             头盔Button.image.sprite = 法器分类选中;
+            刷新法器分类文字色();
             HeroWindowController.S.英雄详情界面当前选择法器 = null;
             if (当前法器类型 != 法器类型.头盔)
             {
@@ -767,6 +785,7 @@ public class 英雄详情界面 : MonoBehaviour
             衣服Button.image.sprite = 法器分类选中;
             鞋子Button.image.sprite = 法器分类常态;
             头盔Button.image.sprite = 法器分类常态;
+            刷新法器分类文字色();
             if (当前法器类型 != 法器类型.衣服)
             {
                 当前法器类型 = 法器类型.衣服;
@@ -1115,6 +1134,7 @@ public class 英雄详情界面 : MonoBehaviour
     {
         Show英雄列表();
         刷新界面();
+        刷新法器分类文字色();
     }
     
 

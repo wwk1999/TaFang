@@ -18,6 +18,9 @@ public class 领主府 : MonoBehaviour
    private bool 显示供奉 = true;
    public Button 供奉按钮;
    public Button 建筑按钮;
+   // 新稿页签：选中态只留金色底板，未选中的页签才显示左侧花饰
+   public GameObject 供奉图标;
+   public GameObject 建筑图标;
    
    //供奉界面
    public TextMeshProUGUI 当前供奉个数;
@@ -423,6 +426,8 @@ public class 领主府 : MonoBehaviour
       // 新美术导航：选中态是金色底图，跟着当前页显隐
       供奉选中底.SetActive(显示供奉);
       建筑选中底.SetActive(!显示供奉);
+      if (供奉图标 != null) 供奉图标.SetActive(!显示供奉);
+      if (建筑图标 != null) 建筑图标.SetActive(显示供奉);
    }
    public void Show供奉信息()
    {

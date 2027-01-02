@@ -1234,7 +1234,7 @@ public class StoreController : XSingleton<StoreController>
                 PlayerData.S.任务完成字典[任务Type.打造一件法器] = true;
                 ObserverModuleManager.S.SendEvent("刷新任务栏");
 
-                ObserverModuleManager.S.SendEvent("刷新背包");
+                //ObserverModuleManager.S.SendEvent("刷新背包");
                 PlayerData.S.打造List[0].count--;
                 PlayerData.S.打造List[0].进度 = 0;
                 if (PlayerData.S.打造List[0].count <= 0)

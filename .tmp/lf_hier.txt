@@ -1,0 +1,426 @@
+领主府界面 | Transform,领主府
+  Canvas | pos=(0,0) size=(0,0) | RectTransform,Canvas,CanvasScaler,GraphicRaycaster
+    mask | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+    bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+      青墨画布底 | pos=(0,0) size=(1920,1080) | RectTransform,CanvasRenderer,Image
+      供奉panel | pos=(0,0) size=(0,0) | RectTransform
+        青绿山水底 | pos=(15,-82) size=(945,983) | RectTransform,CanvasRenderer,Image
+        分栏标题线 | pos=(51,-187) size=(874,1) | RectTransform,CanvasRenderer,Image
+        标题分隔线 | pos=(249,-134) size=(206,1) | RectTransform,CanvasRenderer,Image
+        菱形纹 | pos=(51,-122) size=(26,26) | RectTransform,CanvasRenderer,Image
+        字_当前供奉 | pos=(99,-119) size=(133,32) | RectTransform,CanvasRenderer,Image
+        字_供奉可提升道场各项产出效率 | pos=(351,-1017) size=(273,21) | RectTransform,CanvasRenderer,Image
+        菱形纹 | pos=(316,-1018) size=(20,20) | RectTransform,CanvasRenderer,Image
+        菱形纹 | pos=(641,-1018) size=(20,20) | RectTransform,CanvasRenderer,Image
+        宣纸山水底 | pos=(960,-82) size=(945,983) | RectTransform,CanvasRenderer,Image
+        分栏标题线 | pos=(996,-187) size=(873,1) | RectTransform,CanvasRenderer,Image
+        字_接纳申请或让供奉下场后，供奉会进入保留列表。 | pos=(1201,-1017) size=(450,21) | RectTransform,CanvasRenderer,Image
+        菱形纹 | pos=(1166,-1018) size=(20,20) | RectTransform,CanvasRenderer,Image
+        菱形纹 | pos=(1680,-1018) size=(20,20) | RectTransform,CanvasRenderer,Image
+        当前供奉个数 | pos=(832,-113) size=(40,42) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        当前供奉斜杠 | pos=(872,-122) size=(12,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        当前最大供奉个数 | pos=(884,-122) size=(41,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        当前供奉列表 | pos=(46,-204) size=(879,788) | RectTransform
+          Scroll View | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image,ScrollRect
+            Viewport | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image,Mask
+              Content | pos=(0,0) size=(0,0) | RectTransform,VerticalLayoutGroup,ContentSizeFitter
+        申请列表Button | pos=(992,-107) size=(231,59) | RectTransform,CanvasRenderer,Image,Button,UI提亮
+          申请Tab选中底 | pos=(0,0) size=(231,59) | RectTransform,CanvasRenderer,Image
+          申请Tab常态底 | pos=(4,-2) size=(223,51) | RectTransform,CanvasRenderer,Image
+          申请Tab文字选中 | pos=(32,-16) size=(99,23) | RectTransform,CanvasRenderer,Image
+          申请Tab文字常态 | pos=(32,-16) size=(99,23) | RectTransform,CanvasRenderer,Image
+          当前供奉申请个数 | pos=(148,-14) size=(16,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          申请斜杠 | pos=(162,-14) size=(10,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          当前最大供奉申请个数 | pos=(172,-14) size=(28,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        保留列表Button | pos=(1229,-107) size=(230,59) | RectTransform,CanvasRenderer,Image,Button,UI提亮
+          保留Tab选中底 | pos=(0,0) size=(230,59) | RectTransform,CanvasRenderer,Image
+          保留Tab常态底 | pos=(4,-2) size=(222,51) | RectTransform,CanvasRenderer,Image
+          保留Tab文字选中 | pos=(29,-16) size=(102,23) | RectTransform,CanvasRenderer,Image
+          保留Tab文字常态 | pos=(29,-16) size=(102,23) | RectTransform,CanvasRenderer,Image
+          当前供奉保留个数 | pos=(148,-14) size=(18,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          保留斜杠 | pos=(166,-14) size=(10,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          当前最大供奉保留个数 | pos=(176,-14) size=(24,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        招募设置Button | pos=(1699,-110) size=(170,49) | RectTransform,CanvasRenderer,Image,Button,UI提亮
+          招募设置底 | pos=(0,0) size=(170,49) | RectTransform,CanvasRenderer,Image
+          设置图标 | pos=(23,-14) size=(23,21) | RectTransform,CanvasRenderer,Image
+          字_招募设置 | pos=(57,-15) size=(89,20) | RectTransform,CanvasRenderer,Image
+        供奉申请列表 | pos=(991,-204) size=(878,788) | RectTransform
+          Scroll View | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image,ScrollRect
+            Viewport | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image,Mask
+              Content | pos=(0,0) size=(0,0) | RectTransform,VerticalLayoutGroup,ContentSizeFitter
+      建筑panel | pos=(0,0) size=(0,0) | RectTransform [off]
+        建筑_合并底图 | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+        icon | pos=(1240,-225) size=(455,331) | RectTransform,CanvasRenderer,Image [off]
+        建筑等级印底 | pos=(652,-298) size=(81,38) | RectTransform,CanvasRenderer,Image
+        升级表 | pos=(461,-587) size=(1391,289) | RectTransform,CanvasRenderer,Image
+        建筑名 | pos=(473,-292) size=(200,47) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        建筑等级 | pos=(664,-302) size=(57,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        info | pos=(473,-373) size=(500,85) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        字_矿石 | pos=(523,-111) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+        矿石数量 | pos=(583,-109) size=(80,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        矿石速度 | pos=(523,-146) size=(62,23) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        道年1 | pos=(585,-146) size=(54,23) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        字_玄铁 | pos=(805,-111) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+        玄铁数量 | pos=(865,-109) size=(80,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        玄铁速度 | pos=(805,-146) size=(62,23) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        道年2 | pos=(867,-146) size=(55,23) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        字_玉髓 | pos=(1088,-111) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+        玉髓数量 | pos=(1148,-109) size=(80,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        玉髓速度 | pos=(1088,-146) size=(62,23) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        道年3 | pos=(1150,-146) size=(54,23) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        字_功德 | pos=(1373,-111) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+        功德数量 | pos=(1433,-109) size=(109,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        功德速度 | pos=(1373,-146) size=(100,23) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        道年4 | pos=(1473,-146) size=(54,23) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        字_灵石 | pos=(1690,-126) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+        灵石数量 | pos=(1750,-124) size=(94,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        聚贤阁表 | pos=(0,0) size=(0,0) | RectTransform
+          字_招募品质概率 | pos=(1568,-589) size=(284,23) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左表当前 | pos=(502,-766) size=(55,26) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          左表当前字 | pos=(559,-768) size=(40,23) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          右表当前 | pos=(1212,-766) size=(55,26) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          右表当前字 | pos=(1268,-768) size=(40,23) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          左表升级后 | pos=(492,-830) size=(70,26) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          左表升级后字 | pos=(549,-832) size=(60,23) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          右表升级后 | pos=(1202,-830) size=(70,26) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          右表升级后字 | pos=(1258,-832) size=(60,23) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          左_地品 | pos=(680,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_天品 | pos=(805,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_宇品 | pos=(930,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_宙品 | pos=(1056,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_宇品 | pos=(1389,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_宙品 | pos=(1515,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_洪品 | pos=(1640,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_荒品 | pos=(1765,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_当前_地 | pos=(690,-764) size=(26,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_当前_天 | pos=(802,-764) size=(52,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_当前_宇 | pos=(927,-764) size=(52,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_当前_宙 | pos=(1060,-764) size=(38,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_升级_地 | pos=(690,-828) size=(26,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_升级_天 | pos=(802,-828) size=(52,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_升级_宇 | pos=(927,-828) size=(52,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_升级_宇箭头 | pos=(982,-828) size=(8,19) | RectTransform,CanvasRenderer,TextMeshProUGUI [off]
+          左_升级_宙 | pos=(1060,-828) size=(38,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左_升级_宙箭头 | pos=(1101,-828) size=(8,19) | RectTransform,CanvasRenderer,TextMeshProUGUI [off]
+          右_当前_宇 | pos=(1386,-764) size=(52,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_当前_宙 | pos=(1512,-764) size=(52,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_当前_洪 | pos=(1644,-764) size=(38,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_当前_荒 | pos=(1775,-764) size=(26,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_升级_宇 | pos=(1376,-828) size=(72,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_升级_宙 | pos=(1512,-828) size=(52,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_升级_宙箭头 | pos=(1567,-828) size=(8,19) | RectTransform,CanvasRenderer,TextMeshProUGUI [off]
+          右_升级_洪 | pos=(1644,-828) size=(38,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右_升级_洪箭头 | pos=(1685,-828) size=(8,19) | RectTransform,CanvasRenderer,TextMeshProUGUI [off]
+          右_升级_荒 | pos=(1775,-828) size=(26,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        领主府表 | pos=(0,0) size=(0,0) | RectTransform [off]
+          字_供奉名额与品质概率 | pos=(1508,-589) size=(344,23) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          左表当前 | pos=(791,-652) size=(117,26) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左表升级后 | pos=(985,-652) size=(139,26) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          字_最大供奉个数 | pos=(483,-703) size=(132,26) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          字_供奉申请个数 | pos=(483,-748) size=(132,26) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          字_供奉保留个数 | pos=(483,-794) size=(132,26) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          字_每道年供奉申请个数 | pos=(483,-839) size=(198,26) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          名额_当前_1 | pos=(836,-702) size=(27,28) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          名额_当前_2 | pos=(836,-747) size=(27,28) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          名额_当前_3 | pos=(836,-793) size=(27,28) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          名额_当前_4 | pos=(836,-838) size=(27,28) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          名额_升级后_1 | pos=(1040,-701) size=(28,30) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          名额_升级后_2 | pos=(1040,-747) size=(28,30) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          名额_升级后_3 | pos=(1040,-792) size=(28,30) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          名额_升级后_4 | pos=(1040,-838) size=(28,30) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          字_领主府等级 | pos=(1205,-707) size=(110,26) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          字_灵品 | pos=(1389,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          字_仙品 | pos=(1515,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          字_圣品 | pos=(1640,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          字_道品 | pos=(1765,-707) size=(46,27) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          右表当前 | pos=(1212,-766) size=(56,26) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          字_当前 | pos=(1268,-768) size=(40,23) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          概率_当前_1 | pos=(1386,-764) size=(52,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          概率_当前_2 | pos=(1512,-764) size=(52,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          概率_当前_3 | pos=(1644,-764) size=(38,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          概率_当前_4 | pos=(1775,-764) size=(26,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          右表升级后 | pos=(1202,-830) size=(56,26) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          字_升级后 | pos=(1258,-832) size=(60,23) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          概率_升级后_1 | pos=(1399,-828) size=(26,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          概率_升级后_2 | pos=(1502,-828) size=(71,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          概率_升级后_3 | pos=(1637,-828) size=(52,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          概率_升级后_4 | pos=(1760,-828) size=(57,31) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        灵植园表 | pos=(0,0) size=(0,0) | RectTransform [off]
+          左表当前 | pos=(1143,-651) size=(123,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          左表升级后 | pos=(1583,-651) size=(145,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          字_已解锁土地个数 | pos=(499,-709) size=(168,28) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          字_可开辟土地品阶 | pos=(499,-770) size=(168,28) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          字_每道年青石产出 | pos=(499,-831) size=(168,28) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          数值_当前_1 | pos=(1190,-707) size=(30,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          数值_当前_2 | pos=(1164,-768) size=(81,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          数值_当前_3 | pos=(1172,-829) size=(65,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          数值_升级后_1 | pos=(1641,-707) size=(30,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          数值_升级后_2 | pos=(1615,-768) size=(81,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          数值_升级后_3 | pos=(1623,-829) size=(65,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        产出表 | pos=(0,0) size=(0,0) | RectTransform [off]
+          产出表标题 | pos=(539,-650) size=(240,28) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          产出行名 | pos=(499,-709) size=(168,28) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          产出当前等级 | pos=(1143,-651) size=(123,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          产出升级后等级 | pos=(1583,-651) size=(145,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          产出当前值 | pos=(1074,-707) size=(260,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          产出升级后值 | pos=(1525,-707) size=(260,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        双行表 | pos=(0,0) size=(0,0) | RectTransform [off]
+          双行表标题 | pos=(539,-650) size=(240,28) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          双行名1 | pos=(499,-709) size=(200,28) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          双行名2 | pos=(499,-770) size=(200,28) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          双行当前等级 | pos=(1143,-651) size=(123,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          双行升级后等级 | pos=(1583,-651) size=(145,27) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          双行值1当前 | pos=(1074,-707) size=(260,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          双行值1升级后 | pos=(1525,-707) size=(260,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          双行值2当前 | pos=(1074,-768) size=(260,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          双行值2升级后 | pos=(1525,-768) size=(260,32) | RectTransform,CanvasRenderer,TextMeshProUGUI
+        字_持有所需 | pos=(518,-997) size=(93,22) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+        升级材料content | pos=(745,-952) size=(720,74) | RectTransform,HorizontalLayoutGroup
+        升级Button | pos=(1633,-946) size=(224,64) | RectTransform,CanvasRenderer,Image,Button,UI提亮
+          文字 | pos=(0,0) size=(224,64) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+        材料不足 | pos=(1705,-1011) size=(80,23) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool [off]
+        建筑列表 | pos=(30,-183) size=(390,860) | RectTransform,ScrollRect
+          Viewport | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image,RectMask2D
+            Content | pos=(0,0) size=(0,0) | RectTransform,VerticalLayoutGroup,ContentSizeFitter
+        旧升级表 | pos=(0,0) size=(0,0) | RectTransform
+          当前效果content | pos=(664,-762) size=(496,34) | RectTransform,HorizontalLayoutGroup
+          升级后效果content | pos=(664,-824) size=(496,34) | RectTransform,HorizontalLayoutGroup
+      顶栏 | pos=(0,0) size=(0,0) | RectTransform
+        金线顶栏 | pos=(0,0) size=(1920,91) | RectTransform,CanvasRenderer,Image
+        标题金菱 | pos=(43,-26) size=(34,34) | RectTransform,CanvasRenderer,Image
+        顶栏线纹 | pos=(1381,-9) size=(534,67) | RectTransform,CanvasRenderer,Image
+        详情图标 | pos=(1606,-25) size=(31,31) | RectTransform,CanvasRenderer,Image
+        字_详情 | pos=(1646,-29) size=(48,24) | RectTransform,CanvasRenderer,Image
+        顶栏分隔 | pos=(1725,-31) size=(1,19) | RectTransform,CanvasRenderer,Image
+        退出图标 | pos=(1753,-25) size=(31,31) | RectTransform,CanvasRenderer,Image
+        字_退出 | pos=(1795,-31) size=(45,20) | RectTransform,CanvasRenderer,Image
+        字_领主府 | pos=(93,-17) size=(150,47) | RectTransform,CanvasRenderer,Image
+        右上角花 | pos=(1807,-15) size=(98,70) | RectTransform,CanvasRenderer,Image
+        左下角花 | pos=(15,-995) size=(98,70) | RectTransform,CanvasRenderer,Image
+        右下角花 | pos=(1807,-995) size=(98,70) | RectTransform,CanvasRenderer,Image
+      供奉Button | pos=(345,-10) size=(165,81) | RectTransform,CanvasRenderer,Image,Button,UI提亮
+        供奉选中底 | pos=(0,0) size=(165,81) | RectTransform,CanvasRenderer,Image
+        供奉图标 | pos=(29,-17) size=(28,26) | RectTransform,CanvasRenderer,Image
+        字_供奉 | pos=(72,-18) size=(63,29) | RectTransform,CanvasRenderer,Image
+      建筑Button | pos=(534,-10) size=(165,81) | RectTransform,CanvasRenderer,Image,Button,UI提亮
+        建筑选中底 | pos=(0,0) size=(165,81) | RectTransform,CanvasRenderer,Image
+        建筑图标 | pos=(30,-16) size=(28,27) | RectTransform,CanvasRenderer,Image
+        字_建筑 | pos=(72,-17) size=(62,29) | RectTransform,CanvasRenderer,Image
+      详情Button | pos=(1596,-15) size=(110,50) | RectTransform,CanvasRenderer,Image,Button,UI提亮
+        详情图标 | pos=(10,-10) size=(31,31) | RectTransform,CanvasRenderer,Image
+        字_详情 | pos=(50,-14) size=(48,24) | RectTransform,CanvasRenderer,Image
+      退出按钮 | pos=(1743,-15) size=(110,50) | RectTransform,CanvasRenderer,Image,Button,UI提亮
+        退出图标 | pos=(10,-10) size=(31,31) | RectTransform,CanvasRenderer,Image
+        字_退出 | pos=(52,-16) size=(45,20) | RectTransform,CanvasRenderer,Image
+    对话框content | pos=(-0.0001220703,-294.6175) size=(1920,490.765) | RectTransform,新手引导对话
+      mask | pos=(0,297.46) size=(1920,1085.7) | RectTransform,CanvasRenderer,Image [off]
+      仙子对话框 | pos=(0.0025635,139.4037) size=(1920,769.5655) | RectTransform [off]
+        bg | pos=(0,-131.2686) size=(-87.8307,-262.5371) | RectTransform,CanvasRenderer,Image
+          对话 | pos=(-253.1775,-67) size=(1222.27,268.2815) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          name | pos=(618.9409,-196.9729) size=(221.7495,48.0542) | RectTransform,CanvasRenderer,TextMeshProUGUI
+      学生对话框 | pos=(0.0025635,113.9446) size=(1920,718.6474) | RectTransform [off]
+        bg | pos=(4.67157,-110.8297) size=(-93.1666,-221.6593) | RectTransform,CanvasRenderer,Image
+          name | pos=(-631.3798,-193.0092) size=(248.6506,49.7675) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          对话 | pos=(217.8451,-68) size=(1302.068,268.2815) | RectTransform,CanvasRenderer,TextMeshProUGUI
+      低阶对话框 | pos=(0.0025635,113.9446) size=(1920,718.6474) | RectTransform [off]
+        bg | pos=(3.146912,-106.2558) size=(-90.1173,-212.51) | RectTransform,CanvasRenderer,Image
+          name | pos=(-631.3798,-193.0092) size=(248.6506,49.7675) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          对话 | pos=(217.8451,-68) size=(1302.068,268.2815) | RectTransform,CanvasRenderer,TextMeshProUGUI
+      中阶对话框 | pos=(0.0025635,113.9446) size=(1920,718.6474) | RectTransform [off]
+        bg | pos=(3.146912,-106.2558) size=(-90.1173,-212.51) | RectTransform,CanvasRenderer,Image
+          name | pos=(-631.3798,-193.0092) size=(248.6506,49.7675) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          对话 | pos=(217.8451,-68) size=(1302.068,268.2815) | RectTransform,CanvasRenderer,TextMeshProUGUI
+      高阶对话框 | pos=(0.0025635,113.9446) size=(1920,718.6474) | RectTransform [off]
+        bg | pos=(4.671387,-113.12) size=(-77.9203,-226.23) | RectTransform,CanvasRenderer,Image
+          name | pos=(-631.3798,-193.0092) size=(248.6506,49.7675) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          对话 | pos=(217.8451,-68) size=(1302.068,268.2815) | RectTransform,CanvasRenderer,TextMeshProUGUI
+      道祖对话框 | pos=(0.0025635,113.9446) size=(1920,718.6474) | RectTransform [off]
+        bg | pos=(1.62207,-104.73) size=(-99.2649,-209.46) | RectTransform,CanvasRenderer,Image
+          name | pos=(-631.3798,-193.0092) size=(248.6506,49.7675) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          对话 | pos=(217.8451,-68) size=(1302.068,268.2815) | RectTransform,CanvasRenderer,TextMeshProUGUI
+      旁白对话框 | pos=(0.0025635,113.9446) size=(1920,718.6474) | RectTransform [off]
+        bg | pos=(-0.746582,-169.5265) size=(-49.8213,-339.05) | RectTransform,CanvasRenderer,Image
+          对话 | pos=(10.7938,-1.5818) size=(1688.213,257.4451) | RectTransform,CanvasRenderer,TextMeshProUGUI
+      点击Button | pos=(0,297.46) size=(1920,1085.7) | RectTransform,CanvasRenderer,Image,Button [off]
+    详情窗口 (1) | Transform,详情窗口 [off]
+      Canvas | pos=(0,0) size=(1920,1080) | RectTransform,Canvas,CanvasScaler,GraphicRaycaster
+        mask | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image,Button
+        bg | pos=(0,0) size=(1192,748) | RectTransform,CanvasRenderer,Image
+          外框底板 | pos=(1,-1) size=(1190,746) | RectTransform,CanvasRenderer,Image
+          内页水墨底 | pos=(14,-73) size=(1164,661) | RectTransform,CanvasRenderer,Image
+          info | pos=(66,-94) size=(1060,575) | RectTransform
+            Scroll View | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image,ScrollRect
+              Viewport | pos=(0,0) size=(-14,0) | RectTransform,CanvasRenderer,Image,Mask
+                Content | pos=(0,0) size=(1046,28) | RectTransform,VerticalLayoutGroup,ContentSizeFitter
+              Scrollbar Vertical | pos=(0,0) size=(7,0) | RectTransform,CanvasRenderer,Image,Scrollbar [off]
+                Sliding Area | pos=(0,0) size=(0,0) | RectTransform
+                  Handle | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+          顶栏水墨底 | pos=(4,-4) size=(1184,78) | RectTransform,CanvasRenderer,Image
+          顶栏右侧暗纹 | pos=(755,-12) size=(408,51) | RectTransform,CanvasRenderer,Image
+          标题金菱 | pos=(36,-27) size=(27,27) | RectTransform,CanvasRenderer,Image
+          标题 | pos=(72,-16) size=(220,46) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          关闭按钮 | pos=(1035,-16) size=(140,52) | RectTransform,CanvasRenderer,Image,Button,UI提亮
+            关闭图标 | pos=(14,-11) size=(28,28) | RectTransform,CanvasRenderer,Image
+            关闭字 | pos=(52,-15) size=(60,24) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          金色外框 | pos=(10,-10) size=(1172,728) | RectTransform,CanvasRenderer,Image
+          右上角花 | pos=(1113,-14) size=(65,47) | RectTransform,CanvasRenderer,Image
+          左下角花 | pos=(14,-687) size=(65,47) | RectTransform,CanvasRenderer,Image
+          右下角花 | pos=(1113,-687) size=(65,47) | RectTransform,CanvasRenderer,Image
+    供奉招募详情 | Transform,供奉招募详情 [off]
+      Canvas | pos=(0,0) size=(1920,1080) | RectTransform,Canvas,CanvasScaler,GraphicRaycaster
+        mask | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image,Button
+        bg | pos=(0,0) size=(1315.05,746.8798) | RectTransform,CanvasRenderer,Image
+          bg | pos=(14.0158,-27.7903) size=(1154.984,641.1208) | RectTransform,CanvasRenderer,Image
+          title | pos=(14,-57) size=(345.8511,65.45) | RectTransform
+            bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+            Text (TMP) | pos=(0.5657,-3.8625) size=(267.8939,57.725) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+          品质 | pos=(11.0014,233.4255) size=(1100.66,75.1492) | RectTransform
+            text | pos=(-469.3142,0) size=(157.6026,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+            content | pos=(77.388,6.8665E-05) size=(945.88,75.149) | RectTransform,HorizontalLayoutGroup
+              品质item | pos=(112.365,-37.5745) size=(144.7299,75.149) | RectTransform
+                Button | pos=(19.6,0) size=(144,144) | RectTransform,CanvasRenderer,Image,Button
+                text | pos=(120.94,-1.7158) size=(169.96,53.4313) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                勾 | pos=(19.8619,0.1988) size=(29.6079,29.2025) | RectTransform,CanvasRenderer,Image
+              品质item (1) | pos=(281.9449,-37.5745) size=(144.7299,75.149) | RectTransform
+                Button | pos=(19.6,0) size=(144,144) | RectTransform,CanvasRenderer,Image,Button
+                text | pos=(120.94,-1.7158) size=(169.96,53.4313) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                勾 | pos=(19.8619,0.1988) size=(29.6079,29.2025) | RectTransform,CanvasRenderer,Image
+              品质item (2) | pos=(451.5248,-37.5745) size=(144.7299,75.149) | RectTransform
+                Button | pos=(19.6,0) size=(144,144) | RectTransform,CanvasRenderer,Image,Button
+                text | pos=(120.94,-1.7158) size=(169.96,53.4313) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                勾 | pos=(19.8619,0.1988) size=(29.6079,29.2025) | RectTransform,CanvasRenderer,Image
+              品质item (3) | pos=(621.1047,-37.5745) size=(144.7299,75.149) | RectTransform
+                Button | pos=(19.6,0) size=(144,144) | RectTransform,CanvasRenderer,Image,Button
+                text | pos=(120.94,-1.7158) size=(169.96,53.4313) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                勾 | pos=(19.8619,0.1988) size=(29.6079,29.2025) | RectTransform,CanvasRenderer,Image
+              品质item (4) | pos=(790.6846,-37.5745) size=(144.7299,75.149) | RectTransform
+                Button | pos=(19.6,0) size=(144,144) | RectTransform,CanvasRenderer,Image,Button
+                text | pos=(120.94,-1.7158) size=(169.96,53.4313) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                勾 | pos=(19.8619,0.1988) size=(29.6079,29.2025) | RectTransform,CanvasRenderer,Image
+          数值 | pos=(11.0014,95.287) size=(1100.66,190.57) | RectTransform
+            text | pos=(-469.3142,68) size=(157.6026,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+            content | pos=(5.2602,-28.855) size=(1106.684,132.86) | RectTransform,GridLayoutGroup
+              矿 | pos=(119,-37.5) size=(230,75) | RectTransform
+                count | pos=(129.0777,0) size=(79.1925,50) | RectTransform,CanvasRenderer,TextMeshProUGUI
+                name | pos=(23.81927,0) size=(48.6758,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                加 | pos=(194.6,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+                减 | pos=(65.5,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+              铁 | pos=(409.62,-37.5) size=(230,75) | RectTransform
+                count | pos=(129.0777,0) size=(79.1925,50) | RectTransform,CanvasRenderer,TextMeshProUGUI
+                name | pos=(23.81927,0) size=(48.6758,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                加 | pos=(194.7,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+                减 | pos=(65.9,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+              玉 | pos=(700.24,-37.5) size=(230,75) | RectTransform
+                count | pos=(129.0777,0) size=(79.1925,50) | RectTransform,CanvasRenderer,TextMeshProUGUI
+                name | pos=(23.81927,0) size=(48.6758,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                加 | pos=(194.7,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+                减 | pos=(65.89996,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+              德 | pos=(990.86,-37.5) size=(230,75) | RectTransform
+                count | pos=(129.0777,0) size=(79.1925,50) | RectTransform,CanvasRenderer,TextMeshProUGUI
+                name | pos=(23.81927,0) size=(48.6758,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                加 | pos=(194.7,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+                减 | pos=(65.89996,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+              贤 | pos=(119,-112.5) size=(230,75) | RectTransform
+                count | pos=(129.0777,0) size=(79.1925,50) | RectTransform,CanvasRenderer,TextMeshProUGUI
+                name | pos=(23.81927,0) size=(48.6758,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                加 | pos=(195,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+                减 | pos=(63.6,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+              器 | pos=(409.62,-112.5) size=(230,75) | RectTransform
+                count | pos=(129.0777,0) size=(79.1925,50) | RectTransform,CanvasRenderer,TextMeshProUGUI
+                name | pos=(23.81927,0) size=(48.6758,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                加 | pos=(195,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+                减 | pos=(63.60001,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+              丹 | pos=(700.24,-112.5) size=(230,75) | RectTransform
+                count | pos=(129.0777,0) size=(79.1925,50) | RectTransform,CanvasRenderer,TextMeshProUGUI
+                name | pos=(23.81927,0) size=(48.6758,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                加 | pos=(195,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+                减 | pos=(63.60001,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+              兽 | pos=(990.86,-112.5) size=(230,75) | RectTransform
+                count | pos=(129.0777,0) size=(79.1925,50) | RectTransform,CanvasRenderer,TextMeshProUGUI
+                name | pos=(23.81927,0) size=(48.6758,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+                加 | pos=(195,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+                减 | pos=(63.60001,0) size=(35,35) | RectTransform,CanvasRenderer,Image,Button
+          词条 | pos=(11.0014,-171.8949) size=(1100.66,308.3597) | RectTransform
+            选择词条 | pos=(18,-30.857) size=(790.7775,52.285) | RectTransform,HorizontalLayoutGroup
+              供奉招募选择词条item | pos=(112.7532,-26.1425) size=(181.5063,52.285) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (1) | pos=(307.4195,-26.1425) size=(181.5063,52.285) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (2) | pos=(502.0858,-26.1425) size=(181.5063,52.285) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (3) | pos=(696.7521,-26.1425) size=(181.5063,52.285) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+            删除按钮 | pos=(479,-30.8) size=(127.768,41.9635) | RectTransform,CanvasRenderer,Image,Button
+              Text (TMP) | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+            词条列表 | pos=(1.1051,-28.5) size=(1098.5,251.36) | RectTransform,GridLayoutGroup
+              供奉招募选择词条item | pos=(100.2,-37) size=(180.4,52) | RectTransform,供奉招募选择词条item
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image,Button,供奉招募选择词条itemImage
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (1) | pos=(324.8,-37) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (2) | pos=(549.4,-37) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (3) | pos=(774,-37) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (4) | pos=(998.6,-37) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (5) | pos=(100.2,-97.24) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (6) | pos=(324.8,-97.24) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (7) | pos=(549.4,-97.24) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (8) | pos=(774,-97.24) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (9) | pos=(998.6,-97.24) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (10) | pos=(100.2,-157.48) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (11) | pos=(324.8,-157.48) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (12) | pos=(549.4,-157.48) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (13) | pos=(774,-157.48) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (14) | pos=(998.6,-157.48) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (15) | pos=(100.2,-217.72) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (16) | pos=(324.8,-217.72) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (17) | pos=(549.4,-217.72) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (18) | pos=(774,-217.72) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+              供奉招募选择词条item (19) | pos=(998.6,-217.72) size=(180.4,52) | RectTransform
+                bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+                  name | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,TextMeshProUGUI
+            包含 | pos=(82,278) size=(159.4287,34.6452) | RectTransform
+              icon | pos=(36.2245,-17.3225) size=(72.449,34.645) | RectTransform,CanvasRenderer,Image,Button
+              Text (TMP) | pos=(132.1225,-17.8) size=(119.347,35.59) | RectTransform,CanvasRenderer,TextMeshProUGUI
+          tip | pos=(373.822,315) size=(353.644,50) | RectTransform,CanvasRenderer,TextMeshProUGUI,多语言Tool
+        退出按钮 | pos=(587,315) size=(100,100) | RectTransform
+          bg | pos=(0,0) size=(0,0) | RectTransform,CanvasRenderer,Image
+          icon | pos=(7,4) size=(51.0942,44.8777) | RectTransform,CanvasRenderer,Image,Button

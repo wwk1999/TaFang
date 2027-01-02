@@ -1,0 +1,55 @@
+  mask | img=UISprite | 0,0 0x0
+  灵兽洗髓无暇提示弹窗[off] | 0,0 0x0
+    mask | img=UISprite | 0,0 0x0
+    bg (1) | img=提升背景框 | 0,0 568x224
+      返回button | img=黑按钮 | -126,55 171x47
+        Text (TMP) | txt=返回 | 0,0 0x1
+      确认button | img=红按钮 | 133,55 171x47
+        Text (TMP) | txt=确认 | 0,0 0x1
+      Text (TMP) | txt=有未锁定的无暇，是否确定洗练 | -16,1 508x41
+      title | txt=提示 | -5,87 75x34
+  详情窗口 (1)[off]
+    Canvas | 0,0 1920x1080
+      mask | img=UISprite | 0,0 0x0
+      bg | img=null | 0,0 1192x748
+        外框底板 | img=0553_外框底板_1190x746 | 1,-1 1190x746
+        内页水墨底 | img=0554_内页水墨底_1164x661 | 14,-73 1164x661
+        info | 66,-94 1060x575
+          Scroll View | img=null | 0,0 0x0
+            Viewport | img=null | 0,0 -14x0
+              Content | 0,280 1046x0
+            Scrollbar Vertical | img=null | 0,0 7x0
+              Sliding Area | 0,0 0x0
+                Handle | img=null | 0,0 0x0
+        顶栏水墨底 | img=0573_顶栏水墨底_1184x78 | 4,-4 1184x78
+        顶栏右侧暗纹 | img=0574_顶栏右侧暗纹_408x51 | 755,-12 408x51
+        标题金菱 | img=0413_标题金菱_27x27 | 36,-27 27x27
+        标题 | txt=详情 | 72,-16 220x46
+        关闭按钮 | img=null | 1035,-16 140x52
+          关闭图标 | img=0416_关闭图标_28x28 | 14,-11 28x28
+          关闭字 | txt=关闭 | 52,-15 60x24
+        金色外框 | img=0576_金色外框_1172x728 | 10,-10 1172x728
+        右上角花 | img=0419_右上角花_65x47 | 1113,-14 65x47
+        左下角花 | img=0539_左下角花_65x47 | 14,-687 65x47
+        右下角花 | img=0464_右下角花_65x47 | 1113,-687 65x47
+  灵兽Button | img=null | 299,-10 157x71
+    Text (TMP)[off] | txt=灵兽 | 0,1 0x-1
+    页签状态 | 0,0 157x85
+      选中 | img=页签_灵兽_选中_157x85 | 0,0 157x85
+      常态[off] | img=页签_灵兽_常态_94x25 | 32,-23 94x25
+  孵化Button | img=null | 472,-10 157x71
+    Text (TMP)[off] | txt=孵化 | 0,1 0x-1
+    页签状态 | 0,0 157x85
+      选中[off] | img=页签_孵化_选中_157x85 | 0,0 157x85
+      常态 | img=页签_孵化_常态_97x23 | 31,-25 97x23
+  详情按钮 | img=null | 1752,-22 53x47
+    Text (TMP)[off] | txt=详情 | 0,0 0x0
+  退出按钮 | 1814,-22 53x47
+    bg | img=退出按钮背景 | 0,0 0x0
+    icon | img=null | 0,0 0x0
+---- bg direct children ----
+Image
+标题
+孵化panel
+灵兽panel
+灵兽分解弹窗
